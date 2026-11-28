@@ -13,6 +13,7 @@ namespace Content.Client._NC.RoundManifest;
 public sealed partial class NCRoundManifestClientSystem : EntitySystem
 {
     [Dependency] private IUserInterfaceManager _ui = default!;
+    [Dependency] private Robust.Shared.Prototypes.IPrototypeManager _prototypes = default!;
 
     private NCRoundManifestEvent? _manifest;
     private RoundEndSummaryWindow? _filled;
@@ -48,7 +49,9 @@ public sealed partial class NCRoundManifestClientSystem : EntitySystem
             return;
 
         _filled = window;
-        foreach (var tab in NCRoundManifestTabs.Build(_manifest))
+        var tabs = new NCRoundManifestTabs(_prototypes);
+        window.AddToSummary(tabs.Summary(_manifest));
+        foreach (var tab in tabs.Build(_manifest))
             window.AddTab(tab);
     }
 }

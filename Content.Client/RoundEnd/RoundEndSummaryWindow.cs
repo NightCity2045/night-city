@@ -36,11 +36,18 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
 
     // NC-Edit-Start
     private TabContainer? _tabs;
+    private BoxContainer? _summary;
 
     /// <summary>Adds a tab after the standard ones; its <c>Name</c> is the tab title.</summary>
     public void AddTab(Control tab)
     {
         _tabs?.AddChild(tab);
+    }
+
+    /// <summary>Adds a block under the round end text of the round information tab.</summary>
+    public void AddToSummary(Control control)
+    {
+        _summary?.AddChild(control);
     }
     // NC-Edit-End
 
@@ -62,7 +69,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
         RoundId = roundId;
         var roundEndTabs = new TabContainer();
         _tabs = roundEndTabs; // NC
-        roundEndTabs.AddChild(MakeRoundEndSummaryTab(gm, roundEnd, roundTimeSpan, roundId));
+        roundEndTabs.AddChild(MakeRoundEndSummaryTab(gm, roundEnd, roundTimeSpan, roundId, out _summary)); // NC
         roundEndTabs.AddChild(MakePlayerManifestTab());
 
         ContentsContainer.AddChild(roundEndTabs);
@@ -71,7 +78,8 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
         MoveToFront();
     }
 
-    private static BoxContainer MakeRoundEndSummaryTab(string gamemode, string roundEnd, TimeSpan roundDuration, int roundId)
+    private static BoxContainer MakeRoundEndSummaryTab(string gamemode, string roundEnd, TimeSpan roundDuration, int roundId,
+        out BoxContainer summary) // NC
     {
         var roundEndSummaryTab = new BoxContainer
         {
@@ -88,6 +96,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
         {
             Orientation = LayoutOrientation.Vertical
         };
+        summary = roundEndSummaryContainer; // NC
 
         //Gamemode Name
         var gamemodeLabel = new RichTextLabel();

@@ -1,15 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-## Round information text
-
-nc-manifest-text-header = [color=#62FFF1][bold]Найт-Сити: раунд в цифрах[/bold][/color]
-nc-manifest-text-money = Денег в банке: {$start} → {$end} €$ ({$delta})
-nc-manifest-text-flows = Зарплаты {$salaries} €$, контракты {$contracts} €$, награды фиксеров {$fixers} €$, комиссии банка {$fees} €$
-nc-manifest-text-corporation = {$name}: контрактов {$contracts}, прибыль {$profit} €$
-nc-manifest-text-richest = Богач раунда: {$name} (+{$amount} €$)
-nc-manifest-text-mercenary = Лучший наёмник: {$name} ({$amount} €$ от фиксеров)
-nc-manifest-text-deaths = Погибло за раунд: {$count}
-nc-manifest-text-tabs = Полный манифест — во вкладках Найт-Сити этого окна.
 nc-manifest-cause-unknown = причина неизвестна
 
 ## Discord
@@ -75,7 +65,7 @@ nc-manifest-pawn-value = продаж {$count} на {$amount}
 ## Services
 
 nc-manifest-service-incidents = Вызовов
-nc-manifest-service-calls = Звонки
+nc-manifest-service-calls = Звонки: бесплатные / платные / подписчики
 nc-manifest-service-calls-value = бесплатных {$calls}, платных {$paid}, подписчиков {$subscribers}
 nc-manifest-service-biomonitor = Сигналов биомонитора
 nc-manifest-service-shootings = Стрельба
@@ -92,7 +82,7 @@ nc-manifest-police-records-value = Выписано штрафов: {$fines} н�
 
 nc-manifest-no-deaths = В этом раунде никто не погиб.
 nc-manifest-death-line = **{$name}** ({$job}): {$location}, на {$time}, {$cause}
-nc-manifest-death-details = {$job} · {$location} · на {$time} · {$cause}
+nc-manifest-death-details = {$job} · {$location} · {$cause}
 
 ## My round
 
@@ -104,3 +94,22 @@ nc-manifest-personal-missions = Задания фиксеров
 nc-manifest-personal-missions-value = выполнено {$done}, провалено {$failed}, наград {$rewards}
 nc-manifest-personal-reputation = Уличная репутация
 nc-manifest-personal-died = Ваш персонаж погиб в этом раунде.
+
+## Round information summary
+
+nc-manifest-summary-title = Найт-Сити: раунд в цифрах
+nc-manifest-summary-deaths = Погибло
+nc-manifest-summary-corporation = контрактов: {$contracts}
+nc-manifest-summary-richest = Богач раунда
+nc-manifest-summary-mercenary = Лучший наёмник
+nc-manifest-summary-hint = Полный манифест — во вкладках Найт-Сити этого окна.
+nc-manifest-pawn-sales = Продаж
+nc-manifest-pawn-paid = Выплачено
+nc-manifest-service-calls-short = {$calls} / {$paid} / {$subscribers}
+nc-manifest-service-arrivals = на месте {$count} раз
+nc-manifest-service-refunded = возвращено {$amount}
+nc-manifest-police-fines = Выписано штрафов
+nc-manifest-police-fines-amount = Сумма штрафов
+nc-manifest-police-warrants = Новых ордеров
+nc-manifest-personal-missions-short = выполнено {$done} / провалено {$failed}
+nc-manifest-personal-rewards = Наград за задания

@@ -63,7 +63,7 @@ public sealed partial class NCRoundManifestSystem
 
         if (manifest.Departments.Count > 0)
         {
-            embeds.Add(Embed("nc-manifest-departments", 0x4777C8, manifest.Departments.Select(d => Field(d.Name,
+            embeds.Add(Embed("nc-manifest-departments", 0x4777C8, manifest.Departments.Select(d => Field(Loc.GetString(d.Name),
                 Loc.GetString("nc-manifest-department-value",
                     ("start", Money(d.Start)), ("end", Money(d.End)), ("delta", Signed(d.End - d.Start)),
                     ("salaries", Money(d.SalariesPaid)), ("missed", d.SalariesMissed)), raw: true)).ToArray()));
@@ -71,7 +71,7 @@ public sealed partial class NCRoundManifestSystem
 
         if (manifest.Corporations.Count > 0)
         {
-            embeds.Add(Embed("nc-manifest-corporations", 0xE34A4A, manifest.Corporations.Select(c => Field(c.Name,
+            embeds.Add(Embed("nc-manifest-corporations", 0xE34A4A, manifest.Corporations.Select(c => Field(Loc.GetString(c.Name),
                 Loc.GetString("nc-manifest-corporation-value",
                     ("contracts", c.Contracts), ("office", Money(c.OfficeRevenue)), ("hq", Money(c.HqRevenue)),
                     ("orders", c.SupplyOrders), ("supply", Money(c.SupplySpent)), ("profit", Signed(c.Profit))), raw: true)).ToArray()));
@@ -80,7 +80,7 @@ public sealed partial class NCRoundManifestSystem
         var streets = new List<WebhookEmbedField>();
         foreach (var fixer in manifest.Fixers)
         {
-            streets.Add(Field(fixer.Name, Loc.GetString("nc-manifest-fixer-value",
+            streets.Add(Field(Loc.GetString(fixer.Name), Loc.GetString("nc-manifest-fixer-value",
                 ("taken", fixer.Taken), ("done", fixer.Completed), ("failed", fixer.Failed), ("paid", Money(fixer.Paid))), raw: true));
         }
 
@@ -89,7 +89,7 @@ public sealed partial class NCRoundManifestSystem
         streets.Add(Field("nc-manifest-top-reputation", Ranking(manifest.TopReputation, false)));
         embeds.Add(Embed("nc-manifest-tab-streets", 0xFFCF66, streets.ToArray()));
 
-        var services = manifest.Services.Select(s => Field(s.Name, ServiceText(s), raw: true)).ToList();
+        var services = manifest.Services.Select(s => Field(Loc.GetString(s.Name), ServiceText(s), raw: true)).ToList();
         services.Add(Field("nc-manifest-police-records", Loc.GetString("nc-manifest-police-records-value",
             ("fines", city.FinesIssued), ("amount", Money(city.FinesAmount)), ("warrants", city.Warrants))));
         embeds.Add(Embed("nc-manifest-tab-services", 0xFF5A72, services.ToArray()));
@@ -119,9 +119,13 @@ public sealed partial class NCRoundManifestSystem
 
     public string DeathText(NCManifestDeath death)
     {
+        var job = _prototypes.TryIndex<Content.Shared.Roles.JobPrototype>(death.Job, out var jobPrototype) ? jobPrototype.LocalizedName : "—";
+        var cause = _prototypes.TryIndex<Content.Shared.Damage.Prototypes.DamageTypePrototype>(death.Cause, out var type)
+            ? type.LocalizedName
+            : Loc.GetString("nc-manifest-cause-unknown");
+        var location = death.Location.Length > 0 ? death.Location : Loc.GetString("nc-dispatch-location-unknown");
         return Loc.GetString("nc-manifest-death-line",
-            ("name", death.Name), ("job", death.Job.Length > 0 ? death.Job : "—"),
-            ("location", death.Location), ("time", Duration(death.Time)), ("cause", death.Cause));
+            ("name", death.Name), ("job", job), ("location", location), ("time", Duration(death.Time)), ("cause", cause));
     }
 
     private string Ranking(List<NCManifestRanking> ranking, bool money)

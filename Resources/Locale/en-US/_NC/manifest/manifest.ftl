@@ -1,15 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-## Round information text
-
-nc-manifest-text-header = [color=#62FFF1][bold]Night City: the round in numbers[/bold][/color]
-nc-manifest-text-money = Money in the bank: {$start} → {$end} €$ ({$delta})
-nc-manifest-text-flows = Salaries {$salaries} €$, contracts {$contracts} €$, fixer rewards {$fixers} €$, bank fees {$fees} €$
-nc-manifest-text-corporation = {$name}: {$contracts} contracts, profit {$profit} €$
-nc-manifest-text-richest = Richest of the round: {$name} (+{$amount} €$)
-nc-manifest-text-mercenary = Best mercenary: {$name} ({$amount} €$ from fixers)
-nc-manifest-text-deaths = Died this round: {$count}
-nc-manifest-text-tabs = The full manifest is in the Night City tabs of this window.
 nc-manifest-cause-unknown = unknown cause
 
 ## Discord
@@ -75,7 +65,7 @@ nc-manifest-pawn-value = {$count} sales for {$amount}
 ## Services
 
 nc-manifest-service-incidents = Incidents
-nc-manifest-service-calls = Calls
+nc-manifest-service-calls = Calls: free / paid / subscribers
 nc-manifest-service-calls-value = {$calls} free, {$paid} paid, {$subscribers} subscribers
 nc-manifest-service-biomonitor = Biomonitor alerts
 nc-manifest-service-shootings = Shootings
@@ -92,7 +82,7 @@ nc-manifest-police-records-value = Fines issued: {$fines} for {$amount}; new war
 
 nc-manifest-no-deaths = Nobody died this round.
 nc-manifest-death-line = **{$name}** ({$job}): {$location}, at {$time}, {$cause}
-nc-manifest-death-details = {$job} · {$location} · at {$time} · {$cause}
+nc-manifest-death-details = {$job} · {$location} · {$cause}
 
 ## My round
 
@@ -104,3 +94,22 @@ nc-manifest-personal-missions = Fixer missions
 nc-manifest-personal-missions-value = {$done} done, {$failed} failed, {$rewards} in rewards
 nc-manifest-personal-reputation = Street reputation
 nc-manifest-personal-died = Your character died this round.
+
+## Round information summary
+
+nc-manifest-summary-title = Night City: the round in numbers
+nc-manifest-summary-deaths = Died
+nc-manifest-summary-corporation = {$contracts} contracts
+nc-manifest-summary-richest = Richest of the round
+nc-manifest-summary-mercenary = Best mercenary
+nc-manifest-summary-hint = The full manifest is in the Night City tabs of this window.
+nc-manifest-pawn-sales = Sales
+nc-manifest-pawn-paid = Paid out
+nc-manifest-service-calls-short = {$calls} / {$paid} / {$subscribers}
+nc-manifest-service-arrivals = on scene {$count} times
+nc-manifest-service-refunded = refunded {$amount}
+nc-manifest-police-fines = Fines issued
+nc-manifest-police-fines-amount = Fines total
+nc-manifest-police-warrants = New warrants
+nc-manifest-personal-missions-short = {$done} done / {$failed} failed
+nc-manifest-personal-rewards = Mission rewards

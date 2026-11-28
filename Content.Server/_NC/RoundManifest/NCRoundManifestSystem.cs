@@ -31,8 +31,8 @@ namespace Content.Server._NC.RoundManifest;
 
 /// <summary>
 /// The Night City round-end manifest: the city's money, departments, corporations, fixer work, NCPD and Trauma
-/// Team, and an obituary. A short summary goes into the round information text, the full manifest into tabs of the
-/// round-end window (each player also gets their own round), and the same report to a Discord channel when
+/// Team, and an obituary. Every player receives it with their own round; the client shows a summary in the round
+/// information tab and the full manifest in its own tabs. The same report goes to a Discord channel when
 /// <see cref="CCVars.NCDiscordManifestWebhook"/> is set.
 /// </summary>
 public sealed partial class NCRoundManifestSystem : EntitySystem
@@ -52,6 +52,7 @@ public sealed partial class NCRoundManifestSystem : EntitySystem
     [Dependency] private NCDispatchSystem _dispatch = default!;
     [Dependency] private NCStreetReputationSystem _reputation = default!;
     [Dependency] private NCPawnSystem _pawn = default!;
+    [Dependency] private Content.Server._NC.City.Atlas.NCCityAtlasSystem _atlas = default!;
 
     private readonly Dictionary<int, (string Name, string Job)> _characters = new();
     private readonly Dictionary<NetUserId, int> _profiles = new();
@@ -93,10 +94,7 @@ public sealed partial class NCRoundManifestSystem : EntitySystem
         if (!_preferences.TryGetSelectedNCCharacterId(args.Player.UserId, out var characterId) || !characterId.IsValid)
             return;
 
-        var job = args.JobId is { } jobId && _prototypes.TryIndex<JobPrototype>(jobId, out var prototype)
-            ? prototype.LocalizedName
-            : string.Empty;
-        _characters[characterId.Value] = (Name(args.Mob), job);
+        _characters[characterId.Value] = (Name(args.Mob), args.JobId ?? string.Empty);
         _profiles[args.Player.UserId] = characterId.Value;
     }
 
@@ -153,29 +151,34 @@ public sealed partial class NCRoundManifestSystem : EntitySystem
             return;
         }
 
-        var job = _jobs.MindTryGetJobName(mindId, out var name) ? name : string.Empty;
+        var job = _jobs.MindTryGetJobId(mindId, out var jobId) && jobId is { } id ? id.Id : string.Empty;
         _deaths[args.Target] = (identity.CharacterId.Value, new NCManifestDeath(
             Name(args.Target),
             job,
-            _dispatch.DescribeLocation(args.Target),
+            DescribePlace(args.Target),
             _ticker.RoundDuration(),
             DescribeCause(args.Target)));
     }
 
+    /// <summary>The damage type that did the most harm, or empty when unknown.</summary>
     private string DescribeCause(EntityUid body)
     {
         if (!TryComp<DamageableComponent>(body, out var damageable))
-            return Loc.GetString("nc-manifest-cause-unknown");
+            return string.Empty;
 
         var damage = _damageable.GetAllDamage((body, damageable));
         if (damage.DamageDict.Count == 0)
-            return Loc.GetString("nc-manifest-cause-unknown");
+            return string.Empty;
 
         var worst = damage.DamageDict.MaxBy(pair => pair.Value);
-        if (worst.Value <= 0 || !_prototypes.TryIndex<DamageTypePrototype>(worst.Key, out var type))
-            return Loc.GetString("nc-manifest-cause-unknown");
+        return worst.Value > 0 ? worst.Key.Id : string.Empty;
+    }
 
-        return type.LocalizedName;
+    /// <summary>"Building, district" from the city atlas; empty outside them.</summary>
+    private string DescribePlace(EntityUid place)
+    {
+        _atlas.GetLocation(place, out var district, out var building);
+        return string.Join(", ", new[] { building, district }.Where(part => !string.IsNullOrEmpty(part)));
     }
 
     #endregion
@@ -215,7 +218,7 @@ public sealed partial class NCRoundManifestSystem : EntitySystem
                 continue;
 
             departments.Add(new NCManifestDepartment(
-                _bank.GetDepartmentName(account) ?? department.ID,
+                _bank.GetAccountName(department.ID) ?? department.ID,
                 _bank.GetRoundStartBalance(account),
                 account.Balance,
                 -_bank.GetRoundTally(account, NCBankTransactionKind.Salary).Sum,
@@ -233,14 +236,14 @@ public sealed partial class NCRoundManifestSystem : EntitySystem
                 : 0;
             var contracts = _bank.GetRoundTally(office, NCBankTransactionKind.ContractReward);
             var supply = _bank.GetRoundTally(office, NCBankTransactionKind.Purchase);
-            corporations.Add(new NCManifestCorporation(Loc.GetString(sales.Name), contracts.Count, contracts.Sum, hq,
+            corporations.Add(new NCManifestCorporation(sales.Name, contracts.Count, contracts.Sum, hq,
                 supply.Count, -supply.Sum));
         }
 
         var fixers = new List<NCManifestFixer>();
         foreach (var (id, stats) in _fixers.OrderByDescending(pair => pair.Value.Completed))
         {
-            var name = _prototypes.TryIndex<NCFixerPrototype>(id, out var fixer) ? Loc.GetString(fixer.Name) : id;
+            var name = _prototypes.TryIndex<NCFixerPrototype>(id, out var fixer) ? fixer.Name.Id : id;
             fixers.Add(new NCManifestFixer(name, stats.Taken, stats.Completed, stats.Failed, stats.Paid));
         }
 
@@ -273,7 +276,7 @@ public sealed partial class NCRoundManifestSystem : EntitySystem
             var revenue = service.Account is { } accountId && _bank.TryGetDepartmentAccount(accountId, out var account)
                 ? _bank.GetRoundTally(account, NCBankTransactionKind.ServicePayment).Sum
                 : 0;
-            services.Add(new NCManifestService(Loc.GetString(service.Name), stats.Incidents, stats.Calls, stats.PaidCalls,
+            services.Add(new NCManifestService(service.Name, stats.Incidents, stats.Calls, stats.PaidCalls,
                 stats.SubscriberCalls, stats.Biomonitor, stats.Shootings, stats.Arrivals, stats.AverageArrival,
                 stats.Late, stats.Refunded, revenue));
         }
@@ -330,39 +333,13 @@ public sealed partial class NCRoundManifestSystem : EntitySystem
 
     private void OnRoundEndText(RoundEndTextAppendEvent args)
     {
+        // The summary in the round information tab is built by each client in its own language.
         var manifest = BuildManifest();
-        AppendSummary(args, manifest);
 
         foreach (var session in _players.Sessions)
             RaiseNetworkEvent(manifest.WithPersonal(BuildPersonal(session.UserId)), session);
 
         SendToDiscord(manifest);
-    }
-
-    private void AppendSummary(RoundEndTextAppendEvent args, NCRoundManifestEvent manifest)
-    {
-        var city = manifest.City;
-        args.AddLine(Loc.GetString("nc-manifest-text-header"));
-        args.AddLine(Loc.GetString("nc-manifest-text-money",
-            ("start", city.BankStart), ("end", city.BankEnd), ("delta", city.BankEnd - city.BankStart)));
-        args.AddLine(Loc.GetString("nc-manifest-text-flows",
-            ("salaries", city.Salaries), ("contracts", city.ContractRewards), ("fixers", city.FixerRewards),
-            ("fees", city.Fees)));
-
-        foreach (var corporation in manifest.Corporations)
-        {
-            args.AddLine(Loc.GetString("nc-manifest-text-corporation",
-                ("name", corporation.Name), ("contracts", corporation.Contracts), ("profit", corporation.Profit)));
-        }
-
-        if (manifest.TopEarners.FirstOrDefault() is { } richest)
-            args.AddLine(Loc.GetString("nc-manifest-text-richest", ("name", richest.Name), ("amount", richest.Value)));
-        if (manifest.TopMercenaries.FirstOrDefault() is { } mercenary)
-            args.AddLine(Loc.GetString("nc-manifest-text-mercenary", ("name", mercenary.Name), ("amount", mercenary.Value)));
-
-        args.AddLine(Loc.GetString("nc-manifest-text-deaths", ("count", manifest.Obituary.Count)));
-        args.AddLine(Loc.GetString("nc-manifest-text-tabs"));
-        args.AddLine(string.Empty);
     }
 
     #endregion

@@ -4,7 +4,10 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._NC.RoundManifest;
 
-/// <summary>Money that moved through the city this round. Names are prepared by the server.</summary>
+/// <summary>
+/// Money that moved through the city this round. Organization names are localization ids, jobs and causes of death
+/// prototype ids, so every player reads the manifest in their own language.
+/// </summary>
 [Serializable, NetSerializable]
 public sealed record NCManifestCity(
     long BankStart,
@@ -53,6 +56,7 @@ public sealed record NCManifestService(
     long Refunded,
     long Revenue);
 
+/// <summary>A death: <see cref="Job"/> is a job prototype id, <see cref="Cause"/> a damage type id, both may be empty.</summary>
 [Serializable, NetSerializable]
 public sealed record NCManifestDeath(string Name, string Job, string Location, TimeSpan Time, string Cause);
 
