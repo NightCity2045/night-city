@@ -58,6 +58,8 @@ public sealed partial class NCVehicleLifecycleTest : GameTest
     [TestCase("NCVehicleMilitechCommand2045", "NCMilitechCommandAutomaticAwd", 4, 1.35f)]
     [TestCase("NCVehicleBiotechnicaField2045", "NCBiotechnicaFieldAutomaticAwd", 5, 1.4f)]
     [TestCase("NCVehicleBiotechnicaLabVan2045", "NCBiotechnicaLabVanAutomaticRwd", 7, 1.55f)]
+    [TestCase("NCVehicleMilitechCargoVan2045", "NCMilitechCargoVanAutomaticRwd", 4, 1.55f)]
+    [TestCase("NCVehicleBiotechnicaReeferVan2045", "NCBiotechnicaReeferVanAutomaticRwd", 4, 1.55f)]
     [RunOnSide(Side.Server)]
     public void StockVehiclesCompileTheirTransmissionAndTrunk(string prototype, string handling,
         int capacity, float maximumSize)

@@ -44,3 +44,7 @@ ent-NCCorpSupplyCrateMilitech = Militech supply crate
     .desc = A locked crate from a Militech supplier.
 ent-NCCorpSupplyCrateBiotechnica = Biotechnica supply crate
     .desc = A locked crate from a Biotechnica supplier.
+ent-NCVehicleMilitechCargoVan2045 = Militech cargo van
+    .desc = A compact armored cargo van for the field office's supply runs. Four supply crates fit in the back.
+ent-NCVehicleBiotechnicaReeferVan2045 = Biotechnica refrigerated van
+    .desc = A compact refrigerated van for samples, stock and produce. Four supply crates fit in the back.

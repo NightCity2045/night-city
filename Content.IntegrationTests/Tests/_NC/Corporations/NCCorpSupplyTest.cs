@@ -53,6 +53,23 @@ public sealed class NCCorpSupplyTest : GameTest
         });
     }
 
+    /// <summary>A supply crate fits in the back of the corporations' cargo vans.</summary>
+    [TestCase("NCVehicleMilitechCargoVan2045", "NCCorpSupplyCrateMilitech")]
+    [TestCase("NCVehicleBiotechnicaReeferVan2045", "NCCorpSupplyCrateBiotechnica")]
+    public async Task SupplyCratesFitTheCargoVans(string van, string crate)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var storage = Server.System<Content.Shared.Storage.EntitySystems.SharedEntityStorageSystem>();
+            var vehicle = SEntMan.SpawnEntity(van, map.GridCoords);
+            var box = SEntMan.SpawnEntity(crate, map.GridCoords);
+            Assert.That(storage.CanInsert(box, vehicle), Is.True);
+            SEntMan.DeleteEntity(vehicle);
+            SEntMan.DeleteEntity(box);
+        });
+    }
+
     /// <summary>
     /// The head orders steel, the department pays, the cargo AV lands on the pad, a click unloads two locked crates
     /// and the AV flies away.

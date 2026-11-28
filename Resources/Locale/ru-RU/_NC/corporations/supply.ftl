@@ -44,3 +44,7 @@ ent-NCCorpSupplyCrateMilitech = ящик снабжения Militech
     .desc = Запертый ящик от поставщика Militech.
 ent-NCCorpSupplyCrateBiotechnica = ящик снабжения Biotechnica
     .desc = Запертый ящик от поставщика Biotechnica.
+ent-NCVehicleMilitechCargoVan2045 = грузовой фургон Militech
+    .desc = Компактный бронированный фургон для поездок за снабжением. В кузов помещаются четыре ящика снабжения.
+ent-NCVehicleBiotechnicaReeferVan2045 = рефрижератор Biotechnica
+    .desc = Компактный фургон-холодильник для образцов, сырья и урожая. В кузов помещаются четыре ящика снабжения.

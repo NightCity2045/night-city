@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: ncVehicleHandling
+  parent: NCThortonColbyAutomaticRwd
+  id: NCMilitechCargoVanAutomaticRwd
+  torqueCurve:
+  - 0, 115
+  - 750, 220
+  - 2400, 390
+  - 4200, 310
+  - 5500, 0
+  finalDrive: 4.3
+  brakeTorque: 4400
+  handbrakeTorque: 4100
+  steeringRate: 4.3
+  keyboardSteeringRate: 3.9
+  centerOfGravityHeight: 0.64
+  aerodynamicDrag: 0.55
+  rollingResistance: 13
+  antiLockBrakes: true
+  tractionControl: true
+  stabilityControl: true
+
+- type: ncVehicleChassis
+  parent: NCThortonColbyChassis
+  id: NCMilitechCargoVanChassis
+  automaticHandling: NCMilitechCargoVanAutomaticRwd
+  mass: 2250
+  inertia: 4800
+  stockPartOverrides:
+    gearbox: NCVehicleAutomaticGearbox
+
+- type: entity
+  parent: NCToyotaSupra1996
+  id: NCVehicleMilitechCargoVan2045
+  name: Militech cargo van
+  description: A compact armored cargo van for the field office's supply runs. Four supply crates fit in the back.
+  components:
+  - type: NCVehicle
+    chassis: NCMilitechCargoVanChassis
+  - type: NCVehicleDrive
+    handling: NCMilitechCargoVanAutomaticRwd
+    fuel: 70
+  - type: Storage
+    grid:
+    - 0,0,15,7
+  - type: EntityStorage
+    maxSize: 1.55
+    capacity: 4
+    enteringOffset: 0, -2
+  - type: Sprite
+    sprite: _NC/Vehicle/militech_cargo_van_2045.rsi
+  - type: Fixtures
+    fixtures:
+      chassis:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.95,-1.95,0.95,1.95"
+        density: 201
+        restitution: 0.04
+        mask: [MobMask]
+        layer: [LargeMobLayer]
