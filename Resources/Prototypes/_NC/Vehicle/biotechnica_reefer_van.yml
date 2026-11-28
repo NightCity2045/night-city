@@ -50,6 +50,46 @@
     enteringOffset: 0, -2
   - type: Sprite
     sprite: _NC/Vehicle/biotechnica_reefer_van_2045.rsi
+    layers:
+    - state: shadow
+      map: ["enum.NCVehicleVisualLayers.Shadow"]
+    - state: body
+      map: ["enum.NCVehicleVisualLayers.Body"]
+    # Neon accents glow in the dark.
+    - state: neon
+      shader: unshaded
+    - state: damage-light
+      map: ["enum.NCVehicleVisualLayers.DamageLight"]
+      visible: false
+    - state: damage-heavy
+      map: ["enum.NCVehicleVisualLayers.DamageHeavy"]
+      visible: false
+    - state: tuning-street
+      map: ["enum.NCVehicleVisualLayers.Tuning"]
+      visible: false
+    - state: hood-open
+      map: ["enum.NCVehicleVisualLayers.Hood"]
+      visible: false
+    - state: wheel-damage
+      map: ["enum.NCVehicleVisualLayers.Wheels"]
+      visible: false
+    - state: headlights
+      map: ["enum.NCVehicleVisualLayers.Headlights"]
+      visible: false
+      shader: unshaded
+    - state: brakes
+      map: ["enum.NCVehicleVisualLayers.Brakes"]
+      visible: false
+      shader: unshaded
+    - state: reverse
+      map: ["enum.NCVehicleVisualLayers.Reverse"]
+      visible: false
+      shader: unshaded
+    - state: smoke
+      map: ["enum.NCVehicleVisualLayers.Smoke"]
+      visible: false
+    noRot: false
+    scale: 1, 1
   - type: Fixtures
     fixtures:
       chassis:
