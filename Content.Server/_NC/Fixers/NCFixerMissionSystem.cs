@@ -416,6 +416,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         if (_offers.TryGetValue(fixer.Comp.Fixer, out var list))
             list[slot] = null;
         _active[profileId] = active;
+        RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0));
         SyncMissionInfo(active);
         Notify(active, Loc.GetString("nc-fixer-mission-taken", ("mission", Loc.GetString(mission.Name))));
         return true;
@@ -615,6 +616,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     private void Complete(ActiveMission active, NCFixerMissionPrototype mission)
     {
+        RaiseLocalEvent(new NCFixerMissionEvent(active.ProfileId, active.Fixer, mission.ID, NCFixerMissionOutcome.Completed, mission.Reward));
         _reputation.AddReputation(active.ProfileId, mission.ReputationGain);
         var payment = mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
         var name = Loc.GetString(mission.Name);
@@ -654,6 +656,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     private void Fail(ActiveMission active, NCFixerMissionPrototype mission, string message)
     {
+        RaiseLocalEvent(new NCFixerMissionEvent(active.ProfileId, active.Fixer, mission.ID, NCFixerMissionOutcome.Failed, 0));
         _reputation.AddReputation(active.ProfileId, -mission.ReputationLoss);
         Notify(active, message);
         if (mission.Kind == NCFixerMissionKind.Laundering && active.LaunderTarget != null)

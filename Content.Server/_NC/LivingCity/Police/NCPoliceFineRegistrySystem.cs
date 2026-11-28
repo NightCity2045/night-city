@@ -196,7 +196,10 @@ public sealed partial class NCPoliceFineRegistrySystem : EntitySystem
             epoch,
             now,
             []));
-        return ApplySingle(persisted, receipt);
+        var result = ApplySingle(persisted, receipt);
+        if (result.Status == NCPoliceFineMutationStatus.Applied)
+            RaiseLocalEvent(new NCPoliceFineIssuedEvent(amount));
+        return result;
     }
 
     public async Task<NCPoliceFineMutationResult> SetStatusAsync(
@@ -409,4 +412,10 @@ public sealed partial class NCPoliceFineRegistrySystem : EntitySystem
         long AggregateVersion,
         NCSessionEpoch SessionEpoch,
         NCActiveWorldTime PersistedAt);
+}
+
+/// <summary>Raised (broadcast) when a new fine is issued.</summary>
+public sealed class NCPoliceFineIssuedEvent(long amount) : EntityEventArgs
+{
+    public readonly long Amount = amount;
 }

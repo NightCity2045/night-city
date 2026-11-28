@@ -17,6 +17,14 @@ public sealed partial class RoundEndSummaryUIController : UIController,
 
     private RoundEndSummaryWindow? _window;
 
+    // NC-Edit-Start
+    /// <summary>The open round-end window, if any.</summary>
+    public RoundEndSummaryWindow? Window => _window;
+
+    /// <summary>Raised when a round-end window is created, so other features can add tabs.</summary>
+    public event Action<RoundEndSummaryWindow>? WindowOpened;
+    // NC-Edit-End
+
     private void ToggleScoreboardWindow(ICommonSession? session = null)
     {
         if (_window == null)
@@ -41,6 +49,7 @@ public sealed partial class RoundEndSummaryUIController : UIController,
 
         _window = new RoundEndSummaryWindow(message.GamemodeTitle, message.RoundEndText,
             message.RoundDuration, message.RoundId, message.AllPlayersEndInfo);
+        WindowOpened?.Invoke(_window); // NC
     }
 
     public void OnSystemLoaded(ClientGameTicker system)

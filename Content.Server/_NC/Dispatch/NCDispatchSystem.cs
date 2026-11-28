@@ -75,6 +75,7 @@ public sealed partial class NCDispatchSystem : EntitySystem
     [Dependency] private NCBankSystem _bank = default!;
 
     private readonly List<NCDispatchIncident> _incidents = new();
+    private readonly Dictionary<ProtoId<NCEmergencyServicePrototype>, NCDispatchRoundStats> _roundStats = new();
     private readonly Dictionary<ProtoId<JobPrototype>, ProtoId<NCEmergencyServicePrototype>> _jobServices = new();
     private readonly List<(EntityUid Uid, ProtoId<NCEmergencyServicePrototype> Service, NCMapCoordinates At)> _members = new();
     private int _nextId = 1;
@@ -99,6 +100,7 @@ public sealed partial class NCDispatchSystem : EntitySystem
         _incidents.Clear();
         _cooldowns.Clear();
         _plans.Clear();
+        _roundStats.Clear();
         _nextId = 1;
     }
 
@@ -137,6 +139,14 @@ public sealed partial class NCDispatchSystem : EntitySystem
     public bool IsMember(EntityUid user, ProtoId<NCEmergencyServicePrototype> service)
     {
         return TryGetService(user, out var found) && found.ID == service;
+    }
+
+    /// <summary>What a service did this round.</summary>
+    public NCDispatchRoundStats GetRoundStats(ProtoId<NCEmergencyServicePrototype> service)
+    {
+        if (!_roundStats.TryGetValue(service, out var stats))
+            _roundStats[service] = stats = new NCDispatchRoundStats();
+        return stats;
     }
 
     /// <summary>Incidents not closed yet, oldest first.</summary>
@@ -191,6 +201,22 @@ public sealed partial class NCDispatchSystem : EntitySystem
     /// <summary>Tells every member of the incident's service about it.</summary>
     private void Announce(NCDispatchIncident incident)
     {
+        var stats = GetRoundStats(incident.Service);
+        stats.Incidents++;
+        switch (incident.Kind)
+        {
+            case NCDispatchIncidentKind.Shooting: stats.Shootings++; break;
+            case NCDispatchIncidentKind.Biomonitor: stats.Biomonitor++; break;
+            default:
+                if (incident.Plan != null)
+                    stats.SubscriberCalls++;
+                else if (incident.Paid > 0)
+                    stats.PaidCalls++;
+                else
+                    stats.Calls++;
+                break;
+        }
+
         if (!_prototypes.TryIndex(incident.Service, out var service))
             return;
 
@@ -277,6 +303,7 @@ public sealed partial class NCDispatchSystem : EntitySystem
 
         incident.Refunded = true;
         var refunded = _bank.RefundService(account, client, amount, Loc.GetString(service.Name));
+        GetRoundStats(incident.Service).Refunded += refunded;
         if (refunded > 0)
             TellCaller(incident, Loc.GetString("nc-dispatch-refund", ("id", incident.Id), ("amount", refunded)));
     }
@@ -313,6 +340,9 @@ public sealed partial class NCDispatchSystem : EntitySystem
             {
                 incident.Status = NCDispatchStatus.OnScene;
                 incident.Arrived = true;
+                var arrivals = GetRoundStats(incident.Service);
+                arrivals.Arrivals++;
+                arrivals.ArrivalTime += now - incident.Created;
                 incident.Changed = now;
                 _dirty = true;
                 if (incident.Kind != NCDispatchIncidentKind.Shooting)
@@ -320,7 +350,10 @@ public sealed partial class NCDispatchSystem : EntitySystem
             }
 
             if (!incident.Arrived && incident.Deadline is { } deadline && now > deadline && !incident.Refunded)
+            {
+                GetRoundStats(incident.Service).Late++;
                 Refund(incident, LateRefund(incident));
+            }
 
             var expired = incident.Status switch
             {

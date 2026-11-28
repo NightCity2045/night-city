@@ -77,6 +77,8 @@ public sealed partial class NCBankSystem : EntitySystem
 
     private readonly List<NCBankEntry> _pending = new();
     private readonly Dictionary<int, List<NCBankHistoryLine>> _history = new();
+    private readonly Dictionary<int, long> _roundStart = new();
+    private readonly Dictionary<(int Account, NCBankTransactionKind Kind), (int Count, long Sum)> _tallies = new();
     private Task _writeTask = Task.CompletedTask;
     private TimeSpan _sincePayday;
 
@@ -94,6 +96,9 @@ public sealed partial class NCBankSystem : EntitySystem
         {
             _sincePayday = TimeSpan.Zero;
             _history.Clear();
+            _roundStart.Clear();
+            _tallies.Clear();
+            RoundFees = 0;
         });
         // The world session close waits for queued bank writes, both at round end and at server shutdown.
         SubscribeLocalEvent<NCActiveWorldSessionClosingEvent>(args => args.AddPendingWrite(FlushAsync()));
@@ -576,8 +581,33 @@ public sealed partial class NCBankSystem : EntitySystem
         return Enumerable.Reverse(lines).Take(limit).ToList();
     }
 
+    /// <summary>Bank fees taken this round; that money left the economy.</summary>
+    public long RoundFees { get; private set; }
+
+    /// <summary>Every account loaded into the server.</summary>
+    public IEnumerable<NCBankAccountRecord> GetLoadedAccounts()
+    {
+        return _accounts.Values;
+    }
+
+    /// <summary>The balance an account had when it was first touched this round.</summary>
+    public long GetRoundStartBalance(NCBankAccountRecord account)
+    {
+        return _roundStart.TryGetValue(account.Id, out var start) ? start : account.Balance;
+    }
+
+    /// <summary>How many operations of a kind an account had this round and their total.</summary>
+    public (int Count, long Sum) GetRoundTally(NCBankAccountRecord account, NCBankTransactionKind kind)
+    {
+        return _tallies.GetValueOrDefault((account.Id, kind));
+    }
+
     private void Apply(NCBankAccountRecord account, NCBankTransactionKind kind, long amount, long fee, string? counterparty, string note)
     {
+        _roundStart.TryAdd(account.Id, account.Balance);
+        var tally = _tallies.GetValueOrDefault((account.Id, kind));
+        _tallies[(account.Id, kind)] = (tally.Count + 1, tally.Sum + amount);
+        RoundFees += fee;
         if (amount != 0)
         {
             account.Balance += amount;

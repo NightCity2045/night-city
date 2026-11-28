@@ -23,11 +23,19 @@ public sealed partial class NCStreetReputationSystem : EntitySystem
     [Dependency] private SharedMindSystem _minds = default!;
 
     private readonly Dictionary<int, int> _reputation = new();
+    private readonly Dictionary<int, int> _roundDelta = new();
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _roundDelta.Clear());
+    }
+
+    /// <summary>How much each character's reputation changed this round.</summary>
+    public IReadOnlyDictionary<int, int> GetRoundDeltas()
+    {
+        return _roundDelta;
     }
 
     private async void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
@@ -80,6 +88,7 @@ public sealed partial class NCStreetReputationSystem : EntitySystem
     public void AddReputation(int profileId, int delta)
     {
         var value = Math.Clamp(GetReputation(profileId) + delta, 0, MaximumReputation);
+        _roundDelta[profileId] = _roundDelta.GetValueOrDefault(profileId) + value - GetReputation(profileId);
         _reputation[profileId] = value;
         Persist(profileId, value);
 

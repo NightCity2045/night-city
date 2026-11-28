@@ -34,6 +34,16 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
     private SortField _currentSortField = SortField.PlayerType;
     private bool _sortDescending;
 
+    // NC-Edit-Start
+    private TabContainer? _tabs;
+
+    /// <summary>Adds a tab after the standard ones; its <c>Name</c> is the tab title.</summary>
+    public void AddTab(Control tab)
+    {
+        _tabs?.AddChild(tab);
+    }
+    // NC-Edit-End
+
     public RoundEndSummaryWindow(string gm, string roundEnd, TimeSpan roundTimeSpan, int roundId, RoundEndPlayerInfo[] info)
     {
         IoCManager.InjectDependencies(this);
@@ -51,6 +61,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
 
         RoundId = roundId;
         var roundEndTabs = new TabContainer();
+        _tabs = roundEndTabs; // NC
         roundEndTabs.AddChild(MakeRoundEndSummaryTab(gm, roundEnd, roundTimeSpan, roundId));
         roundEndTabs.AddChild(MakePlayerManifestTab());
 
