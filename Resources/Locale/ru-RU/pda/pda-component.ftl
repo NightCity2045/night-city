@@ -29,7 +29,7 @@ pda-bound-user-interface-music-button = Музыкальный инструме�
 pda-bound-user-interface-music-button-description = Слушайте музыку на своём ПДА
 comp-pda-ui-unknown = Неизвестно
 comp-pda-ui-unassigned = Не назначено
-pda-notification-message = [font size=12][bold]PDA[/bold] { $header }: [/font]
+pda-notification-message = [font size=12][bold]ПДА[/bold] { $header }: [/font]
     "{ $message }"
 
 comp-pda-ui-housing = Жилье: [color=white]{ $housing }[/color]

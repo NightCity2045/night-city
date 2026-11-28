@@ -98,10 +98,19 @@ public sealed partial class NCCyberwareSystem
         if (profile.RequiredSupportProfile != null && !entity.Comp.SupportReady) return false;
         failure = profile.DermalArmor ? NCFreeformSurgeryFailure.DermalTissueDamaged : NCFreeformSurgeryFailure.SkeletalStructureDamaged;
         if (!_skeletalAnatomy.TryGetOrgan(body, step.Structure, out var structure) ||
-            !TryComp<NCOrganIntegrityComponent>(structure, out var integrity) ||
-            integrity.CurrentIntegrity < integrity.MaxIntegrity * .5f ||
-            TryComp<NCBoneComponent>(structure, out var bone) && (bone.RequiresFixation || bone.Displacement > 0f))
+            !TryComp<NCOrganIntegrityComponent>(structure, out var integrity))
             return false;
+        if (TryComp<NCBoneComponent>(structure, out var bone))
+        {
+            // Reaching an anchor means cutting down onto the bone, and every such cut costs it some integrity and
+            // stability. Only a real break blocks anchoring; the surgical approach itself never does.
+            if (bone.State >= NCBoneState.BrokenStable || bone.RequiresFixation || bone.Displacement > 0f)
+                return false;
+        }
+        else if (integrity.CurrentIntegrity < integrity.MaxIntegrity * .5f)
+        {
+            return false;
+        }
         failure = NCFreeformSurgeryFailure.None;
         return true;
     }

@@ -3,6 +3,7 @@
 - type: ncFixerMission
   id: NCFixerVladValentinosBooks
   fixer: NCFixerVlad
+  tier: NCMissionTierHigh
   kind: Sabotage
   name: nc-fixer-mission-vlad-valentinos-books
   description: nc-fixer-mission-vlad-valentinos-books-desc
@@ -18,6 +19,7 @@
 - type: ncFixerMission
   id: NCFixerVladValentinosTurf
   fixer: NCFixerVlad
+  tier: NCMissionTierModerate
   kind: Recon
   name: nc-fixer-mission-vlad-valentinos-turf
   description: nc-fixer-mission-vlad-valentinos-turf-desc
@@ -32,6 +34,7 @@
 - type: ncFixerMission
   id: NCFixerFengBozosKing
   fixer: NCFixerFeng
+  tier: NCMissionTierHigh
   kind: Elimination
   name: nc-fixer-mission-feng-bozos-king
   description: nc-fixer-mission-feng-bozos-king-desc
@@ -47,6 +50,7 @@
 - type: ncFixerMission
   id: NCFixerFengBozosParty
   fixer: NCFixerFeng
+  tier: NCMissionTierModerate
   kind: Delivery
   name: nc-fixer-mission-feng-bozos-party
   description: nc-fixer-mission-feng-bozos-party-desc
@@ -64,6 +68,7 @@
 - type: ncFixerMission
   id: NCFixerBothaValentinosCash
   fixer: NCFixerBotha
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-botha-valentinos-cash
   description: nc-fixer-mission-botha-valentinos-cash-desc
@@ -78,6 +83,7 @@
 - type: ncFixerMission
   id: NCFixerBothaBozosStash
   fixer: NCFixerBotha
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-botha-bozos-stash
   description: nc-fixer-mission-botha-bozos-stash-desc

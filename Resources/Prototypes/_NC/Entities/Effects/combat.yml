@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: NCHitStaggerStatusEffect
+  name: staggered by a hit

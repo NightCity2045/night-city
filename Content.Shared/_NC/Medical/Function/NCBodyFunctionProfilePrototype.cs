@@ -82,6 +82,38 @@ public sealed partial class NCBodyFunctionProfilePrototype : IPrototype
     [DataField]
     public float FunctionalGripThreshold = 0.2f;
 
+    /// <summary>
+    /// Steadiness below which the body cannot attack at all (overwhelming pain, stupor, heavy sedation).
+    /// </summary>
+    [DataField]
+    public float FunctionalCombatThreshold = 0.41f;
+
+    /// <summary>
+    /// Extra weapon spread at zero aim: spread is multiplied by 1 + penalty * (1 - aim), where aim is steadiness
+    /// times the grip of the hand holding the weapon.
+    /// </summary>
+    [DataField]
+    public float AimSpreadPenalty = 3f;
+
+    /// <summary>Fire rate lost at zero aim: fire rate is multiplied by 1 - penalty * (1 - aim).</summary>
+    [DataField]
+    public float AimFireRatePenalty = 0.5f;
+
+    /// <summary>Trauma from one confirmed hit, after armor, that makes the body flinch and stagger.</summary>
+    [DataField]
+    public float StaggerTraumaThreshold = 12f;
+
+    /// <summary>How long a staggering hit stops attacks.</summary>
+    [DataField]
+    public TimeSpan FlinchDuration = TimeSpan.FromSeconds(0.35);
+
+    /// <summary>How long a staggering hit slows the body down.</summary>
+    [DataField]
+    public TimeSpan StaggerDuration = TimeSpan.FromSeconds(0.8);
+
+    [DataField]
+    public float StaggerSpeedMultiplier = 0.55f;
+
     [DataField]
     public float FunctionalVisionThreshold = 0.05f;
 

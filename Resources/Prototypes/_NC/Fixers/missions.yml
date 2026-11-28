@@ -7,6 +7,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderLeak
   fixer: NCFixerInsider
+  tier: NCMissionTierLow
   kind: Retrieval
   name: nc-fixer-mission-insider-leak
   description: nc-fixer-mission-insider-leak-desc
@@ -18,6 +19,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderTygerNames
   fixer: NCFixerInsider
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-insider-tyger-names
   description: nc-fixer-mission-insider-tyger-names-desc
@@ -33,6 +35,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderMaelstromNames
   fixer: NCFixerInsider
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-insider-maelstrom-names
   description: nc-fixer-mission-insider-maelstrom-names-desc
@@ -48,6 +51,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderArrests
   fixer: NCFixerInsider
+  tier: NCMissionTierLow
   kind: Retrieval
   name: nc-fixer-mission-insider-arrests
   description: nc-fixer-mission-insider-arrests-desc
@@ -62,6 +66,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderMilitechOps
   fixer: NCFixerInsider
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-insider-militech-ops
   description: nc-fixer-mission-insider-militech-ops-desc
@@ -77,6 +82,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderBiotechTrials
   fixer: NCFixerInsider
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-insider-biotech-trials
   description: nc-fixer-mission-insider-biotech-trials-desc
@@ -92,6 +98,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderBiotechLab
   fixer: NCFixerInsider
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-fixer-mission-insider-biotech-lab
   description: nc-fixer-mission-insider-biotech-lab-desc
@@ -108,6 +115,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderMedTechBoosters
   fixer: NCFixerInsider
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-fixer-mission-insider-medtech-boosters
   description: nc-fixer-mission-insider-medtech-boosters-desc
@@ -124,6 +132,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderCorporatePda
   fixer: NCFixerInsider
+  tier: NCMissionTierLow
   kind: Retrieval
   name: nc-fixer-mission-insider-corporate-pda
   description: nc-fixer-mission-insider-corporate-pda-desc
@@ -138,6 +147,7 @@
 - type: ncFixerMission
   id: NCFixerVladPush
   fixer: NCFixerVlad
+  tier: NCMissionTierLow
   kind: Delivery
   name: nc-fixer-mission-vlad-push
   description: nc-fixer-mission-vlad-push-desc
@@ -151,6 +161,7 @@
 - type: ncFixerMission
   id: NCFixerVladPushMaelstrom
   fixer: NCFixerVlad
+  tier: NCMissionTierModerate
   kind: Delivery
   name: nc-fixer-mission-vlad-push-maelstrom
   description: nc-fixer-mission-vlad-push-maelstrom-desc
@@ -167,6 +178,7 @@
 - type: ncFixerMission
   id: NCFixerVladGuns
   fixer: NCFixerVlad
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-vlad-guns
   description: nc-fixer-mission-vlad-guns-desc
@@ -180,6 +192,7 @@
 - type: ncFixerMission
   id: NCFixerVladAmmo
   fixer: NCFixerVlad
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-vlad-ammo
   description: nc-fixer-mission-vlad-ammo-desc
@@ -193,6 +206,7 @@
 - type: ncFixerMission
   id: NCFixerVladDope
   fixer: NCFixerVlad
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-vlad-dope
   description: nc-fixer-mission-vlad-dope-desc
@@ -210,6 +224,7 @@
 - type: ncFixerMission
   id: NCFixerVladMeds
   fixer: NCFixerVlad
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-vlad-meds
   description: nc-fixer-mission-vlad-meds-desc
@@ -227,6 +242,7 @@
 - type: ncFixerMission
   id: NCFixerVladDebtor
   fixer: NCFixerVlad
+  tier: NCMissionTierLow
   kind: Beating
   name: nc-fixer-mission-vlad-debtor
   description: nc-fixer-mission-vlad-debtor-desc
@@ -240,6 +256,7 @@
 - type: ncFixerMission
   id: NCFixerVladDebtorValentinos
   fixer: NCFixerVlad
+  tier: NCMissionTierModerate
   kind: Beating
   name: nc-fixer-mission-vlad-debtor-valentinos
   description: nc-fixer-mission-vlad-debtor-valentinos-desc
@@ -255,6 +272,7 @@
 - type: ncFixerMission
   id: NCFixerVladMedTechVats
   fixer: NCFixerVlad
+  tier: NCMissionTierVeryHigh
   kind: Sabotage
   name: nc-fixer-mission-vlad-medtech-vats
   description: nc-fixer-mission-vlad-medtech-vats-desc

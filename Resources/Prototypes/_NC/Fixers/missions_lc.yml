@@ -3,6 +3,7 @@
 - type: ncFixerMission
   id: NCFixerVladClawsCollector
   fixer: NCFixerVlad
+  tier: NCMissionTierModerate
   kind: Beating
   name: nc-fixer-mission-vlad-claws-collector
   description: nc-fixer-mission-vlad-claws-collector-desc
@@ -18,6 +19,7 @@
 - type: ncFixerMission
   id: NCFixerFengMahjongBooks
   fixer: NCFixerFeng
+  tier: NCMissionTierModerate
   kind: Sabotage
   name: nc-fixer-mission-feng-mahjong-books
   description: nc-fixer-mission-feng-mahjong-books-desc
@@ -33,6 +35,7 @@
 - type: ncFixerMission
   id: NCFixerVanceMarketRecon
   fixer: NCFixerVance
+  tier: NCMissionTierModerate
   kind: Recon
   name: nc-fixer-mission-vance-market-recon
   description: nc-fixer-mission-vance-market-recon-desc
@@ -46,6 +49,7 @@
 - type: ncFixerMission
   id: NCFixerBothaClawsTribute
   fixer: NCFixerBotha
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-fixer-mission-botha-claws-tribute
   description: nc-fixer-mission-botha-claws-tribute-desc

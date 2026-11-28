@@ -100,6 +100,12 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         public string? LaunderTarget;
         public long Laundered;
         public readonly List<EntityUid> Spawned = new();
+
+        /// <summary>The body currently carrying this mission's window and action.</summary>
+        public EntityUid? InfoBody;
+
+        /// <summary>Collection only: units already handed over in the drop, per requirement.</summary>
+        public int[] Delivered = [];
     }
 
     public override void Initialize()
@@ -114,6 +120,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         SubscribeLocalEvent<NCMissionTerminalComponent, NCMissionHackDoAfterEvent>(OnTerminalHacked);
         SubscribeLocalEvent<NCBankTransferredEvent>(OnBankTransferred);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        InitializeDrops();
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
@@ -137,6 +144,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                 if (mission.Status == NCFixerMissionStatus.Active)
                     CheckMission(mission, now);
             }
+
+            foreach (var mission in _active.Values.ToList())
+                SyncMissionInfo(mission);
 
             var fixers = EntityQueryEnumerator<NCFixerComponent>();
             while (fixers.MoveNext(out var uid, out var fixer))
@@ -406,6 +416,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         if (_offers.TryGetValue(fixer.Comp.Fixer, out var list))
             list[slot] = null;
         _active[profileId] = active;
+        SyncMissionInfo(active);
         Notify(active, Loc.GetString("nc-fixer-mission-taken", ("mission", Loc.GetString(mission.Name))));
         return true;
     }
@@ -577,15 +588,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                     Complete(active, mission);
                 break;
             case NCFixerMissionKind.Collection:
+                // Closing the drop hands goods over piece by piece; an open drop holding the rest finishes the list.
                 if (active.Drop is { } collectionDrop && !Deleted(collectionDrop))
-                {
-                    var match = _goods.Match(mission.Requirements, _goods.GetContents(collectionDrop));
-                    if (match.TrueForAll(entry => entry.Progress.Have >= entry.Progress.Need))
-                    {
-                        _goods.Consume(match);
-                        Complete(active, mission);
-                    }
-                }
+                    TakeCollection(active, mission, collectionDrop, partial: false);
                 break;
         }
     }
@@ -644,6 +649,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         active.Status = NCFixerMissionStatus.AwaitingPayment;
         Notify(active, Loc.GetString("nc-fixer-mission-come-back", ("mission", name)));
         Cleanup(active);
+        SyncMissionInfo(active);
     }
 
     private void Fail(ActiveMission active, NCFixerMissionPrototype mission, string message)
@@ -659,6 +665,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private void Finish(ActiveMission active)
     {
         _active.Remove(active.ProfileId);
+        ClearMissionInfo(active);
         Cleanup(active);
     }
 

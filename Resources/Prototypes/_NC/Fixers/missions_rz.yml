@@ -3,6 +3,7 @@
 - type: ncFixerMission
   id: NCFixerVanceReclamationPatrols
   fixer: NCFixerVance
+  tier: NCMissionTierModerate
   kind: Recon
   name: nc-fixer-mission-vance-reclamation-patrols
   description: nc-fixer-mission-vance-reclamation-patrols-desc
@@ -16,6 +17,7 @@
 - type: ncFixerMission
   id: NCFixerFengReclamationVeteran
   fixer: NCFixerFeng
+  tier: NCMissionTierModerate
   kind: Beating
   name: nc-fixer-mission-feng-reclamation-veteran
   description: nc-fixer-mission-feng-reclamation-veteran-desc
@@ -31,6 +33,7 @@
 - type: ncFixerMission
   id: NCFixerVladReclamationRent
   fixer: NCFixerVlad
+  tier: NCMissionTierHigh
   kind: Sabotage
   name: nc-fixer-mission-vlad-reclamation-rent
   description: nc-fixer-mission-vlad-reclamation-rent-desc
@@ -46,6 +49,7 @@
 - type: ncFixerMission
   id: NCFixerBothaReclamationArms
   fixer: NCFixerBotha
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-fixer-mission-botha-reclamation-arms
   description: nc-fixer-mission-botha-reclamation-arms-desc

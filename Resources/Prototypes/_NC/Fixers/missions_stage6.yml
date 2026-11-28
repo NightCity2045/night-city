@@ -5,6 +5,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaLeadersTygerClaws
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-tabithaleaderstygerclaws
   description: nc-fixer-mission-tabithaleaderstygerclaws-desc
@@ -20,6 +21,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaLeadersValentinos
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-tabithaleadersvalentinos
   description: nc-fixer-mission-tabithaleadersvalentinos-desc
@@ -35,6 +37,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaLeadersMaelstrom
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-tabithaleadersmaelstrom
   description: nc-fixer-mission-tabithaleadersmaelstrom-desc
@@ -50,6 +53,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaTurfBozos
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Recon
   name: nc-fixer-mission-tabithaturfbozos
   description: nc-fixer-mission-tabithaturfbozos-desc
@@ -64,6 +68,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaTurfInquisitors
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Recon
   name: nc-fixer-mission-tabithaturfinquisitors
   description: nc-fixer-mission-tabithaturfinquisitors-desc
@@ -78,6 +83,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaTurfPhilharmonicVampyres
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Recon
   name: nc-fixer-mission-tabithaturfphilharmonicvampyres
   description: nc-fixer-mission-tabithaturfphilharmonicvampyres-desc
@@ -92,6 +98,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaTruceValentinos
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Delivery
   name: nc-fixer-mission-tabithatrucevalentinos
   description: nc-fixer-mission-tabithatrucevalentinos-desc
@@ -110,6 +117,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaTruceTygerClaws
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Delivery
   name: nc-fixer-mission-tabithatrucetygerclaws
   description: nc-fixer-mission-tabithatrucetygerclaws-desc
@@ -128,6 +136,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaGunMallorian
   fixer: NCFixerTabitha
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-tabithagunmallorian
   description: nc-fixer-mission-tabithagunmallorian-desc
@@ -143,6 +152,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaGunBurya
   fixer: NCFixerTabitha
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-tabithagunburya
   description: nc-fixer-mission-tabithagunburya-desc
@@ -158,6 +168,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaGunCopperhead
   fixer: NCFixerTabitha
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-tabithaguncopperhead
   description: nc-fixer-mission-tabithaguncopperhead-desc
@@ -173,6 +184,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaGunNomad
   fixer: NCFixerTabitha
+  tier: NCMissionTierVeryHigh
   kind: Collection
   name: nc-fixer-mission-tabithagunnomad
   description: nc-fixer-mission-tabithagunnomad-desc
@@ -188,6 +200,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaAmmoMallorian
   fixer: NCFixerTabitha
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-tabithaammomallorian
   description: nc-fixer-mission-tabithaammomallorian-desc
@@ -201,6 +214,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaAmmoBurya
   fixer: NCFixerTabitha
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-tabithaammoburya
   description: nc-fixer-mission-tabithaammoburya-desc
@@ -216,6 +230,7 @@
 - type: ncFixerMission
   id: NCFixerFengParty
   fixer: NCFixerFeng
+  tier: NCMissionTierLow
   kind: Delivery
   name: nc-fixer-mission-fengparty
   description: nc-fixer-mission-fengparty-desc
@@ -229,6 +244,7 @@
 - type: ncFixerMission
   id: NCFixerFengVipClient
   fixer: NCFixerFeng
+  tier: NCMissionTierLow
   kind: Collection
   name: nc-fixer-mission-fengvipclient
   description: nc-fixer-mission-fengvipclient-desc
@@ -248,6 +264,7 @@
 - type: ncFixerMission
   id: NCFixerFengTroublemaker
   fixer: NCFixerFeng
+  tier: NCMissionTierLow
   kind: Beating
   name: nc-fixer-mission-fengtroublemaker
   description: nc-fixer-mission-fengtroublemaker-desc
@@ -261,6 +278,7 @@
 - type: ncFixerMission
   id: NCFixerFengNightMarket
   fixer: NCFixerFeng
+  tier: NCMissionTierLow
   kind: Retrieval
   name: nc-fixer-mission-fengnightmarket
   description: nc-fixer-mission-fengnightmarket-desc
@@ -272,6 +290,7 @@
 - type: ncFixerMission
   id: NCFixerFengNightMarketClaws
   fixer: NCFixerFeng
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-fengnightmarketclaws
   description: nc-fixer-mission-fengnightmarketclaws-desc
@@ -286,6 +305,7 @@
 - type: ncFixerMission
   id: NCFixerFengCompetitor
   fixer: NCFixerFeng
+  tier: NCMissionTierLow
   kind: Sabotage
   name: nc-fixer-mission-fengcompetitor
   description: nc-fixer-mission-fengcompetitor-desc
@@ -299,6 +319,7 @@
 - type: ncFixerMission
   id: NCFixerVanceSnitch
   fixer: NCFixerVance
+  tier: NCMissionTierLow
   kind: Elimination
   name: nc-fixer-mission-vancesnitch
   description: nc-fixer-mission-vancesnitch-desc
@@ -313,6 +334,7 @@
 - type: ncFixerMission
   id: NCFixerVanceLaunderSmall
   fixer: NCFixerVance
+  tier: NCMissionTierLow
   kind: Laundering
   name: nc-fixer-mission-vancelaundersmall
   description: nc-fixer-mission-vancelaundersmall-desc
@@ -327,6 +349,7 @@
 - type: ncFixerMission
   id: NCFixerVanceLaunderMedium
   fixer: NCFixerVance
+  tier: NCMissionTierLow
   kind: Laundering
   name: nc-fixer-mission-vancelaundermedium
   description: nc-fixer-mission-vancelaundermedium-desc
@@ -341,6 +364,7 @@
 - type: ncFixerMission
   id: NCFixerVanceLaunderLarge
   fixer: NCFixerVance
+  tier: NCMissionTierVeryHigh
   kind: Laundering
   name: nc-fixer-mission-vancelaunderlarge
   description: nc-fixer-mission-vancelaunderlarge-desc
@@ -355,6 +379,7 @@
 - type: ncFixerMission
   id: NCFixerVanceArson
   fixer: NCFixerVance
+  tier: NCMissionTierLow
   kind: Sabotage
   name: nc-fixer-mission-vancearson
   description: nc-fixer-mission-vancearson-desc
@@ -368,6 +393,7 @@
 - type: ncFixerMission
   id: NCFixerVanceBankHack
   fixer: NCFixerVance
+  tier: NCMissionTierLow
   kind: Retrieval
   name: nc-fixer-mission-vancebankhack
   description: nc-fixer-mission-vancebankhack-desc
@@ -382,6 +408,7 @@
 - type: ncFixerMission
   id: NCFixerBothaTechCrate
   fixer: NCFixerBotha
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-bothatechcrate
   description: nc-fixer-mission-bothatechcrate-desc
@@ -395,6 +422,7 @@
 - type: ncFixerMission
   id: NCFixerBothaDocuments
   fixer: NCFixerBotha
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-bothadocuments
   description: nc-fixer-mission-bothadocuments-desc
@@ -409,6 +437,7 @@
 - type: ncFixerMission
   id: NCFixerBothaPrototype
   fixer: NCFixerBotha
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-fixer-mission-bothaprototype
   description: nc-fixer-mission-bothaprototype-desc
@@ -424,6 +453,7 @@
 - type: ncFixerMission
   id: NCFixerBothaOldNet
   fixer: NCFixerBotha
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-bothaoldnet
   description: nc-fixer-mission-bothaoldnet-desc
@@ -439,6 +469,7 @@
 - type: ncFixerMission
   id: NCFixerBothaOldNetDeep
   fixer: NCFixerBotha
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-fixer-mission-bothaoldnetdeep
   description: nc-fixer-mission-bothaoldnetdeep-desc
@@ -457,6 +488,7 @@
 - type: ncFixerMission
   id: NCFixerVanceManifests
   fixer: NCFixerVance
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-vance-manifests
   description: nc-fixer-mission-vance-manifests-desc
@@ -472,6 +504,7 @@
 - type: ncFixerMission
   id: NCFixerBothaLostContainer
   fixer: NCFixerBotha
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-fixer-mission-botha-lost-container
   description: nc-fixer-mission-botha-lost-container-desc
@@ -487,6 +520,7 @@
 - type: ncFixerMission
   id: NCFixerFengBadChrome
   fixer: NCFixerFeng
+  tier: NCMissionTierHigh
   kind: Elimination
   name: nc-fixer-mission-feng-bad-chrome
   description: nc-fixer-mission-feng-bad-chrome-desc
@@ -502,6 +536,7 @@
 - type: ncFixerMission
   id: NCFixerVladPushSixthStreet
   fixer: NCFixerVlad
+  tier: NCMissionTierModerate
   kind: Delivery
   name: nc-fixer-mission-vlad-push-sixth-street
   description: nc-fixer-mission-vlad-push-sixth-street-desc
@@ -519,6 +554,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderNcuResearch
   fixer: NCFixerInsider
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-fixer-mission-insider-ncu-research
   description: nc-fixer-mission-insider-ncu-research-desc
@@ -535,6 +571,7 @@
 - type: ncFixerMission
   id: NCFixerVanceCampusRecon
   fixer: NCFixerVance
+  tier: NCMissionTierLow
   kind: Recon
   name: nc-fixer-mission-vance-campus-recon
   description: nc-fixer-mission-vance-campus-recon-desc
@@ -548,6 +585,7 @@
 - type: ncFixerMission
   id: NCFixerFengInquisitorsBroadcast
   fixer: NCFixerFeng
+  tier: NCMissionTierHigh
   kind: Sabotage
   name: nc-fixer-mission-feng-inquisitors-broadcast
   description: nc-fixer-mission-feng-inquisitors-broadcast-desc
@@ -563,6 +601,7 @@
 - type: ncFixerMission
   id: NCFixerVladStudentDealer
   fixer: NCFixerVlad
+  tier: NCMissionTierLow
   kind: Beating
   name: nc-fixer-mission-vlad-student-dealer
   description: nc-fixer-mission-vlad-student-dealer-desc
@@ -577,6 +616,7 @@
 - type: ncFixerMission
   id: NCFixerVanceVampyresBlackmail
   fixer: NCFixerVance
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-fixer-mission-vance-vampyres-blackmail
   description: nc-fixer-mission-vance-vampyres-blackmail-desc
@@ -593,6 +633,7 @@
 - type: ncFixerMission
   id: NCFixerFengBadBlood
   fixer: NCFixerFeng
+  tier: NCMissionTierHigh
   kind: Elimination
   name: nc-fixer-mission-feng-bad-blood
   description: nc-fixer-mission-feng-bad-blood-desc
@@ -608,6 +649,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderN54Footage
   fixer: NCFixerInsider
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-fixer-mission-insider-n54-footage
   description: nc-fixer-mission-insider-n54-footage-desc
@@ -624,6 +666,7 @@
 - type: ncFixerMission
   id: NCFixerVladRoomService
   fixer: NCFixerVlad
+  tier: NCMissionTierLow
   kind: Delivery
   name: nc-fixer-mission-vlad-room-service
   description: nc-fixer-mission-vlad-room-service-desc
@@ -640,6 +683,7 @@
 - type: ncFixerMission
   id: NCFixerFengRiggedPachinko
   fixer: NCFixerFeng
+  tier: NCMissionTierHigh
   kind: Sabotage
   name: nc-fixer-mission-feng-rigged-pachinko
   description: nc-fixer-mission-feng-rigged-pachinko-desc
@@ -655,6 +699,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderMaelstromNeighbours
   fixer: NCFixerInsider
+  tier: NCMissionTierLow
   kind: Recon
   name: nc-fixer-mission-insider-maelstrom-neighbours
   description: nc-fixer-mission-insider-maelstrom-neighbours-desc
@@ -668,6 +713,7 @@
 - type: ncFixerMission
   id: NCFixerVladChromeParcel
   fixer: NCFixerVlad
+  tier: NCMissionTierModerate
   kind: Delivery
   name: nc-fixer-mission-vlad-chrome-parcel
   description: nc-fixer-mission-vlad-chrome-parcel-desc
@@ -685,6 +731,7 @@
 - type: ncFixerMission
   id: NCFixerVanceScavengerNest
   fixer: NCFixerVance
+  tier: NCMissionTierHigh
   kind: Elimination
   name: nc-fixer-mission-vance-scavenger-nest
   description: nc-fixer-mission-vance-scavenger-nest-desc
@@ -700,6 +747,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaDeadZoneMap
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Recon
   name: nc-fixer-mission-tabitha-dead-zone-map
   description: nc-fixer-mission-tabitha-dead-zone-map-desc
@@ -715,6 +763,7 @@
 - type: ncFixerMission
   id: NCFixerFengRustyConveyor
   fixer: NCFixerFeng
+  tier: NCMissionTierHigh
   kind: Sabotage
   name: nc-fixer-mission-feng-rusty-conveyor
   description: nc-fixer-mission-feng-rusty-conveyor-desc
@@ -730,6 +779,7 @@
 - type: ncFixerMission
   id: NCFixerVladDebtInTheDark
   fixer: NCFixerVlad
+  tier: NCMissionTierLow
   kind: Beating
   name: nc-fixer-mission-vlad-debt-in-the-dark
   description: nc-fixer-mission-vlad-debt-in-the-dark-desc
@@ -744,6 +794,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderAshServer
   fixer: NCFixerInsider
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-fixer-mission-insider-ash-server
   description: nc-fixer-mission-insider-ash-server-desc
@@ -760,6 +811,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderBlackVault
   fixer: NCFixerInsider
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-fixer-mission-insider-black-vault
   description: nc-fixer-mission-insider-black-vault-desc
@@ -776,6 +828,7 @@
 - type: ncFixerMission
   id: NCFixerBothaLegacy
   fixer: NCFixerBotha
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-fixer-mission-botha-legacy
   description: nc-fixer-mission-botha-legacy-desc
@@ -791,6 +844,7 @@
 - type: ncFixerMission
   id: NCFixerVanceSleeper
   fixer: NCFixerVance
+  tier: NCMissionTierVeryHigh
   kind: Elimination
   name: nc-fixer-mission-vance-sleeper
   description: nc-fixer-mission-vance-sleeper-desc
@@ -806,6 +860,7 @@
 - type: ncFixerMission
   id: NCFixerVladColdReactor
   fixer: NCFixerVlad
+  tier: NCMissionTierVeryHigh
   kind: Sabotage
   name: nc-fixer-mission-vlad-cold-reactor
   description: nc-fixer-mission-vlad-cold-reactor-desc
@@ -822,6 +877,7 @@
 - type: ncFixerMission
   id: NCFixerVanceLightsOut
   fixer: NCFixerVance
+  tier: NCMissionTierHigh
   kind: Sabotage
   name: nc-fixer-mission-vance-lights-out
   description: nc-fixer-mission-vance-lights-out-desc
@@ -837,6 +893,7 @@
 - type: ncFixerMission
   id: NCFixerFengMetroButcher
   fixer: NCFixerFeng
+  tier: NCMissionTierHigh
   kind: Elimination
   name: nc-fixer-mission-feng-metro-butcher
   description: nc-fixer-mission-feng-metro-butcher-desc
@@ -852,6 +909,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaMetroSurvey
   fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
   kind: Recon
   name: nc-fixer-mission-tabitha-metro-survey
   description: nc-fixer-mission-tabitha-metro-survey-desc
@@ -867,6 +925,7 @@
 - type: ncFixerMission
   id: NCFixerVladDownTheLine
   fixer: NCFixerVlad
+  tier: NCMissionTierModerate
   kind: Delivery
   name: nc-fixer-mission-vlad-down-the-line
   description: nc-fixer-mission-vlad-down-the-line-desc
@@ -884,6 +943,7 @@
 - type: ncFixerMission
   id: NCFixerBothaMetroCache
   fixer: NCFixerBotha
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-botha-metro-cache
   description: nc-fixer-mission-botha-metro-cache-desc
@@ -899,6 +959,7 @@
 - type: ncFixerMission
   id: NCFixerBothaVaultBlueprints
   fixer: NCFixerBotha
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-fixer-mission-botha-vault-blueprints
   description: nc-fixer-mission-botha-vault-blueprints-desc
@@ -914,6 +975,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderGhostInTheCore
   fixer: NCFixerInsider
+  tier: NCMissionTierVeryHigh
   kind: Recon
   name: nc-fixer-mission-insider-ghost-in-the-core
   description: nc-fixer-mission-insider-ghost-in-the-core-desc

@@ -88,6 +88,35 @@ public sealed partial class ScalingViewport
         return false;
     }
 
+    /// <summary>
+    /// True while a stacked viewport renders a level or moving grid that is drawn over by a later pass. Screen-space
+    /// effects that read and rewrite the whole screen (post-processing, night vision) must run only on the final
+    /// composited pass, or they are applied once per visible level.
+    /// </summary>
+    public static bool IsIntermediatePass { get; private set; }
+
+    private readonly List<(IEye Eye, Color? Clear)> _passes = new();
+
+    private void RenderPasses(IClydeViewport viewport)
+    {
+        try
+        {
+            for (var i = 0; i < _passes.Count; i++)
+            {
+                var (eye, clear) = _passes[i];
+                viewport.Eye = eye;
+                viewport.ClearColor = clear;
+                IsIntermediatePass = i < _passes.Count - 1;
+                viewport.Render();
+            }
+        }
+        finally
+        {
+            IsIntermediatePass = false;
+            _passes.Clear();
+        }
+    }
+
     private void RenderZLevels(IClydeViewport viewport)
     {
         if (_eye is null)
@@ -136,6 +165,7 @@ public sealed partial class ScalingViewport
         if (rider != null)
             lowestDepth = Math.Min(lowestDepth, (int) MathF.Floor(riderShift));
 
+        _passes.Clear();
         for (var depth = lowestDepth; depth <= lookUp; depth++)
         {
             var map = baseMap;
@@ -148,15 +178,16 @@ public sealed partial class ScalingViewport
             if (!_mapQuery.Value.TryComp(map, out var mapComponent))
                 continue;
 
+            IEye eye;
             if (depth == 0 && rider == null)
             {
-                viewport.Eye = _fallbackEye;
+                eye = _fallbackEye;
             }
             else
             {
                 var offset = (-_fallbackEye.Rotation).ToWorldVec() *
                     NCClientZLevelsSystem.ZLevelOffset * (depth - riderShift);
-                viewport.Eye = new ZEye(lowestDepth, depth, lookUp)
+                eye = new ZEye(lowestDepth, depth, lookUp)
                 {
                     Position = new MapCoordinates(_fallbackEye.Position.Position, mapComponent.MapId),
                     DrawFov = _fallbackEye.DrawFov && depth >= 0,
@@ -167,10 +198,11 @@ public sealed partial class ScalingViewport
                 };
             }
 
-            viewport.ClearColor = depth == lowestDepth ? Color.Black : null;
-            viewport.Render();
+            _passes.Add((eye, depth == lowestDepth ? Color.Black : null));
             RenderMovingGrids(viewport, baseMap, depth, lowestDepth, lookUp, riderShift, riderGrid);
         }
+
+        RenderPasses(viewport);
 
         Eye = _fallbackEye;
         viewport.Eye = Eye;

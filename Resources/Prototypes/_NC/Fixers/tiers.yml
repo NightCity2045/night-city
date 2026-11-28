@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# How hard a fixer mission is. Shown to the player before taking it; it does not gate access or change rewards.
+# Rough guide: I - no guard, II - a post of two or three, III - a gang stronghold or an armed target,
+# IV - corporate security, vaults or legend-level jobs.
+
+- type: ncMissionTier
+  id: NCMissionTierLow
+  name: nc-mission-tier-low
+  description: nc-mission-tier-low-desc
+  color: "#9FE3A5"
+
+- type: ncMissionTier
+  id: NCMissionTierModerate
+  name: nc-mission-tier-moderate
+  description: nc-mission-tier-moderate-desc
+  color: "#FFD23F"
+
+- type: ncMissionTier
+  id: NCMissionTierHigh
+  name: nc-mission-tier-high
+  description: nc-mission-tier-high-desc
+  color: "#FF7A3D"
+
+- type: ncMissionTier
+  id: NCMissionTierVeryHigh
+  name: nc-mission-tier-very-high
+  description: nc-mission-tier-very-high-desc
+  color: "#FF2A55"

@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Street NPCs with fighting spirit (NCMorale): broken ones surrender or run, shaken ones fall back from their
+# attacker and shoot from range, steady ones fight as usual.
+- type: htnCompound
+  id: NCStreetHumanoidHostileCompound
+  branches:
+    - preconditions:
+        - !type:NCMoraleStatePrecondition
+          states: [ Surrendered ]
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:NCSurrenderOperator
+
+    - preconditions:
+        - !type:NCMoraleStatePrecondition
+          states: [ Fleeing ]
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:NCPickRetreatOperator
+            distanceMultiplier: 2
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: false
+
+    - preconditions:
+        - !type:NCMoraleStatePrecondition
+          states: [ Retreating ]
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:NCPickRetreatOperator
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: false
+
+    - preconditions:
+        - !type:NCMoraleStatePrecondition
+          states: [ Fleeing ]
+          invert: true
+      tasks:
+        - !type:HTNCompoundTask
+          task: RangedCombatCompound
+
+    - preconditions:
+        - !type:NCMoraleStatePrecondition
+          states: [ Fleeing ]
+          invert: true
+      tasks:
+        - !type:HTNCompoundTask
+          task: MeleeCombatCompound
+
+    - tasks:
+        - !type:HTNCompoundTask
+          task: IdleCompound

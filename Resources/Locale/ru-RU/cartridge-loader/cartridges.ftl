@@ -6,6 +6,7 @@ news-read-program-name = Новости станции
 
 crew-manifest-program-name = Манифест персонала
 crew-manifest-cartridge-loading = Загрузка ...
+crew-manifest-cartridge-loading-failed = Не удалось загрузить манифест персонала!
 
 net-probe-program-name = Сетевой зонд
 net-probe-scan = Просканирован {$device}!
@@ -19,38 +20,89 @@ log-probe-scan = Загружены логи устройства {$device}!
 log-probe-label-time = Время
 log-probe-label-accessor = Использовано:
 log-probe-label-number = #
+log-probe-print-button = Распечатать логи
+log-probe-printout-device = Просканированное устройство: {$name}
+log-probe-printout-header = Последние логи:
+log-probe-printout-entry = #{$number} / {$time} / {$accessor}
 
 astro-nav-program-name = AstroNav
 
 med-tek-program-name = MedTek
+
+# NanoTask cartridge
+nano-task-program-name = NanoTask
+nano-task-ui-heading-high-priority-tasks =
+    { $amount ->
+        [0] Нет задач с высоким приоритетом
+        [one] {$amount} задача с высоким приоритетом
+        [few] {$amount} задачи с высоким приоритетом
+       *[other] {$amount} задач с высоким приоритетом
+    }
+nano-task-ui-heading-medium-priority-tasks =
+    { $amount ->
+        [0] Нет задач со средним приоритетом
+        [one] {$amount} задача со средним приоритетом
+        [few] {$amount} задачи со средним приоритетом
+       *[other] {$amount} задач со средним приоритетом
+    }
+nano-task-ui-heading-low-priority-tasks =
+    { $amount ->
+        [0] Нет задач с низким приоритетом
+        [one] {$amount} задача с низким приоритетом
+        [few] {$amount} задачи с низким приоритетом
+       *[other] {$amount} задач с низким приоритетом
+    }
+nano-task-ui-done = Готово
+nano-task-ui-revert-done = Отменить
+nano-task-ui-priority-low = Низкий
+nano-task-ui-priority-medium = Средний
+nano-task-ui-priority-high = Высокий
+nano-task-ui-cancel = Отмена
+nano-task-ui-print = Печать
+nano-task-ui-delete = Удалить
+nano-task-ui-save = Сохранить
+nano-task-ui-new-task = Новая задача
+nano-task-ui-description-label = Описание:
+nano-task-ui-description-placeholder = Сделать что-то важное
+nano-task-ui-requester-label = Заказчик:
+nano-task-ui-requester-placeholder = Джон Доу
+nano-task-ui-item-title = Редактировать задачу
+nano-task-printed-description = [bold]Описание[/bold]: {$description}
+nano-task-printed-requester = [bold]Заказчик[/bold]: {$requester}
+nano-task-printed-high-priority = [bold]Приоритет[/bold]: [color=red]высокий[/color]
+nano-task-printed-medium-priority = [bold]Приоритет[/bold]: средний
+nano-task-printed-low-priority = [bold]Приоритет[/bold]: низкий
+
 # Wanted list cartridge
-wanted-list-program-name = Wanted list
-wanted-list-label-no-records = It's all right, cowboy
-wanted-list-search-placeholder = Search by name and status
+wanted-list-program-name = Список разыскиваемых
+wanted-list-label-no-records = Всё спокойно, ковбой
+wanted-list-search-placeholder = Поиск по имени и статусу
 
-wanted-list-age-label = [color=darkgray]Age:[/color] [color=white]{$age}[/color]
-wanted-list-job-label = [color=darkgray]Job:[/color] [color=white]{$job}[/color]
-wanted-list-species-label = [color=darkgray]Species:[/color] [color=white]{$species}[/color]
-wanted-list-gender-label = [color=darkgray]Gender:[/color] [color=white]{$gender}[/color]
+wanted-list-age-label = [color=darkgray]Возраст:[/color] [color=white]{$age}[/color]
+wanted-list-job-label = [color=darkgray]Должность:[/color] [color=white]{$job}[/color]
+wanted-list-species-label = [color=darkgray]Раса:[/color] [color=white]{$species}[/color]
+wanted-list-gender-label = [color=darkgray]Пол:[/color] [color=white]{$gender}[/color]
 
-wanted-list-reason-label = [color=darkgray]Reason:[/color] [color=white]{$reason}[/color]
-wanted-list-unknown-reason-label = unknown reason
+wanted-list-reason-label = [color=darkgray]Причина:[/color] [color=white]{$reason}[/color]
+wanted-list-unknown-reason-label = причина неизвестна
 
-wanted-list-initiator-label = [color=darkgray]Initiator:[/color] [color=white]{$initiator}[/color]
-wanted-list-unknown-initiator-label = unknown initiator
+wanted-list-initiator-label = [color=darkgray]Инициатор:[/color] [color=white]{$initiator}[/color]
+wanted-list-unknown-initiator-label = инициатор неизвестен
 
-wanted-list-status-label = [color=darkgray]status:[/color] {$status ->
-        [suspected] [color=yellow]suspected[/color]
-        [wanted] [color=red]wanted[/color]
-        [detained] [color=#b18644]detained[/color]
-        [paroled] [color=green]paroled[/color]
-        [discharged] [color=green]discharged[/color]
-        *[other] none
+wanted-list-status-label = [color=darkgray]Статус:[/color] {$status ->
+        [suspected] [color=yellow]подозреваемый[/color]
+        [wanted] [color=red]в розыске[/color]
+        [detained] [color=#b18644]задержан[/color]
+        [paroled] [color=green]условно освобождён[/color]
+        [discharged] [color=green]освобождён[/color]
+        [hostile] [color=darkred]враждебен[/color]
+        [eliminated] [color=gray]ликвидирован[/color]
+        *[other] нет
     }
 
-wanted-list-history-table-time-col = Time
-wanted-list-history-table-reason-col = Crime
-wanted-list-history-table-initiator-col = Initiator
+wanted-list-history-table-time-col = Время
+wanted-list-history-table-reason-col = Преступление
+wanted-list-history-table-initiator-col = Инициатор
 
 glimmer-monitor-program-name = Монитор мерцания
 glimmer-monitor-current-glimmer = Текущее мерцание: {$glimmer}Ψ

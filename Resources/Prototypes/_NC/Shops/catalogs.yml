@@ -382,6 +382,40 @@
     price: 10
     stock: 6
 
+# Building materials by the stack. Prices stay well above what pawn buyers pay for loose sheets.
+- type: ncShopCatalog
+  id: NCShopMaterials
+  name: nc-shop-materials
+  entries:
+  - item: SheetSteel10
+    price: 60
+    stock: 15
+  - item: PartRodMetal10
+    price: 30
+    stock: 10
+  - item: MaterialWoodPlank10
+    price: 20
+    stock: 15
+  - item: SheetGlass10
+    price: 40
+    stock: 10
+  - item: SheetPlastic10
+    price: 40
+    stock: 10
+  - item: MaterialCloth10
+    price: 20
+    stock: 10
+  - item: SheetPlasteel10
+    price: 150
+    stock: 5
+  # Full stacks of 30.
+  - item: SheetRGlass
+    price: 240
+    stock: 4
+  - item: MaterialDurathread
+    price: 240
+    stock: 3
+
 - type: ncShopCatalog
   id: NCShopPharmacy
   name: nc-shop-pharmacy

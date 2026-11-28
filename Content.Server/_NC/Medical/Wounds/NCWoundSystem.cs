@@ -210,6 +210,23 @@ public sealed partial class NCWoundSystem : EntitySystem
         if (IsDuplicate(container, request, systemProfile.ProcessedImpactCapacity))
             return NCWoundApplicationResult.Duplicate;
 
+        // A prosthetic part carried by cyberware, such as a cyberarm's hand, is machinery without a cyberware
+        // record of its own. It loses integrity like its frame and never bleeds, hurts or gets infected.
+        if (TryComp<NCOrganIntegrityComponent>(region, out var prostheticIntegrity) &&
+            prostheticIntegrity.Material == NCAnatomicalMaterialKind.Mechanical)
+        {
+            ApplyIntegrity(region, traumaAmount);
+            return new NCWoundApplicationResult(
+                true,
+                false,
+                false,
+                false,
+                null,
+                true,
+                woundPrototype.WoundType,
+                severity);
+        }
+
         var now = request.Timestamp > TimeSpan.Zero ? request.Timestamp : _timing.CurTime;
         var vascularDensity = 1f;
         var hasMajorArtery = false;

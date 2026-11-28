@@ -3,6 +3,7 @@
 - type: ncFixerMission
   id: NCFixerVanceWaterfrontSurvey
   fixer: NCFixerVance
+  tier: NCMissionTierModerate
   kind: Recon
   name: nc-fixer-mission-vance-waterfront-survey
   description: nc-fixer-mission-vance-waterfront-survey-desc
@@ -17,6 +18,7 @@
 - type: ncFixerMission
   id: NCFixerFengMarinaDebtor
   fixer: NCFixerFeng
+  tier: NCMissionTierModerate
   kind: Beating
   name: nc-fixer-mission-feng-marina-debtor
   description: nc-fixer-mission-feng-marina-debtor-desc
@@ -32,6 +34,7 @@
 - type: ncFixerMission
   id: NCFixerBothaHotelSafe
   fixer: NCFixerBotha
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-fixer-mission-botha-hotel-safe
   description: nc-fixer-mission-botha-hotel-safe-desc
@@ -47,6 +50,7 @@
 - type: ncFixerMission
   id: NCFixerVladVampyresGuestBook
   fixer: NCFixerVlad
+  tier: NCMissionTierHigh
   kind: Sabotage
   name: nc-fixer-mission-vlad-vampyres-guest-book
   description: nc-fixer-mission-vlad-vampyres-guest-book-desc
@@ -62,6 +66,7 @@
 - type: ncFixerMission
   id: NCFixerFengVampyreElder
   fixer: NCFixerFeng
+  tier: NCMissionTierHigh
   kind: Elimination
   name: nc-fixer-mission-feng-vampyre-elder
   description: nc-fixer-mission-feng-vampyre-elder-desc

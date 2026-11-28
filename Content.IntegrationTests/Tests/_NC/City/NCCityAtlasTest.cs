@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -45,10 +46,13 @@ public sealed class NCCityAtlasTest : GameTest
             var path = NCCityAtlasSystem.SavePathFor(prototypeId);
             Assert.That(resources.UserData.Exists(path), Is.True);
             var yaml = resources.UserData.ReadAllText(path);
+            // Load and remove through ReloadPrototypes so systems that cache prototype data (HTN compounds among
+            // them) are told about it; a bare ResolveResults rebuilds every kind behind their backs.
+            var changed = new Dictionary<Type, HashSet<string>>();
             try
             {
-                prototypes.LoadString(yaml);
-                prototypes.ResolveResults();
+                prototypes.LoadString(yaml, changed: changed);
+                prototypes.ReloadPrototypes(changed);
                 var loaded = prototypes.Index<NCCityAtlasPrototype>(prototypeId);
                 Assert.That(loaded.NetworkId, Is.EqualTo(network));
                 Assert.That(loaded.Districts.Single().Name, Is.EqualTo("Test Ward"));
@@ -57,6 +61,7 @@ public sealed class NCCityAtlasTest : GameTest
             finally
             {
                 prototypes.RemoveString(yaml);
+                prototypes.ReloadPrototypes(new Dictionary<Type, HashSet<string>>(), changed);
             }
 
             Assert.That(atlas.TryDeleteDistrict(network, district.Id, out message), Is.True, message);

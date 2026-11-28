@@ -61,7 +61,7 @@ public abstract partial class SharedNightVisionSystem : EntitySystem
     [SubscribeLocalEvent]
     protected virtual void OnRefreshComponentHud(Entity<NightVisionComponent> ent, ref RefreshNightVisionEvent args)
     {
-        if (!ent.Comp.Enabled)
+        if (!ent.Comp.Enabled || ent.Comp.LifeStage > ComponentLifeStage.Running) // NC - a component being removed no longer provides vision
             return;
 
         args.Entities.Add(ent);

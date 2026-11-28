@@ -55,6 +55,11 @@
   sprintFunctionThreshold: 0.65
   restrictedSprintMultiplier: 0.4
   functionalGripThreshold: 0.2
+  # Steadiness is the pain, consciousness and motor-drug multiplier. Below 0.41 (overwhelming pain, stupor,
+  # unconsciousness) the body cannot attack; above it, shaking and a weak weapon hand widen spread and slow fire.
+  functionalCombatThreshold: 0.41
+  aimSpreadPenalty: 3
+  aimFireRatePenalty: 0.5
   functionalVisionThreshold: 0.05
   functionalHearingThreshold: 0.05
   functionalSpeechThreshold: 0.05

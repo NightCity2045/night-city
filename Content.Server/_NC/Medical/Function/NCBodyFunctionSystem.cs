@@ -253,7 +253,8 @@ public sealed partial class NCBodyFunctionSystem : EntitySystem
 
         var changed = _bodyFunctions.SetAggregate(
             (body, aggregate),
-            new NCBodyFunctionAggregate(movement, leftGrip, rightGrip, vision, hearing, speech));
+            new NCBodyFunctionAggregate(movement, leftGrip, rightGrip, vision, hearing, speech,
+                ClampUnit(painMultiplier * motorConsciousness * pharmacologicalMotorControl)));
 
         // Blindable keeps the standard SS14 visibility/overlay contract, while the NC eyes remain the authority.
         if (changed && TryComp<BlindableComponent>(body, out var blindable))
@@ -435,6 +436,11 @@ public sealed partial class NCBodyFunctionSystem : EntitySystem
             !Unit(profile.SprintFunctionThreshold) ||
             !Unit(profile.RestrictedSprintMultiplier) ||
             !Unit(profile.FunctionalGripThreshold) ||
+            !Unit(profile.FunctionalCombatThreshold) ||
+            !float.IsFinite(profile.AimSpreadPenalty) || profile.AimSpreadPenalty < 0f ||
+            !Unit(profile.AimFireRatePenalty) ||
+            !float.IsFinite(profile.StaggerTraumaThreshold) || profile.StaggerTraumaThreshold <= 0f ||
+            !Unit(profile.StaggerSpeedMultiplier) ||
             !Unit(profile.FunctionalVisionThreshold) ||
             !Unit(profile.FunctionalHearingThreshold) ||
             !Unit(profile.FunctionalSpeechThreshold))

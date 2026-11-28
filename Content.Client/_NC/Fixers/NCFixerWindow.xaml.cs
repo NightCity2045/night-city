@@ -71,7 +71,7 @@ public sealed partial class NCFixerWindow : FancyWindow
         ActiveNameLabel.Text = Loc.GetString("nc-fixer-active-name", ("mission", Loc.GetString(mission.Name)), ("fixer", giver));
         ActiveStatusLabel.Text = active.Status == NCFixerMissionStatus.AwaitingPayment
             ? Loc.GetString("nc-fixer-status-payment")
-            : Loc.GetString("nc-fixer-status-time", ("time", $"{(int) active.TimeLeft.TotalMinutes:00}:{active.TimeLeft.Seconds:00}"));
+            : NCMissionText.TimeLeft(active.TimeLeft);
 
         ActiveObjectiveLabel.Visible = active.Objective != null;
         ActiveObjectiveLabel.Text = active.Objective is { } objective ? Loc.GetString("nc-fixer-objective", ("place", Place(objective))) : string.Empty;
@@ -103,7 +103,9 @@ public sealed partial class NCFixerWindow : FancyWindow
         var box = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 3, Margin = new Thickness(6) };
         panel.AddChild(box);
         box.AddChild(new Label { Text = Loc.GetString(mission.Name), StyleClasses = { "LabelHeading" } });
-        box.AddChild(new Label { Text = Loc.GetString(KindName(mission.Kind)), FontColorOverride = Color.FromHex("#FF2A8A") });
+        box.AddChild(new Label { Text = Loc.GetString(NCMissionText.KindName(mission.Kind)), FontColorOverride = Color.FromHex("#FF2A8A") });
+        if (NCMissionText.TryTier(_prototypes, mission, out var tierText, out var tierColor))
+            box.AddChild(new Label { Text = tierText, FontColorOverride = tierColor });
         if (mission.Description is { } description)
             box.AddChild(new Label { Text = Loc.GetString(description), FontColorOverride = Color.FromHex("#AAAAAA") });
         if (mission.Owner is { } ownerId && _prototypes.TryIndex(ownerId, out var owner))
@@ -129,30 +131,5 @@ public sealed partial class NCFixerWindow : FancyWindow
         return panel;
     }
 
-    private string Place(NCMissionPlace place)
-    {
-        var owner = place.Owner is { } ownerId && _prototypes.TryIndex(ownerId, out var prototype)
-            ? Loc.GetString(prototype.Name)
-            : Loc.GetString("nc-fixer-place-unknown");
-        return Loc.GetString("nc-fixer-place",
-            ("district", place.District ?? Loc.GetString("nc-fixer-place-unknown")),
-            ("building", place.Building ?? Loc.GetString("nc-fixer-place-unknown")),
-            ("floor", place.Floor),
-            ("owner", owner));
-    }
-
-    private static string KindName(NCFixerMissionKind kind)
-    {
-        return kind switch
-        {
-            NCFixerMissionKind.Delivery => "nc-fixer-kind-delivery",
-            NCFixerMissionKind.Retrieval => "nc-fixer-kind-retrieval",
-            NCFixerMissionKind.Sabotage => "nc-fixer-kind-sabotage",
-            NCFixerMissionKind.Elimination => "nc-fixer-kind-elimination",
-            NCFixerMissionKind.Beating => "nc-fixer-kind-beating",
-            NCFixerMissionKind.Recon => "nc-fixer-kind-recon",
-            NCFixerMissionKind.Laundering => "nc-fixer-kind-laundering",
-            _ => "nc-fixer-kind-collection",
-        };
-    }
+    private string Place(NCMissionPlace place) => NCMissionText.Place(_prototypes, place);
 }

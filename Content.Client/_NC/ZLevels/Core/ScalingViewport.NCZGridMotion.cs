@@ -46,7 +46,7 @@ public sealed partial class ScalingViewport
                 continue;
 
             var ownGrid = riderGrid == grid;
-            viewport.Eye = new ZEye(lowest - 1, ownGrid ? 0 : slot, highest)
+            var eye = new ZEye(lowest - 1, ownGrid ? 0 : slot, highest)
             {
                 IsGridMotion = true,
                 Position = new MapCoordinates(_fallbackEye.Position.Position, map.MapId),
@@ -57,8 +57,7 @@ public sealed partial class ScalingViewport
                 Rotation = _fallbackEye.Rotation,
                 Scale = _fallbackEye.Scale,
             };
-            viewport.ClearColor = null;
-            viewport.Render();
+            _passes.Add((eye, null));
         }
     }
 }

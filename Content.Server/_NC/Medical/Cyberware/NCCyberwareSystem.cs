@@ -1459,6 +1459,32 @@ public sealed partial class NCCyberwareSystem : EntitySystem
             1f);
         UpdateNeuralState(module, profile, now);
         UpdateOperational(moduleUid, module, profile, now);
+        RepairCarriedProsthetics(moduleUid, repair.IntegrityPerUnit * units);
+    }
+
+    /// <summary>
+    /// Mechanical parts a frame carries without a cyberware record of their own, such as a cyberarm's hand, are
+    /// restored by the same service as the frame.
+    /// </summary>
+    private void RepairCarriedProsthetics(EntityUid frame, float amount)
+    {
+        if (amount <= 0f || !TryComp<ParentOrganComponent>(frame, out var parent))
+            return;
+
+        foreach (var child in parent.Children)
+        {
+            if (HasComp<NCCyberwareComponent>(child) ||
+                !TryComp<NCOrganIntegrityComponent>(child, out var part) ||
+                part.Material != NCAnatomicalMaterialKind.Mechanical)
+            {
+                continue;
+            }
+
+            part.CurrentIntegrity = Math.Clamp(part.CurrentIntegrity + amount, 0f, MathF.Max(0f, part.MaxIntegrity));
+            part.FunctionalEfficiency = part.MaxIntegrity > 0f
+                ? Math.Clamp(part.CurrentIntegrity / part.MaxIntegrity, 0f, 1f)
+                : 0f;
+        }
     }
 
     private static void NormalizeMechanicalIntegrity(NCOrganIntegrityComponent integrity,

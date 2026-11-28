@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      x:Class="Content.Client._NC.Fixers.NCMissionInfoWindow"
+                      Title="{Loc 'nc-mission-info-title'}"
+                      SetSize="460 380"
+                      MinSize="360 240">
+    <ScrollContainer Margin="10" VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
+            <Label Name="NameLabel" StyleClasses="LabelHeading" />
+            <Label Name="KindLabel" FontColorOverride="#FF2A8A" />
+            <Label Name="TierLabel" />
+            <Label Name="GiverLabel" FontColorOverride="#AAAAAA" />
+            <RichTextLabel Name="DescriptionLabel" HorizontalExpand="True" />
+            <PanelContainer StyleClasses="LowDivider" />
+            <Label Name="StatusLabel" FontColorOverride="#9FE3A5" />
+            <Label Name="RewardLabel" FontColorOverride="#FFB21F" />
+            <RichTextLabel Name="ObjectiveLabel" HorizontalExpand="True" />
+            <RichTextLabel Name="DropLabel" HorizontalExpand="True" />
+            <Label Name="TargetLabel" FontColorOverride="#E3A59F" />
+            <Label Name="NoneLabel" Text="{Loc 'nc-mission-info-none'}" Visible="False" />
+        </BoxContainer>
+    </ScrollContainer>
+</controls:FancyWindow>

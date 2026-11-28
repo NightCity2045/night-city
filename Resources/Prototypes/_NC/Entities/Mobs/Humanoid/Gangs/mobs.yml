@@ -15,7 +15,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 5
+    surrenders: true
 
 - type: entity
   parent: NCMobHumanGangTygerClawsBase
@@ -52,7 +56,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 4
+    breakStress: 7
+    surrenders: false
 
 - type: entity
   parent: NCMobHumanGangMaelstromBase
@@ -89,7 +97,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 5
+    surrenders: true
 
 - type: entity
   parent: NCMobHumanGangValentinosBase
@@ -126,7 +138,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 2
+    breakStress: 4
+    surrenders: true
 
 - type: entity
   parent: NCMobHumanGangBozosBase
@@ -163,7 +179,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 4
+    breakStress: 7
+    surrenders: false
 
 - type: entity
   parent: NCMobHumanGangInquisitorsBase
@@ -200,7 +220,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 6
+    surrenders: false
 
 - type: entity
   parent: NCMobHumanGangPhilharmonicVampyresBase
@@ -237,7 +261,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 6
+    surrenders: false
 
 - type: entity
   parent: NCMobHumanSecurityMilitechBase
@@ -267,7 +295,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 2
+    breakStress: 5
+    surrenders: true
 
 - type: entity
   parent: NCMobHumanSecurityBiotechnicaBase
@@ -297,7 +329,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 1
+    breakStress: 3
+    surrenders: true
   - type: Loadout
     prototypes: [ NCDebtorGear ]
 
@@ -316,7 +352,11 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 2
+    breakStress: 4
+    surrenders: true
 
 - type: entity
   parent: NCMobHumanGangScavengersBase

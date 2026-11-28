@@ -16,4 +16,8 @@
   - type: NPCRetaliation
   - type: HTN
     rootTask:
-      task: SimpleHumanoidHostileCompound
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 6
+    surrenders: false

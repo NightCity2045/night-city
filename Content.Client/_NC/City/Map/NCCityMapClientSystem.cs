@@ -26,8 +26,10 @@ public sealed partial class NCCityMapClientSystem : EntitySystem
         SubscribeNetworkEvent<NCCityMapTrackingEvent>(OnTracking);
         SubscribeNetworkEvent<NCCityMapEditResultEvent>(OnEditResult);
 
+        // The bind must handle the input: an unhandled key function is sent to the server as a predicted input
+        // command and replayed on every prediction tick until acknowledged, which would toggle the window repeatedly.
         CommandBinds.Builder
-            .Bind(ContentKeyFunctions.NCOpenCityMap, InputCmdHandler.FromDelegate(_ => ToggleWindow(), handle: false))
+            .Bind(ContentKeyFunctions.NCOpenCityMap, InputCmdHandler.FromDelegate(_ => ToggleWindow()))
             .Register<NCCityMapClientSystem>();
     }
 

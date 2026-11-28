@@ -61,6 +61,28 @@ public enum NCMissionMarkerKind : byte
     Guard,
 }
 
+/// <summary>
+/// How hard a mission is, shown to the player before taking it. Purely informational: it does not gate access or
+/// change rewards.
+/// </summary>
+[Prototype("ncMissionTier")]
+public sealed partial class NCMissionTierPrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    /// <summary>Short label, such as "Tier III · High".</summary>
+    [DataField(required: true)]
+    public LocId Name;
+
+    /// <summary>What to expect on the ground, such as the kind of guard.</summary>
+    [DataField(required: true)]
+    public LocId Description;
+
+    [DataField(required: true)]
+    public Color Color;
+}
+
 /// <summary>Who holds a place: a corporation, a gang or nobody. Markers and missions refer to it.</summary>
 [Prototype("ncMissionOwner")]
 public sealed partial class NCMissionOwnerPrototype : IPrototype
@@ -201,6 +223,10 @@ public sealed partial class NCFixerMissionPrototype : IPrototype
 
     [DataField(required: true)]
     public ProtoId<NCFixerPrototype> Fixer;
+
+    /// <summary>How hard the mission is, shown in the offer list and the taker's job window.</summary>
+    [DataField(required: true)]
+    public ProtoId<NCMissionTierPrototype> Tier;
 
     [DataField(required: true)]
     public NCFixerMissionKind Kind;

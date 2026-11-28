@@ -37,6 +37,21 @@ public sealed partial class NCBodyFunctionComponent : Component
     public float Speech = 1f;
 
     /// <summary>
+    /// Whole-body steadiness from pain, consciousness and motor-control drugs. Below the profile's combat threshold
+    /// the body cannot attack; above it, it scales weapon spread and fire rate together with the weapon hand's grip.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float Steadiness = 1f;
+
+    /// <summary>A heavy hit makes the body flinch: no attacks until this time.</summary>
+    [DataField, AutoNetworkedField]
+    public TimeSpan FlinchUntil;
+
+    /// <summary>Server and client time before which another "cannot fight" notice is suppressed.</summary>
+    [ViewVariables]
+    public TimeSpan NextCombatNotice;
+
+    /// <summary>
     /// Monotonic sanitized revision; it carries no medical identifiers.
     /// </summary>
     [DataField, AutoNetworkedField]
@@ -49,7 +64,8 @@ public readonly record struct NCBodyFunctionAggregate(
     float RightGrip,
     float Vision,
     float Hearing,
-    float Speech);
+    float Speech,
+    float Steadiness = 1f);
 
 [ByRefEvent]
 public readonly record struct NCBodyFunctionChangedEvent(

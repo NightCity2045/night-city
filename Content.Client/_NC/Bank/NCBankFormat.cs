@@ -2,9 +2,11 @@
 
 using Content.Shared._NC.Bank;
 using Content.Shared._NC.Corporations;
+using Content.Shared._NC.Fixers;
 using Content.Shared.Roles;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Client._NC.Bank;
 
@@ -64,6 +66,18 @@ public static class NCBankFormat
         {
             note = Loc.GetString(contract.Name);
         }
+        else if (line.Kind == NCBankTransactionKind.Purchase &&
+                 prototypes.TryIndex<EntityPrototype>(note, out var item))
+        {
+            note = item.Name;
+        }
+        else if (line.Kind is NCBankTransactionKind.FixerPayment
+                     or NCBankTransactionKind.TransferIn
+                     or NCBankTransactionKind.TransferOut &&
+                 prototypes.TryIndex<NCFixerMissionPrototype>(note, out var mission))
+        {
+            note = Loc.GetString(mission.Name);
+        }
 
         var text = Loc.GetString("nc-bank-history-line",
             ("time", Time(line)),
@@ -89,11 +103,12 @@ public static class NCBankFormat
 
         foreach (var line in history)
         {
-            container.AddChild(new Label
-            {
-                Text = Line(line, prototypes),
-                FontColorOverride = line.Amount >= 0 ? Color.FromHex("#9FE3A5") : Color.FromHex("#E3A59F"),
-            });
+            // Wrapping label: long history lines must not be clipped in narrow windows such as the PDA program.
+            var label = new RichTextLabel { HorizontalExpand = true };
+            label.SetMessage(FormattedMessage.FromUnformatted(Line(line, prototypes)),
+                null,
+                line.Amount >= 0 ? Color.FromHex("#9FE3A5") : Color.FromHex("#E3A59F"));
+            container.AddChild(label);
         }
     }
 

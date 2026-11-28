@@ -35,12 +35,14 @@ public sealed partial class SharedNCBodyFunctionSystem : EntitySystem
         SubscribeLocalEvent<NCBodyFunctionComponent, SpeakAttemptEvent>(OnSpeakAttempt);
         SubscribeLocalEvent<NCBodyFunctionComponent, ListenAttemptEvent>(OnListenAttempt);
         SubscribeLocalEvent<NCBodyFunctionComponent, CanSeeAttemptEvent>(OnCanSeeAttempt);
+        InitializeCombat();
     }
 
     private void OnAfterState(Entity<NCBodyFunctionComponent> entity, ref AfterAutoHandleStateEvent args)
     {
         // The generated state handler has already installed the new sanitized values.
         _movement.RefreshMovementSpeedModifiers(entity.Owner);
+        RefreshHeldGuns(entity.Owner);
     }
 
     private void OnRefreshMovement(
@@ -139,6 +141,7 @@ public sealed partial class SharedNCBodyFunctionSystem : EntitySystem
         entity.Comp.Vision = next.Vision;
         entity.Comp.Hearing = next.Hearing;
         entity.Comp.Speech = next.Speech;
+        entity.Comp.Steadiness = next.Steadiness;
         unchecked
         {
             entity.Comp.Revision++;
@@ -146,6 +149,7 @@ public sealed partial class SharedNCBodyFunctionSystem : EntitySystem
 
         Dirty(entity);
         _movement.RefreshMovementSpeedModifiers(entity.Owner);
+        RefreshHeldGuns(entity.Owner);
         var changed = new NCBodyFunctionChangedEvent(previous, next);
         RaiseLocalEvent(entity.Owner, ref changed);
         return true;
@@ -162,7 +166,8 @@ public sealed partial class SharedNCBodyFunctionSystem : EntitySystem
             entity.Comp.RightGrip,
             entity.Comp.Vision,
             entity.Comp.Hearing,
-            entity.Comp.Speech));
+            entity.Comp.Speech,
+            entity.Comp.Steadiness));
     }
 
     private static NCBodyFunctionAggregate Sanitize(in NCBodyFunctionAggregate value)
@@ -173,7 +178,8 @@ public sealed partial class SharedNCBodyFunctionSystem : EntitySystem
             ClampUnit(value.RightGrip),
             ClampUnit(value.Vision),
             ClampUnit(value.Hearing),
-            ClampUnit(value.Speech));
+            ClampUnit(value.Speech),
+            ClampUnit(value.Steadiness));
     }
 
     private static bool Close(in NCBodyFunctionAggregate left, in NCBodyFunctionAggregate right)
@@ -183,7 +189,8 @@ public sealed partial class SharedNCBodyFunctionSystem : EntitySystem
                MathHelper.CloseTo(left.RightGrip, right.RightGrip) &&
                MathHelper.CloseTo(left.Vision, right.Vision) &&
                MathHelper.CloseTo(left.Hearing, right.Hearing) &&
-               MathHelper.CloseTo(left.Speech, right.Speech);
+               MathHelper.CloseTo(left.Speech, right.Speech) &&
+               MathHelper.CloseTo(left.Steadiness, right.Steadiness);
     }
 
     private static float ClampUnit(float value)

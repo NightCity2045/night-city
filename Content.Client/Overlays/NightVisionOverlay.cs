@@ -54,6 +54,11 @@ public sealed partial class NightVisionOverlay : Overlay
 
         var handle = args.WorldHandle;
         var isSpace = args.Space == OverlaySpace.WorldSpace;
+        // NC-Edit-Start
+        // Lighting is tinted on every Z-level pass, the screen filter only on the final composited one.
+        if (isSpace && Content.Client.Viewport.ScalingViewport.IsIntermediatePass)
+            return;
+        // NC-Edit-End
 
         if (isSpace)
         {

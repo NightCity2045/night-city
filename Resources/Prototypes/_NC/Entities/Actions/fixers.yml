@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Shown while a fixer mission is taken; opens the person's own mission window.
+- type: entity
+  parent: BaseMentalAction
+  id: NCActionMissionInfo
+  components:
+  - type: Action
+    clientExclusive: true
+  - type: Sprite
+    layers:
+    - texture: Interface/VerbIcons/information.svg.192dpi.png
+  - type: InstantAction
+    event: !type:NCOpenMissionInfoEvent

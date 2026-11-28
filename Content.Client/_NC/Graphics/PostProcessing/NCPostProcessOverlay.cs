@@ -89,7 +89,8 @@ public sealed class NCPostProcessOverlay : Overlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        return args.MapId != MapId.Nullspace;
+        // A stacked Z-level viewport renders several passes; grade only the final composited one.
+        return args.MapId != MapId.Nullspace && !Content.Client.Viewport.ScalingViewport.IsIntermediatePass;
     }
 
     protected override void Draw(in OverlayDrawArgs args)

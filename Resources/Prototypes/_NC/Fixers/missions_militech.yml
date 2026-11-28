@@ -6,6 +6,7 @@
 - type: ncFixerMission
   id: NCMilitechContractArasakaPrototype
   fixer: NCFixerMilitechOps
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-militech-contract-arasaka-prototype
   description: nc-militech-contract-arasaka-prototype-desc
@@ -20,6 +21,7 @@
 - type: ncFixerMission
   id: NCMilitechContractVaultData
   fixer: NCFixerMilitechOps
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-militech-contract-vault-data
   description: nc-militech-contract-vault-data-desc
@@ -35,6 +37,7 @@
 - type: ncFixerMission
   id: NCMilitechContractVaultRecon
   fixer: NCFixerMilitechOps
+  tier: NCMissionTierVeryHigh
   kind: Recon
   name: nc-militech-contract-vault-recon
   description: nc-militech-contract-vault-recon-desc
@@ -49,6 +52,7 @@
 - type: ncFixerMission
   id: NCMilitechContractStolenCrates
   fixer: NCFixerMilitechOps
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-militech-contract-stolen-crates
   description: nc-militech-contract-stolen-crates-desc
@@ -63,6 +67,7 @@
 - type: ncFixerMission
   id: NCMilitechContractMaelstromBroker
   fixer: NCFixerMilitechOps
+  tier: NCMissionTierHigh
   kind: Elimination
   name: nc-militech-contract-maelstrom-broker
   description: nc-militech-contract-maelstrom-broker-desc
@@ -77,6 +82,7 @@
 - type: ncFixerMission
   id: NCMilitechContractTygerCache
   fixer: NCFixerMilitechOps
+  tier: NCMissionTierHigh
   kind: Sabotage
   name: nc-militech-contract-tyger-cache
   description: nc-militech-contract-tyger-cache-desc
@@ -91,6 +97,7 @@
 - type: ncFixerMission
   id: NCMilitechContractN54Leak
   fixer: NCFixerMilitechOps
+  tier: NCMissionTierVeryHigh
   kind: Retrieval
   name: nc-militech-contract-n-5-4-leak
   description: nc-militech-contract-n-5-4-leak-desc
@@ -106,6 +113,7 @@
 - type: ncFixerMission
   id: NCMilitechContractHotZoneSalvage
   fixer: NCFixerMilitechOps
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-militech-contract-hot-zone-salvage
   description: nc-militech-contract-hot-zone-salvage-desc
@@ -120,6 +128,7 @@
 - type: ncFixerMission
   id: NCMilitechContractMedTechLine
   fixer: NCFixerMilitechOps
+  tier: NCMissionTierVeryHigh
   kind: Sabotage
   name: nc-militech-contract-med-tech-line
   description: nc-militech-contract-med-tech-line-desc

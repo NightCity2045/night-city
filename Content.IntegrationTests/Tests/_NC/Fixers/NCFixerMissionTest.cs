@@ -26,6 +26,7 @@ public sealed class NCFixerMissionTest : GameTest
 - type: ncFixerMission
   id: NCTestFixerVladBeating
   fixer: NCFixerVlad
+  tier: NCMissionTierModerate
   kind: Beating
   name: nc-fixer-mission-vlad-debtor
   owner: Neutral
@@ -83,6 +84,25 @@ public sealed class NCFixerMissionTest : GameTest
         minds.TransferTo(mind, worker);
         SEntMan.EnsureComponent<NCCharacterIdentityComponent>(mind).CharacterId = new NCCharacterId(profile);
         return (worker, profile);
+    }
+
+    /// <summary>Reputation changes reach the character's body, where the character window reads them.</summary>
+    [Test]
+    public async Task ReputationIsMirroredOnTheBody()
+    {
+        var reputation = Server.System<NCStreetReputationSystem>();
+        var map = await Pair.CreateTestMap();
+
+        await Server.WaitAssertion(() =>
+        {
+            var (worker, profile) = SpawnWorker(map.GridCoords, 990077);
+            reputation.AddReputation(profile, 12);
+            Assert.That(SEntMan.GetComponent<NCStreetReputationComponent>(worker).Reputation,
+                Is.EqualTo(reputation.GetReputation(profile)));
+            reputation.AddReputation(profile, -5);
+            Assert.That(SEntMan.GetComponent<NCStreetReputationComponent>(worker).Reputation,
+                Is.EqualTo(reputation.GetReputation(profile)));
+        });
     }
 
     /// <summary>

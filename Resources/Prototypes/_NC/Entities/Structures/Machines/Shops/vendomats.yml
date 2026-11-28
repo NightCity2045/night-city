@@ -93,6 +93,17 @@
 
 - type: entity
   parent: NCShopVendomatBase
+  id: NCShopMaterialsVendomat
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Machines/Shops/materials.rsi
+  - type: PointLight
+    color: "#4FB3FF"
+  - type: NCShop
+    catalog: NCShopMaterials
+
+- type: entity
+  parent: NCShopVendomatBase
   id: NCShopPharmacyVendomat
   components:
   - type: Sprite

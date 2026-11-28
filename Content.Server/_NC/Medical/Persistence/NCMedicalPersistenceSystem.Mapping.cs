@@ -521,7 +521,13 @@ public sealed partial class NCMedicalPersistenceSystem
                 integrity.FunctionalEfficiency = integrityState.FunctionalEfficiency;
                 integrity.Recoverable = integrityState.Recoverable;
                 integrity.Necrosis = integrityState.Necrosis;
-                integrity.Material = integrityState.Material;
+                // A part whose prototype is machinery (a cyberarm's hand) stays machinery even if an older save
+                // recorded it as organic tissue.
+                if (integrity.Material != NCAnatomicalMaterialKind.Mechanical ||
+                    integrityState.Material != NCAnatomicalMaterialKind.Organic)
+                {
+                    integrity.Material = integrityState.Material;
+                }
             }
 
             if (state.Cavity is { } cavityState && TryComp<NCCavityFluidComponent>(organ, out var cavity))
