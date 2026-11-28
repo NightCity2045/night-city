@@ -13,7 +13,7 @@
   id: PassengerGear
   equipment:
     id: NCResidentPDA # NC
-    # NC: Residents start without a radio headset.
+    ears: ClothingHeadsetGrey # NC: the city's common channel
   #storage:
     #back:
     #- Stuff

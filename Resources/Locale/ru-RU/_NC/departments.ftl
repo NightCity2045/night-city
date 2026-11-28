@@ -1,3 +1,5 @@
+department-name-residents = Жители
+department-desc-residents = Обычные горожане Найт-Сити.
 department-name-ncpd = NCPD
 department-desc-ncpd = Полицейский департамент Найт-Сити.
 department-name-trauma-team = Trauma Team

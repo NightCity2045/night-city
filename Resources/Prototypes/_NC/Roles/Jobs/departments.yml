@@ -2,6 +2,15 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+# Residents join as the vanilla Passenger job, shown here as Resident.
+- type: department
+  id: NCResidents
+  name: department-name-residents
+  description: department-desc-residents
+  color: "#9FED58"
+  weight: 60
+  roles: [ Passenger ]
+
 - type: department
   id: NCPD
   name: department-name-ncpd

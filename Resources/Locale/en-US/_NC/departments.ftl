@@ -1,3 +1,5 @@
+department-name-residents = Residents
+department-desc-residents = Ordinary citizens of Night City.
 department-name-ncpd = NCPD
 department-desc-ncpd = Night City Police Department.
 department-name-trauma-team = Trauma Team

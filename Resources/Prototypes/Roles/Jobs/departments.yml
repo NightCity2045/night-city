@@ -7,6 +7,7 @@
   - CargoTechnician
   - Quartermaster
   - SalvageSpecialist
+  editorHidden: true # NC: Night City lists only its own departments
 
 - type: department
   id: Civilian
@@ -14,7 +15,7 @@
   description: department-Civilian-description
   color: "#9FED58"
   weight: -10
-  roles:
+  roles: # NC: Passenger (Resident) moved to the NCResidents department
   - Bartender
   - Botanist
   - Chaplain
@@ -26,10 +27,10 @@
   - Librarian
   - Mime
   - Musician
-  - Passenger
   - Reporter
   - Visitor
   - ServiceWorker
+  editorHidden: true # NC: Night City lists only its own departments
 
 - type: department
   id: CentralCommand
@@ -73,6 +74,7 @@
   - DeathSquad
   primary: false
   weight: 100
+  editorHidden: true # NC: Night City lists only its own departments
 
 - type: department
   id: Engineering
@@ -84,6 +86,7 @@
   - ChiefEngineer
   - StationEngineer
   - TechnicalAssistant
+  editorHidden: true # NC: Night City lists only its own departments
 
 - type: department
   id: Medical
@@ -97,6 +100,7 @@
   - MedicalIntern
   - Psychologist
   - Paramedic
+  editorHidden: true # NC: Night City lists only its own departments
 
 - type: department
   id: Security
@@ -110,6 +114,7 @@
   - SecurityOfficer
   - Detective
   - Warden
+  editorHidden: true # NC: Night City lists only its own departments
 
 - type: department
   id: Science
@@ -120,6 +125,7 @@
   - ResearchDirector
   - Scientist
   - ResearchAssistant
+  editorHidden: true # NC: Night City lists only its own departments
 
 - type: department
   id: Silicon
@@ -129,6 +135,7 @@
   roles:
   - Borg
   - StationAi
+  editorHidden: true # NC: Night City lists only its own departments
 
 - type: department
   id: Specific
@@ -140,3 +147,4 @@
   - Reporter
   - Psychologist
   primary: false
+  editorHidden: true # NC: Night City lists only its own departments
