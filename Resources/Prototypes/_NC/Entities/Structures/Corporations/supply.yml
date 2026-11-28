@@ -1,0 +1,158 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Landing pads: 5x5 tiles around the pad's centre. Map one per corporation where a cargo AV can set down.
+- type: entity
+  abstract: true
+  id: NCCorpSupplyPadBase
+  name: cargo landing pad
+  description: A 5x5 pad of cargo pallets where the corporation's cargo AV sets down.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Sprite
+    sprite: _NC/Structures/Corporations/supply_pad.rsi
+    drawdepth: FloorObjects
+    noRot: true
+    layers:
+    - state: pad
+    - state: markings
+
+- type: entity
+  parent: NCCorpSupplyPadBase
+  id: NCCorpSupplyPadMilitech
+  suffix: Militech
+  components:
+  - type: NCCorpSupplyPad
+    corporation: Militech
+  - type: Sprite
+    sprite: _NC/Structures/Corporations/supply_pad.rsi
+    drawdepth: FloorObjects
+    noRot: true
+    layers:
+    - state: pad
+    - state: markings
+      color: "#E34A4AC0"
+
+- type: entity
+  parent: NCCorpSupplyPadBase
+  id: NCCorpSupplyPadBiotechnica
+  suffix: Biotechnica
+  components:
+  - type: NCCorpSupplyPad
+    corporation: Biotechnica
+  - type: Sprite
+    sprite: _NC/Structures/Corporations/supply_pad.rsi
+    drawdepth: FloorObjects
+    noRot: true
+    layers:
+    - state: pad
+    - state: markings
+      color: "#4AE38CC0"
+
+# The cargo AV: spawned over a pad when an order arrives, unloaded with a click.
+- type: entity
+  abstract: true
+  id: NCCorpSupplyShipBase
+  name: cargo AV
+  description: A corporate cargo AV. Click it to unload the delivery onto the pad.
+  components:
+  - type: Transform
+    noRot: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: NCCorpSupplyShip
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      cargo:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-2.4,-2.4,2.4,2.4"
+        hard: false
+  - type: Sprite
+    sprite: _NC/Structures/Corporations/cargo_av.rsi
+    drawdepth: Overdoors
+    noRot: true
+    layers:
+    - state: shadow
+      map: [ "enum.NCCorpSupplyVisualLayers.Shadow" ]
+    - state: body
+      map: [ "enum.NCCorpSupplyVisualLayers.Body" ]
+    - state: livery
+      map: [ "enum.NCCorpSupplyVisualLayers.Livery" ]
+    - state: lights
+      shader: unshaded
+      map: [ "enum.NCCorpSupplyVisualLayers.Lights" ]
+
+- type: entity
+  parent: NCCorpSupplyShipBase
+  id: NCCorpSupplyShipMilitech
+  suffix: Militech
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Corporations/cargo_av.rsi
+    drawdepth: Overdoors
+    noRot: true
+    layers:
+    - state: shadow
+      map: [ "enum.NCCorpSupplyVisualLayers.Shadow" ]
+    - state: body
+      map: [ "enum.NCCorpSupplyVisualLayers.Body" ]
+    - state: livery
+      color: "#D63030"
+      map: [ "enum.NCCorpSupplyVisualLayers.Livery" ]
+    - state: lights
+      shader: unshaded
+      map: [ "enum.NCCorpSupplyVisualLayers.Lights" ]
+
+- type: entity
+  parent: NCCorpSupplyShipBase
+  id: NCCorpSupplyShipBiotechnica
+  suffix: Biotechnica
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Corporations/cargo_av.rsi
+    drawdepth: Overdoors
+    noRot: true
+    layers:
+    - state: shadow
+      map: [ "enum.NCCorpSupplyVisualLayers.Shadow" ]
+    - state: body
+      map: [ "enum.NCCorpSupplyVisualLayers.Body" ]
+    - state: livery
+      color: "#46C86E"
+      map: [ "enum.NCCorpSupplyVisualLayers.Livery" ]
+    - state: lights
+      shader: unshaded
+      map: [ "enum.NCCorpSupplyVisualLayers.Lights" ]
+
+# Supply crates leave the supplier locked: only the corporation's staff open them.
+- type: entity
+  parent: CrateBaseSecure
+  id: NCCorpSupplyCrateMilitech
+  name: Militech supply crate
+  description: A locked crate from a Militech supplier.
+  components:
+  - type: Icon
+    sprite: Structures/Storage/Crates/weapon.rsi
+  - type: Sprite
+    sprite: Structures/Storage/Crates/weapon.rsi
+  - type: AccessReader
+    access: [ [ "Militech_General" ] ]
+
+- type: entity
+  parent: CrateBaseSecure
+  id: NCCorpSupplyCrateBiotechnica
+  name: Biotechnica supply crate
+  description: A locked crate from a Biotechnica supplier.
+  components:
+  - type: Icon
+    sprite: Structures/Storage/Crates/medicalcrate_secure.rsi
+  - type: Sprite
+    sprite: Structures/Storage/Crates/medicalcrate_secure.rsi
+  - type: AccessReader
+    access: [ [ "Biotech_General" ] ]

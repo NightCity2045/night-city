@@ -224,7 +224,7 @@ public sealed partial class NCDispatchSystem : EntitySystem
     }
 
     /// <summary>A PDA notification when the person carries a PDA, a chat line otherwise.</summary>
-    private void Notify(EntityUid person, string header, string text)
+    public void Notify(EntityUid person, string header, string text)
     {
         if (FindPda(person) is { } pda)
         {
@@ -401,7 +401,8 @@ public sealed partial class NCDispatchSystem : EntitySystem
         });
     }
 
-    private string DescribeLocation(EntityUid place)
+    /// <summary>"Building, district" of a place, as the dispatcher reports it.</summary>
+    public string DescribeLocation(EntityUid place)
     {
         _atlas.GetLocation(place, out var district, out var building);
         return (district, building) switch

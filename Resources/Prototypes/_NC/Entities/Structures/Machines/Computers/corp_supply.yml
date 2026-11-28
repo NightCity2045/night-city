@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Supply terminals: only the corporation head's access opens them.
+- type: entity
+  abstract: true
+  parent: NCCorpSalesConsoleBase
+  id: NCCorpSupplyConsoleBase
+  name: supply terminal
+  description: Orders materials and supplies for the field office. The delivery comes by cargo AV.
+  components:
+  - type: ActivatableUI
+    key: enum.NCCorpSupplyUiKey.Key
+  - type: ActivatableUIRequiresAccess
+  - type: UserInterface
+    interfaces:
+      enum.NCCorpSupplyUiKey.Key:
+        type: NCCorpSupplyBoundUserInterface
+
+- type: entity
+  parent: NCCorpSupplyConsoleBase
+  id: NCCorpSupplyConsoleMilitech
+  suffix: Militech
+  components:
+  - type: NCCorpSupplyConsole
+    catalog: Militech
+  - type: AccessReader
+    access: [ [ "Militech_Command" ] ]
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      state: computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      sprite: _NC/Structures/Machines/Corporations/sales_console.rsi
+      state: militech
+    - map: [ "computerLayerKeys" ]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: PointLight
+    color: "#E34A4A"
+
+- type: entity
+  parent: NCCorpSupplyConsoleBase
+  id: NCCorpSupplyConsoleBiotechnica
+  suffix: Biotechnica
+  components:
+  - type: NCCorpSupplyConsole
+    catalog: Biotechnica
+  - type: AccessReader
+    access: [ [ "Biotech_Director" ] ]
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      state: computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      sprite: _NC/Structures/Machines/Corporations/sales_console.rsi
+      state: biotechnica
+    - map: [ "computerLayerKeys" ]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: PointLight
+    color: "#4AE38C"

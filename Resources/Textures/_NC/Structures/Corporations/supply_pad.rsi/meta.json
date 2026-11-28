@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "pad: cargo_pallet_buy by TheShuEd (github) for Space Station 14, arranged 5x5 for Night City 2045; markings made for Night City 2045.",
+    "size": {
+        "x": 160,
+        "y": 160
+    },
+    "states": [
+        {
+            "name": "pad"
+        },
+        {
+            "name": "markings"
+        }
+    ]
+}

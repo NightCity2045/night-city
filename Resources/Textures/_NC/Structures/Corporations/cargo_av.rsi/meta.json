@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Original artwork made for Night City 2045, 2026.",
+    "size": {
+        "x": 160,
+        "y": 160
+    },
+    "states": [
+        {
+            "name": "shadow"
+        },
+        {
+            "name": "body"
+        },
+        {
+            "name": "livery"
+        },
+        {
+            "name": "lights",
+            "delays": [
+                [
+                    0.6,
+                    0.6
+                ]
+            ]
+        }
+    ]
+}

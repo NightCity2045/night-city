@@ -1,0 +1,171 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Supply catalogs. Prices are paid from the field department account; materials cost about 1.3x their street
+# value, so making goods for contracts pays and reselling supplies does not. A full material stack is 30 sheets.
+# Lead time is in seconds.
+
+- type: ncCorpSupplyCatalog
+  id: Militech
+  corporation: Militech
+  crate: NCCorpSupplyCrateMilitech
+  ship: NCCorpSupplyShipMilitech
+  crateCapacity: 6
+  maximumPacks: 30
+  leadTime: 180
+  entries:
+  - item: SheetSteel
+    price: 120
+    category: nc-corp-supply-category-materials
+  - item: SheetPlastic
+    price: 80
+    category: nc-corp-supply-category-materials
+  - item: SheetGlass
+    price: 80
+    category: nc-corp-supply-category-materials
+  - item: SheetPlasteel
+    price: 390
+    category: nc-corp-supply-category-materials
+  - item: MaterialCloth
+    price: 40
+    category: nc-corp-supply-category-materials
+  - item: IngotSilver
+    price: 980
+    category: nc-corp-supply-category-materials
+  - item: IngotGold
+    price: 1560
+    category: nc-corp-supply-category-materials
+  - item: PowerCellHigh
+    amount: 2
+    price: 240
+    category: nc-corp-supply-category-equipment
+  - item: NCBox556
+    price: 250
+    category: nc-corp-supply-category-equipment
+  - item: NCBox9x19
+    price: 110
+    category: nc-corp-supply-category-equipment
+  - item: NCBox12Gauge
+    price: 210
+    category: nc-corp-supply-category-equipment
+  - item: Gauze
+    amount: 4
+    price: 80
+    category: nc-corp-supply-category-medical
+  - item: Brutepack
+    amount: 4
+    price: 120
+    category: nc-corp-supply-category-medical
+  - item: Tourniquet
+    amount: 2
+    price: 80
+    category: nc-corp-supply-category-medical
+  - item: MedkitFilled
+    price: 240
+    category: nc-corp-supply-category-medical
+
+- type: ncCorpSupplyCatalog
+  id: Biotechnica
+  corporation: Biotechnica
+  crate: NCCorpSupplyCrateBiotechnica
+  ship: NCCorpSupplyShipBiotechnica
+  crateCapacity: 6
+  maximumPacks: 30
+  leadTime: 180
+  entries:
+  - item: NCPharmaRawCorporateCardio
+    amount: 2
+    price: 120
+    category: nc-corp-supply-category-pharma-raw
+  - item: NCPharmaRawCorporateHemato
+    amount: 2
+    price: 120
+    category: nc-corp-supply-category-pharma-raw
+  - item: NCPharmaRawCorporateImmune
+    amount: 2
+    price: 120
+    category: nc-corp-supply-category-pharma-raw
+  - item: NCPharmaRawCorporateMicrobial
+    amount: 2
+    price: 120
+    category: nc-corp-supply-category-pharma-raw
+  - item: NCPharmaRawCorporateNeuro
+    amount: 2
+    price: 120
+    category: nc-corp-supply-category-pharma-raw
+  - item: NCPharmaCatalystVial
+    amount: 2
+    price: 160
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaStabilizerVial
+    amount: 2
+    price: 160
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaNutrientJug
+    price: 80
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaProteinJug
+    price: 80
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaFilterCartridge
+    amount: 2
+    price: 120
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaAutoinjector
+    amount: 5
+    price: 100
+    category: nc-corp-supply-category-pharma-packaging
+  - item: NCPharmaIvBag
+    amount: 5
+    price: 100
+    category: nc-corp-supply-category-pharma-packaging
+  - item: NCPharmaBloodBag
+    amount: 5
+    price: 100
+    category: nc-corp-supply-category-pharma-packaging
+  - item: NCPharmaPillBottle
+    amount: 5
+    price: 60
+    category: nc-corp-supply-category-pharma-packaging
+  - item: Gauze
+    amount: 4
+    price: 80
+    category: nc-corp-supply-category-medical
+  - item: Brutepack
+    amount: 4
+    price: 120
+    category: nc-corp-supply-category-medical
+  - item: MedkitFilled
+    price: 240
+    category: nc-corp-supply-category-medical
+  - item: TomatoSeeds
+    amount: 3
+    price: 30
+    category: nc-corp-supply-category-agriculture
+  - item: WheatSeeds
+    amount: 3
+    price: 30
+    category: nc-corp-supply-category-agriculture
+  - item: PotatoSeeds
+    amount: 3
+    price: 30
+    category: nc-corp-supply-category-agriculture
+  - item: CabbageSeeds
+    amount: 3
+    price: 30
+    category: nc-corp-supply-category-agriculture
+  - item: AppleSeeds
+    amount: 3
+    price: 30
+    category: nc-corp-supply-category-agriculture
+  - item: CornSeeds
+    amount: 3
+    price: 30
+    category: nc-corp-supply-category-agriculture
+  - item: ChemistryBottleEZNutrient
+    amount: 2
+    price: 60
+    category: nc-corp-supply-category-agriculture
+  - item: ChemistryBottleRobustHarvest
+    amount: 2
+    price: 100
+    category: nc-corp-supply-category-agriculture
