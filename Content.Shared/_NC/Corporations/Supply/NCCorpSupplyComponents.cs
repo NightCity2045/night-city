@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -27,6 +28,9 @@ public enum NCCorpSupplyShipPhase : byte
 {
     Arriving,
     Landed,
+
+    /// <summary>The cargo doors are open and the crates come out.</summary>
+    Unloading,
     Departing,
 }
 
@@ -39,6 +43,19 @@ public sealed partial class NCCorpSupplyShipComponent : Component
 {
     public static readonly TimeSpan ArrivalTime = TimeSpan.FromSeconds(5);
     public static readonly TimeSpan DepartureTime = TimeSpan.FromSeconds(4);
+    public static readonly TimeSpan UnloadTime = TimeSpan.FromSeconds(2);
+
+    [DataField]
+    public SoundSpecifier? LandingSound;
+
+    [DataField]
+    public SoundSpecifier? DoorsSound;
+
+    [DataField]
+    public SoundSpecifier? UnloadSound;
+
+    [DataField]
+    public SoundSpecifier? TakeoffSound;
 
     [DataField, AutoNetworkedField]
     public NCCorpSupplyShipPhase Phase;
@@ -51,7 +68,11 @@ public sealed partial class NCCorpSupplyShipComponent : Component
 public enum NCCorpSupplyVisualLayers : byte
 {
     Shadow,
+    Dust,
     Body,
     Livery,
+    Fans,
+    Doors,
+    Glow,
     Lights,
 }

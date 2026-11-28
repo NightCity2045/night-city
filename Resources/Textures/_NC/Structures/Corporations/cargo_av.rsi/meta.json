@@ -11,10 +11,57 @@
             "name": "shadow"
         },
         {
+            "name": "dust",
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
             "name": "body"
         },
         {
             "name": "livery"
+        },
+        {
+            "name": "fans",
+            "delays": [
+                [
+                    0.03,
+                    0.03,
+                    0.03,
+                    0.03
+                ]
+            ]
+        },
+        {
+            "name": "fans-idle",
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "doors"
+        },
+        {
+            "name": "glow",
+            "delays": [
+                [
+                    0.14,
+                    0.14,
+                    0.14,
+                    0.14
+                ]
+            ]
         },
         {
             "name": "lights",

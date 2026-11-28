@@ -1,0 +1,9 @@
+- files:
+  - av_engine_loop.ogg
+  - av_landing.ogg
+  - av_doors.ogg
+  - av_unload.ogg
+  - av_takeoff.ogg
+  copyright: "Synthesized for Night City 2045, 2026."
+  license: CC-BY-SA-3.0
+  source: https://github.com/NightCity2045/night-city

@@ -128,7 +128,13 @@ public sealed class NCCorpSupplyTest : GameTest
             var comp = SEntMan.GetComponent<NCCorpSupplyShipComponent>(ship);
             Assert.That(comp.Phase, Is.EqualTo(NCCorpSupplyShipPhase.Landed));
             Assert.That(supply.TryUnload((ship, comp), clerk), Is.True);
-            Assert.That(comp.Phase, Is.EqualTo(NCCorpSupplyShipPhase.Departing));
+            Assert.That(comp.Phase, Is.EqualTo(NCCorpSupplyShipPhase.Unloading), "The cargo doors open first.");
+        });
+
+        await Pair.RunSeconds(3);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.GetComponent<NCCorpSupplyShipComponent>(ship).Phase, Is.EqualTo(NCCorpSupplyShipPhase.Departing));
 
             var crates = new List<EntityUid>();
             var query = SEntMan.EntityQueryEnumerator<EntityStorageComponent, MetaDataComponent>();

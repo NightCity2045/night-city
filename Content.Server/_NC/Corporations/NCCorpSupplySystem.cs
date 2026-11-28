@@ -38,6 +38,7 @@ public sealed partial class NCCorpSupplySystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedEntityStorageSystem _storage = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private Robust.Shared.Audio.Systems.SharedAudioSystem _audio = default!;
     [Dependency] private NCMapCoordinatesSystem _mapCoordinates = default!;
     [Dependency] private NCBankSystem _bank = default!;
     [Dependency] private NCCorpContractSystem _contracts = default!;
@@ -263,6 +264,7 @@ public sealed partial class NCCorpSupplySystem : EntitySystem
             shipComp.Phase = NCCorpSupplyShipPhase.Arriving;
             shipComp.PhaseStart = now;
             Dirty(ship, shipComp);
+            _audio.PlayPvs(shipComp.LandingSound, ship);
             order.Ship = ship;
             order.Pad = pad;
             order.Status = NCCorpSupplyOrderStatus.Arrived;
@@ -290,6 +292,13 @@ public sealed partial class NCCorpSupplySystem : EntitySystem
                 SetPhase((ship, comp), NCCorpSupplyShipPhase.Landed, now);
                 AnnounceLanding(order);
                 return true;
+            case NCCorpSupplyShipPhase.Unloading when now - comp.PhaseStart >= NCCorpSupplyShipComponent.UnloadTime:
+                if (_prototypes.TryIndex(order.Catalog, out var catalog))
+                    SpawnCrates(order, catalog, Transform(ship).Coordinates);
+                _audio.PlayPvs(comp.UnloadSound, ship);
+                _audio.PlayPvs(comp.TakeoffSound, ship);
+                SetPhase((ship, comp), NCCorpSupplyShipPhase.Departing, now);
+                return true;
             case NCCorpSupplyShipPhase.Departing when now - comp.PhaseStart >= NCCorpSupplyShipComponent.DepartureTime:
                 QueueDel(ship);
                 _orders.Remove(order);
@@ -314,7 +323,10 @@ public sealed partial class NCCorpSupplySystem : EntitySystem
         args.Handled = TryUnload(ent, args.User);
     }
 
-    /// <summary>Unloads a landed cargo AV: its crates are put on the pad and it flies away.</summary>
+    /// <summary>
+    /// Unloads a landed cargo AV: it opens its cargo doors, the crates come out onto the pad after
+    /// <see cref="NCCorpSupplyShipComponent.UnloadTime"/> and it flies away.
+    /// </summary>
     public bool TryUnload(Entity<NCCorpSupplyShipComponent> ship, EntityUid? user)
     {
         var order = _orders.FirstOrDefault(order => order.Ship == ship.Owner);
@@ -324,8 +336,8 @@ public sealed partial class NCCorpSupplySystem : EntitySystem
             return false;
         }
 
-        SpawnCrates(order, catalog, Transform(ship).Coordinates);
-        SetPhase(ship, NCCorpSupplyShipPhase.Departing, _timing.CurTime);
+        SetPhase(ship, NCCorpSupplyShipPhase.Unloading, _timing.CurTime);
+        _audio.PlayPvs(ship.Comp.DoorsSound, ship);
         if (user != null)
             _popup.PopupEntity(Loc.GetString("nc-corp-supply-unloaded", ("id", order.Id)), ship, user.Value);
         RefreshConsoles();

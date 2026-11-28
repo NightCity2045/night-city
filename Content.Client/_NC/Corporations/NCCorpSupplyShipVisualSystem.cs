@@ -20,6 +20,9 @@ public sealed partial class NCCorpSupplyShipVisualSystem : EntitySystem
     [
         NCCorpSupplyVisualLayers.Body,
         NCCorpSupplyVisualLayers.Livery,
+        NCCorpSupplyVisualLayers.Fans,
+        NCCorpSupplyVisualLayers.Doors,
+        NCCorpSupplyVisualLayers.Glow,
         NCCorpSupplyVisualLayers.Lights,
     ];
 
@@ -42,7 +45,7 @@ public sealed partial class NCCorpSupplyShipVisualSystem : EntitySystem
             };
 
             // A slow hover while it waits on the pad.
-            var hover = ship.Phase == NCCorpSupplyShipPhase.Landed
+            var hover = ship.Phase is NCCorpSupplyShipPhase.Landed or NCCorpSupplyShipPhase.Unloading
                 ? MathF.Sin((float) (now - ship.PhaseStart).TotalSeconds * 1.6f) * 0.04f
                 : 0f;
 
@@ -61,9 +64,32 @@ public sealed partial class NCCorpSupplyShipVisualSystem : EntitySystem
                 _sprite.LayerSetColor(ent, index, color.WithAlpha(alpha));
             }
 
+            // Fans spin up in flight and idle on the pad; the cargo doors stand open while it unloads.
+            var flying = ship.Phase is NCCorpSupplyShipPhase.Arriving or NCCorpSupplyShipPhase.Departing;
+            SetState(ent, NCCorpSupplyVisualLayers.Fans, flying ? "fans" : "fans-idle");
+            _sprite.LayerSetVisible(ent, NCCorpSupplyVisualLayers.Doors, ship.Phase == NCCorpSupplyShipPhase.Unloading);
+
+            // Downwash raises dust from the pad when the AV is close to it.
+            var dust = flying ? Math.Clamp(1f - height / 0.6f, 0f, 1f) : 0f;
+            _sprite.LayerSetVisible(ent, NCCorpSupplyVisualLayers.Dust, dust > 0f);
+            _sprite.LayerSetColor(ent, NCCorpSupplyVisualLayers.Dust, Color.White.WithAlpha(dust));
+            _sprite.LayerSetScale(ent, NCCorpSupplyVisualLayers.Dust, Vector2.One * (0.8f + dust * 0.4f));
+
             _sprite.LayerSetScale(ent, NCCorpSupplyVisualLayers.Shadow, Vector2.One * (1f - height * 0.4f));
             _sprite.LayerSetColor(ent, NCCorpSupplyVisualLayers.Shadow, Color.White.WithAlpha(1f - height * 0.9f));
         }
+    }
+
+    private void SetState(Entity<SpriteComponent> ent, NCCorpSupplyVisualLayers key, string state)
+    {
+        if (!_sprite.LayerMapTryGet(ent.AsNullable(), key, out var index, false) ||
+            ent.Comp[index] is not SpriteComponent.Layer layer ||
+            layer.State.Name == state)
+        {
+            return;
+        }
+
+        _sprite.LayerSetRsiState(ent.AsNullable(), index, state);
     }
 
     private static float Progress(TimeSpan now, TimeSpan start, TimeSpan duration)

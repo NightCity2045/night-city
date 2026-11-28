@@ -64,6 +64,20 @@
   - type: Clickable
   - type: InteractionOutline
   - type: NCCorpSupplyShip
+    landingSound:
+      path: /Audio/_NC/Corporations/av_landing.ogg
+    doorsSound:
+      path: /Audio/_NC/Corporations/av_doors.ogg
+    unloadSound:
+      path: /Audio/_NC/Corporations/av_unload.ogg
+    takeoffSound:
+      path: /Audio/_NC/Corporations/av_takeoff.ogg
+  - type: AmbientSound
+    enabled: true
+    volume: -3
+    range: 12
+    sound:
+      path: /Audio/_NC/Corporations/av_engine_loop.ogg
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -80,10 +94,21 @@
     layers:
     - state: shadow
       map: [ "enum.NCCorpSupplyVisualLayers.Shadow" ]
+    - state: dust
+      visible: false
+      map: [ "enum.NCCorpSupplyVisualLayers.Dust" ]
     - state: body
       map: [ "enum.NCCorpSupplyVisualLayers.Body" ]
     - state: livery
       map: [ "enum.NCCorpSupplyVisualLayers.Livery" ]
+    - state: fans
+      map: [ "enum.NCCorpSupplyVisualLayers.Fans" ]
+    - state: doors
+      visible: false
+      map: [ "enum.NCCorpSupplyVisualLayers.Doors" ]
+    - state: glow
+      shader: unshaded
+      map: [ "enum.NCCorpSupplyVisualLayers.Glow" ]
     - state: lights
       shader: unshaded
       map: [ "enum.NCCorpSupplyVisualLayers.Lights" ]
@@ -100,11 +125,22 @@
     layers:
     - state: shadow
       map: [ "enum.NCCorpSupplyVisualLayers.Shadow" ]
+    - state: dust
+      visible: false
+      map: [ "enum.NCCorpSupplyVisualLayers.Dust" ]
     - state: body
       map: [ "enum.NCCorpSupplyVisualLayers.Body" ]
     - state: livery
       color: "#D63030"
       map: [ "enum.NCCorpSupplyVisualLayers.Livery" ]
+    - state: fans
+      map: [ "enum.NCCorpSupplyVisualLayers.Fans" ]
+    - state: doors
+      visible: false
+      map: [ "enum.NCCorpSupplyVisualLayers.Doors" ]
+    - state: glow
+      shader: unshaded
+      map: [ "enum.NCCorpSupplyVisualLayers.Glow" ]
     - state: lights
       shader: unshaded
       map: [ "enum.NCCorpSupplyVisualLayers.Lights" ]
@@ -121,11 +157,22 @@
     layers:
     - state: shadow
       map: [ "enum.NCCorpSupplyVisualLayers.Shadow" ]
+    - state: dust
+      visible: false
+      map: [ "enum.NCCorpSupplyVisualLayers.Dust" ]
     - state: body
       map: [ "enum.NCCorpSupplyVisualLayers.Body" ]
     - state: livery
       color: "#46C86E"
       map: [ "enum.NCCorpSupplyVisualLayers.Livery" ]
+    - state: fans
+      map: [ "enum.NCCorpSupplyVisualLayers.Fans" ]
+    - state: doors
+      visible: false
+      map: [ "enum.NCCorpSupplyVisualLayers.Doors" ]
+    - state: glow
+      shader: unshaded
+      map: [ "enum.NCCorpSupplyVisualLayers.Glow" ]
     - state: lights
       shader: unshaded
       map: [ "enum.NCCorpSupplyVisualLayers.Lights" ]
