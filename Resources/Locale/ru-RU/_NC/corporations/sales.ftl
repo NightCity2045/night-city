@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-nc-corp-militech = Милитех (полевой отдел)
-nc-corp-biotechnica = Биотехника (полевой отдел)
+nc-corp-militech = Милитех
+nc-corp-biotechnica = Биотехника
 
 nc-corp-sales-title = Контракты сбыта
 nc-corp-sales-refresh = Проверить поддон

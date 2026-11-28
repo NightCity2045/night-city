@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-nc-corp-militech = Militech (field office)
-nc-corp-biotechnica = Biotechnica (field office)
+nc-corp-militech = Militech
+nc-corp-biotechnica = Biotechnica
 
 nc-corp-sales-title = Sales contracts
 nc-corp-sales-refresh = Check pallet
