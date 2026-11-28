@@ -1,9 +1,19 @@
 - files:
   - av_engine_loop.ogg
   - av_landing.ogg
-  - av_doors.ogg
-  - av_unload.ogg
   - av_takeoff.ogg
-  copyright: "Synthesized for Night City 2045, 2026."
+  copyright: "Turbines synthesized for Night City 2045, 2026; airflow texture from gas_vent.ogg (Ambience/Objects); touchdown from metal_slam1.ogg and metal_thud2.ogg (Effects) and gas_hiss.ogg (Ambience/Objects)."
+  license: CC-BY-SA-3.0
+  source: https://github.com/NightCity2045/night-city
+
+- files:
+  - av_doors.ogg
+  copyright: "Made for Night City 2045 from hydraulic_press.ogg by chainsaw_dinner_party (Freesound, CC0), gas_hiss.ogg (Ambience/Objects), metal_thud1.ogg (CM-SS13) and metal_slam2.ogg (Effects)."
+  license: CC-BY-SA-3.0
+  source: https://github.com/NightCity2045/night-city
+
+- files:
+  - av_unload.ogg
+  copyright: "Made for Night City 2045 from metal_thud1-3.ogg (CM-SS13) and metal_slam2.ogg (Effects)."
   license: CC-BY-SA-3.0
   source: https://github.com/NightCity2045/night-city
