@@ -119,7 +119,7 @@ public sealed partial class NCFixerMissionSystem
     private List<NCFixerCrewCandidate> GetCandidates(Entity<NCFixerComponent> fixer, EntityUid leader, ActiveMission active)
     {
         var candidates = new List<NCFixerCrewCandidate>();
-        if (active.Status != NCFixerMissionStatus.Active || active.Crew.Count + 1 >= MaximumCrew)
+        if (active.Status != NCFixerMissionStatus.Active || active.Crew.Count + 1 + active.Mercenaries.Count >= MaximumCrew)
             return candidates;
 
         foreach (var session in _players.Sessions)
@@ -158,7 +158,7 @@ public sealed partial class NCFixerMissionSystem
     private bool CanJoin(Entity<NCFixerComponent> fixer, EntityUid user, ActiveMission active, bool requireInvite)
     {
         return active.Status == NCFixerMissionStatus.Active &&
-               active.Crew.Count + 1 < MaximumCrew &&
+               active.Crew.Count + 1 + active.Mercenaries.Count < MaximumCrew &&
                _reputation.TryGetProfile(user, out var profileId) &&
                !TryGetMission(profileId, out _) &&
                (!requireInvite || active.Invited.Contains(profileId)) &&

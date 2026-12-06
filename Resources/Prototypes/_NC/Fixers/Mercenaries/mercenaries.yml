@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Hired guns a fixer rents to the leader of a loud job (NCFixerMissionSystem, Mercenaries). The price comes from
+# the job's tier (mercenaryPrice in tiers.yml); players and mercs together make at most four. Orders are given by
+# pointing (Shift + middle mouse).
+- type: ncMercenary
+  id: NCMercMuscle
+  name: nc-merc-muscle
+  description: nc-merc-muscle-desc
+  mob: NCMobHumanMercMuscle
+  order: 0
+
+- type: ncMercenary
+  id: NCMercGunner
+  name: nc-merc-gunner
+  description: nc-merc-gunner-desc
+  mob: NCMobHumanMercGunner
+  order: 1
+
+- type: ncMercenary
+  id: NCMercMedtech
+  name: nc-merc-medtech
+  description: nc-merc-medtech-desc
+  mob: NCMobHumanMercMedtech
+  stabilisations: 2
+  order: 2

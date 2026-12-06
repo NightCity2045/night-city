@@ -20,6 +20,7 @@ public sealed partial class NCFixerWindow : FancyWindow
     public event Action<int>? OnAccept;
     public event Action<ProtoId<NCStorylinePrototype>, string, int>? OnAcceptStory;
     public event Action<NetEntity>? OnInvite;
+    public event Action<ProtoId<NCMercenaryPrototype>>? OnHireMercenary;
     public event Action<int>? OnJoinCrew;
     public event Action? OnAbandon;
     public event Action? OnCollect;
@@ -67,6 +68,7 @@ public sealed partial class NCFixerWindow : FancyWindow
 
         UpdateActive(state);
         UpdateCrew(state);
+        UpdateMercenaries(state);
         UpdateOffers(state);
     }
 
@@ -94,6 +96,64 @@ public sealed partial class NCFixerWindow : FancyWindow
         AbandonButton.Visible = state.ActiveHere && active.Status == NCFixerMissionStatus.Active;
         AbandonButton.Text = Loc.GetString(active.Leader ? "nc-fixer-abandon" : "nc-fixer-crew-leave");
         CollectButton.Visible = state.ActiveHere && active.Status == NCFixerMissionStatus.AwaitingPayment;
+    }
+
+    /// <summary>Hired guns working the job and, for the leader at the job's fixer, the ones on offer.</summary>
+    private void UpdateMercenaries(NCFixerUiState state)
+    {
+        MercenariesContainer.RemoveAllChildren();
+        MercenariesContainer.Visible = state.HiredMercenaries.Count > 0 || state.Mercenaries.Count > 0;
+        if (!MercenariesContainer.Visible)
+            return;
+
+        MercenariesContainer.AddChild(new Label
+        {
+            Text = Loc.GetString("nc-merc-title", ("slots", state.MercenarySlots)),
+            FontColorOverride = Color.FromHex("#AAAAAA"),
+        });
+
+        if (state.HiredMercenaries.Count > 0)
+        {
+            MercenariesContainer.AddChild(new Label
+            {
+                Text = Loc.GetString("nc-merc-hired-list", ("names", string.Join(", ", state.HiredMercenaries))),
+                FontColorOverride = Color.FromHex("#9FC7E3"),
+            });
+        }
+
+        foreach (var offer in state.Mercenaries)
+        {
+            if (!_prototypes.TryIndex(offer.Mercenary, out var mercenary))
+                continue;
+
+            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+            var text = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, HorizontalExpand = true };
+            text.AddChild(new Label { Text = Loc.GetString(mercenary.Name) });
+            text.AddChild(new Label
+            {
+                Text = Loc.GetString(mercenary.Description),
+                FontColorOverride = Color.FromHex("#888888"),
+            });
+            row.AddChild(text);
+            var hire = new Button
+            {
+                Text = Loc.GetString("nc-merc-hire", ("price", offer.Price)),
+                Disabled = state.MercenarySlots <= 0,
+            };
+            var id = offer.Mercenary;
+            hire.OnPressed += _ => OnHireMercenary?.Invoke(id);
+            row.AddChild(hire);
+            MercenariesContainer.AddChild(row);
+        }
+
+        if (state.Mercenaries.Count > 0)
+        {
+            MercenariesContainer.AddChild(new Label
+            {
+                Text = Loc.GetString("nc-merc-orders-hint"),
+                FontColorOverride = Color.FromHex("#888888"),
+            });
+        }
     }
 
     /// <summary>The crew of the current job, players the leader can invite, and invitations into other crews.</summary>

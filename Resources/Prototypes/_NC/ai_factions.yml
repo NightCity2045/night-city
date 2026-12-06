@@ -89,3 +89,9 @@
   id: NCTraumaTeam
   friendly: [NCTraumaTeam]
   hostile: []
+
+# Hired guns of a fixer job: nobody's enemy until the crew's fight becomes theirs.
+- type: npcFaction
+  id: NCMercenary
+  friendly: [NCMercenary]
+  hostile: []

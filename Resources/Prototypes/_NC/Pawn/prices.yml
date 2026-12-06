@@ -22,7 +22,7 @@
     Uranium: 30
     Gold: 40
     Diamond: 80
-  refusedComponents: [ IdCard, Pda, NCPropertyCard, Brain, MobState, Currency ]
+  refusedComponents: [ IdCard, Pda, NCPropertyCard, Brain, MobState, Currency, NCMercenaryGear ]
   refusedStacks: [ Credit ]
   items:
     # fixer mission goods

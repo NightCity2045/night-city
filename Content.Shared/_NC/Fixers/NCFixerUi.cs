@@ -68,7 +68,10 @@ public sealed class NCFixerUiState(
     NCFixerActiveMission? active,
     bool activeHere,
     List<NCFixerCrewCandidate> candidates,
-    List<NCFixerCrewInvite> invites) : BoundUserInterfaceMessage
+    List<NCFixerCrewInvite> invites,
+    List<NCFixerMercenaryOffer> mercenaries,
+    int mercenarySlots,
+    List<string> hiredMercenaries) : BoundUserInterfaceMessage
 {
     public readonly ProtoId<NCFixerPrototype> Fixer = fixer;
     public readonly int Greeting = greeting;
@@ -88,6 +91,26 @@ public sealed class NCFixerUiState(
 
     /// <summary>Crews of this fixer's jobs the viewer was invited into.</summary>
     public readonly List<NCFixerCrewInvite> Invites = invites;
+
+    /// <summary>Leader only, at the job's fixer: hired guns the fixer rents out for this job.</summary>
+    public readonly List<NCFixerMercenaryOffer> Mercenaries = mercenaries;
+
+    /// <summary>How many more can join the crew, players or hired guns.</summary>
+    public readonly int MercenarySlots = mercenarySlots;
+
+    /// <summary>Names of the hired guns already working this job.</summary>
+    public readonly List<string> HiredMercenaries = hiredMercenaries;
+}
+
+/// <summary>A hired gun the leader can rent for the job at hand.</summary>
+[Serializable, NetSerializable]
+public sealed record NCFixerMercenaryOffer(ProtoId<NCMercenaryPrototype> Mercenary, long Price);
+
+/// <summary>The leader rents a hired gun for the job.</summary>
+[Serializable, NetSerializable]
+public sealed class NCFixerHireMercenaryMessage(ProtoId<NCMercenaryPrototype> mercenary) : BoundUserInterfaceMessage
+{
+    public readonly ProtoId<NCMercenaryPrototype> Mercenary = mercenary;
 }
 
 [Serializable, NetSerializable]

@@ -17,6 +17,7 @@
   reputationGain: { min: 2, max: 3 }
   reputationLoss: { min: 2, max: 6 }
   defenders: { min: 0, max: 0 }
+  mercenaryPrice: 0
 
 - type: ncMissionTier
   id: NCMissionTierModerate
@@ -28,6 +29,7 @@
   reputationGain: { min: 4, max: 5 }
   reputationLoss: { min: 3, max: 6 }
   defenders: { min: 2, max: 4 }
+  mercenaryPrice: 500
 
 - type: ncMissionTier
   id: NCMissionTierHigh
@@ -39,6 +41,7 @@
   reputationGain: { min: 6, max: 7 }
   reputationLoss: { min: 4, max: 8 }
   defenders: { min: 4, max: 7 }
+  mercenaryPrice: 1200
 
 - type: ncMissionTier
   id: NCMissionTierVeryHigh
@@ -50,3 +53,4 @@
   reputationGain: { min: 8, max: 10 }
   reputationLoss: { min: 5, max: 10 }
   defenders: { min: 5, max: 11 }
+  mercenaryPrice: 2500

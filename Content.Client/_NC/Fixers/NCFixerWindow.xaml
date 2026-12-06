@@ -37,6 +37,7 @@
             <Label Name="ActiveTargetLabel" FontColorOverride="#E3A59F" />
             <Label Name="CrewLabel" FontColorOverride="#9FC7E3" />
             <BoxContainer Name="CandidatesContainer" Orientation="Vertical" SeparationOverride="4" />
+            <BoxContainer Name="MercenariesContainer" Orientation="Vertical" SeparationOverride="4" />
             <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                 <Button Name="AbandonButton" Text="{Loc 'nc-fixer-abandon'}" />
                 <Button Name="CollectButton" Text="{Loc 'nc-fixer-collect'}" />

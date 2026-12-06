@@ -142,6 +142,15 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
         /// <summary>Collection only: units already handed over in the drop, per requirement.</summary>
         public int[] Delivered = [];
+
+        /// <summary>Hired guns working this job; they count toward the crew size but bring no extra guard.</summary>
+        public readonly List<EntityUid> Mercenaries = new();
+
+        /// <summary>Last time the crew or its hired guns traded blows; the medtech patches up after a lull.</summary>
+        public TimeSpan LastFight;
+
+        /// <summary>When the medtech last patched up each crew member.</summary>
+        public readonly Dictionary<EntityUid, TimeSpan> PatchedUp = new();
     }
 
     public override void Initialize()
@@ -164,12 +173,15 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         InitializeProps();
         InitializeInvestigation();
         InitializeTiers();
+        InitializeMercenaries();
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
         _offers.Clear();
         _active.Clear();
+        _leavingMercenaries.Clear();
+        _mercenarySelection.Clear();
         _crewOf.Clear();
         _lastCrew.Clear();
         _greetings.Clear();
@@ -180,6 +192,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     {
         base.Update(frameTime);
         UpdateTiers();
+        UpdateMercenaries();
         var now = _timing.CurTime;
         if (now >= _nextCheck)
         {
@@ -893,6 +906,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
 
     private void Finish(ActiveMission active)
     {
+        DismissMercenaries(active);
         _active.Remove(active.ProfileId);
         foreach (var place in active.Claims)
             _ambient.Release(place);
@@ -1208,6 +1222,15 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             }
 
             var invites = current == null ? GetInvites(ent, actor, profileId) : new List<NCFixerCrewInvite>();
+            var mercenaries = new List<NCFixerMercenaryOffer>();
+            var mercenarySlots = 0;
+            var hired = new List<string>();
+            if (current != null && TryGetMission(profileId, out var hiring))
+            {
+                hired = hiring.Mercenaries.Where(merc => !TerminatingOrDeleted(merc)).Select(Name).ToList();
+                if (here && current.Leader)
+                    mercenaries = GetMercenaryOffers(ent, hiring, out mercenarySlots);
+            }
 
             // The pool, reputation and crew are personal, so each viewer gets its own window.
             _ui.ServerSendUiMessage(ent.Owner, NCFixerUiKey.Key, new NCFixerUiState(
@@ -1220,7 +1243,10 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
                 current,
                 here,
                 candidates,
-                invites), actor);
+                invites,
+                mercenaries,
+                mercenarySlots,
+                hired), actor);
         }
     }
 

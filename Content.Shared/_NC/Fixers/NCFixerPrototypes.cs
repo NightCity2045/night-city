@@ -185,6 +185,10 @@ public sealed partial class NCMissionTierPrototype : IPrototype
     /// </summary>
     [DataField]
     public NCMissionTierRange Defenders = new();
+
+    /// <summary>What a fixer charges up front for one hired gun on a job of this tier; zero offers none.</summary>
+    [DataField]
+    public long MercenaryPrice;
 }
 
 /// <summary>An inclusive range a tier allows for one mission value.</summary>

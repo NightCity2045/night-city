@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Hired guns spawned by fixers (ncMercenary). They are nobody's enemy until the crew's fight becomes theirs; the
+# fixer's mission system aggroes them and steers them through the FollowTarget blackboard key.
+- type: startingGear
+  id: NCMercMuscleGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+    outerClothing: NCClothingOuterJacketEdgerunnerRed
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunHomeDefender
+
+- type: startingGear
+  id: NCMercGunnerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterJacketEdgerunnerBlack
+    pocket1: NCMagazineMilitechViper
+  inhand:
+  - NCWeaponSMGMilitechViper
+
+- type: startingGear
+  id: NCMercMedtechGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitParamedic
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterJacketEdgerunnerMaroon
+    pocket1: NCMagazineOmaha
+  inhand:
+  - NCWeaponPistolOmaha
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanMercBase
+  components:
+  - type: RandomHumanoidAppearance
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCMercenary ]
+  - type: FactionException
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 6
+    breakStress: 12
+    surrenders: false
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercMuscle
+  suffix: Mercenary, Muscle
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercMuscleGear
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercGunner
+  suffix: Mercenary, Gunner
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercGunnerGear
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercMedtech
+  suffix: Mercenary, Medtech
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercMedtechGear

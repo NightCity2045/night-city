@@ -297,6 +297,10 @@ namespace Content.Server.Pointing.EntitySystems
                 viewerMessage = Loc.GetString("pointing-system-other-point-at-tile", ("otherName", playerName), ("tileName", name));
 
                 _adminLogger.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(player):user} pointed at {name} {(position == null ? mapCoordsPointed : position)}");
+                // NC-Edit-Start
+                var tileEvent = new Content.Shared._NC.Pointing.NCPointedAtTileEvent(coordsPointed);
+                RaiseLocalEvent(player, ref tileEvent);
+                // NC-Edit-End
             }
 
             _pointers[session] = _gameTiming.CurTime;

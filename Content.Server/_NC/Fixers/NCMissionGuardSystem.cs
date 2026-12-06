@@ -376,6 +376,8 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
     /// <summary>Turns every guard of the mission hostile to the player.</summary>
     public void Alarm(int mission, EntityUid player)
     {
+        var alarm = new NCMissionAlarmEvent(mission, player);
+        RaiseLocalEvent(ref alarm);
         var shouted = false;
         var query = EntityQueryEnumerator<NCMissionGuardComponent>();
         while (query.MoveNext(out var guardUid, out var guard))
@@ -400,3 +402,7 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
         _chat.TrySendInGameICMessage(guard, Loc.GetString(_random.Pick(lines)), InGameICChatType.Speak, false);
     }
 }
+
+/// <summary>A mission's guards turned on <paramref name="Offender"/>; the job's hired guns join the fight.</summary>
+[ByRefEvent]
+public readonly record struct NCMissionAlarmEvent(int Mission, EntityUid Offender);

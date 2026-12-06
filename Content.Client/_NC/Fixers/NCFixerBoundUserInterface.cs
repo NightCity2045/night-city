@@ -18,6 +18,7 @@ public sealed class NCFixerBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
         _window.OnAccept += slot => SendMessage(new NCFixerAcceptMessage(slot));
         _window.OnAcceptStory += (story, chapter, option) => SendMessage(new NCFixerAcceptStoryMessage(story, chapter, option));
         _window.OnInvite += target => SendMessage(new NCFixerInviteMessage(target));
+        _window.OnHireMercenary += mercenary => SendMessage(new NCFixerHireMercenaryMessage(mercenary));
         _window.OnJoinCrew += leader => SendMessage(new NCFixerJoinCrewMessage(leader));
         _window.OnAbandon += () => SendMessage(new NCFixerAbandonMessage());
         _window.OnCollect += () => SendMessage(new NCFixerCollectPaymentMessage());
