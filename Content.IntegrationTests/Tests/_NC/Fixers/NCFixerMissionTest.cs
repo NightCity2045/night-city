@@ -282,7 +282,7 @@ public sealed class NCFixerMissionTest : GameTest
 
             Assert.That(missions.TrySetOffer("NCFixerVlad", worker, 0, "NCFixerVladMedTechVats"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.False, "Not trusted without street reputation.");
-            reputation.AddReputation(profile, 25);
+            reputation.AddReputation(profile, 50);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
 
             var spawned = missions.GetMissionEntities(profile);
@@ -299,7 +299,7 @@ public sealed class NCFixerMissionTest : GameTest
             // Vlad pays in person once the saboteur comes back.
             Assert.That(missions.TryGetActiveMission(profile, out _, out var status), Is.True);
             Assert.That(status, Is.EqualTo(NCFixerMissionStatus.AwaitingPayment));
-            Assert.That(reputation.GetReputation(profile), Is.EqualTo(31));
+            Assert.That(reputation.GetReputation(profile), Is.EqualTo(58), "50 to be trusted plus the job's 8.");
         });
     }
 
@@ -536,6 +536,7 @@ public sealed class NCFixerMissionTest : GameTest
     public async Task ReconNeedsEveryPoint()
     {
         var missions = Server.System<NCFixerMissionSystem>();
+        var reputation = Server.System<NCStreetReputationSystem>();
         var transform = Server.System<SharedTransformSystem>();
         var map = await Pair.CreateTestMap();
         var points = new List<EntityUid>();
@@ -551,6 +552,8 @@ public sealed class NCFixerMissionTest : GameTest
             (scout, profile) = SpawnWorker(coords, 900030);
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
             Assert.That(missions.TrySetOffer("NCFixerTabitha", scout, 0, "NCFixerTabithaTurfBozos"), Is.True);
+            // A tier II job: the scout needs some street reputation first.
+            reputation.AddReputation(profile, 10);
             Assert.That(missions.TryAccept(fixer, 0, scout), Is.True);
             transform.SetCoordinates(scout, SEntMan.GetComponent<TransformComponent>(points[0]).Coordinates);
             transform.SetCoordinates(SpawnWorker(coords, 900031).Worker, SEntMan.GetComponent<TransformComponent>(points[1]).Coordinates);
