@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# What the street vendors of the street life sell: a little dearer than the shops, a few of each.
+
+- type: ncShopCatalog
+  id: NCStreetVendorFood
+  name: nc-shop-street-food
+  entries:
+  - item: FoodNoodlesBoiled
+    category: NCShopCatMeals
+    price: 35
+    stock: 6
+  - item: FoodRiceBoiled
+    category: NCShopCatMeals
+    price: 30
+    stock: 6
+  - item: FoodBurgerCheese
+    category: NCShopCatMeals
+    price: 85
+    stock: 4
+  - item: FoodDonutPlain
+    category: NCShopCatSnacks
+    price: 15
+    stock: 6
+  - item: FoodSnackChips
+    category: NCShopCatSnacks
+    price: 12
+    stock: 6
+  - item: DrinkColaCan
+    category: NCShopCatDrinks
+    price: 10
+    stock: 8
+  - item: DrinkEnergyDrinkCan
+    category: NCShopCatDrinks
+    price: 18
+    stock: 6
+  - item: DrinkCoffee
+    category: NCShopCatHotDrinks
+    price: 12
+    stock: 6
+
+- type: ncShopCatalog
+  id: NCStreetVendorHustler
+  name: nc-shop-street-hustler
+  entries:
+  - item: CigPackGreen
+    category: NCShopCatTobacco
+    price: 30
+    stock: 4
+  - item: CigPackRed
+    category: NCShopCatTobacco
+    price: 30
+    stock: 4
+  - item: CigPackBlack
+    category: NCShopCatTobacco
+    price: 35
+    stock: 3
+  - item: CheapLighter
+    category: NCShopCatTobacco
+    price: 6
+    stock: 6
+  - item: DrinkBeerCan
+    category: NCShopCatAlcohol
+    price: 12
+    stock: 6
+  - item: FoodSnackChocolate
+    category: NCShopCatSnacks
+    price: 14
+    stock: 5
+  - item: FoodSnackNutribrick
+    category: NCShopCatSnacks
+    price: 14
+    stock: 5

@@ -1,0 +1,228 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Passers-by of the street life, one per style of the street collection; the districts mix them.
+
+- type: entity
+  parent: NCMobHumanPedestrianBase
+  id: NCMobHumanPedestrianCorpo
+  suffix: Street life, Corporate
+  components:
+  - type: NCPedestrian
+    wardrobe:
+      jumpsuit:
+      - NCClothingTopStreetWhiteDressShirt
+      - NCClothingTopStreetBlueDressShirt
+      - NCClothingTopStreetBlackTurtleneck
+      - NCClothingTopStreetWaistcoatShirt
+      - NCClothingTopStreetGlowTieShirt
+      - NCClothingTopStreetSilkBlouseTeal
+      - NCClothingTopStreetPoloNavy
+      pants:
+      - NCClothingPantsStreetCharcoalSuitTrousers
+      - NCClothingPantsStreetWhiteSuitTrousers
+      - NCClothingPantsStreetNavySlacks
+      - NCClothingPantsStreetBlackTailored
+      - NCClothingPantsStreetCamelTrousers
+      - NCClothingPantsStreetTealSuitTrousers
+      - NCClothingPantsStreetExecutiveJoggers
+      outerClothing:
+      - NCClothingOuterStreetCorpoOvercoat
+      - NCClothingOuterStreetCorpoTrenchWhite
+      - NCClothingOuterStreetCorpoBlazer
+      - NCClothingOuterStreetCorpoHighcollar
+      - NCClothingOuterStreetCorpoCamel
+      - NCClothingOuterStreetCorpoTealSuit
+      - NCClothingOuterStreetCorpoPufferBlack
+      shoes:
+      - ClothingShoesLeather
+      - ClothingShoesColorBlack
+      - ClothingShoesBootsLaceup
+    wardrobeChance:
+      outerClothing: 0.7
+
+- type: entity
+  parent: NCMobHumanPedestrianBase
+  id: NCMobHumanPedestrianWorker
+  suffix: Street life, Worker
+  components:
+  - type: NCPedestrian
+    wardrobe:
+      jumpsuit:
+      - NCClothingTopStreetDenimShirt
+      - NCClothingTopStreetFlannelShirtRed
+      - NCClothingTopStreetFlannelShirtGreen
+      - NCClothingTopStreetHenleyTan
+      - NCClothingTopStreetThermalShirt
+      - NCClothingTopStreetOliveTee
+      - NCClothingTopStreetNomadTee
+      pants:
+      - NCClothingPantsStreetFadedJeans
+      - NCClothingPantsStreetCanvasWorkPants
+      - NCClothingPantsStreetDesertTrousers
+      - NCClothingPantsStreetPlaidWoolPants
+      - NCClothingPantsStreetOrangeCargo
+      outerClothing:
+      - NCClothingOuterStreetDenimCut
+      - NCClothingOuterStreetNomadCanvas
+      - NCClothingOuterStreetNomadFlannel
+      - NCClothingOuterStreetPufferOrange
+      - NCClothingOuterStreetWindbreakerStripes
+      - NCClothingOuterStreetFieldJacketUrban
+      shoes:
+      - ClothingShoesBootsWork
+      - ClothingShoesBootsJack
+      - ClothingShoesColorBrown
+    wardrobeChance:
+      outerClothing: 0.5
+
+- type: entity
+  parent: NCMobHumanPedestrianBase
+  id: NCMobHumanPedestrianPunk
+  suffix: Street life, Street kid
+  components:
+  - type: NCPedestrian
+    wardrobe:
+      jumpsuit:
+      - NCClothingTopStreetNeonLogoTee
+      - NCClothingTopStreetTiedyeTee
+      - NCClothingTopStreetStripedLongsleeve
+      - NCClothingTopStreetCropTopPink
+      - NCClothingTopStreetMeshLongsleeve
+      - NCClothingTopStreetSmileyTee
+      - NCClothingTopStreetHoloTank
+      - NCClothingTopStreetBandTee
+      - NCClothingTopStreetCyberHoodieTee
+      - NCClothingTopStreetLimeTank
+      - NCClothingTopStreetHeartTee
+      pants:
+      - NCClothingPantsStreetNeonTrackPants
+      - NCClothingPantsStreetChromeRacerPants
+      - NCClothingPantsStreetLimeTrackPants
+      - NCClothingPantsStreetVioletJoggers
+      - NCClothingPantsStreetVinylPantsPink
+      - NCClothingPantsStreetStripedPants
+      - NCClothingPantsStreetMeshPants
+      - NCClothingPantsStreetRubberShorts
+      outerClothing:
+      - NCClothingOuterStreetNeonBomber
+      - NCClothingOuterStreetChromeRacer
+      - NCClothingOuterStreetTrackJacketLime
+      - NCClothingOuterStreetGlowHoodie
+      - NCClothingOuterStreetCroppedVinyl
+      - NCClothingOuterStreetHoloVarsity
+      - NCClothingOuterStreetMeshShirtJacket
+      shoes:
+      - ClothingShoesColorWhite
+      - ClothingShoesColorRed
+      - ClothingShoesColorPurple
+      - ClothingShoesColorYellow
+      - ClothingShoesBootsPerformer
+    wardrobeChance:
+      outerClothing: 0.6
+
+- type: entity
+  parent: NCMobHumanPedestrianBase
+  id: NCMobHumanPedestrianTechie
+  suffix: Street life, Techie
+  components:
+  - type: NCPedestrian
+    wardrobe:
+      jumpsuit:
+      - NCClothingTopStreetNetrunnerUndersuit
+      - NCClothingTopStreetCompressionTop
+      - NCClothingTopStreetCircuitTee
+      - NCClothingTopStreetDataTee
+      - NCClothingTopStreetWhiteMonoTee
+      pants:
+      - NCClothingPantsStreetNetrunnerJoggers
+      - NCClothingPantsStreetTechwearCargo
+      - NCClothingPantsStreetTechwearWraps
+      - NCClothingPantsStreetCircuitPants
+      - NCClothingPantsStreetWhiteMonoPants
+      outerClothing:
+      - NCClothingOuterStreetNetrunnerHoodie
+      - NCClothingOuterStreetTechwearShell
+      - NCClothingOuterStreetDataJacket
+      - NCClothingOuterStreetMonoJacketWhite
+      - NCClothingOuterStreetCoolingVest
+      shoes:
+      - ClothingShoesColorBlack
+      - ClothingShoesColorWhite
+    wardrobeChance:
+      outerClothing: 0.6
+
+- type: entity
+  parent: NCMobHumanPedestrianBase
+  id: NCMobHumanPedestrianGlam
+  suffix: Street life, Nightlife
+  components:
+  - type: NCPedestrian
+    wardrobe:
+      jumpsuit:
+      - NCClothingTopStreetTigerPrintShirt
+      - NCClothingTopStreetSilkShirtGold
+      - NCClothingTopStreetLaceBlouse
+      - NCClothingTopStreetRedBodysuitTop
+      - NCClothingTopStreetVioletLatexTop
+      - NCClothingTopStreetKimonoTop
+      - NCClothingTopStreetGoldLameTop
+      - NCClothingTopStreetWhiteSilkTop
+      - NCClothingTopStreetPrismTop
+      pants:
+      - NCClothingPantsStreetTigerSatinPants
+      - NCClothingPantsStreetGoldChainSlacks
+      - NCClothingPantsStreetVelvetTrousers
+      - NCClothingPantsStreetRedWideTrousers
+      - NCClothingPantsStreetVioletLatexPants
+      - NCClothingPantsStreetGoldLamePants
+      - NCClothingPantsStreetWhiteSilkPants
+      - NCClothingPantsStreetPrismPants
+      - NCClothingPantsStreetWhiteFlares
+      outerClothing:
+      - NCClothingOuterStreetTigerSouvenir
+      - NCClothingOuterStreetValentinoSilk
+      - NCClothingOuterStreetAsymCoatRed
+      - NCClothingOuterStreetLatexJacketViolet
+      - NCClothingOuterStreetKimonoCoat
+      - NCClothingOuterStreetGoldCapeCoat
+      - NCClothingOuterStreetWhiteFurCoat
+      - NCClothingOuterStreetPrismJacket
+      shoes:
+      - ClothingShoesHighheelBoots
+      - ClothingShoesSnakeskinBoots
+      - ClothingShoesDameDane
+    wardrobeChance:
+      outerClothing: 0.6
+
+- type: entity
+  parent: NCMobHumanPedestrianBase
+  id: NCMobHumanPedestrianDrifter
+  suffix: Street life, Drifter
+  components:
+  - type: NCPedestrian
+    wardrobe:
+      jumpsuit:
+      - NCClothingTopStreetScavWrapTop
+      - NCClothingTopStreetRubberTank
+      - NCClothingTopStreetNomadTee
+      - NCClothingTopStreetDogTagTank
+      - NCClothingTopStreetCamoTee
+      pants:
+      - NCClothingPantsStreetScavWraps
+      - NCClothingPantsStreetPatchworkPants
+      - NCClothingPantsStreetNomadChaps
+      - NCClothingPantsStreetRoadLeathersBrown
+      - NCClothingPantsStreetBikerLeathers
+      outerClothing:
+      - NCClothingOuterStreetScavRags
+      - NCClothingOuterStreetAnimalRubber
+      - NCClothingOuterStreetNomadDuster
+      - NCClothingOuterStreetNomadPoncho
+      - NCClothingOuterStreetNomadLeatherBrown
+      - NCClothingOuterStreetClownPatchwork
+      shoes:
+      - ClothingShoesBootsJack
+      - ClothingShoesColorBrown
+      - ClothingShoesSlippers
+    wardrobeChance:
+      outerClothing: 0.7

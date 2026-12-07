@@ -89,3 +89,5 @@ nc-shop-category-arm-modules = Модули рук
 nc-shop-category-cyberlimbs = Кибер-конечности
 nc-shop-category-combat-cyberware = Боевые импланты
 nc-shop-category-finishes = Отделка
+nc-shop-street-food = Уличная еда
+nc-shop-street-hustler = Барыга

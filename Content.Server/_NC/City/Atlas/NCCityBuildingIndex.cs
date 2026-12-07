@@ -39,6 +39,12 @@ public sealed class NCCityBuildingIndex
     public const int MaximumTiles = 6000;
 
     public readonly Dictionary<Vector2i, int> TileToBuilding = new();
+
+    /// <summary>Open floor outside every building: streets, squares and yards, in world tiles.</summary>
+    public readonly HashSet<Vector2i> Street = new();
+
+    /// <summary>Street tiles in front of a door into a building.</summary>
+    public readonly List<Vector2i> Entrances = [];
     public readonly List<NCCityBuildingFootprint> Buildings = [];
     public readonly NCCityBuildingStats Stats = new();
     public int Signature;
@@ -142,6 +148,18 @@ public sealed class NCCityBuildingIndex
         }
 
         Stats.StreetTiles += outdoor.Count;
+        Street.UnionWith(outdoor);
+        foreach (var (tile, kind) in tiles)
+        {
+            if (kind != TileKind.Door)
+                continue;
+
+            foreach (var step in Neighbours)
+            {
+                if (outdoor.Contains(tile + step))
+                    Entrances.Add(tile + step);
+            }
+        }
 
         // Buildings: connected enclosed floor, joined through doors. Walls separate buildings.
         var visited = new HashSet<Vector2i>();

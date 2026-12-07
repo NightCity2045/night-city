@@ -11,6 +11,7 @@ nc-police-crime-assault = нападение
 nc-police-crime-downed = тяжкие телесные
 nc-police-crime-murder = убийство
 nc-police-crime-assault-police = нападение на полицию
+nc-police-crime-robbery = грабёж
 nc-police-crime-warrant = ордер офицера
 nc-police-article-disorder = Нарушение порядка с оружием
 nc-police-article-assault = Нападение при отягчающих

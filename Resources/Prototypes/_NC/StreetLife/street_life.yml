@@ -1,0 +1,136 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Street life (NCStreetLifeSystem, cvar nc.street_life.enabled): 4 passers-by around each player, 40 on the server
+# at most, on the street level only. Districts of the central island set the crowd's mix and density.
+- type: ncStreetLife
+  id: Default
+  perPlayer: 4
+  maxTotal: 40
+  maxVendors: 4
+  vendorChance: 0.12
+  defaultPedestrians:
+    NCMobHumanPedestrianWorker: 2
+    NCMobHumanPedestrianPunk: 2
+    NCMobHumanPedestrianCorpo: 1
+  vendors:
+    NCMobHumanStreetVendorFood: 2
+    NCMobHumanStreetVendorHustler: 1
+  districts:
+  - name: Old City Center
+    pedestrians:
+      NCMobHumanPedestrianCorpo: 4
+      NCMobHumanPedestrianWorker: 2
+      NCMobHumanPedestrianTechie: 2
+      NCMobHumanPedestrianGlam: 1
+      NCMobHumanPedestrianPunk: 1
+  - name: Downtown
+    pedestrians:
+      NCMobHumanPedestrianCorpo: 3
+      NCMobHumanPedestrianGlam: 3
+      NCMobHumanPedestrianPunk: 2
+      NCMobHumanPedestrianTechie: 1
+      NCMobHumanPedestrianWorker: 1
+  - name: Upper Marina
+    pedestrians:
+      NCMobHumanPedestrianGlam: 3
+      NCMobHumanPedestrianCorpo: 3
+      NCMobHumanPedestrianPunk: 2
+      NCMobHumanPedestrianWorker: 1
+  - name: Little Europe
+    pedestrians:
+      NCMobHumanPedestrianCorpo: 2
+      NCMobHumanPedestrianGlam: 2
+      NCMobHumanPedestrianWorker: 2
+      NCMobHumanPedestrianPunk: 1
+  - name: University District
+    pedestrians:
+      NCMobHumanPedestrianTechie: 3
+      NCMobHumanPedestrianPunk: 3
+      NCMobHumanPedestrianWorker: 1
+      NCMobHumanPedestrianCorpo: 1
+  - name: Little China
+    pedestrians:
+      NCMobHumanPedestrianWorker: 3
+      NCMobHumanPedestrianPunk: 3
+      NCMobHumanPedestrianTechie: 2
+      NCMobHumanPedestrianDrifter: 1
+  - name: Old Japantown
+    pedestrians:
+      NCMobHumanPedestrianPunk: 3
+      NCMobHumanPedestrianWorker: 2
+      NCMobHumanPedestrianGlam: 2
+      NCMobHumanPedestrianTechie: 2
+  - name: Glen
+    pedestrians:
+      NCMobHumanPedestrianCorpo: 3
+      NCMobHumanPedestrianWorker: 3
+      NCMobHumanPedestrianTechie: 1
+  - name: South Night City
+    density: 0.75
+    pedestrians:
+      NCMobHumanPedestrianWorker: 4
+      NCMobHumanPedestrianDrifter: 2
+      NCMobHumanPedestrianPunk: 2
+  - name: Port of Night City
+    density: 0.75
+    pedestrians:
+      NCMobHumanPedestrianWorker: 5
+      NCMobHumanPedestrianDrifter: 2
+  - name: Reclamation Zone
+    density: 0.5
+    pedestrians:
+      NCMobHumanPedestrianDrifter: 4
+      NCMobHumanPedestrianWorker: 2
+  - name: Old Combat Zone
+    density: 0.5
+    pedestrians:
+      NCMobHumanPedestrianDrifter: 4
+      NCMobHumanPedestrianPunk: 2
+      NCMobHumanPedestrianWorker: 1
+  calmLines:
+  - nc-street-line-calm-1
+  - nc-street-line-calm-2
+  - nc-street-line-calm-3
+  - nc-street-line-calm-4
+  - nc-street-line-calm-5
+  - nc-street-line-calm-6
+  - nc-street-line-calm-7
+  - nc-street-line-calm-8
+  fearLines:
+  - nc-street-line-fear-1
+  - nc-street-line-fear-2
+  - nc-street-line-fear-3
+  - nc-street-line-fear-4
+  - nc-street-line-fear-5
+  handsUpLines:
+  - nc-street-line-hands-up-1
+  - nc-street-line-hands-up-2
+  - nc-street-line-hands-up-3
+  - nc-street-line-hands-up-4
+  - nc-street-line-hands-up-5
+  - nc-street-line-hands-up-6
+  fleeLines:
+  - nc-street-line-flee-1
+  - nc-street-line-flee-2
+  - nc-street-line-flee-3
+  - nc-street-line-flee-4
+  - nc-street-line-flee-5
+  - nc-street-line-flee-6
+  robbedLines:
+  - nc-street-line-robbed-1
+  - nc-street-line-robbed-2
+  - nc-street-line-robbed-3
+  - nc-street-line-robbed-4
+  - nc-street-line-robbed-5
+  hurtLines:
+  - nc-street-line-hurt-1
+  - nc-street-line-hurt-2
+  - nc-street-line-hurt-3
+  - nc-street-line-hurt-4
+  - nc-street-line-hurt-5
+  vendorLines:
+  - nc-street-line-vendor-1
+  - nc-street-line-vendor-2
+  - nc-street-line-vendor-3
+  - nc-street-line-vendor-4
+  - nc-street-line-vendor-5

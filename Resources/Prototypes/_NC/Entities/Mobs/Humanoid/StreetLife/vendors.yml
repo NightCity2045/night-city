@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Street vendors of the street life: they set up against a building and sell from a small catalog.
+
+- type: entity
+  parent: NCMobHumanStreetVendorBase
+  id: NCMobHumanStreetVendorFood
+  suffix: Street life, Food vendor
+  components:
+  - type: NCShop
+    catalog: NCStreetVendorFood
+  - type: NCPedestrian
+    vendor: true
+    wardrobe:
+      jumpsuit:
+      - NCClothingTopStreetDenimShirt
+      - NCClothingTopStreetFlannelShirtRed
+      - NCClothingTopStreetFlannelShirtGreen
+      - NCClothingTopStreetHenleyTan
+      - NCClothingTopStreetThermalShirt
+      - NCClothingTopStreetOliveTee
+      - NCClothingTopStreetNomadTee
+      pants:
+      - NCClothingPantsStreetFadedJeans
+      - NCClothingPantsStreetCanvasWorkPants
+      - NCClothingPantsStreetDesertTrousers
+      - NCClothingPantsStreetPlaidWoolPants
+      - NCClothingPantsStreetOrangeCargo
+      outerClothing:
+      - NCClothingOuterStreetDenimCut
+      - NCClothingOuterStreetNomadCanvas
+      - NCClothingOuterStreetNomadFlannel
+      - NCClothingOuterStreetPufferOrange
+      - NCClothingOuterStreetWindbreakerStripes
+      - NCClothingOuterStreetFieldJacketUrban
+      shoes:
+      - ClothingShoesBootsWork
+      - ClothingShoesBootsJack
+      - ClothingShoesColorBrown
+    wardrobeChance:
+      outerClothing: 0.5
+
+- type: entity
+  parent: NCMobHumanStreetVendorBase
+  id: NCMobHumanStreetVendorHustler
+  suffix: Street life, Hustler
+  components:
+  - type: NCShop
+    catalog: NCStreetVendorHustler
+  - type: NCPedestrian
+    vendor: true
+    wardrobe:
+      jumpsuit:
+      - NCClothingTopStreetNeonLogoTee
+      - NCClothingTopStreetTiedyeTee
+      - NCClothingTopStreetStripedLongsleeve
+      - NCClothingTopStreetCropTopPink
+      - NCClothingTopStreetMeshLongsleeve
+      - NCClothingTopStreetSmileyTee
+      - NCClothingTopStreetHoloTank
+      - NCClothingTopStreetBandTee
+      - NCClothingTopStreetCyberHoodieTee
+      - NCClothingTopStreetLimeTank
+      - NCClothingTopStreetHeartTee
+      pants:
+      - NCClothingPantsStreetNeonTrackPants
+      - NCClothingPantsStreetChromeRacerPants
+      - NCClothingPantsStreetLimeTrackPants
+      - NCClothingPantsStreetVioletJoggers
+      - NCClothingPantsStreetVinylPantsPink
+      - NCClothingPantsStreetStripedPants
+      - NCClothingPantsStreetMeshPants
+      - NCClothingPantsStreetRubberShorts
+      outerClothing:
+      - NCClothingOuterStreetNeonBomber
+      - NCClothingOuterStreetChromeRacer
+      - NCClothingOuterStreetTrackJacketLime
+      - NCClothingOuterStreetGlowHoodie
+      - NCClothingOuterStreetCroppedVinyl
+      - NCClothingOuterStreetHoloVarsity
+      - NCClothingOuterStreetMeshShirtJacket
+      shoes:
+      - ClothingShoesColorWhite
+      - ClothingShoesColorRed
+      - ClothingShoesColorPurple
+      - ClothingShoesColorYellow
+      - ClothingShoesBootsPerformer
+    wardrobeChance:
+      outerClothing: 0.6

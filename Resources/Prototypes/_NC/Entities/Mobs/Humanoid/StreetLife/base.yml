@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Passers-by of the street life (NCStreetLifeSystem): spawned around players, dressed from their wardrobe and
+# taken away when nobody is near. Never saved with the city.
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanPedestrianBase
+  components:
+  - type: RandomHumanoidAppearance
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCCivilian ]
+  - type: HTN
+    rootTask:
+      task: NCPedestrianCompound
+  - type: NCPedestrian
+
+# Street vendors sell from their own small catalog when spoken to.
+- type: entity
+  abstract: true
+  parent: NCMobHumanPedestrianBase
+  id: NCMobHumanStreetVendorBase
+  components:
+  - type: UserInterface
+    interfaces:
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      enum.NCShopUiKey.Key:
+        type: NCShopBoundUserInterface

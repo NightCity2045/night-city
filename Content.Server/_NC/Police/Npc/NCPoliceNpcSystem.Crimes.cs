@@ -86,6 +86,16 @@ public sealed partial class NCPoliceNpcSystem
         }
     }
 
+    /// <summary>
+    /// Someone saw <paramref name="suspect"/> commit a crime worth <paramref name="level"/>: the wanted level rises
+    /// if the suspect is a player character off NCPD duty where the police watches.
+    /// </summary>
+    public void ReportCrime(EntityUid suspect, int level, LocId reason)
+    {
+        if (CanBeBooked(suspect))
+            Raise(suspect, level, reason);
+    }
+
     /// <summary>A player character, not on NCPD duty, where the police watches.</summary>
     private bool CanBeBooked(EntityUid uid)
     {

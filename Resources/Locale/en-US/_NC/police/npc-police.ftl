@@ -11,6 +11,7 @@ nc-police-crime-assault = assault
 nc-police-crime-downed = grievous bodily harm
 nc-police-crime-murder = homicide
 nc-police-crime-assault-police = assault on the police
+nc-police-crime-robbery = robbery
 nc-police-crime-warrant = an officer's warrant
 nc-police-article-disorder = Public disorder with a weapon
 nc-police-article-assault = Aggravated assault

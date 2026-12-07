@@ -89,3 +89,5 @@ nc-shop-category-arm-modules = Arm modules
 nc-shop-category-cyberlimbs = Cyberlimbs
 nc-shop-category-combat-cyberware = Combat cyberware
 nc-shop-category-finishes = Finishes
+nc-shop-street-food = Street food
+nc-shop-street-hustler = Hustler

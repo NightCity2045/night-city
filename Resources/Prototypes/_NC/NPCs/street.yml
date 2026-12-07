@@ -60,3 +60,26 @@
     - tasks:
         - !type:HTNCompoundTask
           task: IdleCompound
+
+# Passers-by of the street life: stand still with hands up or at a stall, else walk where the street life sends
+# them (FollowTarget), else idle.
+- type: htnCompound
+  id: NCPedestrianCompound
+  branches:
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: NCStandStill
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:NCSurrenderOperator
+
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: FollowTarget
+      tasks:
+        - !type:HTNCompoundTask
+          task: FollowCompound
+
+    - tasks:
+        - !type:HTNCompoundTask
+          task: IdleCompound
