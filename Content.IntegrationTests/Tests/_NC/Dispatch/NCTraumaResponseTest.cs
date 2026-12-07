@@ -9,6 +9,10 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server._NC.Dispatch;
 using Content.Server._NC.ZLevels.Core;
 using Content.Server.Atmos.Components;
+using Content.Server.Atmos.EntitySystems;
+using Content.Server.Gravity;
+using Content.Shared.Atmos;
+using Content.Shared.Gravity;
 using Content.Server.Power.Components;
 using Content.Shared._NC.ActionResolution;
 using Content.Shared._NC.Dispatch;
@@ -179,6 +183,78 @@ public sealed class NCTraumaResponseTest : GameTest
         {
             (settings.FlightShare, settings.MinimumFlight, settings.WalkTimeout, settings.StabiliseTime,
                 settings.DepartTime) = saved;
+        }
+    }
+
+    /// <summary>The crew walks up to the patient's side before it starts work, not a few tiles short.</summary>
+    [Test]
+    public async Task NpcCrewWalksUpToThePatient()
+    {
+        var dispatch = Server.System<NCDispatchSystem>();
+        var mobState = Server.System<MobStateSystem>();
+        var transform = Server.System<SharedTransformSystem>();
+        var settings = SProtoMan.Index<NCTraumaResponsePrototype>("Default");
+        var saved = (settings.FlightShare, settings.MinimumFlight, settings.WalkTimeout, settings.StabiliseTime);
+        var map = await CreateCityMap();
+        EntityUid patient = default;
+        float? closest = null;
+
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                settings.FlightShare = 0f;
+                settings.MinimumFlight = TimeSpan.Zero;
+                // Long enough that the crew is never brought over: it has to walk.
+                settings.WalkTimeout = TimeSpan.FromMinutes(5);
+                settings.StabiliseTime = TimeSpan.FromMinutes(5);
+
+                Server.System<GravitySystem>().EnableGravity(map.Grid, SEntMan.EnsureComponent<GravityComponent>(map.Grid));
+                var moles = new float[Atmospherics.AdjustedNumberOfGases];
+                moles[(int) Gas.Oxygen] = 21.824779f;
+                moles[(int) Gas.Nitrogen] = 82.10312f;
+                Server.System<AtmosphereSystem>().SetMapAtmosphere(map.MapUid, false,
+                    new GasMixture(moles, Atmospherics.T20C));
+
+                patient = SpawnPerson(map.GridCoords.Offset(new Vector2(11, 0)), 900303);
+                SEntMan.RemoveComponent<BarotraumaComponent>(patient);
+                Wound(patient);
+                dispatch.SetPlan(900303, "Platinum");
+                mobState.ChangeMobState(patient, MobState.Critical);
+            });
+
+            var rate = Server.ResolveDependency<IGameTiming>().TickRate;
+            for (var second = 0; second < 45 && closest == null; second++)
+            {
+                await Server.WaitRunTicks(rate);
+                await Server.WaitPost(() =>
+                {
+                    if (!dispatch.GetIncidents().Any(i => i.Service == NCDispatchSystem.TraumaService &&
+                                                         i.Status == NCDispatchStatus.OnScene))
+                    {
+                        return;
+                    }
+
+                    var patientAt = transform.GetMapCoordinates(patient).Position;
+                    closest = SEntMan.EntityQuery<MetaDataComponent>()
+                        .Where(meta => meta.EntityPrototype?.ID.StartsWith("NCMobHumanTraumaNpc") == true)
+                        .Select(meta => (transform.GetMapCoordinates(meta.Owner).Position - patientAt).Length())
+                        .DefaultIfEmpty(float.MaxValue)
+                        .Min();
+                });
+            }
+
+            await Server.WaitAssertion(() =>
+            {
+                Assert.That(closest, Is.Not.Null, "The crew reaches the patient on foot.");
+                Assert.That(closest, Is.LessThanOrEqualTo(settings.ReachRange + 0.1f),
+                    "Someone of the crew stands at the patient's side when the work starts.");
+                dispatch.SetPlan(900303, null);
+            });
+        }
+        finally
+        {
+            (settings.FlightShare, settings.MinimumFlight, settings.WalkTimeout, settings.StabiliseTime) = saved;
         }
     }
 

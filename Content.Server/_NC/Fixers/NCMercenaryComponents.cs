@@ -37,6 +37,10 @@ public sealed partial class NCMercenaryComponent : Component
     /// <summary>Where the merc goes back to once a treatment is over: the person it follows or its post.</summary>
     [ViewVariables]
     public EntityUid? FollowTarget;
+
+    /// <summary>The spot the merc was told to hold, if it holds one rather than following someone.</summary>
+    [ViewVariables]
+    public Robust.Shared.Map.EntityCoordinates? Post;
 }
 
 /// <summary>A crew member of a job with hired guns: their hits and pointed orders reach the mercs.</summary>

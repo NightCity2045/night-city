@@ -9,15 +9,19 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server._NC.Bank;
 using Content.Server._NC.Fixers;
 using Content.Server._NC.Identity;
+using Content.Server.Gravity;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Shared._NC.Fixers;
 using Content.Shared._NC.Identity;
+using Content.Shared.Gravity;
+using Content.Shared.Maps;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Pointing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._NC.Fixers;
@@ -60,10 +64,25 @@ public sealed class NCMercenaryTest : GameTest
         var tier = SProtoMan.Index<NCMissionTierPrototype>("NCMissionTierLow");
         var savedPrice = tier.MercenaryPrice;
         var map = await Pair.CreateTestMap();
+        await Server.WaitPost(() =>
+        {
+            // Floor and gravity, so the mercs can walk; the pathfinder gets a moment to see the floor.
+            var maps = Server.System<SharedMapSystem>();
+            var plating = Server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId;
+            for (var x = -6; x <= 6; x++)
+            {
+                for (var y = -6; y <= 6; y++)
+                    maps.SetTile(map.Grid, new Vector2i(x, y), new Tile(plating));
+            }
+
+            Server.System<GravitySystem>().EnableGravity(map.Grid, SEntMan.EnsureComponent<GravityComponent>(map.Grid));
+        });
+        await Pair.RunSeconds(2);
         Entity<NCFixerComponent> fixer = default;
         EntityUid leader = default;
         EntityUid merc = default;
         EntityUid gun = default;
+        EntityCoordinates post = default;
 
         try
         {
@@ -108,16 +127,27 @@ public sealed class NCMercenaryTest : GameTest
                 Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladMedtech"), Is.True);
                 Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladMuscle"), Is.False, "Four at most.");
 
-                // Pointing at one of the mercs, then at the ground: that merc alone holds the spot.
+                // Pointing at one of the mercs, then at the ground a few tiles away: that merc alone holds the spot,
+                // even one well inside the distance a follower keeps.
                 var pointing = new AfterPointedAtEvent(merc);
                 SEntMan.EventBus.RaiseLocalEvent(leader, ref pointing);
-                var post = map.GridCoords.Offset(new System.Numerics.Vector2(2, 2));
+                var from = Server.System<SharedTransformSystem>().GetMapCoordinates(merc).Position;
+                post = map.GridCoords.Offset(new System.Numerics.Vector2(from.X > 0 ? -3 : 3, 3));
                 var tile = new Content.Shared._NC.Pointing.NCPointedAtTileEvent(post);
                 SEntMan.EventBus.RaiseLocalEvent(leader, ref tile);
                 var blackboard = SEntMan.GetComponent<HTNComponent>(merc).Blackboard;
                 Assert.That(blackboard.TryGetValue<EntityCoordinates>(NPCBlackboard.FollowTarget, out var target, SEntMan),
                     Is.True);
                 Assert.That(target, Is.EqualTo(post));
+            });
+
+            await Pair.RunSeconds(8);
+
+            await Server.WaitAssertion(() =>
+            {
+                var transform = Server.System<SharedTransformSystem>();
+                var distance = (transform.GetMapCoordinates(merc).Position - transform.ToMapCoordinates(post).Position).Length();
+                Assert.That(distance, Is.LessThan(1.2f), "The merc walks onto the spot it was pointed at.");
 
                 var abandon = new NCFixerAbandonMessage { Actor = leader };
                 SEntMan.EventBus.RaiseLocalEvent(fixer.Owner, abandon);

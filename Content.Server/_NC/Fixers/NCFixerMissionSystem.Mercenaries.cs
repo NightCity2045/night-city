@@ -57,6 +57,13 @@ public sealed partial class NCFixerMissionSystem
     /// <summary>Blood a patch-up after a fight brings the patient back to.</summary>
     private const float MercenaryPatchBlood = 0.85f;
 
+    /// <summary>A merc holding a post walks onto it and stays within this of it.</summary>
+    private const float PostCloseRange = 0.5f;
+    private const float PostRange = 1f;
+
+    private const string FollowCloseRangeKey = "FollowCloseRange";
+    private const string FollowRangeKey = "FollowRange";
+
     /// <summary>Jobs mercs can work: loud ones. Talks, tails and scenes need a quiet hand.</summary>
     private static readonly HashSet<NCFixerMissionKind> MercenaryKinds =
     [
@@ -412,17 +419,33 @@ public sealed partial class NCFixerMissionSystem
         foreach (var merc in mercs)
         {
             if (TryComp<NCMercenaryComponent>(merc, out var comp))
+            {
                 comp.FollowTarget = null;
-            SetFollowTarget(merc, post);
+                comp.Post = post;
+            }
+
+            HoldPost(merc, post);
         }
 
         Bark(mercs[0], "nc-merc-bark-hold");
     }
 
+    /// <summary>Walks to the post and stays on it, however close it was pointed.</summary>
+    private void HoldPost(EntityUid merc, EntityCoordinates post)
+    {
+        SetFollowRanges(merc, PostCloseRange, PostRange);
+        SetFollowTarget(merc, post);
+    }
+
     private void Follow(EntityUid merc, EntityUid target)
     {
         if (TryComp<NCMercenaryComponent>(merc, out var comp))
+        {
             comp.FollowTarget = target;
+            comp.Post = null;
+        }
+
+        SetFollowRanges(merc, null, null);
         SetFollowTarget(merc, new EntityCoordinates(target, Vector2.Zero));
     }
 
@@ -430,6 +453,23 @@ public sealed partial class NCFixerMissionSystem
     {
         if (TryComp<HTNComponent>(merc, out var htn))
             _npc.SetBlackboard(merc, NPCBlackboard.FollowTarget, target, htn);
+    }
+
+    /// <summary>How close the merc walks up to its follow target and how far it may drift; null for the defaults.</summary>
+    private void SetFollowRanges(EntityUid merc, float? close, float? range)
+    {
+        if (!TryComp<HTNComponent>(merc, out var htn))
+            return;
+
+        if (close is { } closeRange)
+            _npc.SetBlackboard(merc, FollowCloseRangeKey, closeRange, htn);
+        else
+            htn.Blackboard.Remove<float>(FollowCloseRangeKey);
+
+        if (range is { } followRange)
+            _npc.SetBlackboard(merc, FollowRangeKey, followRange, htn);
+        else
+            htn.Blackboard.Remove<float>(FollowRangeKey);
     }
 
     private void Bark(EntityUid merc, LocId line)
@@ -563,12 +603,7 @@ public sealed partial class NCFixerMissionSystem
         medtech.Comp.LightTreatment = light;
         medtech.Comp.WorkUntil = TimeSpan.Zero;
         // Kneel by the patient, not the usual following distance away.
-        if (TryComp<HTNComponent>(medtech, out var htn))
-        {
-            _npc.SetBlackboard(medtech, "FollowCloseRange", 1f, htn);
-            _npc.SetBlackboard(medtech, "FollowRange", 1.4f, htn);
-        }
-
+        SetFollowRanges(medtech, 1f, 1.4f);
         SetFollowTarget(medtech, new EntityCoordinates(patient, Vector2.Zero));
         Bark(medtech, light ? "nc-merc-bark-coming-patch" : "nc-merc-bark-coming");
     }
@@ -577,14 +612,11 @@ public sealed partial class NCFixerMissionSystem
     {
         medtech.Comp.Patient = null;
         medtech.Comp.WorkUntil = TimeSpan.Zero;
-        if (TryComp<HTNComponent>(medtech, out var htn))
-        {
-            htn.Blackboard.Remove<float>("FollowCloseRange");
-            htn.Blackboard.Remove<float>("FollowRange");
-        }
-
+        SetFollowRanges(medtech, null, null);
         if (medtech.Comp.FollowTarget is { } back && !TerminatingOrDeleted(back))
             SetFollowTarget(medtech, new EntityCoordinates(back, Vector2.Zero));
+        else if (medtech.Comp.Post is { } post)
+            HoldPost(medtech, post);
     }
 
     private bool InReach(EntityUid from, EntityUid to, float range)

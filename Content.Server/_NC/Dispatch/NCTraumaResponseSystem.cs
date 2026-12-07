@@ -267,7 +267,12 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
             response.Crew.Add(member);
             response.Medic = member;
             if (TryComp<HTNComponent>(member, out var htn))
+            {
                 _npc.SetBlackboard(member, NPCBlackboard.FollowTarget, new EntityCoordinates(patient, Vector2.Zero), htn);
+                // Up to the patient's side, not the usual few tiles a follower keeps.
+                _npc.SetBlackboard(member, "FollowCloseRange", 1f, htn);
+                _npc.SetBlackboard(member, "FollowRange", 1.4f, htn);
+            }
         }
 
         _popup.PopupEntity(Loc.GetString("nc-trauma-npc-landed"), patient, patient, PopupType.Medium);
@@ -295,7 +300,7 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
     private void BringCrewToPatient(Response response)
     {
         var center = _transform.GetMapCoordinates(response.Patient);
-        var near = FindTile(center, 2, openSky: false) ?? Transform(response.Patient).Coordinates;
+        var near = FindTile(center, 1, openSky: false, minimum: 1) ?? Transform(response.Patient).Coordinates;
         foreach (var member in response.Crew)
         {
             if (!_mobState.IsIncapacitated(member))

@@ -128,7 +128,13 @@
           task: GunCombatCompound
 
     # Reload gun
-    # TODO
+    # NC-Edit-Start
+    - preconditions:
+        - !type:NCCanReloadPrecondition
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:NCReloadGunOperator
+    # NC-Edit-End
 
     # Equip a gun from inventory if one found, preferring over pickup.
     # TODO: Doing inventory cleanly will be a PITA so deferring to later
