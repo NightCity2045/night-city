@@ -36,6 +36,10 @@ public sealed partial class ToggleReadyCommand : LocalizedEntityCommands
             return;
         }
 
+        // NC-Edit-Start: a character without a description cannot be readied up.
+        if (ready && !EntityManager.System<Content.Server._NC.Preferences.NCCharacterDescriptionGate>().CanEnterRound(player))
+            return;
+        // NC-Edit-End
         _gameTicker.ToggleReady(player, ready);
     }
 }

@@ -1,51 +1,51 @@
-﻿ent-NCIDCardStandard = базовая айди карта
-    .desc = Карта, позволяющая идентифицировать личность и принадлежность к компании.
+﻿ent-NCIDCardStandard = базовая карта CIN
+    .desc = Карта корпоративного идентификационного номера (CIN). В Найт-Сити заменяет SIN и хранит трудовую историю и допуски владельца.
 
-ent-CivilIDCard = айди карта жителя
-    .desc = { ent-NCIDCardStandard.desc }
+ent-CivilIDCard = карта SIN
+    .desc = Карта государственного идентификационного номера (SIN): имя, адрес, судимости, лицензии и биометрия владельца на одном чипе. Без неё не получить легальную работу, машину или жильё.
 
 # Biotechnica
-ent-BiotechnicaIDCard = айди карта Biotechnica
+ent-BiotechnicaIDCard = карта CIN Biotechnica
     .desc = { ent-NCIDCardStandard.desc }
-ent-BiotechnicaBotanistIDCard = айди карта агронома Biotechnica
+ent-BiotechnicaBotanistIDCard = карта CIN агронома Biotechnica
     .desc = { ent-NCIDCardStandard.desc } Пахнет удобрениями.
-ent-BiotechnicaChiefIDCard = айди карта директора Biotechnica
+ent-BiotechnicaChiefIDCard = карта CIN директора Biotechnica
     .desc = Карта, подтверждающая статус и полномочия руководства компании.
-ent-BiotechnicaMedTechIDCard = айди карта медтехника Biotechnica
+ent-BiotechnicaMedTechIDCard = карта CIN медтехника Biotechnica
     .desc = { ent-NCIDCardStandard.desc }
-ent-BiotechnicaNetrunnerIDCard = айди карта нетраннера Biotechnica
+ent-BiotechnicaNetrunnerIDCard = карта CIN нетраннера Biotechnica
     .desc = { ent-NCIDCardStandard.desc }
-ent-BiotechnicaOperativeIDCard = айди карта оперативника Biotechnica
+ent-BiotechnicaOperativeIDCard = карта CIN оперативника Biotechnica
     .desc = { ent-NCIDCardStandard.desc }
-ent-BiotechnicaOperativeLeadIDCard = айди карта командира оперативников Biotechnica
+ent-BiotechnicaOperativeLeadIDCard = карта CIN командира оперативников Biotechnica
     .desc = { ent-NCIDCardStandard.desc } Выдаётся тем, кто командует группой в поле.
-ent-BiotechnicaParamedicIDCard = айди карта парамедика Biotechnica
+ent-BiotechnicaParamedicIDCard = карта CIN парамедика Biotechnica
     .desc = { ent-NCIDCardStandard.desc }
-ent-BiotechnicaRiggerIDCard = айди карта риггера Biotechnica
+ent-BiotechnicaRiggerIDCard = карта CIN риггера Biotechnica
     .desc = { ent-NCIDCardStandard.desc }
-ent-BiotechnicaTechIDCard = айди карта техника Biotechnica
+ent-BiotechnicaTechIDCard = карта CIN техника Biotechnica
     .desc = { ent-NCIDCardStandard.desc }
 
 # Militech
-ent-MilitechIDCard = айди карта Militech
+ent-MilitechIDCard = карта CIN Militech
     .desc = { ent-NCIDCardStandard.desc }
-ent-MilitechChiefIDCard = айди карта директора Militech
+ent-MilitechChiefIDCard = карта CIN директора Militech
     .desc = Карта, подтверждающая статус и полномочия руководства компании.
-ent-MilitechCombatMedicIDCard = айди карта боевого медика Militech
+ent-MilitechCombatMedicIDCard = карта CIN боевого медика Militech
     .desc = { ent-NCIDCardStandard.desc }
-ent-MilitechNetrunnerIDCard = айди карта нетраннера Militech
+ent-MilitechNetrunnerIDCard = карта CIN нетраннера Militech
     .desc = { ent-NCIDCardStandard.desc }
-ent-MilitechOperativeIDCard = айди карта оперативника Militech
+ent-MilitechOperativeIDCard = карта CIN оперативника Militech
     .desc = { ent-NCIDCardStandard.desc } Потёртая — как и её владелец.
-ent-MilitechOperativeLeadIDCard = айди карта командира оперативников Militech
+ent-MilitechOperativeLeadIDCard = карта CIN командира оперативников Militech
     .desc = { ent-NCIDCardStandard.desc } Выдаётся тем, кто командует группой в поле.
-ent-MilitechQuartermasterIDCard = айди карта квартирмейстера Militech
+ent-MilitechQuartermasterIDCard = карта CIN квартирмейстера Militech
     .desc = { ent-NCIDCardStandard.desc }
-ent-MilitechRiggerIDCard = айди карта риггера Militech
+ent-MilitechRiggerIDCard = карта CIN риггера Militech
     .desc = { ent-NCIDCardStandard.desc }
-ent-MilitechSecuritySpecialistIDCard = айди карта специалиста по безопасности Militech
+ent-MilitechSecuritySpecialistIDCard = карта CIN специалиста по безопасности Militech
     .desc = { ent-NCIDCardStandard.desc }
-ent-MilitechTechIDCard = айди карта техника Militech
+ent-MilitechTechIDCard = карта CIN техника Militech
     .desc = { ent-NCIDCardStandard.desc }
 
 # NCPD
@@ -78,19 +78,27 @@ ent-NCPDChiefAccesCard = карта доступа начальника NCPD
     .desc = { ent-NCPDCadetAccesCard.desc }
 
 # Trauma Team
-ent-TraumaTeamIDCard = айди карта Trauma Team
+ent-TraumaTeamIDCard = карта CIN Trauma Team
     .desc = { ent-NCIDCardStandard.desc }
-ent-TraumaTeamChiefIDCard = айди карта начальника Trauma Team
+ent-TraumaTeamChiefIDCard = карта CIN начальника Trauma Team
     .desc = Карта, подтверждающая статус и полномочия руководства компании.
-ent-TraumaTeamOperativeIDCard = айди карта оперативника Trauma Team
+ent-TraumaTeamOperativeIDCard = карта CIN оперативника Trauma Team
     .desc = { ent-NCIDCardStandard.desc }
-ent-TraumaTeamParamedicIDCard = айди карта парамедика Trauma Team
+ent-TraumaTeamParamedicIDCard = карта CIN парамедика Trauma Team
     .desc = { ent-NCIDCardStandard.desc } Кровь уже стёрли. В основном.
 
 # Zhirafa
-ent-ZhirafaIDCard = айди карта Zhirafa
+ent-ZhirafaIDCard = карта CIN Zhirafa
     .desc = { ent-NCIDCardStandard.desc }
-ent-ZhirafaJanitorIDCard = айди карта уборщика Zhirafa
+ent-ZhirafaJanitorIDCard = карта CIN уборщика Zhirafa
     .desc = { ent-NCIDCardStandard.desc } Единственная, которую здесь никто не хочет украсть.
-ent-ZhirafaChiefIDCard = айди карта начальника Zhirafa
+ent-ZhirafaChiefIDCard = карта CIN начальника Zhirafa
     .desc = Карта, подтверждающая статус и полномочия руководства компании.
+
+# Названия карт после выдачи владельцу.
+nc-sin-card-owner-name = карта SIN{ $jobSuffix }
+nc-sin-card-owner-full-name = карта SIN: { $fullName }{ $jobSuffix }
+nc-cin-card-owner-name = карта CIN{ $jobSuffix }
+nc-cin-card-owner-full-name = карта CIN: { $fullName }{ $jobSuffix }
+nc-ncpd-access-card-owner-name = карта доступа NCPD{ $jobSuffix }
+nc-ncpd-access-card-owner-full-name = карта доступа NCPD: { $fullName }{ $jobSuffix }

@@ -55,6 +55,7 @@ public sealed partial class HumanoidProfileEditor
         if (_flavorTextEdit != null)
         {
             _flavorTextEdit.TextRope = new Rope.Leaf(Profile?.FlavorText ?? "");
+            _flavorText?.UpdateCounter(); // NC
         }
     }
 }

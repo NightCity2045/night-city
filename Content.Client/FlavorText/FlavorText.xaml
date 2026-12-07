@@ -1,5 +1,8 @@
 ﻿<Control Name="CFlavorText" xmlns="https://spacestation14.io">
     <BoxContainer Orientation="Vertical" HorizontalExpand="True">
         <TextEdit Name="CFlavorTextInput" Access="Public" MinSize="220 100" Margin="10" HorizontalExpand="True" VerticalExpand="True" />
+        <!-- NC-Edit-Start: how much of the required description is written -->
+        <Label Name="CFlavorTextCounter" Margin="10 0 10 6" />
+        <!-- NC-Edit-End -->
     </BoxContainer>
 </Control>
