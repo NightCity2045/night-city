@@ -76,7 +76,7 @@
       chassis:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.9,-1.92,0.9,1.92"
+          bounds: "-0.594,-1.562,0.594,1.812"
         density: 201
         restitution: 0.04
         mask: [MobMask]

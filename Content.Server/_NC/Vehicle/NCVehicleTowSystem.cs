@@ -23,6 +23,7 @@ public sealed partial class NCVehicleTowSystem : EntitySystem
 {
     private const string CableContainer = "nc-vehicle-tow-cable";
     [Dependency] private SharedJointSystem _joints = default!;
+    [Dependency] private NCVehicleParkingBrakeSystem _parkingBrake = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
@@ -83,6 +84,9 @@ public sealed partial class NCVehicleTowSystem : EntitySystem
         if (!_hands.TryDropIntoContainer(user, cable, container))
             return false;
         var id = $"nc-tow-{GetNetEntity(cable)}";
+        // A parked car stands as a static body; the cable has to be able to pull it.
+        _parkingBrake.Release(first);
+        _parkingBrake.Release(uid);
         var joint = _joints.CreateDistanceJoint(first, uid, front.RearTowPoint, rear.FrontTowPoint, id: id);
         joint.MinLength = rope.MinimumLength;
         joint.MaxLength = rope.MaximumLength;
@@ -107,7 +111,8 @@ public sealed partial class NCVehicleTowSystem : EntitySystem
     private bool CanAttach(EntityUid uid, float speed)
         => float.IsFinite(speed) && speed >= 0 && !TerminatingOrDeleted(uid) &&
             !HasComp<NCVehicleTowLinkComponent>(uid) && HasComp<NCVehicleComponent>(uid) &&
-            TryComp<PhysicsComponent>(uid, out var body) && body.BodyType == BodyType.Dynamic && body.LinearVelocity.Length() <= speed;
+            TryComp<PhysicsComponent>(uid, out var body) &&
+            (body.BodyType == BodyType.Dynamic || _parkingBrake.IsParked(uid)) && body.LinearVelocity.Length() <= speed;
 
     private bool TryChassis(EntityUid uid, out NCVehicleChassisPrototype? chassis)
     {

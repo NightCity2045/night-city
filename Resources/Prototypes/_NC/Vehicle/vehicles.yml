@@ -328,7 +328,7 @@
       chassis:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.725,-1.75,0.725,1.75"
+          bounds: "-0.719,-1.531,0.688,1.531"
         density: 201
         restitution: 0.05
         mask:
