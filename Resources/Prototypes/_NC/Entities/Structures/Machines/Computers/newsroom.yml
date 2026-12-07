@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# News54 newsroom terminal: press photographs used on it are filed under the user's name and judged; the window
+# shows the user's filed photographs with their grade and value. Mappers place it in the News54 office.
+- type: entity
+  parent: BaseComputer
+  id: NCNewsroomTerminal
+  name: News54 newsroom terminal
+  description: File your shots here. The desk decides what makes the front page.
+  components:
+  - type: NCNewsroomTerminal
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      state: computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      state: television
+    - map: [ "computerLayerKeys" ]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: PointLight
+    color: "#E0403A"
+  - type: ActivatableUI
+    key: enum.NCNewsroomUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.NCNewsroomUiKey.Key:
+        type: NCNewsroomBoundUserInterface

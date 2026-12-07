@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# How the News54 newsroom judges a press photograph. Subjects are what the server saw in the frame when the shot was
+# taken and the photographer could see; a person can count under several headings (a dead police officer is a corpse
+# and police). Points become eddies at pointValue each once the photograph goes to print.
+- type: ncNewsGrading
+  id: Default
+  corpse: 40
+  downed: 25
+  action: 20
+  actionWindow: 15
+  police: 10
+  trauma: 15
+  fire: 15
+  boss: 50
+  wantedPerLevel: 10
+  gang: 5
+  gangCrowd: 15
+  crowdSize: 3
+  oldNews: 600
+  extraSubject: 5
+  maximumCrowdBonus: 25
+  centerBonus: 0.4
+  freshFor: 300
+  staleAfter: 1800
+  staleShare: 0.5
+  repeatShare: 0.5
+  pointValue: 5
+  gradeThresholds: [ 120, 80, 50, 25 ]
+  policeFactions: [ NCPolice ]
+  policeDepartments: [ NCPD ]
+  traumaFactions: [ NCTraumaTeam ]
+  traumaDepartments: [ TraumaTeam ]
+  gangFactions: [ NCSixthStreet, NCTygerClaws, NCMaelstrom, NCValentinos, NCBozos, NCInquisitors, NCPhilharmonicVampyres, NCScavengers ]
