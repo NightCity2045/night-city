@@ -69,6 +69,9 @@ public sealed partial class NCNewsGradingPrototype : IPrototype
     /// <summary>The department whose staff file and publish.</summary>
     [DataField] public ProtoId<DepartmentPrototype> Department = "News54";
 
+    /// <summary>Carrying this access (a News54 card or PDA) also makes someone staff.</summary>
+    [DataField] public ProtoId<Content.Shared.Access.AccessLevelPrototype> StaffAccess = "News54_General";
+
     /// <summary>The bank account the network's share of a story goes to.</summary>
     [DataField] public string BankDepartment = "News54";
 

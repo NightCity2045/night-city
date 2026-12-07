@@ -62,6 +62,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
     [Dependency] private NCPhotoSystem _photos = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private Content.Shared.Access.Systems.AccessReaderSystem _accessReader = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private AudioSystem _audio = default!;
@@ -296,9 +297,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
     /// <summary>Files a photograph under the user's name: it is judged, kept for the next issue and the print is taken.</summary>
     public bool TryFile(Entity<NCNewsroomTerminalComponent> terminal, EntityUid user, Entity<NCPhotoComponent> photo)
     {
-        if (!TryComp<NCPlayerCharacterComponent>(user, out var character) || character.CharacterId <= 0)
-            return false;
-
+        var filer = FilerKey(user);
         if (!IsStaff(user))
         {
             _popup.PopupEntity(Loc.GetString("nc-newsroom-staff-only"), terminal, user);
@@ -313,7 +312,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             return false;
         }
 
-        var filed = _filed.GetValueOrDefault(character.CharacterId);
+        var filed = _filed.GetValueOrDefault(filer);
         if (_filed.Values.Any(list => list.Any(entry => entry.PhotoId == id)))
         {
             _popup.PopupEntity(Loc.GetString("nc-newsroom-already-filed"), terminal, user);
@@ -352,7 +351,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         var total = Math.Max(0, (int) Math.Round(points));
         var entry = new FiledPhoto(id, total, total * grading.PointValue, grading.Grade(total), lines);
         if (filed == null)
-            _filed[character.CharacterId] = filed = new List<FiledPhoto>();
+            _filed[filer] = filed = new List<FiledPhoto>();
         filed.Add(entry);
         if (shot.Main is { } subject)
             _covered.Add(subject);
@@ -391,8 +390,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
 
     private void OnDiscard(Entity<NCNewsroomTerminalComponent> terminal, ref NCNewsroomDiscardMessage args)
     {
-        if (TryComp<NCPlayerCharacterComponent>(args.Actor, out var character))
-            TakeFiled(character.CharacterId, [args.PhotoId]);
+        TakeFiled(FilerKey(args.Actor), [args.PhotoId]);
         UpdateUi(terminal);
     }
 
@@ -400,13 +398,12 @@ public sealed partial class NCNewsroomSystem : EntitySystem
     {
         foreach (var actor in _ui.GetActors(terminal.Owner, NCNewsroomUiKey.Key).ToList())
         {
-            var filed = TryComp<NCPlayerCharacterComponent>(actor, out var character)
-                ? GetFiled(character.CharacterId)
-                : [];
+            var filer = FilerKey(actor);
+            var filed = GetFiled(filer);
             var lines = filed
                 .Select(entry => new NCNewsPhotoLine(entry.PhotoId, entry.Grade, entry.Points, entry.Value, entry.Lines))
                 .ToList();
-            var cooldown = character != null && _nextStory.TryGetValue(character.CharacterId, out var next)
+            var cooldown = _nextStory.TryGetValue(filer, out var next)
                 ? Math.Max(0, (int) Math.Ceiling((next - _timing.CurTime).TotalSeconds))
                 : 0;
             _ui.SetUiState(terminal.Owner, NCNewsroomUiKey.Key,
@@ -418,12 +415,30 @@ public sealed partial class NCNewsroomSystem : EntitySystem
 
     #region Publishing
 
-    /// <summary>Whether the body's character works for News54.</summary>
+    /// <summary>
+    /// Whether the person works for News54: their job is in the department, or they carry News54 access (a News54
+    /// card or PDA in hand or in the ID slot).
+    /// </summary>
     public bool IsStaff(EntityUid user)
     {
+        var grading = Grading;
+        if (_accessReader.FindAccessTags(user).Contains(grading.StaffAccess))
+            return true;
+
         return _minds.TryGetMind(user, out var mindId, out _) && _jobs.MindTryGetJobId(mindId, out var job) &&
-               job is { } jobId && _prototypes.TryIndex(Grading.Department, out var department) &&
+               job is { } jobId && _prototypes.TryIndex(grading.Department, out var department) &&
                department.Roles.Contains(jobId);
+    }
+
+    /// <summary>
+    /// Whose material a filing goes into: the character's, or for a body that is no player character (an admin's
+    /// spawned body) the body's own, as a negative key.
+    /// </summary>
+    private int FilerKey(EntityUid user)
+    {
+        return TryComp<NCPlayerCharacterComponent>(user, out var character) && character.CharacterId > 0
+            ? character.CharacterId
+            : -(int) user.Id;
     }
 
     private void OnPublish(Entity<NCNewsroomTerminalComponent> terminal, ref NCNewsroomPublishMessage args)
@@ -439,15 +454,15 @@ public sealed partial class NCNewsroomSystem : EntitySystem
     /// </summary>
     public bool TryPublish(EntityUid terminal, EntityUid user, string headline, string text, List<int> photoIds)
     {
-        if (!TryComp<NCPlayerCharacterComponent>(user, out var character) || character.CharacterId <= 0 ||
-            !IsStaff(user))
+        var filer = FilerKey(user);
+        if (!IsStaff(user))
         {
             _popup.PopupEntity(Loc.GetString("nc-newsroom-staff-only"), terminal, user);
             return false;
         }
 
         var now = _timing.CurTime;
-        if (_nextStory.TryGetValue(character.CharacterId, out var next) && now < next)
+        if (_nextStory.TryGetValue(filer, out var next) && now < next)
         {
             _popup.PopupEntity(Loc.GetString("nc-newsroom-cooldown",
                 ("seconds", (int) Math.Ceiling((next - now).TotalSeconds))), terminal, user);
@@ -463,13 +478,13 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             return false;
         }
 
-        var filed = GetFiled(character.CharacterId);
+        var filed = GetFiled(filer);
         if (chosen.Any(id => filed.All(entry => entry.PhotoId != id)))
             return false;
 
         var grading = Grading;
-        var photos = TakeFiled(character.CharacterId, chosen);
-        _nextStory[character.CharacterId] = now + grading.PublishCooldown;
+        var photos = TakeFiled(filer, chosen);
+        _nextStory[filer] = now + grading.PublishCooldown;
 
         // The bulletin: the photographs are drawn in chat by the client's photograph tag.
         var pictures = string.Join(" ", photos.Select(photo => $"[{NCNewsLimits.PhotoTag}={photo.PhotoId}/]"));
