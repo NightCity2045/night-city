@@ -21,7 +21,7 @@ namespace Content.Server._NC.News;
 
 /// <summary>
 /// Press photographs. A camera used on a spot in sight makes a photograph at once and asks the photographer's client
-/// for the picture: the client renders what its player sees around the spot and uploads it as a JPEG, which the
+/// for the picture: the client renders what its player sees around the spot and uploads it as a PNG, which the
 /// server checks and keeps for the round. Anyone holding the photograph can look at it.
 /// </summary>
 /// <remarks>
@@ -158,37 +158,23 @@ public sealed partial class NCPhotoSystem : EntitySystem
             $"{args.SenderSession:player} uploaded the picture of photograph {record.Id} ({message.Image.Length} bytes)");
     }
 
+    private static readonly byte[] PngSignature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+
     /// <summary>
-    /// Whether the bytes are a JPEG no larger than a photograph: the start and end markers are there and the frame
-    /// header's size fits.
+    /// Whether the bytes are a PNG no larger than a photograph: the signature is there, the first chunk is the image
+    /// header and its size fits.
     /// </summary>
     private static bool IsPicture(byte[] bytes)
     {
-        if (bytes.Length < 4 || bytes[0] != 0xFF || bytes[1] != 0xD8 || bytes[^2] != 0xFF || bytes[^1] != 0xD9)
-            return false;
-
-        var i = 2;
-        while (i + 9 < bytes.Length)
+        if (bytes.Length < 33 || !bytes.AsSpan(0, 8).SequenceEqual(PngSignature) ||
+            bytes[12] != (byte) 'I' || bytes[13] != (byte) 'H' || bytes[14] != (byte) 'D' || bytes[15] != (byte) 'R')
         {
-            if (bytes[i] != 0xFF)
-                return false;
-
-            var marker = bytes[i + 1];
-            var length = (bytes[i + 2] << 8) | bytes[i + 3];
-            // Start of frame (baseline, extended or progressive): precision, height, width.
-            if (marker is 0xC0 or 0xC1 or 0xC2)
-            {
-                var height = (bytes[i + 5] << 8) | bytes[i + 6];
-                var width = (bytes[i + 7] << 8) | bytes[i + 8];
-                return width is > 0 and <= NCPhotoLimits.Width * 2 && height is > 0 and <= NCPhotoLimits.Height * 2;
-            }
-
-            if (length < 2)
-                return false;
-            i += 2 + length;
+            return false;
         }
 
-        return false;
+        var width = (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19];
+        var height = (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23];
+        return width is > 0 and <= NCPhotoLimits.MaximumWidth && height is > 0 and <= NCPhotoLimits.MaximumHeight;
     }
 
     /// <summary>Blanks a photograph's picture, for admins removing an unfit upload.</summary>

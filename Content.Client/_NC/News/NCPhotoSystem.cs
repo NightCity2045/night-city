@@ -7,6 +7,7 @@ using System.Numerics;
 using Content.Client.Viewport;
 using Content.Shared._NC.News;
 using Robust.Client.Graphics;
+using Robust.Shared.Graphics;
 using Robust.Client.State;
 using Robust.Shared.Timing;
 using SixLabors.ImageSharp;
@@ -22,6 +23,13 @@ namespace Content.Client._NC.News;
 public sealed partial class NCPhotoSystem : EntitySystem
 {
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(2);
+
+    /// <summary>Pictures are pixel art: drawn larger, their pixels stay square instead of blurring.</summary>
+    private static readonly TextureLoadParameters Sharp = new()
+    {
+        SampleParameters = new TextureSampleParameters { Filter = false },
+        Srgb = true,
+    };
 
     [Dependency] private IStateManager _states = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -115,14 +123,22 @@ public sealed partial class NCPhotoSystem : EntitySystem
                 var right = Math.Clamp((int) MathF.Ceiling(max.X), left + 1, source.Width);
                 var bottom = Math.Clamp((int) MathF.Ceiling(max.Y), top + 1, source.Height);
 
-                using var picture = source.Clone(context => context
-                    .Crop(new Rectangle(left, top, right - left, bottom - top))
-                    .Resize(NCPhotoLimits.Width, NCPhotoLimits.Height));
+                // The frame keeps the pixels it was rendered with: no rescaling, and PNG so pixel art stays sharp.
+                var width = right - left;
+                var height = bottom - top;
+                var scale = Math.Min(1f, Math.Min((float) NCPhotoLimits.MaximumWidth / width,
+                    (float) NCPhotoLimits.MaximumHeight / height));
+                using var picture = source.Clone(context =>
+                {
+                    context.Crop(new Rectangle(left, top, width, height));
+                    if (scale < 1f)
+                        context.Resize(Math.Max(1, (int) (width * scale)), Math.Max(1, (int) (height * scale)));
+                });
                 using var stream = new MemoryStream();
-                picture.SaveAsJpeg(stream);
+                picture.SaveAsPng(stream);
                 var bytes = stream.ToArray();
 
-                _pictures[message.PhotoId] = Texture.LoadFromImage(picture);
+                _pictures[message.PhotoId] = Texture.LoadFromImage(picture, loadParameters: Sharp);
                 RaiseNetworkEvent(new NCPhotoUploadEvent(message.PhotoId, bytes));
                 PictureArrived?.Invoke(message.PhotoId);
                 _window?.Refresh(this);
@@ -143,7 +159,7 @@ public sealed partial class NCPhotoSystem : EntitySystem
             {
                 using var stream = new MemoryStream(message.Image);
                 using var image = Image.Load<Rgba32>(stream);
-                texture = Texture.LoadFromImage(image);
+                texture = Texture.LoadFromImage(image, loadParameters: Sharp);
             }
             catch (Exception exception)
             {

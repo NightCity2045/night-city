@@ -49,11 +49,19 @@ public sealed partial class NCPhotoComponent : Component
 
 public static class NCPhotoLimits
 {
+    /// <summary>Size of a photograph's thumbnail in the newsroom and in chat.</summary>
     public const int Width = 288;
     public const int Height = 224;
 
-    /// <summary>The largest picture the server takes, encoded.</summary>
-    public const int MaximumBytes = 128 * 1024;
+    /// <summary>
+    /// The largest picture the server takes: the frame is kept at the resolution the world was rendered at, so a
+    /// zoomed-in or scaled-up view gives a bigger one; anything larger is scaled down to fit.
+    /// </summary>
+    public const int MaximumWidth = 1152;
+    public const int MaximumHeight = 896;
+
+    /// <summary>The largest picture the server takes, encoded as PNG.</summary>
+    public const int MaximumBytes = 768 * 1024;
 }
 
 /// <summary>Server to photographer: render the frame around this spot and upload it for the photograph.</summary>
@@ -65,7 +73,7 @@ public sealed class NCPhotoCaptureRequestEvent(int photoId, NetCoordinates cente
     public readonly Vector2 Frame = frame;
 }
 
-/// <summary>Photographer to server: the picture of a photograph, JPEG encoded.</summary>
+/// <summary>Photographer to server: the picture of a photograph, PNG encoded.</summary>
 [Serializable, NetSerializable]
 public sealed class NCPhotoUploadEvent(int photoId, byte[] image) : EntityEventArgs
 {
