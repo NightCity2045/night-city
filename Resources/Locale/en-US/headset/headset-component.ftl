@@ -4,8 +4,9 @@ chat-radio-message-wrap-bold = [color={$color}]{$channel} [bold]{$name}[/bold] {
 
 examine-headset-default-channel = Use {$prefix} for the default channel ([color={$color}]{$channel}[/color]).
 
-chat-radio-common = Common
-chat-radio-centcom = CentComm
+# NC: the common channel is the city frequency, CentCom is City Hall
+chat-radio-common = City
+chat-radio-centcom = City Hall
 chat-radio-command = Command
 chat-radio-engineering = Engineering
 chat-radio-medical = Medical

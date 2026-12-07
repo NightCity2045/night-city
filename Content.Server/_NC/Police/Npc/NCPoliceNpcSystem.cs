@@ -8,6 +8,7 @@ using Content.Server._NC.Dispatch;
 using Content.Server._NC.Fixers;
 using Content.Server._NC.Identity;
 using Content.Server._NC.Medical.Autodoc;
+using Content.Server._NC.Radio;
 using Content.Shared._NC.Coordinates.Systems;
 using Content.Shared._NC.Identity;
 using Content.Shared._NC.Police;
@@ -48,6 +49,7 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
     [Dependency] private NCMapCoordinatesSystem _mapCoordinates = default!;
     [Dependency] private NCPoliceCoverageSystem _coverage = default!;
     [Dependency] private NCDispatchSystem _dispatch = default!;
+    [Dependency] private Content.Server._NC.Radio.NCRadioSystem _radio = default!;
     [Dependency] private NCBankSystem _bank = default!;
     [Dependency] private NCAutodocSystem _autodoc = default!;
 
@@ -162,6 +164,14 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
                 _dispatch.CloseIncident(old, "nc-police-alert-closed");
             wanted.Incident = _dispatch.RaiseWantedAlert(body, Loc.GetString("nc-police-alert-message",
                 ("level", level), ("reason", Loc.GetString(reason))));
+        }
+        else
+        {
+            // Nobody on shift to take a call: the dispatcher puts it out on the band for whoever listens.
+            _radio.Broadcast(NCRadioSystem.PoliceBand, Loc.GetString("nc-radio-dispatcher-ncpd"),
+                Loc.GetString("nc-radio-dispatch-wanted", ("level", level),
+                    ("suspect", Content.Shared.IdentityManagement.Identity.Name(body, EntityManager)),
+                    ("location", _dispatch.DescribeLocation(body)), ("reason", Loc.GetString(reason))));
         }
     }
 

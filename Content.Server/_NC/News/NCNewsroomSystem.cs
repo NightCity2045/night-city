@@ -16,6 +16,7 @@ using Robust.Shared.Utility;
 using System.Numerics;
 using Content.Server._NC.Combat.Damage;
 using Content.Server._NC.Police.Npc;
+using Content.Server._NC.Radio;
 using Content.Server.Examine;
 using Content.Shared._NC.Combat.Bosses;
 using Content.Shared._NC.Identity;
@@ -66,6 +67,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private NCBankSystem _bank = default!;
     [Dependency] private SharedIdCardSystem _idCards = default!;
+    [Dependency] private Content.Server._NC.Radio.NCRadioSystem _radio = default!;
 
     /// <summary>What the server saw in a photograph when it was taken.</summary>
     private sealed class Shot
@@ -481,6 +483,8 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             ("byline", FormattedMessage.EscapeText(byline)));
         var plain = $"{headline}: {text}";
         _chat.ChatMessageToAll(ChatChannel.Radio, plain, wrapped, default, false, true);
+        _radio.Broadcast(NCRadioSystem.NewsFm, Loc.GetString("nc-radio-news-fm-host"),
+            Loc.GetString("nc-radio-news-fm-bulletin", ("headline", headline), ("text", text), ("byline", byline)));
         if (grading.PublishSound is { } sound)
             _audio.PlayGlobal(sound, Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
 

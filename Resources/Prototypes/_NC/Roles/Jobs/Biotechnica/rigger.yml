@@ -26,7 +26,7 @@
     eyes: ClothingEyesGogglesBiotechnicaTech
     gloves: ClothingHandsGlovesBiotechnica
     id: BiotechnicaRiggerPDA
-    ears: ClothingHeadsetScience
+    ears: NCClothingHeadsetBiotechnica
     belt: ClothingBeltUtilityFilled
   storage:
     back:

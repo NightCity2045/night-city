@@ -1825,6 +1825,22 @@
     category: NCShopCatGear
     price: 1500
     stock: 3
+  - item: NCPoliceScanner
+    category: NCShopCatGear
+    price: 1200
+    stock: 3
+  - item: RadioJammer
+    category: NCShopCatGear
+    price: 4000
+    stock: 2
+  - item: NCEncryptionKeyMilitech
+    category: NCShopCatGear
+    price: 2500
+    stock: 1
+  - item: NCEncryptionKeyBiotechnica
+    category: NCShopCatGear
+    price: 2500
+    stock: 1
   # clinical pharmacology
   - item: NCSyringeTraumaAnalgesic
     category: NCShopCatPharma

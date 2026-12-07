@@ -23,7 +23,7 @@
     mask: ClothingMaskSterile
     gloves: ClothingHandsGlovesLatex
     id: NCMedicalDoctorPDA
-    ears: ClothingHeadsetMedical
+    ears: NCClothingHeadsetMedCenter
     belt: ClothingBeltMedicalFilled
     outerClothing: ClothingOuterCoatLab
   storage:

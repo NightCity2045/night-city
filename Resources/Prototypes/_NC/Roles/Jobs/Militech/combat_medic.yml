@@ -27,7 +27,7 @@
     gloves: NCMilitechMedicalGloves
     id: MilitechCombatMedicPDA
     head: NCMilitechMedicalHelmet
-    ears: ClothingHeadsetEngineering
+    ears: NCClothingHeadsetMilitech
     belt: NCMilitechMedicalBeltFilled
     armor: NCMilitechStandardVest
   storage:

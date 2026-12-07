@@ -28,7 +28,7 @@
     eyes: ClothingEyesGlassesSecurity
     gloves: ClothingHandsGlovesCombat
     id: TraumaTeamOperativePDA
-    ears: ClothingHeadsetCargo
+    ears: NCClothingHeadsetTraumaTeam
     belt: ClothingBeltSecurity
     outerClothing: ClothingOuterHardsuitTraumaArmored
   storage:
@@ -36,7 +36,7 @@
     - Handcuffs
     - Handcuffs
     - HoloprojectorSecurity
-    - RadioHandheldSecurity
+    - NCRadioHandheldTraumaTeam
 
 - type: entity
   parent: BaseSecurityPDA

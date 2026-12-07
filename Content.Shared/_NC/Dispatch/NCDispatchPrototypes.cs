@@ -24,6 +24,10 @@ public sealed partial class NCEmergencyServicePrototype : IPrototype
     [DataField(required: true)]
     public ProtoId<DepartmentPrototype> Department;
 
+    /// <summary>The service's radio band, where the dispatcher reads out every new incident.</summary>
+    [DataField]
+    public ProtoId<Content.Shared.Radio.RadioChannelPrototype>? RadioChannel;
+
     /// <summary>Bank account paid calls and subscriptions are paid into.</summary>
     [DataField]
     public ProtoId<NCBankDepartmentPrototype>? Account;

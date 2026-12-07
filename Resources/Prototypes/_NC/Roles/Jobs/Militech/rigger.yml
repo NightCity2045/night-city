@@ -24,7 +24,7 @@
     eyes: ClothingEyesGlassesMeson
     gloves: NCMilitechInsulatedGloves
     id: MilitechRiggerPDA
-    ears: ClothingHeadsetEngineering
+    ears: NCClothingHeadsetMilitech
     belt: NCMilitechTechBeltFilled
   storage:
     back:

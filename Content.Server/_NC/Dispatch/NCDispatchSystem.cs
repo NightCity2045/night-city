@@ -236,6 +236,8 @@ public sealed partial class NCDispatchSystem : EntitySystem
         }
 
         _dirty = true;
+        var announced = new NCDispatchIncidentAnnouncedEvent(incident);
+        RaiseLocalEvent(ref announced);
     }
 
     private void TellCaller(NCDispatchIncident incident, string text)

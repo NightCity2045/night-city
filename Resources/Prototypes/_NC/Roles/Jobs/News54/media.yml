@@ -22,8 +22,11 @@
     back: ClothingBackpackSatchel
     shoes: ClothingShoesColorBlack
     id: NCMediaPDA
-    ears: ClothingHeadsetService
+    ears: NCClothingHeadsetNews54
     neck: NCPressCamera
+  storage:
+    back:
+    - NCPoliceScanner
 
 - type: jobIcon
   parent: JobIcon

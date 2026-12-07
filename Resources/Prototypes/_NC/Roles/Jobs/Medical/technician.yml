@@ -22,7 +22,7 @@
     eyes: ClothingEyesGlassesMeson
     gloves: ClothingHandsGlovesColorYellow
     id: NCMedicalTechnicianPDA
-    ears: ClothingHeadsetMedical
+    ears: NCClothingHeadsetMedCenter
     belt: ClothingBeltUtilityEngineering
     outerClothing: ClothingOuterCoatLab
   storage:

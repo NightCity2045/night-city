@@ -23,7 +23,7 @@
     head: ClothingHeadHatBeretSecurity
     eyes: ClothingEyesGlassesSecurity
     id: NCPDSergeantPDA
-    ears: ClothingHeadsetSecurity
+    ears: NCClothingHeadsetNCPD
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBulletproof
     neck: NCPDBadgeSilverGold
@@ -43,7 +43,7 @@
     - Handcuffs
     - Handcuffs
     - HoloprojectorSecurity
-    - RadioHandheldSecurity
+    - NCRadioHandheldNCPD
 
 - type: jobIcon
   parent: JobIcon

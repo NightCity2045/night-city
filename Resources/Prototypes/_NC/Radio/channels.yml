@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Night City radio. Every organization has its own channel; the emergency services share 911 besides their own.
+# News54 FM only receives (the newsroom reads bulletins on it), the private line is tuned per PDA. All are city-wide:
+# Z-levels are separate maps and city radio needs no telecom server.
+- type: radioChannel
+  id: NCPD
+  name: nc-radio-ncpd
+  keycode: 'p'
+  frequency: 1471
+  color: "#5B8BDB"
+  longRange: true
+
+- type: radioChannel
+  id: NCTraumaTeam
+  name: nc-radio-trauma-team
+  keycode: 't'
+  frequency: 1473
+  color: "#4FB9D7"
+  longRange: true
+
+- type: radioChannel
+  id: NCMedCenter
+  name: nc-radio-medcenter
+  keycode: 'm'
+  frequency: 1475
+  color: "#66C58D"
+  longRange: true
+
+- type: radioChannel
+  id: NCMilitech
+  name: nc-radio-militech
+  keycode: 'i'
+  frequency: 1477
+  color: "#B4B7BD"
+  longRange: true
+
+- type: radioChannel
+  id: NCBiotechnica
+  name: nc-radio-biotechnica
+  keycode: 'b'
+  frequency: 1479
+  color: "#7FC46A"
+  longRange: true
+
+- type: radioChannel
+  id: NCZhirafa
+  name: nc-radio-zhirafa
+  keycode: 'z'
+  frequency: 1481
+  color: "#D8A650"
+  longRange: true
+
+- type: radioChannel
+  id: NCNews54
+  name: nc-radio-news54
+  keycode: 'n'
+  frequency: 1483
+  color: "#E0403A"
+  longRange: true
+
+- type: radioChannel
+  id: NCEmergency
+  name: nc-radio-emergency
+  keycode: 'e'
+  frequency: 1485
+  color: "#FF7A45"
+  longRange: true
+
+- type: radioChannel
+  id: NCNewsFM
+  name: nc-radio-news-fm
+  keycode: 'r'
+  frequency: 1487
+  color: "#F07AA8"
+  longRange: true
+
+- type: radioChannel
+  id: NCPrivateLine
+  name: nc-radio-private-line
+  keycode: 'k'
+  frequency: 1489
+  color: "#C9A0FF"
+  longRange: true

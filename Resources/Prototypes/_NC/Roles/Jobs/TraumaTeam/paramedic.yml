@@ -30,7 +30,7 @@
     mask: ClothingMaskSterile
     gloves: ClothingHandsGlovesLatex
     id: TraumaTeamParamedicPDA
-    ears: ClothingHeadsetCargo
+    ears: NCClothingHeadsetTraumaTeam
     belt: ClothingBeltMedicalFilled
     outerClothing: ClothingOuterHardsuitTraumaMed
   storage:

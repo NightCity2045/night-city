@@ -24,7 +24,7 @@
     shoes: ClothingShoesColorBlack
     eyes: ClothingEyesGlasses
     id: MilitechNetrunnerPDA
-    ears: ClothingHeadsetEngineering
+    ears: NCClothingHeadsetMilitech
   storage:
     back:
     - NetProbeCartridge

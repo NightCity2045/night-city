@@ -21,7 +21,7 @@
     back: NCMilitechBackpack
     shoes: NCMilitechBoots
     id: MilitechQuartermasterPDA
-    ears: ClothingHeadsetEngineering
+    ears: NCClothingHeadsetMilitech
     belt: BoxFolderClipboardThreePapers
     pocket1: AppraisalTool
     outerClothing: ClothingOuterWinterQM
