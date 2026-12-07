@@ -47,9 +47,7 @@ public sealed partial class NCVehicleAudioSystem : EntitySystem
 
     private void OnMaintenance(Entity<NCVehicleDriveComponent> ent, ref NCVehicleMaintenanceEvent args)
     {
-        // A car with a recorded engine sound is played by the client from its RPM.
-        if (!ent.Comp.EngineRunning || HasComp<NCVehicleEngineSoundComponent>(ent) ||
-            !TryComp<NCVehicleAccessoriesComponent>(ent, out var accessories))
+        if (!ent.Comp.EngineRunning || !TryComp<NCVehicleAccessoriesComponent>(ent, out var accessories))
         {
             Stop(ent);
             return;

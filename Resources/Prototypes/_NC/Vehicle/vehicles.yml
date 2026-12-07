@@ -55,11 +55,9 @@
     fuel: 35
   - type: NCVehicleFuel
     reagent: NCCHOOH2
-  - type: NCVehicleEngineSound
-    sound: NCEngineSoundSedanI4
   - type: NCVehicleAccessories
     startupSound:
-      path: /Audio/_NC/Vehicle/Engine/SedanI4/ext_start.ogg
+      path: /Audio/Effects/Vehicle/vehiclestartup.ogg
     idleSound:
       path: /Audio/Effects/Vehicle/vehicleengineidle.ogg
     hornSound:
