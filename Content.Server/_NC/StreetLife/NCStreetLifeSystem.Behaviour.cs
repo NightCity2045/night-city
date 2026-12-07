@@ -62,6 +62,11 @@ public sealed partial class NCStreetLifeSystem
             }
 
             var pedestrian = new Entity<NCPedestrianComponent>(uid, comp);
+            if (comp.Mugger)
+            {
+                UpdateMugger(pedestrian, settings, at, now);
+                continue;
+            }
 
             // A gun aimed close by: hands up, and they stay up while it is.
             if (FindAimer(at, settings) is { } aimer)
@@ -230,7 +235,8 @@ public sealed partial class NCStreetLifeSystem
 
     private void OnRefreshSpeed(Entity<NCPedestrianComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
-        if (ent.Comp.State == NCPedestrianState.Fleeing || Settings is not { } settings)
+        // Only a calm stroll is slow; running, chasing and fighting go at full speed.
+        if (ent.Comp.State != NCPedestrianState.Walking || Settings is not { } settings)
             return;
 
         args.ModifySpeed(settings.WalkSpeed, settings.WalkSpeed);
@@ -273,6 +279,13 @@ public sealed partial class NCStreetLifeSystem
 
         args.Handled = true;
         var now = _timing.CurTime;
+        if (ent.Comp.Mugger)
+        {
+            Say(ent, settings, ent.Comp.State == NCPedestrianState.Walking ? settings.MugApproachLines : settings.MugDemandLines,
+                now, amount: ent.Comp.Demand);
+            return;
+        }
+
         if (ent.Comp.Vendor && ent.Comp.State == NCPedestrianState.Walking)
         {
             Say(ent, settings, settings.VendorLines, now);
@@ -293,6 +306,12 @@ public sealed partial class NCStreetLifeSystem
     /// <summary>A gun pushed at a passer-by with its hands up gets its cash.</summary>
     private void OnInteractUsing(Entity<NCPedestrianComponent> ent, ref InteractUsingEvent args)
     {
+        if (!args.Handled && ent.Comp.Mugger)
+        {
+            OnMuggerUsing(ent, ref args);
+            return;
+        }
+
         if (args.Handled || !HasComp<Content.Shared.Weapons.Ranged.Components.GunComponent>(args.Used) ||
             _mobState.IsIncapacitated(ent) || Settings is not { } settings)
         {
@@ -347,6 +366,13 @@ public sealed partial class NCStreetLifeSystem
             return;
 
         var now = _timing.CurTime;
+        if (ent.Comp.Mugger)
+        {
+            if (ent.Comp.State != NCPedestrianState.Attacking)
+                Attack(ent, settings, args.Instigator, now);
+            return;
+        }
+
         Say(ent, settings, settings.HurtLines, now, force: true);
         Flee(ent, settings, args.Instigator, now);
     }
@@ -362,7 +388,9 @@ public sealed partial class NCStreetLifeSystem
         var query = EntityQueryEnumerator<NCPedestrianComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform))
         {
-            if (uid == args.User || comp.State == NCPedestrianState.Fleeing || _mobState.IsIncapacitated(uid))
+            // Muggers live with gunfire; everyone else runs from it.
+            if (uid == args.User || comp.Mugger || comp.State == NCPedestrianState.Fleeing ||
+                _mobState.IsIncapacitated(uid))
                 continue;
 
             var at = _transform.GetMapCoordinates(uid, xform);
@@ -375,14 +403,14 @@ public sealed partial class NCStreetLifeSystem
     }
 
     private void Say(Entity<NCPedestrianComponent> pedestrian, NCStreetLifePrototype settings, List<LocId> lines,
-        TimeSpan now, bool force = false)
+        TimeSpan now, bool force = false, int amount = 0)
     {
         if (lines.Count == 0 || !force && now < pedestrian.Comp.NextLine)
             return;
 
         pedestrian.Comp.NextLine = now + settings.LineCooldown;
-        _chat.TrySendInGameICMessage(pedestrian, Loc.GetString(_random.Pick(lines)), InGameICChatType.Speak,
-            ChatTransmitRange.Normal);
+        _chat.TrySendInGameICMessage(pedestrian, Loc.GetString(_random.Pick(lines), ("amount", amount)),
+            InGameICChatType.Speak, ChatTransmitRange.Normal);
     }
 
     #endregion

@@ -47,3 +47,28 @@ nc-street-line-vendor-2 = What'll it be, choom?
 nc-street-line-vendor-3 = Eddies only, no credit.
 nc-street-line-vendor-4 = Best prices on the block, ask anyone.
 nc-street-line-vendor-5 = Buy something or move along.
+
+nc-street-line-mug-approach-1 = Hey. You. Hold up.
+nc-street-line-mug-approach-2 = Lost, choom? These ruins have a toll.
+nc-street-line-mug-approach-3 = Nice boots. Stay right there.
+nc-street-line-mug-approach-4 = Nobody walks the Zone for free.
+
+nc-street-line-mug-demand-1 = { $amount } eddies and you walk away. Now.
+nc-street-line-mug-demand-2 = Pay the toll: { $amount } eddies. Hand it over.
+nc-street-line-mug-demand-3 = { $amount } eddies, or you stay here with the rest of the scrap.
+nc-street-line-mug-demand-4 = Cash. { $amount }. I'm not asking twice.
+
+nc-street-line-mug-paid-1 = Smart. Now get lost.
+nc-street-line-mug-paid-2 = Pleasure doing business. Watch your step.
+nc-street-line-mug-paid-3 = Good. Don't let me see you again.
+nc-street-line-mug-paid-4 = The Zone thanks you. Move.
+
+nc-street-line-mug-attack-1 = Wrong answer!
+nc-street-line-mug-attack-2 = Then I take it off your corpse!
+nc-street-line-mug-attack-3 = Scrap him!
+nc-street-line-mug-attack-4 = Should've paid, choom!
+
+nc-street-line-mug-back-off-1 = Easy! Easy, I'm going.
+nc-street-line-mug-back-off-2 = Okay, okay, no toll for you.
+nc-street-line-mug-back-off-3 = Not worth it. Not today.
+nc-street-line-mug-back-off-4 = Keep your eddies, psycho!

@@ -25,6 +25,30 @@ public sealed partial class NCPedestrianComponent : Component
     [DataField]
     public bool Vendor;
 
+    /// <summary>A mugger (the Hot Zone's scavengers) walks up to players and demands their cash.</summary>
+    [DataField]
+    public bool Mugger;
+
+    /// <summary>What it may hold in hand; one is picked when it appears.</summary>
+    [DataField]
+    public List<EntProtoId> HandItems = new();
+
+    /// <summary>A bold mugger goes for whoever draws a gun on it; others back off.</summary>
+    [ViewVariables]
+    public bool Bold;
+
+    /// <summary>The player a mugger is after.</summary>
+    [ViewVariables]
+    public EntityUid? Victim;
+
+    /// <summary>The cash a mugger still wants.</summary>
+    [ViewVariables]
+    public int Demand;
+
+    /// <summary>A mugger leaves players alone until then.</summary>
+    [ViewVariables]
+    public TimeSpan NextMugAt;
+
     [ViewVariables]
     public NCPedestrianState State;
 
@@ -59,4 +83,13 @@ public enum NCPedestrianState : byte
     Walking,
     HandsUp,
     Fleeing,
+
+    /// <summary>A mugger walks up to its victim.</summary>
+    Approaching,
+
+    /// <summary>A mugger stands in front of its victim and waits for the cash.</summary>
+    Demanding,
+
+    /// <summary>A mugger goes for its victim.</summary>
+    Attacking,
 }

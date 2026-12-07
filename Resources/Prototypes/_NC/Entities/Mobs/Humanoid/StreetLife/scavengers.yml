@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# The Hot Zone's street life: scavengers who walk up to whoever comes into the ruins and demand their cash.
+- type: entity
+  abstract: true
+  parent: NCMobHumanPedestrianBase
+  id: NCMobHumanStreetScavengerBase
+  components:
+  - type: NpcFactionMember
+    factions: [ NCScavengers ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 2
+    breakStress: 4
+    surrenders: true
+
+- type: entity
+  parent: NCMobHumanStreetScavengerBase
+  id: NCMobHumanStreetScavengerBlade
+  suffix: Street life, Scavenger, Blade
+  components:
+  - type: NCPedestrian
+    mugger: true
+    handItems:
+    - Machete
+    wardrobe:
+      jumpsuit:
+      - NCGangScavengersTop
+      - NCClothingTopStreetScavWrapTop
+      pants:
+      - NCGangScavengersPants
+      - NCClothingPantsStreetScavWraps
+      outerClothing:
+      - NCGangScavengersJacket
+      - NCClothingOuterStreetScavRags
+      mask:
+      - NCGangScavengersMask
+      shoes:
+      - ClothingShoesBootsWork
+    wardrobeChance:
+      outerClothing: 0.7
+      mask: 0.6
+
+- type: entity
+  parent: NCMobHumanStreetScavengerBase
+  id: NCMobHumanStreetScavengerGun
+  suffix: Street life, Scavenger, Gun
+  components:
+  - type: NCPedestrian
+    mugger: true
+    handItems:
+    - NCWeaponPistolLexington
+    wardrobe:
+      jumpsuit:
+      - NCGangScavengersTop
+      - NCClothingTopStreetScavWrapTop
+      pants:
+      - NCGangScavengersPants
+      - NCClothingPantsStreetScavWraps
+      outerClothing:
+      - NCGangScavengersJacket
+      - NCClothingOuterStreetScavRags
+      mask:
+      - NCGangScavengersMask
+      shoes:
+      - ClothingShoesBootsWork
+      pocket2:
+      - NCMagazineLexington
+    wardrobeChance:
+      outerClothing: 0.7
+      mask: 0.6

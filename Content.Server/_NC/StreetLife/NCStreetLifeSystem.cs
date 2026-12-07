@@ -207,7 +207,7 @@ public sealed partial class NCStreetLifeSystem : EntitySystem
             return null;
 
         var vendors = _pedestrians.Count(p => CompOrNull<NCPedestrianComponent>(p.Uid)?.Vendor == true);
-        var vendor = settings.Vendors.Count > 0 && vendors < settings.MaxVendors &&
+        var vendor = settings.Vendors.Count > 0 && vendors < settings.MaxVendors && (district?.Vendors ?? true) &&
                      _random.Prob(settings.VendorChance);
 
         MapCoordinates? place;
@@ -281,6 +281,16 @@ public sealed partial class NCStreetLifeSystem : EntitySystem
             if (!_inventory.TryEquip(pedestrian, item, slot, silent: true, force: true))
                 QueueDel(item);
         }
+
+        if (pedestrian.Comp.HandItems.Count > 0)
+        {
+            var held = Spawn(_random.Pick(pedestrian.Comp.HandItems), coords);
+            if (!_hands.TryPickupAnyHand(pedestrian, held))
+                QueueDel(held);
+        }
+
+        if (pedestrian.Comp.Mugger)
+            pedestrian.Comp.Bold = _random.Prob(settings.MuggerBoldChance);
 
         if (settings.CashMax <= 0)
             return;

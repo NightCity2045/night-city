@@ -89,6 +89,28 @@ public sealed partial class NCStreetLifePrototype : IPrototype
     [DataField]
     public int CashMax = 60;
 
+    /// <summary>A mugger goes for players this close.</summary>
+    [DataField]
+    public float MugRange = 10f;
+
+    /// <summary>After a mugging, paid or not, the mugger leaves players alone this long.</summary>
+    [DataField]
+    public TimeSpan MugCooldown = TimeSpan.FromMinutes(3);
+
+    /// <summary>How long a mugger waits for the cash before it attacks.</summary>
+    [DataField]
+    public TimeSpan DemandTime = TimeSpan.FromSeconds(10);
+
+    [DataField]
+    public int DemandMin = 30;
+
+    [DataField]
+    public int DemandMax = 150;
+
+    /// <summary>The share of muggers that attack a drawn gun instead of backing off.</summary>
+    [DataField]
+    public float MuggerBoldChance = 0.35f;
+
     /// <summary>Who walks each district of the city atlas, by district name; the default covers the rest.</summary>
     [DataField]
     public List<NCStreetLifeDistrict> Districts = new();
@@ -121,6 +143,22 @@ public sealed partial class NCStreetLifePrototype : IPrototype
 
     [DataField]
     public List<LocId> VendorLines = new();
+
+    /// <summary>What muggers say: walking up, demanding (with $amount), paid, attacking, backing off.</summary>
+    [DataField]
+    public List<LocId> MugApproachLines = new();
+
+    [DataField]
+    public List<LocId> MugDemandLines = new();
+
+    [DataField]
+    public List<LocId> MugPaidLines = new();
+
+    [DataField]
+    public List<LocId> MugAttackLines = new();
+
+    [DataField]
+    public List<LocId> MugBackOffLines = new();
 }
 
 [DataDefinition]
@@ -133,6 +171,10 @@ public sealed partial class NCStreetLifeDistrict
     /// <summary>The share of the usual crowd this district gets (an empty district: 0).</summary>
     [DataField]
     public float Density = 1f;
+
+    /// <summary>Whether street vendors set up here at all.</summary>
+    [DataField]
+    public bool Vendors = true;
 
     [DataField(required: true)]
     public Dictionary<EntProtoId, float> Pedestrians = new();

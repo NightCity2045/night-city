@@ -47,3 +47,28 @@ nc-street-line-vendor-2 = Что берём, чумба?
 nc-street-line-vendor-3 = Только эдди, в долг не даю.
 nc-street-line-vendor-4 = Лучшие цены в квартале, спроси кого хочешь.
 nc-street-line-vendor-5 = Покупай или проходи.
+
+nc-street-line-mug-approach-1 = Эй. Ты. Стой.
+nc-street-line-mug-approach-2 = Заблудился, чумба? За проход по руинам платят.
+nc-street-line-mug-approach-3 = Хорошие ботинки. Стой где стоишь.
+nc-street-line-mug-approach-4 = По Зоне задаром не ходят.
+
+nc-street-line-mug-demand-1 = { $amount } эдди — и идёшь дальше. Живо.
+nc-street-line-mug-demand-2 = Плати за проход: { $amount } эдди. Давай сюда.
+nc-street-line-mug-demand-3 = { $amount } эдди, или останешься тут вместе с остальным хламом.
+nc-street-line-mug-demand-4 = Наличка. { $amount }. Дважды не повторяю.
+
+nc-street-line-mug-paid-1 = Умно. А теперь вали.
+nc-street-line-mug-paid-2 = Приятно иметь дело. Смотри под ноги.
+nc-street-line-mug-paid-3 = Хорошо. Чтоб я тебя больше не видел.
+nc-street-line-mug-paid-4 = Зона благодарит. Двигай.
+
+nc-street-line-mug-attack-1 = Неправильный ответ!
+nc-street-line-mug-attack-2 = Тогда сниму с трупа!
+nc-street-line-mug-attack-3 = Разбирай его на запчасти!
+nc-street-line-mug-attack-4 = Надо было платить, чумба!
+
+nc-street-line-mug-back-off-1 = Тихо! Тихо, я ухожу.
+nc-street-line-mug-back-off-2 = Ладно, ладно, с тебя ничего.
+nc-street-line-mug-back-off-3 = Не стоит того. Не сегодня.
+nc-street-line-mug-back-off-4 = Оставь себе свои эдди, псих!

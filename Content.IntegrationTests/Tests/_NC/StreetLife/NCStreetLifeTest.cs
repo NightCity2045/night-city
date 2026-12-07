@@ -167,6 +167,97 @@ public sealed class NCStreetLifeTest : GameTest
     }
 
     [Test]
+    public async Task MuggerDemandsCashAndLeavesWhenPaid()
+    {
+        var settings = SProtoMan.Index<NCStreetLifePrototype>(NCStreetLifePrototype.DefaultId);
+        var saved = settings.PerPlayer;
+        var map = await CreateCityMap();
+        EntityUid player = default;
+        EntityUid mugger = default;
+
+        try
+        {
+            await Server.WaitPost(() =>
+            {
+                settings.PerPlayer = 0;
+                player = AttachPlayer(map.GridCoords, 900605);
+                mugger = SEntMan.SpawnEntity("NCMobHumanStreetScavengerBlade", map.GridCoords.Offset(new Vector2(5, 0)));
+            });
+
+            await Pair.RunSeconds(5);
+
+            await Server.WaitAssertion(() =>
+            {
+                var comp = SEntMan.GetComponent<NCPedestrianComponent>(mugger);
+                Assert.That(comp.State, Is.EqualTo(NCPedestrianState.Demanding), "The scavenger walks up and demands.");
+                Assert.That(comp.Victim, Is.EqualTo(player));
+                var demand = comp.Demand;
+                Assert.That(demand, Is.GreaterThan(0));
+
+                var cash = Server.System<Content.Server._NC.Bank.NCBankSystem>().SpawnCash(map.GridCoords, 500);
+                Server.System<SharedInteractionSystem>().InteractUsing(player, cash, mugger,
+                    SEntMan.GetComponent<TransformComponent>(mugger).Coordinates, checkCanInteract: false);
+
+                Assert.That(SEntMan.GetComponent<StackComponent>(cash).Count, Is.EqualTo(500 - demand),
+                    "It takes what it asked for and no more.");
+                Assert.That(comp.State, Is.EqualTo(NCPedestrianState.Walking), "Paid, it leaves.");
+                Assert.That(comp.Victim, Is.Null);
+            });
+        }
+        finally
+        {
+            settings.PerPlayer = saved;
+        }
+    }
+
+    [Test]
+    public async Task MuggerAttacksWhenNotPaidAndBacksOffFromAGun()
+    {
+        var settings = SProtoMan.Index<NCStreetLifePrototype>(NCStreetLifePrototype.DefaultId);
+        var saved = (settings.PerPlayer, settings.DemandTime);
+        var map = await CreateCityMap();
+        EntityUid player = default;
+        EntityUid mugger = default;
+        EntityUid timid = default;
+
+        try
+        {
+            await Server.WaitPost(() =>
+            {
+                settings.PerPlayer = 0;
+                settings.DemandTime = TimeSpan.FromSeconds(1);
+                player = AttachPlayer(map.GridCoords, 900606);
+                mugger = SEntMan.SpawnEntity("NCMobHumanStreetScavengerBlade", map.GridCoords.Offset(new Vector2(5, 0)));
+            });
+
+            await Pair.RunSeconds(7);
+
+            await Server.WaitAssertion(() =>
+            {
+                Assert.That(SEntMan.GetComponent<NCPedestrianComponent>(mugger).State,
+                    Is.EqualTo(NCPedestrianState.Attacking), "Not paid in time: it attacks.");
+
+                // Another one walks up to a player with a gun drawn: an ordinary scavenger backs off.
+                SEntMan.DeleteEntity(mugger);
+                timid = SEntMan.SpawnEntity("NCMobHumanStreetScavengerBlade", map.GridCoords.Offset(new Vector2(-3, 0)));
+                var gun = SEntMan.SpawnEntity("NCWeaponPistolLexington", map.GridCoords);
+                Assert.That(Server.System<SharedHandsSystem>().TryPickupAnyHand(player, gun), Is.True);
+                Server.System<SharedCombatModeSystem>().SetInCombatMode(player, true);
+            });
+
+            await Pair.RunSeconds(2);
+
+            await Server.WaitAssertion(() =>
+                Assert.That(SEntMan.GetComponent<NCPedestrianComponent>(timid).State,
+                    Is.EqualTo(NCPedestrianState.Fleeing), "A drawn gun makes it back off."));
+        }
+        finally
+        {
+            (settings.PerPlayer, settings.DemandTime) = saved;
+        }
+    }
+
+    [Test]
     public async Task CvarSwitchesStreetLifeOff()
     {
         var config = Server.ResolveDependency<IConfigurationManager>();

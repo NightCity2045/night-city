@@ -8,85 +8,99 @@
   maxTotal: 40
   maxVendors: 4
   vendorChance: 0.12
+  # Night City in 2045: the corporations are weak on the streets since the war, most people are workers,
+  # street kids and drifters.
   defaultPedestrians:
-    NCMobHumanPedestrianWorker: 2
+    NCMobHumanPedestrianWorker: 3
     NCMobHumanPedestrianPunk: 2
-    NCMobHumanPedestrianCorpo: 1
+    NCMobHumanPedestrianDrifter: 1
   vendors:
     NCMobHumanStreetVendorFood: 2
     NCMobHumanStreetVendorHustler: 1
   districts:
+  # The Hot Zone: the ruins of Arasaka Tower. Nobody lives here but scavengers, and they rob whoever comes in.
   - name: Old City Center
+    density: 0.5
+    vendors: false
+    pedestrians:
+      NCMobHumanStreetScavengerBlade: 3
+      NCMobHumanStreetScavengerGun: 1
+  # The new civic centre: City Hall, the Hall of Justice, the bank and their staff.
+  - name: Glen
     pedestrians:
       NCMobHumanPedestrianCorpo: 4
-      NCMobHumanPedestrianWorker: 2
-      NCMobHumanPedestrianTechie: 2
-      NCMobHumanPedestrianGlam: 1
-      NCMobHumanPedestrianPunk: 1
+      NCMobHumanPedestrianWorker: 3
+      NCMobHumanPedestrianTechie: 1
+  # Shops, the media bureau, the hotel and the clubs of the rebuilt downtown.
   - name: Downtown
     pedestrians:
-      NCMobHumanPedestrianCorpo: 3
+      NCMobHumanPedestrianWorker: 3
       NCMobHumanPedestrianGlam: 3
       NCMobHumanPedestrianPunk: 2
-      NCMobHumanPedestrianTechie: 1
-      NCMobHumanPedestrianWorker: 1
+      NCMobHumanPedestrianCorpo: 1
+  # The well-off waterfront: the yacht club, hotels and a corporate field office.
   - name: Upper Marina
-    pedestrians:
-      NCMobHumanPedestrianGlam: 3
-      NCMobHumanPedestrianCorpo: 3
-      NCMobHumanPedestrianPunk: 2
-      NCMobHumanPedestrianWorker: 1
-  - name: Little Europe
     pedestrians:
       NCMobHumanPedestrianCorpo: 2
       NCMobHumanPedestrianGlam: 2
       NCMobHumanPedestrianWorker: 2
       NCMobHumanPedestrianPunk: 1
+  # Cafés, galleries and hotels.
+  - name: Little Europe
+    pedestrians:
+      NCMobHumanPedestrianGlam: 3
+      NCMobHumanPedestrianWorker: 2
+      NCMobHumanPedestrianCorpo: 1
+      NCMobHumanPedestrianTechie: 1
+  # Students and their bars.
   - name: University District
     pedestrians:
       NCMobHumanPedestrianTechie: 3
       NCMobHumanPedestrianPunk: 3
       NCMobHumanPedestrianWorker: 1
-      NCMobHumanPedestrianCorpo: 1
+      NCMobHumanPedestrianGlam: 1
+  # The night market and crowded flats.
   - name: Little China
     pedestrians:
-      NCMobHumanPedestrianWorker: 3
-      NCMobHumanPedestrianPunk: 3
-      NCMobHumanPedestrianTechie: 2
-      NCMobHumanPedestrianDrifter: 1
+      NCMobHumanPedestrianWorker: 4
+      NCMobHumanPedestrianPunk: 2
+      NCMobHumanPedestrianTechie: 1
+      NCMobHumanPedestrianGlam: 1
+  # Tyger Claws and Maelstrom ground: pachinko, garages, ramen.
   - name: Old Japantown
     pedestrians:
       NCMobHumanPedestrianPunk: 3
-      NCMobHumanPedestrianWorker: 2
-      NCMobHumanPedestrianGlam: 2
-      NCMobHumanPedestrianTechie: 2
-  - name: Glen
-    pedestrians:
-      NCMobHumanPedestrianCorpo: 3
       NCMobHumanPedestrianWorker: 3
+      NCMobHumanPedestrianGlam: 1
       NCMobHumanPedestrianTechie: 1
+      NCMobHumanPedestrianDrifter: 1
+  # Flophouses and cantinas; lawless, but people live here.
+  - name: Old Combat Zone
+    density: 0.75
+    pedestrians:
+      NCMobHumanPedestrianDrifter: 3
+      NCMobHumanPedestrianPunk: 3
+      NCMobHumanPedestrianWorker: 2
+  # Poor and industrial.
   - name: South Night City
     density: 0.75
     pedestrians:
       NCMobHumanPedestrianWorker: 4
       NCMobHumanPedestrianDrifter: 2
       NCMobHumanPedestrianPunk: 2
+  # Dockworkers and nomad crews.
   - name: Port of Night City
     density: 0.75
     pedestrians:
       NCMobHumanPedestrianWorker: 5
       NCMobHumanPedestrianDrifter: 2
+  # Half-built blocks: reclamation crews and squatters.
   - name: Reclamation Zone
     density: 0.5
+    vendors: false
     pedestrians:
-      NCMobHumanPedestrianDrifter: 4
-      NCMobHumanPedestrianWorker: 2
-  - name: Old Combat Zone
-    density: 0.5
-    pedestrians:
-      NCMobHumanPedestrianDrifter: 4
-      NCMobHumanPedestrianPunk: 2
-      NCMobHumanPedestrianWorker: 1
+      NCMobHumanPedestrianWorker: 3
+      NCMobHumanPedestrianDrifter: 3
   calmLines:
   - nc-street-line-calm-1
   - nc-street-line-calm-2
@@ -134,3 +148,28 @@
   - nc-street-line-vendor-3
   - nc-street-line-vendor-4
   - nc-street-line-vendor-5
+  mugApproachLines:
+  - nc-street-line-mug-approach-1
+  - nc-street-line-mug-approach-2
+  - nc-street-line-mug-approach-3
+  - nc-street-line-mug-approach-4
+  mugDemandLines:
+  - nc-street-line-mug-demand-1
+  - nc-street-line-mug-demand-2
+  - nc-street-line-mug-demand-3
+  - nc-street-line-mug-demand-4
+  mugPaidLines:
+  - nc-street-line-mug-paid-1
+  - nc-street-line-mug-paid-2
+  - nc-street-line-mug-paid-3
+  - nc-street-line-mug-paid-4
+  mugAttackLines:
+  - nc-street-line-mug-attack-1
+  - nc-street-line-mug-attack-2
+  - nc-street-line-mug-attack-3
+  - nc-street-line-mug-attack-4
+  mugBackOffLines:
+  - nc-street-line-mug-back-off-1
+  - nc-street-line-mug-back-off-2
+  - nc-street-line-mug-back-off-3
+  - nc-street-line-mug-back-off-4
