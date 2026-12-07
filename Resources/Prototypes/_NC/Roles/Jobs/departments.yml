@@ -59,6 +59,14 @@
   weight: 10
   roles: [ ZhirafaJanitor ]
 
+- type: department
+  id: News54
+  name: department-name-news54
+  description: department-desc-news54
+  color: "#E0403A"
+  weight: 10
+  roles: [ NCMedia ]
+
 # Department selection icons are independent from entry-job icons.
 - type: jobIcon
   parent: JobIcon
@@ -108,3 +116,10 @@
   icon:
     sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
     state: Janitor
+
+- type: jobIcon
+  parent: JobIcon
+  id: NCDepartmentIconNews54
+  icon:
+    sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
+    state: news54

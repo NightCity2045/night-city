@@ -102,3 +102,9 @@ nc-cin-card-owner-name = CIN card{ $jobSuffix }
 nc-cin-card-owner-full-name = { $fullName }'s CIN card{ $jobSuffix }
 nc-ncpd-access-card-owner-name = NCPD access card{ $jobSuffix }
 nc-ncpd-access-card-owner-full-name = { $fullName }'s NCPD access card{ $jobSuffix }
+
+# News54
+ent-News54IDCard = News54 CIN card
+    .desc = { ent-NCIDCardStandard.desc }
+ent-NCMediaIDCard = News54 media CIN card
+    .desc = { ent-NCIDCardStandard.desc }

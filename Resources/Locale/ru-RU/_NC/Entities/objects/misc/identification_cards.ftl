@@ -102,3 +102,9 @@ nc-cin-card-owner-name = карта CIN{ $jobSuffix }
 nc-cin-card-owner-full-name = карта CIN: { $fullName }{ $jobSuffix }
 nc-ncpd-access-card-owner-name = карта доступа NCPD{ $jobSuffix }
 nc-ncpd-access-card-owner-full-name = карта доступа NCPD: { $fullName }{ $jobSuffix }
+
+# News54
+ent-News54IDCard = карта CIN News54
+    .desc = { ent-NCIDCardStandard.desc }
+ent-NCMediaIDCard = карта CIN медиа News54
+    .desc = { ent-NCIDCardStandard.desc }

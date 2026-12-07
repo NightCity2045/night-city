@@ -12,3 +12,6 @@ department-name-militech = Militech
 department-desc-militech = Корпоративная безопасность, логистика и военные операции.
 department-name-zhirafa = Zhirafa
 department-desc-zhirafa = Городское обслуживание и инфраструктура.
+
+department-name-news54 = News54
+department-desc-news54 = Новостная сеть Найт-Сити: репортёры и фотографы на улицах.

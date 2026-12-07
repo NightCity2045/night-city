@@ -2,7 +2,6 @@
     "version": 1,
     "license": "CC-BY-SA-4.0",
     "copyright": "Producted by fichty for 300 bucks to Night City 2045 project. Steal it and I fist ur ahh",
-
     "size": {
         "x": 8,
         "y": 8
@@ -65,7 +64,7 @@
         {
             "name": "ncpd_policer"
         },
-		{
+        {
             "name": "ncpd_policer_serg"
         },
         {
@@ -74,16 +73,16 @@
         {
             "name": "ncpd_Tac"
         },
-		{
+        {
             "name": "dozor"
         },
-		{
+        {
             "name": "dozor_2"
         },
-		{
+        {
             "name": "dozor_3"
         },
-		{
+        {
             "name": "trauma-intern"
         },
         {
@@ -133,6 +132,9 @@
         },
         {
             "name": "Janitor"
+        },
+        {
+            "name": "news54"
         }
     ]
 }

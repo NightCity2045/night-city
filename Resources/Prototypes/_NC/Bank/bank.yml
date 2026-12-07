@@ -91,6 +91,15 @@
   salaries:
     ZhirafaJanitor: 100
 
+- type: ncBankDepartment
+  id: News54
+  department: News54
+  managers: [ NCMedia ]
+  feeBasisPoints: 1000
+  openingBalance: 5000
+  salaries:
+    NCMedia: 100
+
 - type: entity
   parent: BasePDACartridge
   id: NCBankCartridge

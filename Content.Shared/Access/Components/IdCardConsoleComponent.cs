@@ -73,6 +73,7 @@ public sealed partial class IdCardConsoleComponent : Component
         "Militech_General",
         "Zhirafa_General",
         "Zhirafa_Command",
+        "News54_General",
         // NC-Edit-End
     };
 

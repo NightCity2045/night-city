@@ -99,6 +99,10 @@
   id: Zhirafa_Command
   name: nc-access-zhirafa-command
 
+- type: accessLevel
+  id: News54_General
+  name: nc-access-news54-general
+
 - type: accessGroup
   id: NCBasic
   tags: [ NCGeneral ]
@@ -126,3 +130,7 @@
 - type: accessGroup
   id: ZhirafaBasic
   tags: [ NCGeneral, Zhirafa_General ]
+
+- type: accessGroup
+  id: News54Basic
+  tags: [ NCGeneral, News54_General ]

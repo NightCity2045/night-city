@@ -407,3 +407,15 @@
     layers:
     - state: green
     - state: passenger
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointNCMedia
+  name: NCMedia spawn point
+  components:
+  - type: SpawnPoint
+    job_id: NCMedia
+  - type: Sprite
+    layers:
+    - state: green
+    - state: passenger

@@ -90,3 +90,4 @@ ent-NCAirlockZhirafaGeneralLocked = шлюз общей зоны Zhirafa
 ent-NCAirlockZhirafaGeneralGlassLocked = стеклянный шлюз общей зоны Zhirafa
 ent-NCAirlockZhirafaCommandLocked = шлюз руководства Zhirafa
 ent-NCAirlockZhirafaCommandGlassLocked = стеклянный шлюз руководства Zhirafa
+nc-access-news54-general = общие зоны News54

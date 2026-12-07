@@ -354,6 +354,27 @@
 
 
 
+# News54
+- type: entity
+  parent: NCIDCardStandard
+  id: News54IDCard
+  name: News54 CIN card
+  abstract: true
+  components:
+  - type: Sprite
+    layers:
+    - state: news54
+  - type: Item
+    heldPrefix: news54
+
+- type: entity
+  parent: News54IDCard
+  id: NCMediaIDCard
+  name: News54 media CIN card
+  components:
+  - type: PresetIdCard
+    job: NCMedia
+
 # Zhirafa
 - type: entity
   parent: NCIDCardStandard

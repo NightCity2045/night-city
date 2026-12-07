@@ -95,3 +95,7 @@ job-description-zhirafa-engineer = Обслуживает повреждённу
 nc-character-employment-resign = Уволиться
 nc-character-employment-resign-confirm = Подтвердить увольнение
 nc-character-employment-current-position = Текущая должность: {$job}
+
+nc-job-supervisors-news54-editors = редакция News54
+job-name-nc-media = Медиа
+job-description-nc-media = Фотографирует происходящее в Найт-Сити для News54 и продаёт снимки как новости.

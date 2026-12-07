@@ -12,3 +12,6 @@ department-name-militech = Militech
 department-desc-militech = Corporate security, logistics, and military operations.
 department-name-zhirafa = Zhirafa
 department-desc-zhirafa = Municipal maintenance and urban infrastructure.
+
+department-name-news54 = News54
+department-desc-news54 = Night City's news network: reporters and photographers on the street.
