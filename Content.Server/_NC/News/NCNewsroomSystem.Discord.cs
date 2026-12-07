@@ -19,7 +19,7 @@ namespace Content.Server._NC.News;
 /// <summary>
 /// Published News54 stories go to the Discord news webhook (<c>discord.news_webhook</c>, the same one station news
 /// uses): the headline, text and author as an embed with the story's photographs attached, shown as a gallery.
-/// With <c>discord.news_webhook_send_during_round</c> off, as by default, they wait for the round's end.
+/// With <c>discord.news_webhook_send_during_round</c> off (it is on by default) they wait for the round's end.
 /// </summary>
 public sealed partial class NCNewsroomSystem
 {
