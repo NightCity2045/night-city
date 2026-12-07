@@ -35,6 +35,8 @@ public sealed partial class NCNewsroomWindow : FancyWindow
         _photos = _entities.System<NCPhotoSystem>();
         _photos.PictureArrived += OnPictureArrived;
         OnClose += () => _photos.PictureArrived -= OnPictureArrived;
+        // A TextEdit's placeholder is a rope, not a string, so it cannot be set from XAML.
+        BodyEdit.Placeholder = new Rope.Leaf(Loc.GetString("nc-newsroom-text-placeholder"));
         HeadlineEdit.OnTextChanged += _ => UpdatePublish();
         PublishButton.OnPressed += _ =>
         {

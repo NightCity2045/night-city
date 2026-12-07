@@ -11,7 +11,7 @@
         <Label Name="StaffLabel" Text="{Loc 'nc-newsroom-staff-only'}" FontColorOverride="#E07070" Visible="False" />
         <BoxContainer Name="PublishBox" Orientation="Vertical" SeparationOverride="4">
             <LineEdit Name="HeadlineEdit" PlaceHolder="{Loc 'nc-newsroom-headline-placeholder'}" />
-            <TextEdit Name="BodyEdit" MinSize="0 90" Placeholder="{Loc 'nc-newsroom-text-placeholder'}" />
+            <TextEdit Name="BodyEdit" MinSize="0 90" />
             <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                 <Label Name="SelectionLabel" HorizontalExpand="True" />
                 <Button Name="PublishButton" Text="{Loc 'nc-newsroom-publish'}" />
