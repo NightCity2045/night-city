@@ -98,6 +98,10 @@ public sealed class NCVehicleParkingBrakeSystem : EntitySystem
                 continue;
             }
 
+            // A car that comes back from a saved round still stands static: it is parked, not on a lift.
+            if (body.BodyType == BodyType.Static)
+                _parked.Add(uid);
+
             if (IsHeld(uid, drive, now))
             {
                 _restingSince.Remove(uid);

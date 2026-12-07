@@ -16,8 +16,8 @@ namespace Content.Shared._NC.Vehicle.Components;
 public sealed partial class NCVehicleBodyComponent : Component
 {
     [DataField(required: true)] public Dictionary<string, NCVehicleBodyZone> Zones = new();
-    [AutoNetworkedField] public Dictionary<string, float> Deformation = new();
-    [AutoNetworkedField] public bool AirbagsDeployed;
+    [DataField, AutoNetworkedField] public Dictionary<string, float> Deformation = new();
+    [DataField, AutoNetworkedField] public bool AirbagsDeployed;
     [AutoNetworkedField] public bool Burning;
     [DataField] public float WeaponEnergyPerDamage = 2000;
     [DataField] public float PedestrianTransfer = 1;

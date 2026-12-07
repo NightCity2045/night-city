@@ -117,6 +117,14 @@ public sealed partial class NCShopSystem : EntitySystem
             }
         }
 
+        var attempt = new NCShopPurchaseAttemptEvent(user, entry.Item);
+        RaiseLocalEvent(ref attempt);
+        if (attempt.Error is { } refused)
+        {
+            error = refused;
+            return false;
+        }
+
         if (!_bank.TryPayPurchase(account, entry.Price, entry.Item, user))
         {
             error = "nc-shop-error-funds";
@@ -179,6 +187,17 @@ public sealed partial class NCShopSystem : EntitySystem
         var (position, rotation) = _transform.GetWorldPositionRotation(bay);
         var centre = position + rotation.RotateVec(bay.Comp.Offset);
         return (new MapCoordinates(centre, Transform(bay).MapID), bay.Comp.Size / 2, rotation);
+    }
+
+    /// <summary>Where a vehicle delivered to this bay stands and which way it faces.</summary>
+    public bool TryGetBayPlacement(EntityUid bay, out MapCoordinates centre, out Angle rotation)
+    {
+        centre = MapCoordinates.Nullspace;
+        rotation = Angle.Zero;
+        if (!TryComp<NCShopPickupPointComponent>(bay, out var point) || !point.Vehicles)
+            return false;
+        (centre, _, rotation) = BayArea((bay, point));
+        return true;
     }
 
     /// <summary>Whether nothing loose stands on the bay: no vehicle, person or object.</summary>

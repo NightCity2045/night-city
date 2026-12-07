@@ -32,6 +32,7 @@ public sealed partial class NCVehicleInfrastructureSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private NCVehicleFootprintSystem _footprint = default!;
+    [Dependency] private NCVehicleOwnershipSystem _ownership = default!;
     private readonly Dictionary<string, HashSet<EntityUid>> _gates = new();
 
     public override void Initialize()
@@ -145,7 +146,7 @@ public sealed partial class NCVehicleInfrastructureSystem : EntitySystem
             Transform(car).MapID != Transform(bay).MapID ||
             Vector2.Distance(_transform.GetWorldPosition(car), _transform.GetWorldPosition(bay)) > parking.Radius ||
             (parking.Owner != null && parking.Owner != user) || !_access.HasKey(car, user) ||
-            !TryComp<NCVehicleAccessComponent>(car, out var access) || access.Owner != user)
+            !_ownership.IsOwner(car, user))
             return false;
         parking.Owner = user;
         parking.Vehicle = car;

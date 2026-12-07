@@ -13,7 +13,6 @@
   - type: NCZPhysics
   - type: NCVehicleAccess
     keyPrototype: NCVehicleKey
-    currency: Credit
     breakLockSeconds: 30
     hotwireSeconds: 45
   - type: Lock
