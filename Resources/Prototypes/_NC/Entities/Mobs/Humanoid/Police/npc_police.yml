@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# NPC officers the city sends after wanted characters (NCPoliceNpcSystem). Spawned by the police, not by mappers.
+- type: startingGear
+  id: NCPolicePatrolGear
+  equipment:
+    jumpsuit: ClothingUniformNCPDPatrol
+    shoes: ClothingShoesBootsJack
+    eyes: ClothingEyesGlassesSecurity
+    armor: ClothingOuterArmorBasic
+    neck: NCPDBadgeSilver
+    pocket1: NCMagazineLexington
+  inhand:
+  - NCWeaponPistolLexington
+
+- type: startingGear
+  id: NCPoliceResponderGear
+  equipment:
+    jumpsuit: ClothingUniformNCPDPatrol
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesCombat
+    eyes: ClothingEyesGlassesSecurity
+    head: ClothingHeadHelmetBasic
+    armor: ClothingOuterArmorBasic
+    neck: NCPDBadgeSilver
+    pocket1: NCMagazineMilitechViper
+  inhand:
+  - NCWeaponSMGMilitechViper
+
+- type: startingGear
+  id: NCPoliceBreacherGear
+  equipment:
+    jumpsuit: ClothingUniformNCPDPatrol
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesCombat
+    head: ClothingHeadHelmetBasic
+    armor: NCMilitechArmoredVest
+    neck: NCPDBadgeSilver
+    pocket1: NCMagazineMilitechBulldog
+  inhand:
+  - NCWeaponShotgunMilitechBulldog
+
+- type: startingGear
+  id: NCPoliceAssaultGear
+  equipment:
+    jumpsuit: ClothingUniformNCPDCommand
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesCombat
+    head: NCMilitechStandardHelmet
+    armor: NCMilitechArmoredVest
+    pocket1: NCMagazineMilitechAjax
+  inhand:
+  - NCWeaponRifleMilitechAjax
+
+- type: startingGear
+  id: NCPoliceMaxTacGear
+  equipment:
+    jumpsuit: ClothingUniformNCPDCommand
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesCombat
+    head: NCMilitechStandardHelmet
+    armor: NCMilitechArmoredVest
+    pocket1: NCMagazineMilitechDragon
+  inhand:
+  - NCWeaponRifleMilitechDragon
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanPoliceBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCPolice ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 6
+    breakStress: 12
+    surrenders: false
+
+- type: entity
+  parent: NCMobHumanPoliceBase
+  id: NCMobHumanPolicePatrol
+  name: NCPD patrol officer
+  components:
+  - type: Loadout
+    prototypes:
+    - NCPolicePatrolGear
+
+- type: entity
+  parent: NCMobHumanPoliceBase
+  id: NCMobHumanPoliceResponder
+  name: NCPD responder
+  components:
+  - type: Loadout
+    prototypes:
+    - NCPoliceResponderGear
+
+- type: entity
+  parent: NCMobHumanPoliceBase
+  id: NCMobHumanPoliceBreacher
+  name: NCPD breacher
+  components:
+  - type: Loadout
+    prototypes:
+    - NCPoliceBreacherGear
+
+- type: entity
+  parent: NCMobHumanPoliceBase
+  id: NCMobHumanPoliceAssault
+  name: NCPD assault trooper
+  components:
+  - type: Loadout
+    prototypes:
+    - NCPoliceAssaultGear
+  - type: NCMorale
+    retreatStress: 10
+    breakStress: 18
+    surrenders: false
+
+- type: entity
+  parent: NCMobHumanPoliceBase
+  id: NCMobHumanPoliceMaxTac
+  name: MaxTac operative
+  components:
+  - type: Loadout
+    prototypes:
+    - NCPoliceMaxTacGear
+  - type: NCMorale
+    retreatStress: 30
+    breakStress: 60
+    surrenders: false

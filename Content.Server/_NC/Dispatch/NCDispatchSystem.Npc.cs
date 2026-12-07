@@ -56,6 +56,22 @@ public sealed partial class NCDispatchSystem
         TellCaller(incident, Loc.GetString("nc-dispatch-arrived", ("id", incident.Id)));
     }
 
+    /// <summary>
+    /// The police sensors flag a wanted person: an NCPD incident that follows them, for the officers on shift to
+    /// take before the NPC police does.
+    /// </summary>
+    public NCDispatchIncident? RaiseWantedAlert(EntityUid subject, string message)
+    {
+        if (!_mapCoordinates.TryGetCoordinates(subject, out var location))
+            return null;
+
+        var incident = CreateIncident(PoliceService, NCDispatchIncidentKind.Call, subject, location,
+            Loc.GetString("nc-dispatch-caller-sensor"), message);
+        incident.Subject = subject;
+        Announce(incident);
+        return incident;
+    }
+
     /// <summary>Closes an incident on behalf of a crew that is not a player.</summary>
     public void CloseIncident(NCDispatchIncident incident, LocId reason)
     {

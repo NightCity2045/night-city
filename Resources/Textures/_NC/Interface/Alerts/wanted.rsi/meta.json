@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-4.0",
+    "copyright": "Night City 2045 original pixel art, 2026",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "wanted-1"
+        },
+        {
+            "name": "wanted-2"
+        },
+        {
+            "name": "wanted-3"
+        },
+        {
+            "name": "wanted-4"
+        }
+    ]
+}

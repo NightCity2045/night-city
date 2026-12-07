@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# The city's NPC police (NCPoliceNpcSystem, cvar nc.police.npc_enabled): wanted levels from what the police sees in
+# the districts it watches, and the squads that answer each level when no NCPD player does.
+- type: ncPoliceResponse
+  id: Default
+  alert: NCWanted
+  decay: 180
+  uncoveredDecay: 90
+  takeoverDelay: 60
+  searchTime: 180
+  sightRange: 12
+  warningTime: 4
+  releaseGrace: 30
+  levels:
+  # 1: a patrol orders an armed suspect to drop the weapon and cuffs an unarmed one.
+  - squad: [ NCMobHumanPolicePatrol, NCMobHumanPolicePatrol ]
+    delay: 30
+    fine: 500
+    cellTime: 120
+    article: nc-police-article-disorder
+  # 2: a stronger patrol, the same rules of engagement.
+  - squad: [ NCMobHumanPoliceResponder, NCMobHumanPoliceResponder, NCMobHumanPoliceBreacher ]
+    delay: 30
+    fine: 1500
+    cellTime: 240
+    article: nc-police-article-assault
+  # 3: an assault team comes down in an AV and opens fire on sight.
+  - squad: [ NCMobHumanPoliceAssault, NCMobHumanPoliceAssault, NCMobHumanPoliceAssault, NCMobHumanPoliceBreacher ]
+    delay: 45
+    dropship: NCPoliceDropship
+    lethal: true
+    fine: 4000
+    cellTime: 360
+    article: nc-police-article-homicide
+  # 4: MaxTac.
+  - squad: [ NCMobHumanPoliceMaxTac, NCMobHumanPoliceMaxTac ]
+    delay: 45
+    dropship: NCPoliceMaxTacDropship
+    lethal: true
+    fine: 10000
+    cellTime: 600
+    article: nc-police-article-officer
+
+- type: alert
+  id: NCWanted
+  icons:
+  - sprite: /Textures/_NC/Interface/Alerts/wanted.rsi
+    state: wanted-1
+  - sprite: /Textures/_NC/Interface/Alerts/wanted.rsi
+    state: wanted-2
+  - sprite: /Textures/_NC/Interface/Alerts/wanted.rsi
+    state: wanted-3
+  - sprite: /Textures/_NC/Interface/Alerts/wanted.rsi
+    state: wanted-4
+  name: nc-alert-wanted-name
+  description: nc-alert-wanted-desc
+  minSeverity: 1
+  maxSeverity: 4
+
+# The decorative AVs the assault team and MaxTac come down in.
+- type: entity
+  id: NCPoliceDropship
+  categories: [ HideSpawnMenu ]
+  name: NCPD AV
+  description: An NCPD aerodyne set down for a raid. Its fans are still turning.
+  components:
+  - type: Sprite
+    sprite: _NC/Vehicle/AV/civilian.rsi
+    drawdepth: Overdoors
+    noRot: false
+    scale: 0.7, 0.7
+    layers:
+    - state: roof
+    - state: door-left-open
+    - state: door-right-open
+  - type: NCTraumaDropship
+    landSound:
+      path: /Audio/_NC/Vehicle/AV/av_touchdown.ogg
+    departSound:
+      path: /Audio/_NC/Vehicle/AV/av_spool_up.ogg
+
+- type: entity
+  parent: NCPoliceDropship
+  id: NCPoliceMaxTacDropship
+  categories: [ HideSpawnMenu ]
+  name: MaxTac AV
+  description: A black MaxTac aerodyne. If it is here, it is already too late.
+  components:
+  - type: Sprite
+    sprite: _NC/Vehicle/AV/militech.rsi
+
+# Mapper-placed: where the NPC police puts its arrests, and where they walk out when their time is up.
+- type: entity
+  parent: MarkerBase
+  id: NCPoliceHoldingCellMarker
+  name: NCPD holding cell
+  suffix: NPC police marker
+  description: The NPC police puts the people it arrests here. Place inside a cell.
+  components:
+  - type: Sprite
+    sprite: _NC/Markers/police_markers.rsi
+    state: cell
+  - type: NCPoliceHoldingCell
+
+- type: entity
+  parent: MarkerBase
+  id: NCPoliceReleasePointMarker
+  name: NCPD release point
+  suffix: NPC police marker
+  description: Detainees walk out here once their time in the cell is up. Place outside the cells.
+  components:
+  - type: Sprite
+    sprite: _NC/Markers/police_markers.rsi
+    state: release
+  - type: NCPoliceReleasePoint

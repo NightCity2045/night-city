@@ -95,3 +95,9 @@
   id: NCMercenary
   friendly: [NCMercenary]
   hostile: []
+
+# The city's NPC police: nobody's enemy until a wanted character is singled out for it.
+- type: npcFaction
+  id: NCPolice
+  friendly: [NCPolice]
+  hostile: []

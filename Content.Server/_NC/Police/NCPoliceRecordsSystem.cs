@@ -594,6 +594,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
 
     private void UpdateLiveRecord(NCPoliceRecordData recordData)
     {
+        RaiseLocalEvent(new NCPoliceStatusCommittedEvent(recordData.CharacterId, recordData.Status, recordData.UpdatedByProfileId));
         if (!_liveRecords.TryGetValue(recordData.CharacterId, out var key) ||
             !_stationRecords.TryGetRecord<CriminalRecord>(key, out var record))
         {
@@ -733,4 +734,15 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         public NCCharacterId? Selected;
         public long? SelectedCaseId;
     }
+}
+
+/// <summary>A character's NCPD status was committed, by an officer at the terminal or by the NPC police.</summary>
+public sealed class NCPoliceStatusCommittedEvent(NCCharacterId character, NCPoliceOperationalStatus status, int? updatedBy)
+    : EntityEventArgs
+{
+    public readonly NCCharacterId Character = character;
+    public readonly NCPoliceOperationalStatus Status = status;
+
+    /// <summary>The officer's profile; null when the NPC police changed it.</summary>
+    public readonly int? UpdatedBy = updatedBy;
 }

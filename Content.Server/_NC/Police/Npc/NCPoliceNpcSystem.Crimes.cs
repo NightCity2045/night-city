@@ -1,0 +1,106 @@
+// SPDX-FileCopyrightText: 2026 Astro
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+using Content.Server._NC.Combat.Damage;
+using Content.Server._NC.Dispatch;
+using Content.Server._NC.Fixers;
+using Content.Server._NC.Combat.Guns;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Database._NC.Police;
+
+namespace Content.Server._NC.Police.Npc;
+
+/// <summary>What raises a wanted level: only what happens where the police watches, and only by player characters.</summary>
+public sealed partial class NCPoliceNpcSystem
+{
+    private void InitializeCrimes()
+    {
+        SubscribeLocalEvent<NCGunFiredEvent>(OnGunFired);
+        SubscribeLocalEvent<MobStateComponent, NCCombatImpactConfirmedEvent>(OnImpact);
+        SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
+        SubscribeLocalEvent<NCPoliceStatusCommittedEvent>(OnStatusCommitted);
+    }
+
+    private void OnGunFired(NCGunFiredEvent args)
+    {
+        if (CanBeBooked(args.User))
+            Raise(args.User, 1, "nc-police-crime-gunfire");
+    }
+
+    private void OnImpact(Entity<MobStateComponent> target, ref NCCombatImpactConfirmedEvent args)
+    {
+        var attacker = args.Instigator;
+        if (!_enabled || attacker == target.Owner)
+            return;
+
+        _lastAttacker[target] = (attacker, _timing.CurTime);
+        if (!CanBeBooked(attacker) || IsOwnMercenary(attacker, target))
+            return;
+
+        if (IsPolice(target))
+            Raise(attacker, 4, "nc-police-crime-assault-police");
+        else
+            Raise(attacker, 1, "nc-police-crime-assault");
+    }
+
+    private void OnMobStateChanged(MobStateChangedEvent args)
+    {
+        if (!_enabled || args.NewMobState is not (MobState.Critical or MobState.Dead) ||
+            !_lastAttacker.TryGetValue(args.Target, out var hit) ||
+            _timing.CurTime - hit.At > AttackMemory)
+        {
+            return;
+        }
+
+        var attacker = hit.Attacker;
+        if (!CanBeBooked(attacker) || IsOwnMercenary(attacker, args.Target))
+            return;
+
+        if (IsPolice(args.Target))
+            Raise(attacker, 4, "nc-police-crime-assault-police");
+        else if (args.NewMobState == MobState.Dead)
+            Raise(attacker, 3, "nc-police-crime-murder");
+        else
+            Raise(attacker, 2, "nc-police-crime-downed");
+    }
+
+    /// <summary>An officer marked a character wanted at the terminal: level 3.</summary>
+    private void OnStatusCommitted(NCPoliceStatusCommittedEvent args)
+    {
+        if (!_enabled || args.UpdatedBy == null ||
+            args.Status != NCPoliceOperationalStatus.Wanted)
+        {
+            return;
+        }
+
+        var query = EntityQueryEnumerator<MobStateComponent>();
+        while (query.MoveNext(out var uid, out _))
+        {
+            if (TryGetProfile(uid, out var profile) && profile == args.Character.Value)
+            {
+                Raise(uid, 3, "nc-police-crime-warrant");
+                return;
+            }
+        }
+    }
+
+    /// <summary>A player character, not on NCPD duty, where the police watches.</summary>
+    private bool CanBeBooked(EntityUid uid)
+    {
+        return _enabled &&
+               TryGetProfile(uid, out _) &&
+               !_dispatch.IsMember(uid, NCDispatchSystem.PoliceService) &&
+               _mapCoordinates.TryGetCoordinates(uid, out var location) &&
+               _coverage.IsCovered(location);
+    }
+
+    /// <summary>Hitting one's own hired gun is friendly fire, not a crime.</summary>
+    private bool IsOwnMercenary(EntityUid attacker, EntityUid target)
+    {
+        return TryComp<NCMercenaryComponent>(target, out var merc) &&
+               TryComp<NCMercenaryEmployerComponent>(attacker, out var employer) &&
+               employer.Mission == merc.Mission;
+    }
+}

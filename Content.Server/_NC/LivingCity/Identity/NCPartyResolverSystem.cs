@@ -19,12 +19,20 @@ public sealed record NCPartyResolution(NCPartyRef Party, string DisplayName, str
 /// </summary>
 public sealed partial class NCPartyResolverSystem : EntitySystem
 {
+    /// <summary>The city's NPC police, the one city service party that still resolves.</summary>
+    public static readonly NCPartyRef NpcPolice =
+        NCPartyRef.ForCityService(new NCCityServiceId(new Guid("6c1f3d2e-8b4a-4f7e-9a51-2d7c0e9b4a10")));
+
     [Dependency] private IServerDbManager _database = default!;
 
     public async Task<NCPartyResolution> ResolveAsync(NCPartyRef party, bool requireActive = false)
     {
         if (!party.IsValid)
             return new NCPartyResolution(party, string.Empty, "The party reference is invalid.");
+
+        // The city's NPC police issues fines in its own name.
+        if (party.Kind == NCPartyKind.CityService && party.PersistentId == NpcPolice.PersistentId)
+            return new NCPartyResolution(party, Loc.GetString("nc-police-npc-issuer"), null);
 
         // NC: Organizations, actors and the party directory were removed; only characters remain.
         if (party.Kind != NCPartyKind.Character)

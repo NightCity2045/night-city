@@ -562,6 +562,13 @@ public sealed partial class NCFixerMissionSystem
         medtech.Comp.Patient = patient;
         medtech.Comp.LightTreatment = light;
         medtech.Comp.WorkUntil = TimeSpan.Zero;
+        // Kneel by the patient, not the usual following distance away.
+        if (TryComp<HTNComponent>(medtech, out var htn))
+        {
+            _npc.SetBlackboard(medtech, "FollowCloseRange", 1f, htn);
+            _npc.SetBlackboard(medtech, "FollowRange", 1.4f, htn);
+        }
+
         SetFollowTarget(medtech, new EntityCoordinates(patient, Vector2.Zero));
         Bark(medtech, light ? "nc-merc-bark-coming-patch" : "nc-merc-bark-coming");
     }
@@ -570,6 +577,12 @@ public sealed partial class NCFixerMissionSystem
     {
         medtech.Comp.Patient = null;
         medtech.Comp.WorkUntil = TimeSpan.Zero;
+        if (TryComp<HTNComponent>(medtech, out var htn))
+        {
+            htn.Blackboard.Remove<float>("FollowCloseRange");
+            htn.Blackboard.Remove<float>("FollowRange");
+        }
+
         if (medtech.Comp.FollowTarget is { } back && !TerminatingOrDeleted(back))
             SetFollowTarget(medtech, new EntityCoordinates(back, Vector2.Zero));
     }
