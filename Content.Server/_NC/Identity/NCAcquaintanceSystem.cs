@@ -34,7 +34,7 @@ namespace Content.Server._NC.Identity;
 /// A second introduction under another name does not overwrite the first: the viewer sees it when examining the
 /// person and may choose to remember the new name.
 /// </remarks>
-public sealed class NCAcquaintanceSystem : EntitySystem
+public sealed partial class NCAcquaintanceSystem : EntitySystem
 {
     private const string SectionType = "acquaintances";
     private const string OwnerType = "character";

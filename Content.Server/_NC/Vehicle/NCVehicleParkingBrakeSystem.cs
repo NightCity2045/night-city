@@ -19,7 +19,7 @@ namespace Content.Server._NC.Vehicle;
 /// the engine runs, a tow cable or winch is hooked on, or another vehicle or heavy body crashes into it.
 /// A car on a workshop lift is left to the lift.
 /// </summary>
-public sealed class NCVehicleParkingBrakeSystem : EntitySystem
+public sealed partial class NCVehicleParkingBrakeSystem : EntitySystem
 {
     /// <summary>How long an empty car has to stand still before it is parked.</summary>
     private static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(1);

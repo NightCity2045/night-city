@@ -43,7 +43,7 @@ namespace Content.Server._NC.Vehicle;
 /// clear. Otherwise it waits in line for a clear car delivery pallet and rolls out there. A car whose owner has died
 /// or been wiped comes back ownerless, free for anyone to register, and every old key stops fitting it.
 /// </remarks>
-public sealed class NCVehicleSnapshotSystem : EntitySystem
+public sealed partial class NCVehicleSnapshotSystem : EntitySystem
 {
     private const string SectionType = "player-vehicles";
     private const string OwnerType = "world";

@@ -16,7 +16,7 @@ namespace Content.Server._NC.Preferences;
 /// Keeps characters without a description out of the round: readying up and joining a running round both check the
 /// selected character, and the player is told in chat what is missing.
 /// </summary>
-public sealed class NCCharacterDescriptionGate : EntitySystem
+public sealed partial class NCCharacterDescriptionGate : EntitySystem
 {
     [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private IConfigurationManager _config = default!;
