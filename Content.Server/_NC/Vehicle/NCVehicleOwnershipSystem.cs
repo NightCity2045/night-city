@@ -41,6 +41,7 @@ public sealed partial class NCVehicleOwnershipSystem : EntitySystem
         SubscribeLocalEvent<NCVehicleAccessComponent, GetVerbsEvent<InteractionVerb>>(OnVerbs);
         SubscribeLocalEvent<NCVehicleAccessComponent, NCVehicleOwnershipMessage>(OnMessage);
         SubscribeLocalEvent<NCVehicleAccessComponent, NCVehicleTheftDoAfterEvent>(OnTheftComplete);
+        SubscribeLocalEvent<NCVehicleAccessComponent, Content.Server._NC.Shops.NCShopGoodsDispensedEvent>(OnBought);
     }
 
     private void OnVerbs(Entity<NCVehicleAccessComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
@@ -87,6 +88,12 @@ public sealed partial class NCVehicleOwnershipSystem : EntitySystem
     /// Registers a freshly delivered dealership vehicle without requiring the buyer to stand inside the delivery bay.
     /// The caller must own the authoritative purchase and pass a newly spawned, empty vehicle.
     /// </summary>
+    /// <summary>A car dealer delivered this car: it is the buyer's, with the key in their hands.</summary>
+    private void OnBought(Entity<NCVehicleAccessComponent> ent, ref Content.Server._NC.Shops.NCShopGoodsDispensedEvent args)
+    {
+        TryRegisterPurchasedVehicle(ent, args.Buyer);
+    }
+
     public bool TryRegisterPurchasedVehicle(EntityUid uid, EntityUid user)
     {
         if (TerminatingOrDeleted(uid) || TerminatingOrDeleted(user) || !HasComp<ActorComponent>(user) ||

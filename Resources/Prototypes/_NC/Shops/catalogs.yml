@@ -2429,3 +2429,44 @@
     category: NCShopCatAmmo
     price: 400
     stock: 4
+
+- type: ncShopCatalog
+  id: NCShopCarDealer
+  name: nc-shop-car-dealer
+  entries:
+  - item: NCVehicleMakigaiMaiMai2045
+    category: NCShopCatCarsEconomy
+    price: 4000
+    stock: -1
+  - item: NCVehicleThortonGalena2045
+    category: NCShopCatCarsEconomy
+    price: 6000
+    stock: -1
+  - item: NCVehicleArcherQuartz2045
+    category: NCShopCatCarsEconomy
+    price: 8000
+    stock: -1
+  - item: NCVehicleThortonColby2045
+    category: NCShopCatCarsUtility
+    price: 10000
+    stock: -1
+  - item: NCVehicleVillefortAlvarado2045
+    category: NCShopCatCarsLuxury
+    price: 16000
+    stock: -1
+  - item: NCVehicleMizutaniShion2045
+    category: NCShopCatCarsSport
+    price: 20000
+    stock: -1
+  - item: NCVehicleQuadraType662045
+    category: NCShopCatCarsSport
+    price: 24000
+    stock: -1
+  - item: NCVehicleQuadraTurboR2045
+    category: NCShopCatCarsSport
+    price: 35000
+    stock: -1
+  - item: NCVehicleRayfieldCaliburn2045
+    category: NCShopCatCarsSport
+    price: 60000
+    stock: -1

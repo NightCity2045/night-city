@@ -3,6 +3,7 @@
 nc-shop-hint = Paid straight from your bank account. Stock refills every round.
 nc-shop-balance = Account: {$amount} €$
 nc-shop-stock = In stock: {$count}
+nc-shop-stock-unlimited = Available
 nc-shop-sold-out = Sold out until next round
 nc-shop-buy = Buy · {$price} €$
 nc-shop-bought = Purchase complete.
@@ -10,6 +11,8 @@ nc-shop-error-no-account = You need a bank account to buy here.
 nc-shop-error-unknown = That item is not sold here.
 nc-shop-error-sold-out = Sold out.
 nc-shop-error-funds = Not enough money on your account.
+nc-shop-error-no-bay = There is no delivery bay nearby.
+nc-shop-error-bay-occupied = The delivery bay is not clear. Move everything off it first.
 ent-NCShopVendomatBase = shop vendomat
     .desc = Pay from your bank account.
 ent-NCShopPickupPoint = shop pickup point
@@ -91,3 +94,9 @@ nc-shop-category-combat-cyberware = Combat cyberware
 nc-shop-category-finishes = Finishes
 nc-shop-street-food = Street food
 nc-shop-street-hustler = Hustler
+
+nc-shop-car-dealer = Car dealer
+nc-shop-category-cars-economy = Economy
+nc-shop-category-cars-utility = Utility
+nc-shop-category-cars-luxury = Luxury
+nc-shop-category-cars-sport = Sport

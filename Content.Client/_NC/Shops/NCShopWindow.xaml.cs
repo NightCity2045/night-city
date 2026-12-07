@@ -94,17 +94,20 @@ public sealed partial class NCShopWindow : FancyWindow
         text.AddChild(new Label { Text = name, ClipText = true });
         text.AddChild(new Label
         {
-            Text = line.Stock > 0
-                ? Loc.GetString("nc-shop-stock", ("count", line.Stock))
-                : Loc.GetString("nc-shop-sold-out"),
-            FontColorOverride = line.Stock > 0 ? Color.FromHex("#AAAAAA") : Color.FromHex("#E3A59F"),
+            // A negative stock never runs out.
+            Text = line.Stock < 0
+                ? Loc.GetString("nc-shop-stock-unlimited")
+                : line.Stock > 0
+                    ? Loc.GetString("nc-shop-stock", ("count", line.Stock))
+                    : Loc.GetString("nc-shop-sold-out"),
+            FontColorOverride = line.Stock != 0 ? Color.FromHex("#AAAAAA") : Color.FromHex("#E3A59F"),
         });
         row.AddChild(text);
 
         var buy = new Button
         {
             Text = Loc.GetString("nc-shop-buy", ("price", line.Price)),
-            Disabled = !state.HasAccount || line.Stock <= 0 || line.Price > state.Balance,
+            Disabled = !state.HasAccount || line.Stock == 0 || line.Price > state.Balance,
             VerticalAlignment = VAlignment.Center,
         };
         buy.OnPressed += _ => OnBuy?.Invoke(line.Index);
