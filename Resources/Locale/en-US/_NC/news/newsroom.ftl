@@ -46,3 +46,19 @@ nc-news-reason-framing = Main subject well framed
 nc-news-reason-crowd = Busy frame ({ $count } subjects)
 nc-news-reason-stale = Stale shot ({ $count } min old)
 nc-news-reason-repeat = Story already filed
+
+nc-newsroom-staff-only = Only News54 staff file and publish here.
+nc-newsroom-headline-placeholder = Headline
+nc-newsroom-text-placeholder = The story…
+nc-newsroom-publish = Publish
+nc-newsroom-include = In the issue
+nc-newsroom-selection = Photographs: { $count } / { $maximum } · { $value } €$
+nc-newsroom-cooldown = The next story can go out in { $seconds } s.
+nc-newsroom-no-headline = A story needs a headline.
+nc-newsroom-published = Published. Your royalty: { $royalty } €$.
+
+nc-news-byline-staff = News54 staff
+nc-news-bulletin = [font size=14][bold][color=#E0403A]NEWS54[/color] · { $headline }[/bold][/font]
+    { $text }
+    { $pictures }
+    — [italic]{ $byline }, News54[/italic]

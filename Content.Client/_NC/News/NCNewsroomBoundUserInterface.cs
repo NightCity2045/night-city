@@ -16,6 +16,7 @@ public sealed class NCNewsroomBoundUserInterface(EntityUid owner, Enum uiKey) : 
         base.Open();
         _window = this.CreateWindow<NCNewsroomWindow>();
         _window.OnDiscard += id => SendMessage(new NCNewsroomDiscardMessage(id));
+        _window.OnPublish += (headline, text, photos) => SendMessage(new NCNewsroomPublishMessage(headline, text, photos));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

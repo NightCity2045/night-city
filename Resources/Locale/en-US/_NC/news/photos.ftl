@@ -5,3 +5,4 @@ nc-photo-out-of-film = The camera's memory is full for today.
 nc-photo-window-title = Photograph
 nc-photo-developing = Developing…
 nc-photo-blank = The photograph came out blank.
+nc-photo-open-tooltip = Click to look closer

@@ -49,3 +49,19 @@ nc-news-reason-repeat = История уже сдана
 
 ent-NCNewsroomTerminal = терминал редакции News54
     .desc = Сдавайте сюда снимки. Что пойдёт на первую полосу, решает редакция.
+
+nc-newsroom-staff-only = Сдавать снимки и публиковать здесь могут только сотрудники News54.
+nc-newsroom-headline-placeholder = Заголовок
+nc-newsroom-text-placeholder = Текст новости…
+nc-newsroom-publish = Опубликовать
+nc-newsroom-include = В номер
+nc-newsroom-selection = Снимки: { $count } / { $maximum } · { $value } €$
+nc-newsroom-cooldown = Следующую новость можно выпустить через { $seconds } с.
+nc-newsroom-no-headline = У новости должен быть заголовок.
+nc-newsroom-published = Опубликовано. Ваш гонорар: { $royalty } €$.
+
+nc-news-byline-staff = редакция News54
+nc-news-bulletin = [font size=14][bold][color=#E0403A]NEWS54[/color] · { $headline }[/bold][/font]
+    { $text }
+    { $pictures }
+    — [italic]{ $byline }, News54[/italic]

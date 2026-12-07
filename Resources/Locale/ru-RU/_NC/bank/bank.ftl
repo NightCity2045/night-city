@@ -58,6 +58,8 @@ nc-bank-kind-cleanup-bonus = Премия за уборку
 nc-bank-kind-cleanup-income = Доход от уборки
 nc-bank-kind-loan-issued = Выдача кредита
 nc-bank-kind-loan-repayment = Погашение кредита
+nc-bank-kind-news-royalty = Гонорар за новость
+nc-bank-kind-news-income = Продажа новостей
 nc-bank-kind-unknown = Операция
 
 nc-bank-atm-title = Банкомат Банка Найт-Сити

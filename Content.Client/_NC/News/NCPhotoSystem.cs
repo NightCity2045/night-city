@@ -158,9 +158,19 @@ public sealed partial class NCPhotoSystem : EntitySystem
 
     private void OnShow(NCPhotoShowEvent message)
     {
-        _window ??= new NCPhotoWindow();
-        _window.OnClose += () => _window = null;
-        _window.Show(this, message.PhotoId);
+        ShowPhoto(message.PhotoId);
+    }
+
+    /// <summary>Opens the photograph viewer on a photograph.</summary>
+    public void ShowPhoto(int id)
+    {
+        if (_window == null)
+        {
+            _window = new NCPhotoWindow();
+            _window.OnClose += () => _window = null;
+        }
+
+        _window.Show(this, id);
     }
 
     /// <summary>Whether the photograph's picture never developed (none came, or it was erased).</summary>

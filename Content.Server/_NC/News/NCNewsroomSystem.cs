@@ -3,6 +3,16 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using System.Linq;
+using Content.Server._NC.Bank;
+using Content.Server.Administration.Logs;
+using Content.Server.Chat.Managers;
+using Content.Shared.Access.Systems;
+using Content.Shared.Chat;
+using Content.Shared.Database;
+using Robust.Server.Audio;
+using Robust.Shared.Audio;
+using Robust.Shared.Player;
+using Robust.Shared.Utility;
 using System.Numerics;
 using Content.Server._NC.Combat.Damage;
 using Content.Server._NC.Police.Npc;
@@ -51,6 +61,11 @@ public sealed partial class NCNewsroomSystem : EntitySystem
     [Dependency] private NCPhotoSystem _photos = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private NCBankSystem _bank = default!;
+    [Dependency] private SharedIdCardSystem _idCards = default!;
 
     /// <summary>What the server saw in a photograph when it was taken.</summary>
     private sealed class Shot
@@ -68,6 +83,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
     private readonly HashSet<EntityUid> _covered = new();
     private readonly Dictionary<EntityUid, TimeSpan> _lastHit = new();
     private readonly Dictionary<EntityUid, TimeSpan> _downSince = new();
+    private readonly Dictionary<int, TimeSpan> _nextStory = new();
 
     public NCNewsGradingPrototype Grading => _prototypes.Index<NCNewsGradingPrototype>(NCNewsGradingPrototype.DefaultId);
 
@@ -80,6 +96,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         SubscribeLocalEvent<NCNewsroomTerminalComponent, InteractUsingEvent>(OnTerminalUsing);
         SubscribeLocalEvent<NCNewsroomTerminalComponent, BoundUIOpenedEvent>((ent, ref _) => UpdateUi(ent));
         SubscribeLocalEvent<NCNewsroomTerminalComponent, NCNewsroomDiscardMessage>(OnDiscard);
+        SubscribeLocalEvent<NCNewsroomTerminalComponent, NCNewsroomPublishMessage>(OnPublish);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
         {
             _shots.Clear();
@@ -87,6 +104,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             _covered.Clear();
             _lastHit.Clear();
             _downSince.Clear();
+            _nextStory.Clear();
         });
     }
 
@@ -279,6 +297,12 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         if (!TryComp<NCPlayerCharacterComponent>(user, out var character) || character.CharacterId <= 0)
             return false;
 
+        if (!IsStaff(user))
+        {
+            _popup.PopupEntity(Loc.GetString("nc-newsroom-staff-only"), terminal, user);
+            return false;
+        }
+
         var id = photo.Comp.PhotoId;
         if (!_photos.TryGetRecord(id, out var record) || record.Image is not { Length: > 0 } ||
             !_shots.TryGetValue(id, out var shot))
@@ -380,8 +404,103 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             var lines = filed
                 .Select(entry => new NCNewsPhotoLine(entry.PhotoId, entry.Grade, entry.Points, entry.Value, entry.Lines))
                 .ToList();
-            _ui.SetUiState(terminal.Owner, NCNewsroomUiKey.Key, new NCNewsroomUiState(lines, lines.Sum(l => l.Value)));
+            var cooldown = character != null && _nextStory.TryGetValue(character.CharacterId, out var next)
+                ? Math.Max(0, (int) Math.Ceiling((next - _timing.CurTime).TotalSeconds))
+                : 0;
+            _ui.SetUiState(terminal.Owner, NCNewsroomUiKey.Key,
+                new NCNewsroomUiState(lines, lines.Sum(l => l.Value), IsStaff(actor), cooldown));
         }
+    }
+
+    #endregion
+
+    #region Publishing
+
+    /// <summary>Whether the body's character works for News54.</summary>
+    public bool IsStaff(EntityUid user)
+    {
+        return _minds.TryGetMind(user, out var mindId, out _) && _jobs.MindTryGetJobId(mindId, out var job) &&
+               job is { } jobId && _prototypes.TryIndex(Grading.Department, out var department) &&
+               department.Roles.Contains(jobId);
+    }
+
+    private void OnPublish(Entity<NCNewsroomTerminalComponent> terminal, ref NCNewsroomPublishMessage args)
+    {
+        TryPublish(terminal, args.Actor, args.Headline, args.Text, args.PhotoIds);
+        UpdateUi(terminal);
+    }
+
+    /// <summary>
+    /// Publishes a story to the whole city: the headline, the text and the chosen filed photographs go out as a
+    /// News54 bulletin in everyone's chat, the photographs leave the author's material and their value is paid out,
+    /// most of it to the author and the rest to the News54 budget.
+    /// </summary>
+    public bool TryPublish(EntityUid terminal, EntityUid user, string headline, string text, List<int> photoIds)
+    {
+        if (!TryComp<NCPlayerCharacterComponent>(user, out var character) || character.CharacterId <= 0 ||
+            !IsStaff(user))
+        {
+            _popup.PopupEntity(Loc.GetString("nc-newsroom-staff-only"), terminal, user);
+            return false;
+        }
+
+        var now = _timing.CurTime;
+        if (_nextStory.TryGetValue(character.CharacterId, out var next) && now < next)
+        {
+            _popup.PopupEntity(Loc.GetString("nc-newsroom-cooldown",
+                ("seconds", (int) Math.Ceiling((next - now).TotalSeconds))), terminal, user);
+            return false;
+        }
+
+        headline = Clean(headline, NCNewsLimits.MaximumHeadline);
+        text = Clean(text, NCNewsLimits.MaximumText);
+        var chosen = photoIds.Distinct().Take(NCNewsLimits.MaximumPhotos).ToList();
+        if (headline.Length == 0)
+        {
+            _popup.PopupEntity(Loc.GetString("nc-newsroom-no-headline"), terminal, user);
+            return false;
+        }
+
+        var filed = GetFiled(character.CharacterId);
+        if (chosen.Any(id => filed.All(entry => entry.PhotoId != id)))
+            return false;
+
+        var grading = Grading;
+        var photos = TakeFiled(character.CharacterId, chosen);
+        _nextStory[character.CharacterId] = now + grading.PublishCooldown;
+
+        // The bulletin: the photographs are drawn in chat by the client's photograph tag.
+        var pictures = string.Join(" ", photos.Select(photo => $"[{NCNewsLimits.PhotoTag}={photo.PhotoId}/]"));
+        var byline = _idCards.TryFindIdCard(user, out var card) && !string.IsNullOrWhiteSpace(card.Comp.FullName)
+            ? card.Comp.FullName!
+            : Loc.GetString("nc-news-byline-staff");
+        var wrapped = Loc.GetString("nc-news-bulletin",
+            ("headline", FormattedMessage.EscapeText(headline)),
+            ("text", FormattedMessage.EscapeText(text)),
+            ("pictures", pictures),
+            ("byline", FormattedMessage.EscapeText(byline)));
+        var plain = $"{headline}: {text}";
+        _chat.ChatMessageToAll(ChatChannel.Radio, plain, wrapped, default, false, true);
+        if (grading.PublishSound is { } sound)
+            _audio.PlayGlobal(sound, Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
+
+        var value = photos.Sum(photo => photo.Value);
+        long royalty = 0;
+        if (value > 0 && _bank.TryGetCharacterAccount(user, out var account))
+            _bank.TryPayNews(grading.BankDepartment, account, value, grading.AuthorShare, headline, out royalty);
+
+        _popup.PopupEntity(Loc.GetString("nc-newsroom-published", ("royalty", royalty)), terminal, user,
+            PopupType.Medium);
+        _adminLog.Add(LogType.Chat, LogImpact.Medium,
+            $"{ToPrettyString(user):player} published News54 story \"{headline}\" with photographs [{string.Join(", ", chosen)}]: {text}");
+        return true;
+    }
+
+    /// <summary>One line of plain text, trimmed to the limit; markup is escaped when the bulletin is built.</summary>
+    private static string Clean(string value, int limit)
+    {
+        value = value.Replace("\r", string.Empty).Trim();
+        return value.Length > limit ? value[..limit] : value;
     }
 
     #endregion

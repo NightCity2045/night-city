@@ -58,6 +58,8 @@ nc-bank-kind-cleanup-bonus = Cleanup bonus
 nc-bank-kind-cleanup-income = Cleanup income
 nc-bank-kind-loan-issued = Loan issued
 nc-bank-kind-loan-repayment = Loan repayment
+nc-bank-kind-news-royalty = News royalty
+nc-bank-kind-news-income = News sales
 nc-bank-kind-unknown = Operation
 
 nc-bank-atm-title = Night City Bank ATM

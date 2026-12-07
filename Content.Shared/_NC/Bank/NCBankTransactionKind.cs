@@ -26,4 +26,6 @@ public enum NCBankTransactionKind : byte
     CleanupIncome,
     LoanIssued,
     LoanRepayment,
+    NewsRoyalty,
+    NewsIncome,
 }

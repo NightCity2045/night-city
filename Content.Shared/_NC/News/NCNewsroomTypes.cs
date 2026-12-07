@@ -4,6 +4,7 @@
 
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.Roles;
+using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -65,6 +66,20 @@ public sealed partial class NCNewsGradingPrototype : IPrototype
     /// <summary>Points needed for S, A, B and C; anything less is D.</summary>
     [DataField] public List<int> GradeThresholds = new() { 120, 80, 50, 25 };
 
+    /// <summary>The department whose staff file and publish.</summary>
+    [DataField] public ProtoId<DepartmentPrototype> Department = "News54";
+
+    /// <summary>The bank account the network's share of a story goes to.</summary>
+    [DataField] public string BankDepartment = "News54";
+
+    /// <summary>The author's share of a story's value; the rest goes to the department budget.</summary>
+    [DataField] public float AuthorShare = 0.7f;
+
+    /// <summary>Time between two stories by the same author.</summary>
+    [DataField] public TimeSpan PublishCooldown = TimeSpan.FromMinutes(5);
+
+    [DataField] public SoundSpecifier? PublishSound = new SoundPathSpecifier("/Audio/Announcements/announce.ogg");
+
     [DataField] public List<ProtoId<NpcFactionPrototype>> PoliceFactions = new();
     [DataField] public List<ProtoId<DepartmentPrototype>> PoliceDepartments = new();
     [DataField] public List<ProtoId<NpcFactionPrototype>> TraumaFactions = new();
@@ -102,10 +117,36 @@ public sealed record NCNewsScoreLine(string Reason, int Count, int Points);
 public sealed record NCNewsPhotoLine(int PhotoId, string Grade, int Points, int Value, List<NCNewsScoreLine> Lines);
 
 [Serializable, NetSerializable]
-public sealed class NCNewsroomUiState(List<NCNewsPhotoLine> photos, int total) : BoundUserInterfaceState
+public sealed class NCNewsroomUiState(List<NCNewsPhotoLine> photos, int total, bool staff, int cooldownSeconds)
+    : BoundUserInterfaceState
 {
     public readonly List<NCNewsPhotoLine> Photos = photos;
     public readonly int Total = total;
+
+    /// <summary>Whether the user works for News54 and may file and publish.</summary>
+    public readonly bool Staff = staff;
+
+    /// <summary>Seconds until the user may publish again; 0 when they may now.</summary>
+    public readonly int CooldownSeconds = cooldownSeconds;
+}
+
+/// <summary>Publishes a story: a headline, its text and up to <see cref="NCNewsLimits.MaximumPhotos"/> filed photographs.</summary>
+[Serializable, NetSerializable]
+public sealed class NCNewsroomPublishMessage(string headline, string text, List<int> photoIds) : BoundUserInterfaceMessage
+{
+    public readonly string Headline = headline;
+    public readonly string Text = text;
+    public readonly List<int> PhotoIds = photoIds;
+}
+
+public static class NCNewsLimits
+{
+    public const int MaximumPhotos = 3;
+    public const int MaximumHeadline = 80;
+    public const int MaximumText = 800;
+
+    /// <summary>The chat markup tag that shows a photograph: <c>[ncphoto=12/]</c>.</summary>
+    public const string PhotoTag = "ncphoto";
 }
 
 [Serializable, NetSerializable]
