@@ -79,22 +79,26 @@ public sealed class NCMercenaryTest : GameTest
 
                 Assert.That(missions.TrySetOffer("NCFixerVlad", leader, 0, "NCFixerVladPush"), Is.True);
                 Assert.That(missions.TryAccept(fixer, 0, leader), Is.True);
-                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercGunner"), Is.False, "No money, no gun.");
+                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladGunner"), Is.False, "No money, no gun.");
 
                 account.Balance = 2000;
-                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercGunner"), Is.True);
+                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladGunner"), Is.True);
                 Assert.That(account.Balance, Is.EqualTo(1500));
 
                 merc = SEntMan.EntityQuery<NCMercenaryComponent>().Single().Owner;
+                Assert.That(SEntMan.GetComponent<MetaDataComponent>(merc).EntityName, Does.Contain("\""),
+                    "A merc goes by a street name with a nickname.");
+                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercGunner"), Is.False,
+                    "Vlad rents out his own crew, not the generic one.");
                 Assert.That(SEntMan.HasComponent<NCMercenaryEmployerComponent>(leader), Is.True);
                 gun = SEntMan.EntityQuery<NCMercenaryGearComponent>()
                     .Select(gear => gear.Owner)
-                    .First(uid => SEntMan.GetComponent<MetaDataComponent>(uid).EntityPrototype?.ID == "NCWeaponSMGMilitechViper");
+                    .First(uid => SEntMan.GetComponent<MetaDataComponent>(uid).EntityPrototype?.ID == "NCWeaponSMGCityReaper");
 
                 // Three more can join; two mercs and a player would still fit, a fifth would not.
-                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercMuscle"), Is.True);
-                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercMedtech"), Is.True);
-                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercMuscle"), Is.False, "Four at most.");
+                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladMuscle"), Is.True);
+                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladMedtech"), Is.True);
+                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladMuscle"), Is.False, "Four at most.");
 
                 // Pointing at one of the mercs, then at the ground: that merc alone holds the spot.
                 var pointing = new AfterPointedAtEvent(merc);

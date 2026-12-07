@@ -1,0 +1,639 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# The fixers' own crews of hired guns: each fixer's style of clothes and gun brands, two outfits per role.
+
+- type: startingGear
+  id: NCMercVladMuscleGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetOliveTee
+    pants: NCClothingPantsStreetWoodlandFatigues
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetFieldJacketWood
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunDB2Testera
+
+- type: startingGear
+  id: NCMercVladMuscleGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetCamoTee
+    pants: NCClothingPantsStreetUrbanFatigues
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetFieldJacketUrban
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunDB2Testera
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercVladMuscle
+  suffix: Mercenary, Vlad, Muscle
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercVladMuscleGear1
+    - NCMercVladMuscleGear2
+
+- type: startingGear
+  id: NCMercVladGunnerGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetOliveTee
+    pants: NCClothingPantsStreetWoodlandFatigues
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetFieldJacketWood
+    pocket1: NCMagazineCityReaper
+  inhand:
+  - NCWeaponSMGCityReaper
+
+- type: startingGear
+  id: NCMercVladGunnerGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetCamoTee
+    pants: NCClothingPantsStreetUrbanFatigues
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetFieldJacketUrban
+    pocket1: NCMagazineCityReaper
+  inhand:
+  - NCWeaponSMGCityReaper
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercVladGunner
+  suffix: Mercenary, Vlad, Gunner
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercVladGunnerGear1
+    - NCMercVladGunnerGear2
+
+- type: startingGear
+  id: NCMercVladMedtechGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetOliveTee
+    pants: NCClothingPantsStreetWoodlandFatigues
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetFieldJacketWood
+    pocket1: NCMagazineOmaha
+  inhand:
+  - NCWeaponPistolOmaha
+
+- type: startingGear
+  id: NCMercVladMedtechGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetCamoTee
+    pants: NCClothingPantsStreetUrbanFatigues
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetFieldJacketUrban
+    pocket1: NCMagazineOmaha
+  inhand:
+  - NCWeaponPistolOmaha
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercVladMedtech
+  suffix: Mercenary, Vlad, Medtech
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercVladMedtechGear1
+    - NCMercVladMedtechGear2
+
+- type: startingGear
+  id: NCMercFengMuscleGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetBlackTurtleneck
+    pants: NCClothingPantsStreetHakamaTrousers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetTacticalCoat
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunRapidAssault
+
+- type: startingGear
+  id: NCMercFengMuscleGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetKimonoTop
+    pants: NCClothingPantsStreetBlackTailored
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetKimonoCoat
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunRapidAssault
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercFengMuscle
+  suffix: Mercenary, Feng, Muscle
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercFengMuscleGear1
+    - NCMercFengMuscleGear2
+
+- type: startingGear
+  id: NCMercFengGunnerGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetBlackTurtleneck
+    pants: NCClothingPantsStreetHakamaTrousers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetTacticalCoat
+    pocket1: NCMagazineKangTaoDian
+  inhand:
+  - NCWeaponSMGKangTaoDian
+
+- type: startingGear
+  id: NCMercFengGunnerGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetKimonoTop
+    pants: NCClothingPantsStreetBlackTailored
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetKimonoCoat
+    pocket1: NCMagazineKangTaoDian
+  inhand:
+  - NCWeaponSMGKangTaoDian
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercFengGunner
+  suffix: Mercenary, Feng, Gunner
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercFengGunnerGear1
+    - NCMercFengGunnerGear2
+
+- type: startingGear
+  id: NCMercFengMedtechGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetBlackTurtleneck
+    pants: NCClothingPantsStreetHakamaTrousers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetTacticalCoat
+    pocket1: NCMagazineKangTaoChao
+  inhand:
+  - NCWeaponPistolKangTaoChao
+
+- type: startingGear
+  id: NCMercFengMedtechGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetKimonoTop
+    pants: NCClothingPantsStreetBlackTailored
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetKimonoCoat
+    pocket1: NCMagazineKangTaoChao
+  inhand:
+  - NCWeaponPistolKangTaoChao
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercFengMedtech
+  suffix: Mercenary, Feng, Medtech
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercFengMedtechGear1
+    - NCMercFengMedtechGear2
+
+- type: startingGear
+  id: NCMercTabithaMuscleGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetNomadTee
+    pants: NCClothingPantsStreetNomadChaps
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetNomadDuster
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunConstM2038
+
+- type: startingGear
+  id: NCMercTabithaMuscleGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetHenleyTan
+    pants: NCClothingPantsStreetRoadLeathersBrown
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetNomadLeatherBrown
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunConstM2038
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercTabithaMuscle
+  suffix: Mercenary, Tabitha, Muscle
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercTabithaMuscleGear1
+    - NCMercTabithaMuscleGear2
+
+- type: startingGear
+  id: NCMercTabithaGunnerGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetNomadTee
+    pants: NCClothingPantsStreetNomadChaps
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetNomadDuster
+    pocket1: NCMagazineCityReaper
+  inhand:
+  - NCWeaponSMGCityReaper
+
+- type: startingGear
+  id: NCMercTabithaGunnerGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetHenleyTan
+    pants: NCClothingPantsStreetRoadLeathersBrown
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetNomadLeatherBrown
+    pocket1: NCMagazineCityReaper
+  inhand:
+  - NCWeaponSMGCityReaper
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercTabithaGunner
+  suffix: Mercenary, Tabitha, Gunner
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercTabithaGunnerGear1
+    - NCMercTabithaGunnerGear2
+
+- type: startingGear
+  id: NCMercTabithaMedtechGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetNomadTee
+    pants: NCClothingPantsStreetNomadChaps
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetNomadDuster
+    pocket1: NCMagazineFedArmsX22
+  inhand:
+  - NCWeaponPistolFedArmsX22
+
+- type: startingGear
+  id: NCMercTabithaMedtechGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetHenleyTan
+    pants: NCClothingPantsStreetRoadLeathersBrown
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetNomadLeatherBrown
+    pocket1: NCMagazineFedArmsX22
+  inhand:
+  - NCWeaponPistolFedArmsX22
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercTabithaMedtech
+  suffix: Mercenary, Tabitha, Medtech
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercTabithaMedtechGear1
+    - NCMercTabithaMedtechGear2
+
+- type: startingGear
+  id: NCMercBothaMuscleGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetScavWrapTop
+    pants: NCClothingPantsStreetScavWraps
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetScavRags
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunHomeDefender
+
+- type: startingGear
+  id: NCMercBothaMuscleGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetThermalShirt
+    pants: NCClothingPantsStreetCanvasWorkPants
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetDenimCut
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunHomeDefender
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercBothaMuscle
+  suffix: Mercenary, Botha, Muscle
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercBothaMuscleGear1
+    - NCMercBothaMuscleGear2
+
+- type: startingGear
+  id: NCMercBothaGunnerGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetScavWrapTop
+    pants: NCClothingPantsStreetScavWraps
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetScavRags
+    pocket1: NCMagazineBudgetRX79
+  inhand:
+  - NCWeaponSMGBudgetRX79
+
+- type: startingGear
+  id: NCMercBothaGunnerGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetThermalShirt
+    pants: NCClothingPantsStreetCanvasWorkPants
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetDenimCut
+    pocket1: NCMagazineBudgetRX79
+  inhand:
+  - NCWeaponSMGBudgetRX79
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercBothaGunner
+  suffix: Mercenary, Botha, Gunner
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercBothaGunnerGear1
+    - NCMercBothaGunnerGear2
+
+- type: startingGear
+  id: NCMercBothaMedtechGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetScavWrapTop
+    pants: NCClothingPantsStreetScavWraps
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetScavRags
+    pocket1: NCMagazineBudgetAuto3
+  inhand:
+  - NCWeaponPistolBudgetAuto3
+
+- type: startingGear
+  id: NCMercBothaMedtechGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetThermalShirt
+    pants: NCClothingPantsStreetCanvasWorkPants
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetDenimCut
+    pocket1: NCMagazineBudgetAuto3
+  inhand:
+  - NCWeaponPistolBudgetAuto3
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercBothaMedtech
+  suffix: Mercenary, Botha, Medtech
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercBothaMedtechGear1
+    - NCMercBothaMedtechGear2
+
+- type: startingGear
+  id: NCMercVanceMuscleGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetBlackTacticalTee
+    pants: NCClothingPantsStreetSecurityTrousers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetCorpoSecurity
+    pocket1: NCMagazineMilitechBulldog
+  inhand:
+  - NCWeaponShotgunMilitechBulldog
+
+- type: startingGear
+  id: NCMercVanceMuscleGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetWhiteDressShirt
+    pants: NCClothingPantsStreetCharcoalSuitTrousers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetCorpoOvercoat
+    pocket1: NCMagazineMilitechBulldog
+  inhand:
+  - NCWeaponShotgunMilitechBulldog
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercVanceMuscle
+  suffix: Mercenary, Vance, Muscle
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercVanceMuscleGear1
+    - NCMercVanceMuscleGear2
+
+- type: startingGear
+  id: NCMercVanceGunnerGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetBlackTacticalTee
+    pants: NCClothingPantsStreetSecurityTrousers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetCorpoSecurity
+    pocket1: NCMagazineHKMP2013
+  inhand:
+  - NCWeaponSMGHKMP2013
+
+- type: startingGear
+  id: NCMercVanceGunnerGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetWhiteDressShirt
+    pants: NCClothingPantsStreetCharcoalSuitTrousers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetCorpoOvercoat
+    pocket1: NCMagazineHKMP2013
+  inhand:
+  - NCWeaponSMGHKMP2013
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercVanceGunner
+  suffix: Mercenary, Vance, Gunner
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercVanceGunnerGear1
+    - NCMercVanceGunnerGear2
+
+- type: startingGear
+  id: NCMercVanceMedtechGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetBlackTacticalTee
+    pants: NCClothingPantsStreetSecurityTrousers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetCorpoSecurity
+    pocket1: NCMagazineSternmeyerType35
+  inhand:
+  - NCWeaponPistolSternmeyerType35
+
+- type: startingGear
+  id: NCMercVanceMedtechGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetWhiteDressShirt
+    pants: NCClothingPantsStreetCharcoalSuitTrousers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetCorpoOvercoat
+    pocket1: NCMagazineSternmeyerType35
+  inhand:
+  - NCWeaponPistolSternmeyerType35
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercVanceMedtech
+  suffix: Mercenary, Vance, Medtech
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercVanceMedtechGear1
+    - NCMercVanceMedtechGear2
+
+- type: startingGear
+  id: NCMercInsiderMuscleGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetNetrunnerUndersuit
+    pants: NCClothingPantsStreetNetrunnerJoggers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetNetrunnerHoodie
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunConstM2038
+
+- type: startingGear
+  id: NCMercInsiderMuscleGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetCircuitTee
+    pants: NCClothingPantsStreetTechwearCargo
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+    armor: NCSixthStreetHeavyVest
+    outerClothing: NCClothingOuterStreetTechwearShell
+    pocket1: NCBox12Gauge
+  inhand:
+  - NCWeaponShotgunConstM2038
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercInsiderMuscle
+  suffix: Mercenary, Insider, Muscle
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercInsiderMuscleGear1
+    - NCMercInsiderMuscleGear2
+
+- type: startingGear
+  id: NCMercInsiderGunnerGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetNetrunnerUndersuit
+    pants: NCClothingPantsStreetNetrunnerJoggers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetNetrunnerHoodie
+    pocket1: NCMagazineDarraDR12
+  inhand:
+  - NCWeaponSMGDarraDR12
+
+- type: startingGear
+  id: NCMercInsiderGunnerGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetCircuitTee
+    pants: NCClothingPantsStreetTechwearCargo
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesCombat
+    armor: NCSixthStreetLightVest
+    outerClothing: NCClothingOuterStreetTechwearShell
+    pocket1: NCMagazineDarraDR12
+  inhand:
+  - NCWeaponSMGDarraDR12
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercInsiderGunner
+  suffix: Mercenary, Insider, Gunner
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercInsiderGunnerGear1
+    - NCMercInsiderGunnerGear2
+
+- type: startingGear
+  id: NCMercInsiderMedtechGear1
+  equipment:
+    jumpsuit: NCClothingTopStreetNetrunnerUndersuit
+    pants: NCClothingPantsStreetNetrunnerJoggers
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetNetrunnerHoodie
+    pocket1: NCMagazineArmalite44
+  inhand:
+  - NCWeaponPistolArmalite44
+
+- type: startingGear
+  id: NCMercInsiderMedtechGear2
+  equipment:
+    jumpsuit: NCClothingTopStreetCircuitTee
+    pants: NCClothingPantsStreetTechwearCargo
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesLatex
+    outerClothing: NCClothingOuterStreetTechwearShell
+    pocket1: NCMagazineArmalite44
+  inhand:
+  - NCWeaponPistolArmalite44
+
+- type: entity
+  parent: NCMobHumanMercBase
+  id: NCMobHumanMercInsiderMedtech
+  suffix: Mercenary, Insider, Medtech
+  components:
+  - type: Loadout
+    prototypes:
+    - NCMercInsiderMedtechGear1
+    - NCMercInsiderMedtechGear2

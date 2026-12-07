@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Nicknames hired guns go by: a merc is named first name, "nickname", last name.
+- type: localizedDataset
+  id: NCMercenaryNicknames
+  values:
+    prefix: nc-merc-nickname-
+    count: 40

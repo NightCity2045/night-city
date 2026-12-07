@@ -10,6 +10,8 @@ using Content.Server._NC.Medical.Bleeding;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Shared._NC.Fixers;
+using Content.Shared.Dataset;
+using Content.Shared.Random.Helpers;
 using Content.Shared._NC.Medical.Wounds;
 using Content.Shared._NC.Pointing;
 using Content.Shared.Mind;
@@ -70,6 +72,9 @@ public sealed partial class NCFixerMissionSystem
     [Dependency] private NpcFactionSystem _factions = default!;
     [Dependency] private NCAutodocSystem _autodoc = default!;
     [Dependency] private NCBleedingSystem _bleeding = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+
+    private static readonly ProtoId<LocalizedDatasetPrototype> MercenaryNicknames = "NCMercenaryNicknames";
 
     private readonly List<(EntityUid Merc, int Mission, TimeSpan At)> _leavingMercenaries = new();
     private readonly Dictionary<EntityUid, (EntityUid Merc, TimeSpan Until)> _mercenarySelection = new();
@@ -102,13 +107,32 @@ public sealed partial class NCFixerMissionSystem
         if (active.Status != NCFixerMissionStatus.Active || MercenaryPrice(active) is not { } price)
             return offers;
 
-        foreach (var mercenary in _prototypes.EnumeratePrototypes<NCMercenaryPrototype>().OrderBy(m => m.Order))
-        {
-            if (mercenary.Fixers.Count == 0 || mercenary.Fixers.Contains(fixer.Comp.Fixer))
-                offers.Add(new NCFixerMercenaryOffer(mercenary.ID, price));
-        }
+        foreach (var mercenary in MercenariesOf(fixer.Comp.Fixer))
+            offers.Add(new NCFixerMercenaryOffer(mercenary.ID, price));
 
         return offers;
+    }
+
+    /// <summary>The fixer's own crew of hired guns, or the generic one for a fixer without a crew.</summary>
+    private List<NCMercenaryPrototype> MercenariesOf(ProtoId<NCFixerPrototype> fixer)
+    {
+        var all = _prototypes.EnumeratePrototypes<NCMercenaryPrototype>().OrderBy(m => m.Order).ToList();
+        var own = all.Where(m => m.Fixers.Contains(fixer)).ToList();
+        return own.Count > 0 ? own : all.Where(m => m.Fixers.Count == 0).ToList();
+    }
+
+    /// <summary>A street name for the merc: first name, a nickname in quotes, last name.</summary>
+    private void GiveStreetName(EntityUid merc)
+    {
+        if (!_prototypes.TryIndex(MercenaryNicknames, out var nicknames))
+            return;
+
+        var name = Name(merc);
+        var nickname = Loc.GetString(_random.Pick(nicknames));
+        var split = name.IndexOf(' ');
+        _metaData.SetEntityName(merc, split > 0
+            ? Loc.GetString("nc-merc-street-name", ("first", name[..split]), ("nickname", nickname), ("last", name[(split + 1)..]))
+            : Loc.GetString("nc-merc-street-name-single", ("name", name), ("nickname", nickname)));
     }
 
     private static int MercenarySlots(ActiveMission active)
@@ -151,6 +175,7 @@ public sealed partial class NCFixerMissionSystem
         comp.Prototype = id;
         comp.StabilisationsLeft = prototype.Stabilisations;
         MarkMercenaryGear(merc, active.Id);
+        GiveStreetName(merc);
 
         active.Mercenaries.Add(merc);
         EnsureEmployers(active);
@@ -173,8 +198,7 @@ public sealed partial class NCFixerMissionSystem
             error = "nc-merc-no-job";
         else if (MercenaryPrice(found) is not { } cost)
             error = "nc-merc-not-this-job";
-        else if (!_prototypes.TryIndex(id, out var prototype) ||
-                 prototype.Fixers.Count > 0 && !prototype.Fixers.Contains(fixer.Comp.Fixer))
+        else if (!MercenariesOf(fixer.Comp.Fixer).Any(m => m.ID == id))
             error = "nc-merc-not-offered";
         else if (MercenarySlots(found) <= 0)
             error = "nc-merc-crew-full";

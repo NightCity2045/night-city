@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Hired guns a fixer rents to the leader of a loud job (NCFixerMissionSystem, Mercenaries). The price comes from
+# the job's tier (mercenaryPrice in tiers.yml); players and mercs together make at most four. Orders are given by
+# pointing (Shift + middle mouse). Each fixer rents out its own crew; the generic three serve fixers with none.
+
+- type: ncMercenary
+  id: NCMercVladMuscle
+  name: nc-merc-vlad-muscle
+  description: nc-merc-vlad-muscle-desc
+  mob: NCMobHumanMercVladMuscle
+  fixers: [ NCFixerVlad ]
+  order: 0
+
+- type: ncMercenary
+  id: NCMercVladGunner
+  name: nc-merc-vlad-gunner
+  description: nc-merc-vlad-gunner-desc
+  mob: NCMobHumanMercVladGunner
+  fixers: [ NCFixerVlad ]
+  order: 1
+
+- type: ncMercenary
+  id: NCMercVladMedtech
+  name: nc-merc-vlad-medtech
+  description: nc-merc-vlad-medtech-desc
+  mob: NCMobHumanMercVladMedtech
+  fixers: [ NCFixerVlad ]
+  stabilisations: 2
+  order: 2
+
+- type: ncMercenary
+  id: NCMercFengMuscle
+  name: nc-merc-feng-muscle
+  description: nc-merc-feng-muscle-desc
+  mob: NCMobHumanMercFengMuscle
+  fixers: [ NCFixerFeng ]
+  order: 0
+
+- type: ncMercenary
+  id: NCMercFengGunner
+  name: nc-merc-feng-gunner
+  description: nc-merc-feng-gunner-desc
+  mob: NCMobHumanMercFengGunner
+  fixers: [ NCFixerFeng ]
+  order: 1
+
+- type: ncMercenary
+  id: NCMercFengMedtech
+  name: nc-merc-feng-medtech
+  description: nc-merc-feng-medtech-desc
+  mob: NCMobHumanMercFengMedtech
+  fixers: [ NCFixerFeng ]
+  stabilisations: 2
+  order: 2
+
+- type: ncMercenary
+  id: NCMercTabithaMuscle
+  name: nc-merc-tabitha-muscle
+  description: nc-merc-tabitha-muscle-desc
+  mob: NCMobHumanMercTabithaMuscle
+  fixers: [ NCFixerTabitha ]
+  order: 0
+
+- type: ncMercenary
+  id: NCMercTabithaGunner
+  name: nc-merc-tabitha-gunner
+  description: nc-merc-tabitha-gunner-desc
+  mob: NCMobHumanMercTabithaGunner
+  fixers: [ NCFixerTabitha ]
+  order: 1
+
+- type: ncMercenary
+  id: NCMercTabithaMedtech
+  name: nc-merc-tabitha-medtech
+  description: nc-merc-tabitha-medtech-desc
+  mob: NCMobHumanMercTabithaMedtech
+  fixers: [ NCFixerTabitha ]
+  stabilisations: 2
+  order: 2
+
+- type: ncMercenary
+  id: NCMercBothaMuscle
+  name: nc-merc-botha-muscle
+  description: nc-merc-botha-muscle-desc
+  mob: NCMobHumanMercBothaMuscle
+  fixers: [ NCFixerBotha ]
+  order: 0
+
+- type: ncMercenary
+  id: NCMercBothaGunner
+  name: nc-merc-botha-gunner
+  description: nc-merc-botha-gunner-desc
+  mob: NCMobHumanMercBothaGunner
+  fixers: [ NCFixerBotha ]
+  order: 1
+
+- type: ncMercenary
+  id: NCMercBothaMedtech
+  name: nc-merc-botha-medtech
+  description: nc-merc-botha-medtech-desc
+  mob: NCMobHumanMercBothaMedtech
+  fixers: [ NCFixerBotha ]
+  stabilisations: 2
+  order: 2
+
+- type: ncMercenary
+  id: NCMercVanceMuscle
+  name: nc-merc-vance-muscle
+  description: nc-merc-vance-muscle-desc
+  mob: NCMobHumanMercVanceMuscle
+  fixers: [ NCFixerVance ]
+  order: 0
+
+- type: ncMercenary
+  id: NCMercVanceGunner
+  name: nc-merc-vance-gunner
+  description: nc-merc-vance-gunner-desc
+  mob: NCMobHumanMercVanceGunner
+  fixers: [ NCFixerVance ]
+  order: 1
+
+- type: ncMercenary
+  id: NCMercVanceMedtech
+  name: nc-merc-vance-medtech
+  description: nc-merc-vance-medtech-desc
+  mob: NCMobHumanMercVanceMedtech
+  fixers: [ NCFixerVance ]
+  stabilisations: 2
+  order: 2
+
+- type: ncMercenary
+  id: NCMercInsiderMuscle
+  name: nc-merc-insider-muscle
+  description: nc-merc-insider-muscle-desc
+  mob: NCMobHumanMercInsiderMuscle
+  fixers: [ NCFixerInsider ]
+  order: 0
+
+- type: ncMercenary
+  id: NCMercInsiderGunner
+  name: nc-merc-insider-gunner
+  description: nc-merc-insider-gunner-desc
+  mob: NCMobHumanMercInsiderGunner
+  fixers: [ NCFixerInsider ]
+  order: 1
+
+- type: ncMercenary
+  id: NCMercInsiderMedtech
+  name: nc-merc-insider-medtech
+  description: nc-merc-insider-medtech-desc
+  mob: NCMobHumanMercInsiderMedtech
+  fixers: [ NCFixerInsider ]
+  stabilisations: 2
+  order: 2
