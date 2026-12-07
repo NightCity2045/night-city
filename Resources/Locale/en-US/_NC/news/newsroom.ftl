@@ -66,3 +66,5 @@ nc-news-link-photo = Photo { $number }
 nc-news-link-read = Read
 nc-news-article-title = News54
 nc-news-article-byline = By { $byline }, News54
+nc-news-discord-author = News54 · { $byline }
+nc-news-discord-footer = { $server } · round { $round } · { $time }

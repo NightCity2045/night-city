@@ -116,6 +116,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             _articles.Clear();
         });
         SubscribeNetworkEvent<NCNewsArticleRequestEvent>(OnArticleRequest);
+        InitializeDiscord();
     }
 
     #region Events in the city
@@ -502,6 +503,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             photos.Select(photo => photo.PhotoId).ToList());
         _articles[article.Id] = article;
         RaiseNetworkEvent(article);
+        PostToDiscord(article);
 
         var links = new List<string>();
         for (var i = 0; i < article.PhotoIds.Count; i++)

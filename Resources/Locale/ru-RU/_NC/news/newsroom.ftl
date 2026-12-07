@@ -69,3 +69,5 @@ nc-news-link-photo = Фото { $number }
 nc-news-link-read = Читать
 nc-news-article-title = News54
 nc-news-article-byline = Автор: { $byline }, News54
+nc-news-discord-author = News54 · { $byline }
+nc-news-discord-footer = { $server } · раунд { $round } · { $time }
