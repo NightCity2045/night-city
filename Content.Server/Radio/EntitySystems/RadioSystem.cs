@@ -31,6 +31,8 @@ public sealed partial class RadioSystem : EntitySystem
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
 
+    [Dependency] private Content.Server._NC.Identity.NCAcquaintanceSystem _acquaintances = default!; // NC
+
     public override void Initialize()
     {
         base.Initialize();
@@ -59,7 +61,7 @@ public sealed partial class RadioSystem : EntitySystem
         _chatManager.ChatMessageToOne(
             ChatChannel.Radio,
             message.Message,
-            message.WrappedMessage,
+            _acquaintances.RadioWrapped(args, uid),
             args.MessageSource,
             message.HideChat,
             actor.PlayerSession.Channel,
@@ -121,7 +123,9 @@ public sealed partial class RadioSystem : EntitySystem
             NetEntity.Invalid,
             null);
         var chatMsg = new MsgChatMessage { Message = chat };
-        var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg);
+        // NC: a voice changer speaks for itself; a true voice is named per listener.
+        var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg,
+            evt.VoiceName == MetaData(messageSource).EntityName ? name : null);
 
         var sendAttemptEv = new RadioSendAttemptEvent(channel, radioSource);
         RaiseLocalEvent(ref sendAttemptEv);

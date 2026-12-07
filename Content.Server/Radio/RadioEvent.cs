@@ -4,7 +4,8 @@ using Content.Shared.Radio;
 namespace Content.Server.Radio;
 
 [ByRefEvent]
-public readonly record struct RadioReceiveEvent(string Message, EntityUid MessageSource, RadioChannelPrototype Channel, EntityUid RadioSource, MsgChatMessage ChatMsg);
+public readonly record struct RadioReceiveEvent(string Message, EntityUid MessageSource, RadioChannelPrototype Channel, EntityUid RadioSource, MsgChatMessage ChatMsg,
+    string? SpeakerName = null); // NC: the escaped name in ChatMsg, for listeners who know the speaker by another
 
 /// <summary>
 /// Event raised on the parent entity of a headset radio when a radio message is received

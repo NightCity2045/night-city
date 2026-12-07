@@ -47,16 +47,25 @@ public sealed partial class ChatSystem
                 speech = proto;
         }
 
+        // NC-Edit-Start: each listener hears a player character by the name they know, else as a numbered stranger.
+        // A voice changer or a name override speaks for itself and is left alone.
+        var trueVoice = nameOverride == null && name == Name(source);
         name = FormattedMessage.EscapeText(name);
-
-        var wrappedMessage = Loc.GetString(speech.Bold ? "chat-manager-entity-say-bold-wrap-message" : "chat-manager-entity-say-wrap-message",
-            ("entityName", name),
-            ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
+        var verb = Loc.GetString(_random.Pick(speech.SpeechVerbStrings));
+        string WrapSay(string speaker) => Loc.GetString(speech.Bold ? "chat-manager-entity-say-bold-wrap-message" : "chat-manager-entity-say-wrap-message",
+            ("entityName", speaker),
+            ("verb", verb),
             ("fontType", speech.FontId),
             ("fontSize", speech.FontSize),
             ("message", FormattedMessage.EscapeText(message)));
 
-        SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range);
+        var wrappedMessage = WrapSay(name);
+
+        SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range, wrapFor: !trueVoice ? null : listener =>
+            _acquaintances.ChatName(source, listener, voice: true, faceInSight: _acquaintances.FaceInSight(source, listener)) is { } heard
+                ? WrapSay(FormattedMessage.EscapeText(heard))
+                : null);
+        // NC-Edit-End
 
         var ev = new EntitySpokeEvent(source, message, null, null);
         RaiseLocalEvent(source, ev, true);
@@ -117,6 +126,7 @@ public sealed partial class ChatSystem
             RaiseLocalEvent(source, nameEv);
             name = nameEv.VoiceName;
         }
+        var trueVoice = nameOverride == null && name == Name(source); // NC
         name = FormattedMessage.EscapeText(name);
 
         var wrappedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message",
@@ -140,11 +150,29 @@ public sealed partial class ChatSystem
             if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
                 continue; // Won't get logged to chat, and ghosts are too far away to see the pop-up, so we just won't send it to them.
 
+            // NC-Edit-Start: the whisperer goes by the name this listener knows, else as a numbered stranger.
             if (data.Range <= WhisperClearRange || data.Observer)
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, message, wrappedMessage, source, false, session.Channel);
+            {
+                var heard = trueVoice && !data.Observer
+                    ? _acquaintances.ChatName(source, listener, voice: true, faceInSight: _acquaintances.FaceInSight(source, listener))
+                    : null;
+                _chatManager.ChatMessageToOne(ChatChannel.Whisper, message, heard == null ? wrappedMessage
+                    : Loc.GetString("chat-manager-entity-whisper-wrap-message",
+                        ("entityName", FormattedMessage.EscapeText(heard)), ("message", FormattedMessage.EscapeText(message))),
+                    source, false, session.Channel);
+            }
             //If listener is too far, they only hear fragments of the message
             else if (_examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange))
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedMessage, wrappedobfuscatedMessage, source, false, session.Channel);
+            {
+                var seen = nameOverride == null
+                    ? _acquaintances.ChatName(source, listener, voice: false, faceInSight: true)
+                    : null;
+                _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedMessage, seen == null ? wrappedobfuscatedMessage
+                    : Loc.GetString("chat-manager-entity-whisper-wrap-message",
+                        ("entityName", FormattedMessage.EscapeText(seen)), ("message", FormattedMessage.EscapeText(obfuscatedMessage))),
+                    source, false, session.Channel);
+            }
+            // NC-Edit-End
             //If listener is too far and has no line of sight, they can't identify the whisperer's identity
             else
                 _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedMessage, wrappedUnknownMessage, source, false, session.Channel);
@@ -201,7 +229,15 @@ public sealed partial class ChatSystem
             !TryEmoteChatInput(source, action))
             return;
 
-        SendInVoiceRange(ChatChannel.Emotes, action, wrappedMessage, source, range, author);
+        // NC-Edit-Start: emotes are seen, never heard: a known person is named only by a face in view.
+        SendInVoiceRange(ChatChannel.Emotes, action, wrappedMessage, source, range, author, wrapFor: nameOverride != null ? null : listener =>
+            _acquaintances.ChatName(source, listener, voice: false, faceInSight: _acquaintances.FaceInSight(source, listener)) is { } seen
+                ? Loc.GetString("chat-manager-entity-me-wrap-message",
+                    ("entityName", FormattedMessage.EscapeText(seen)),
+                    ("entity", ent),
+                    ("message", FormattedMessage.RemoveMarkupOrThrow(action)))
+                : null);
+        // NC-Edit-End
         if (!hideLog)
             if (name != Name(source))
                 _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Emote from {source} as {name}: {action}");
