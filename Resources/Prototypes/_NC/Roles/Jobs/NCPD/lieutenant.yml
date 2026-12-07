@@ -29,6 +29,7 @@
     neck: NCPDWarrantCard
   storage:
     back:
+    - NCIdScanner
     - NCPDWarrantCardBrown
     - WantedListCartridge
     - NCDoorRam

@@ -27,6 +27,7 @@
     neck: NCPDBadgeSilver
   storage:
     back:
+    - NCIdScanner
     - WantedListCartridge
     - NCEvidenceBag
     - NCEvidenceBag

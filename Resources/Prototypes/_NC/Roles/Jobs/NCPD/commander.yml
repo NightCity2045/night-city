@@ -30,6 +30,7 @@
     neck: NCPDWarrantCard
   storage:
     back:
+    - NCIdScanner
     - NCPDWarrantCardPurple
     - WantedListCartridge
     belt:
