@@ -24,4 +24,6 @@ public enum NCBankTransactionKind : byte
     ServiceRefund,
     CleanupBonus,
     CleanupIncome,
+    LoanIssued,
+    LoanRepayment,
 }

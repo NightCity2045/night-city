@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 using System.Linq;
+using Content.Server._NC.Bank.Loans;
 using Content.Shared._NC.Bank;
+using Content.Shared._NC.Bank.Loans;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.PDA;
@@ -19,6 +21,7 @@ namespace Content.Server._NC.Bank;
 public sealed partial class NCBankMachinesSystem : EntitySystem
 {
     [Dependency] private NCBankSystem _bank = default!;
+    [Dependency] private NCLoanSystem _loans = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -34,6 +37,8 @@ public sealed partial class NCBankMachinesSystem : EntitySystem
         SubscribeLocalEvent<NCAtmComponent, EntRemovedFromContainerMessage>((ent, ref _) => UpdateAtm(ent));
         SubscribeLocalEvent<NCAtmComponent, NCBankDepositMessage>(OnAtmDeposit);
         SubscribeLocalEvent<NCAtmComponent, NCBankWithdrawMessage>(OnAtmWithdraw);
+        SubscribeLocalEvent<NCAtmComponent, NCLoanBorrowMessage>(OnAtmBorrow);
+        SubscribeLocalEvent<NCAtmComponent, NCLoanRepayMessage>(OnAtmRepay);
 
         SubscribeLocalEvent<NCBankTerminalComponent, BoundUIOpenedEvent>((ent, ref _) => UpdateTerminal(ent));
         SubscribeLocalEvent<NCBankTerminalComponent, EntInsertedIntoContainerMessage>((ent, ref _) => UpdateTerminal(ent));
@@ -109,13 +114,31 @@ public sealed partial class NCBankMachinesSystem : EntitySystem
         UpdateAtm(ent);
     }
 
+    private void OnAtmBorrow(Entity<NCAtmComponent> ent, ref NCLoanBorrowMessage args)
+    {
+        _popup.PopupEntity(Loc.GetString(_loans.TryBorrowBank(args.Actor, args.Amount, out var error)
+            ? "nc-loan-bank-issued"
+            : error ?? "nc-loan-error-unavailable", ("amount", args.Amount)), ent, args.Actor);
+        UpdateAtm(ent);
+    }
+
+    private void OnAtmRepay(Entity<NCAtmComponent> ent, ref NCLoanRepayMessage args)
+    {
+        var paid = _loans.TryRepayBank(args.Actor, args.Amount);
+        _popup.PopupEntity(paid > 0
+            ? Loc.GetString("nc-loan-bank-repaid", ("amount", paid))
+            : Loc.GetString("nc-bank-insufficient-funds"), ent, args.Actor);
+        UpdateAtm(ent);
+    }
+
     private void UpdateAtm(Entity<NCAtmComponent> ent)
     {
         var cash = GetCashInSlot(ent);
         foreach (var actor in _ui.GetActors(ent.Owner, NCBankUiKey.Atm).ToList())
         {
             var state = _bank.TryGetCharacterAccount(actor, out var account)
-                ? new NCAtmUiState(true, account.Number, account.Balance, _bank.GetFeeBasisPoints(account), cash)
+                ? new NCAtmUiState(true, account.Number, account.Balance, _bank.GetFeeBasisPoints(account), cash,
+                    _loans.GetBankSummary(actor))
                 : new NCAtmUiState(false, string.Empty, 0, 0, cash);
             _ui.SetUiState(ent.Owner, NCBankUiKey.Atm, state);
         }

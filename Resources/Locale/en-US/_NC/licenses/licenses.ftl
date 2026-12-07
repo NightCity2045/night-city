@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 nc-license-weapons-name = Weapons licence
-nc-license-weapons-desc = Automatic, sniper and heavy weapons, launchers and flamethrowers. Valid for 168 hours; buying again extends it.
+nc-license-weapons-desc = Automatic, sniper and heavy weapons, launchers and flamethrowers. Valid for 6 hours of play; buying again extends it.
 nc-license-weapons-article = Carrying a restricted weapon without a licence
 nc-license-explosives-name = Demolitions licence
-nc-license-explosives-desc = Grenades and explosives. Valid for 168 hours; buying again extends it.
+nc-license-explosives-desc = Grenades and explosives. Valid for 6 hours of play; buying again extends it.
 nc-license-explosives-article = Carrying explosives without a licence
 nc-license-driver-name = Driving licence
 nc-license-driver-desc = Cars, bikes and trucks. Issued for good.

@@ -700,6 +700,19 @@ public sealed partial class NCBankSystem : EntitySystem
                 _pending.Add(new NCBankEntry(account.Id, amount));
         }
 
+        AddHistory(account, kind, amount, fee, counterparty, note);
+
+        // Money coming in to a character may first go to pay off their debts.
+        if (amount > 0 && account.ProfileId != null && IsIncome(kind))
+        {
+            var income = new NCBankIncomeEvent(account, kind, amount);
+            RaiseLocalEvent(ref income);
+        }
+    }
+
+    private void AddHistory(NCBankAccountRecord account, NCBankTransactionKind kind, long amount, long fee,
+        string? counterparty, string note)
+    {
         if (!_history.TryGetValue(account.Id, out var lines))
             _history[account.Id] = lines = new List<NCBankHistoryLine>();
 

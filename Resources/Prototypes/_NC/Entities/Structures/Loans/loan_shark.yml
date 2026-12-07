@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Loan sharks stand at their spot like pawn buyers. They lend cash in hand at a rate set by the borrower's street
+# reputation (worstRate with none, bestRate at the top level, never under it), take it back in cash in person (cash
+# used on them or the repay button with cash in the active hand) and send collectors after a late debtor.
+# Mappers place them.
+- type: entity
+  id: NCLoanSharkTygerClaws
+  name: Lao "Fin" Chen
+  description: Tyger Claws money. Lends to anyone, smiles at everyone, forgets nothing.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.25
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+  - type: Sprite
+    sprite: _NC/Structures/Loans/loan_shark.rsi
+    noRot: false
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded
+  - type: NCLoanShark
+    name: nc-loan-shark-tyger-claws
+    bestRate: 25
+    worstRate: 60
+    latePenaltyRate: 10
+    baseLimit: 5000
+    limitPerLevel: 9000
+    minimumLoan: 500
+    term: 10800 # 3 hours
+    collectors:
+    - NCMobHumanLoanCollectorTygerClaws
+    - NCMobHumanLoanCollectorTygerClaws
+  - type: ActivatableUI
+    key: enum.NCLoanSharkUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.NCLoanSharkUiKey.Key:
+        type: NCLoanSharkBoundUserInterface

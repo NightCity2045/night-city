@@ -654,3 +654,9 @@
   - type: NpcFactionMember
     factions: [ NCArasakaRemnant ]
   - type: FactionException
+
+# Sent by the Tyger Claws loan shark after a late debtor: walks up, demands the debt, beats it out of them.
+- type: entity
+  parent: NCMobHumanGangTygerClawsEnforcer
+  id: NCMobHumanLoanCollectorTygerClaws
+  suffix: Loan collector

@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Class="Content.Client._NC.Bank.Loans.NCLoanPanel"
+              Orientation="Vertical"
+              SeparationOverride="6">
+    <Label Name="UnavailableLabel" Text="{Loc 'nc-loan-unavailable'}" FontColorOverride="#888888" Visible="False" />
+    <BoxContainer Name="Body" Orientation="Vertical" SeparationOverride="6">
+        <Label Name="ScoreLabel" />
+        <BoxContainer Name="LoanBox" Orientation="Vertical" SeparationOverride="4">
+            <Label Name="OwedLabel" />
+            <Label Name="DueLabel" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="5">
+                <LineEdit Name="RepayEdit" PlaceHolder="{Loc 'nc-bank-amount-placeholder'}" HorizontalExpand="True" />
+                <Button Name="RepayButton" Text="{Loc 'nc-loan-repay'}" />
+            </BoxContainer>
+        </BoxContainer>
+        <BoxContainer Name="OfferBox" Orientation="Vertical" SeparationOverride="4">
+            <Label Name="OfferLabel" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="5">
+                <LineEdit Name="BorrowEdit" PlaceHolder="{Loc 'nc-bank-amount-placeholder'}" HorizontalExpand="True" />
+                <Button Name="BorrowButton" Text="{Loc 'nc-loan-borrow'}" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</BoxContainer>

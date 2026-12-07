@@ -9,7 +9,7 @@
   name: nc-license-weapons-name
   description: nc-license-weapons-desc
   price: 500
-  duration: 604800 # 168 hours
+  duration: 21600 # 6 hours
   fine: 1000
   article: nc-license-weapons-article
   priority: 0
@@ -19,7 +19,7 @@
   name: nc-license-explosives-name
   description: nc-license-explosives-desc
   price: 1000
-  duration: 604800 # 168 hours
+  duration: 21600 # 6 hours
   fine: 2000
   article: nc-license-explosives-article
   priority: 1
