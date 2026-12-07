@@ -83,6 +83,7 @@ public sealed class NCAcquaintanceSystem : EntitySystem
         var character = characterId.Value;
         var marker = EnsureComp<NCPlayerCharacterComponent>(args.Mob);
         marker.CharacterId = character;
+        marker.Faceprint = Faceprint(character);
         Dirty(args.Mob, marker);
         EnsureComp<NCAcquaintancesComponent>(args.Mob);
         _identity.QueueIdentityUpdate(args.Mob);
@@ -425,6 +426,15 @@ public sealed class NCAcquaintanceSystem : EntitySystem
     #endregion
 
     private static string Key(int character) => character.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>The face code of a character: the same in every round, unique to the character.</summary>
+    public static string Faceprint(int character)
+    {
+        var hash = System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes($"nc-face:{character.ToString(CultureInfo.InvariantCulture)}"));
+        var hex = Convert.ToHexString(hash);
+        return $"FC-{hex[..4]}-{hex[4..8]}";
+    }
 
     /// <summary>Names a character was told, by the other character's id, and later names not yet accepted.</summary>
     private sealed class AcquaintanceBook

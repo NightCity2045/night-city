@@ -1416,6 +1416,10 @@
   id: NCShopTools
   name: nc-shop-tools
   entries:
+  - item: NCIdScanner
+    category: NCShopCatElectronics
+    price: 500
+    stock: 3
   - item: FlashlightLantern
     category: NCShopCatElectronics
     price: 30
@@ -1817,6 +1821,10 @@
   id: NCShopBlackMarket
   name: nc-shop-black-market
   entries:
+  - item: NCForgedSINCard
+    category: NCShopCatGear
+    price: 1500
+    stock: 3
   # clinical pharmacology
   - item: NCSyringeTraumaAnalgesic
     category: NCShopCatPharma
