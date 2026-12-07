@@ -140,10 +140,12 @@ public sealed partial class NCFixerMissionSystem
         return Math.Max(0, MaximumCrew - 1 - active.Crew.Count - active.Mercenaries.Count);
     }
 
-    /// <summary>The price of one merc for the job, or null when the job takes none.</summary>
+    /// <summary>The price of one merc for the job, or null when the job takes none (quiet kinds, story chapters).</summary>
     private long? MercenaryPrice(ActiveMission active)
     {
+        // Story chapters (weight 0) are the crew's own to play: no hired guns.
         if (!_prototypes.TryIndex(active.Mission, out var mission) ||
+            mission.Weight <= 0 ||
             !MercenaryKinds.Contains(mission.Kind) ||
             mission.Partner != null ||
             !_prototypes.TryIndex(mission.Tier, out var tier) ||

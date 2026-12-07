@@ -82,6 +82,14 @@ public sealed class NCMercenaryTest : GameTest
                 Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladGunner"), Is.False, "No money, no gun.");
 
                 account.Balance = 2000;
+                // A story chapter (weight 0) takes no hired guns.
+                var job = SProtoMan.Index<NCFixerMissionPrototype>("NCFixerVladPush");
+                var weight = job.Weight;
+                job.Weight = 0;
+                Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladGunner"), Is.False,
+                    "Story chapters are the crew's own.");
+                job.Weight = weight;
+
                 Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladGunner"), Is.True);
                 Assert.That(account.Balance, Is.EqualTo(1500));
 
