@@ -74,9 +74,10 @@
   clutchTorque: 550
   clutchCoupling: 3
   pedalRate: 3
-  # Full lock in 1/6 second so A/D countersteering can catch a developing slide.
+  # Full lock in 1/6 second so A/D countersteering can catch a developing slide. The lock is wide for the
+  # half-scale city's tight corners and shrinks with speed to the angle that turns tightest (speedSteeringMargin).
   steeringRate: 6
-  steeringAngle: 0.55
+  steeringAngle: 0.8
   steeringReturn: 0.3
   # The HUD wheel displays a quarter-turn from center to full lock.
   steeringWheelTravel: 1.5707963
@@ -84,6 +85,8 @@
   friction: 0.95
   longitudinalStiffness: 5500
   lateralStiffness: 2000
+  # Side grip only: corners in the half-scale city come twice as soon as on a real street.
+  corneringGrip: 1.9
   lowSpeed: 2
   brakeTorque: 2600
   handbrakeTorque: 4800
@@ -101,7 +104,7 @@
   fuelLoadRate: 0.004
   inputTimeout: 0.5
   inputInterval: 0.05
-  keyboardSteeringRate: 2
+  keyboardSteeringRate: 4.5
   cameraLookAheadStartSpeed: 4
   cameraLookAheadMaximumSpeed: 18
   cameraLookAheadMaximum: 2.5

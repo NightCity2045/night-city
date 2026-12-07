@@ -19,7 +19,7 @@
   clutchTorque: 1500
   steeringRate: 3.8
   keyboardSteeringRate: 3.5
-  steeringAngle: 0.46
+  steeringAngle: 0.67
   wheelbase: 2.9
   centerOfGravityHeight: 0.7
   friction: 1.08

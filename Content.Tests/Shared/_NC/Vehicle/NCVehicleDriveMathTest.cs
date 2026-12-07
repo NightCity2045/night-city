@@ -148,4 +148,16 @@ public sealed class NCVehicleDriveMathTest
         Assert.That(NCVehicleDamageMath.OccupantTrauma(10, 1, 3, 2.5f, 60), Is.EqualTo(17.5f));
         Assert.That(NCVehicleDamageMath.OccupantTrauma(10, 0.55f * 0.75f, 3, 2.5f, 60), Is.EqualTo(2.8125f));
     }
+
+    [Test]
+    public void SteeringLockShrinksWithSpeedToTheGripLimit()
+    {
+        // Walking pace keeps the full lock; a margin of zero switches the limit off.
+        Assert.That(NCVehicleDriveMath.SpeedSteeringLimit(0.8f, 0.3f, 2.2f, 18f, 1.15f), Is.EqualTo(0.8f));
+        Assert.That(NCVehicleDriveMath.SpeedSteeringLimit(0.8f, 12, 2.2f, 18f, 0), Is.EqualTo(0.8f));
+        // At 10 m/s and 18 m/s^2 of side grip the tightest circle wants about 0.38 rad, plus the margin.
+        var limited = NCVehicleDriveMath.SpeedSteeringLimit(0.8f, 10, 2.2f, 18f, 1.15f);
+        Assert.That(limited, Is.EqualTo(MathF.Atan(2.2f * 18f / 100f) * 1.15f).Within(1e-5f));
+        Assert.That(NCVehicleDriveMath.SpeedSteeringLimit(0.8f, 14, 2.2f, 18f, 1.15f), Is.LessThan(limited));
+    }
 }

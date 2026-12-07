@@ -45,7 +45,7 @@
   engineInertia: 0.7
   clutchTorque: 850
   steeringRate: 5
-  steeringAngle: 0.58
+  steeringAngle: 0.84
   keyboardSteeringRate: 4.5
   wheelbase: 2.45
   centerOfGravityHeight: 0.62

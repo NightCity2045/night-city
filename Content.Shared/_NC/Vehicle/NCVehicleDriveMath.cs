@@ -74,6 +74,19 @@ public static class NCVehicleDriveMath
         return length > maximum && length > 0 ? force * (maximum / length) : force;
     }
 
+    /// <summary>
+    /// The largest steering angle worth using at a speed: the one that puts the turn at the tyres' lateral grip limit,
+    /// times a margin for the slip the front tyres need. Below a walking pace it is the full lock.
+    /// </summary>
+    public static float SpeedSteeringLimit(float lockAngle, float speed, float wheelbase, float lateralAcceleration,
+        float margin)
+    {
+        if (!Positive(margin) || !Positive(wheelbase) || !Positive(lateralAcceleration) || !float.IsFinite(speed) ||
+            speed <= 0.5f)
+            return lockAngle;
+        return Math.Min(lockAngle, MathF.Atan(wheelbase * lateralAcceleration / (speed * speed)) * margin);
+    }
+
     /// <summary>Limits combined tyre force while allowing a locked wheel to retain less lateral than longitudinal grip.</summary>
     public static Vector2 LimitGripEllipse(Vector2 force, float maximum, float lateralScale)
     {

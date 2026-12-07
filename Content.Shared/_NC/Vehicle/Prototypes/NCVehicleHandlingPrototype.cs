@@ -86,6 +86,17 @@ public sealed partial class NCVehicleHandlingPrototype : IPrototype, IInheriting
     [DataField(required: true)] public float Friction;
     [DataField(required: true)] public float LongitudinalStiffness;
     [DataField(required: true)] public float LateralStiffness;
+    /// <summary>
+    /// Scales tyre grip across the wheel only, never along it. The city is drawn at half scale, so corners come twice
+    /// as soon as on a real street: cars need about twice a real tyre's side grip to take them. Acceleration, braking
+    /// and the rollover limit keep the plain friction.
+    /// </summary>
+    [DataField] public float CorneringGrip = 1;
+    /// <summary>
+    /// How far past the grip-limited angle the steered wheels may turn at speed, as a multiple of it. Full lock at speed
+    /// only scrubs the front tyres, so the lock shrinks with speed to the angle that turns tightest. Zero keeps full lock.
+    /// </summary>
+    [DataField] public float SpeedSteeringMargin = 1.15f;
     [DataField(required: true)] public float LowSpeed;
     [DataField(required: true)] public float BrakeTorque;
     [DataField(required: true)] public float HandbrakeTorque;
