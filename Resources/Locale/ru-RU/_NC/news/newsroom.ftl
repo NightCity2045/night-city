@@ -45,7 +45,7 @@ nc-news-reason-gang-crowd = Банда в сборе
 nc-news-reason-framing = Главный объект в центре кадра
 nc-news-reason-crowd = Насыщенный кадр ({ $count } объектов)
 nc-news-reason-stale = Несвежий кадр ({ $count } мин)
-nc-news-reason-repeat = История уже сдана
+nc-news-reason-repeat = Уже сдано раньше (объектов: { $count })
 
 ent-NCNewsroomTerminal = терминал редакции News54
     .desc = Сдавайте сюда снимки. Что пойдёт на первую полосу, решает редакция.

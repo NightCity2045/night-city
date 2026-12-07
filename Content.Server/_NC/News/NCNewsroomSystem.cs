@@ -74,6 +74,9 @@ public sealed partial class NCNewsroomSystem : EntitySystem
     private sealed class Shot
     {
         public EntityUid? Main;
+
+        /// <summary>Every subject worth a story in the frame, with what it alone scored.</summary>
+        public readonly Dictionary<EntityUid, int> Subjects = new();
         public int Points;
         public readonly List<NCNewsScoreLine> Lines = new();
     }
@@ -236,6 +239,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
                 continue;
 
             subjects++;
+            shot.Subjects[uid] = points;
             var distance = (_lookup.GetWorldAABB(uid).Center - center).Length();
             if (points > best || points == best && distance < bestDistance)
             {
@@ -348,12 +352,15 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             lines.Add(new NCNewsScoreLine("stale", (int) age.TotalMinutes, -lost));
         }
 
-        // Somebody already ran this story.
-        if (shot.Main is { } main && _covered.Contains(main))
+        // Subjects someone already filed are old news: their share of the shot is worth less.
+        var repeated = shot.Subjects.Where(pair => _covered.Contains(pair.Key)).ToList();
+        var subjectPoints = shot.Subjects.Values.Sum();
+        if (repeated.Count > 0 && subjectPoints > 0)
         {
-            var lost = (int) Math.Round(points * (1f - grading.RepeatShare));
+            var share = repeated.Sum(pair => pair.Value) / (float) subjectPoints;
+            var lost = (int) Math.Round(points * share * (1f - grading.RepeatShare));
             points -= lost;
-            lines.Add(new NCNewsScoreLine("repeat", 1, -lost));
+            lines.Add(new NCNewsScoreLine("repeat", repeated.Count, -lost));
         }
 
         var total = Math.Max(0, (int) Math.Round(points));
@@ -361,7 +368,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         if (filed == null)
             _filed[filer] = filed = new List<FiledPhoto>();
         filed.Add(entry);
-        if (shot.Main is { } subject)
+        foreach (var subject in shot.Subjects.Keys)
             _covered.Add(subject);
 
         QueueDel(photo);

@@ -45,7 +45,7 @@ nc-news-reason-gang-crowd = A gang in force
 nc-news-reason-framing = Main subject well framed
 nc-news-reason-crowd = Busy frame ({ $count } subjects)
 nc-news-reason-stale = Stale shot ({ $count } min old)
-nc-news-reason-repeat = Story already filed
+nc-news-reason-repeat = Already filed ({ $count } subjects)
 
 nc-newsroom-staff-only = Only News54 staff file and publish here.
 nc-newsroom-headline-placeholder = Headline

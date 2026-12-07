@@ -7,28 +7,28 @@
 # and police). Points become eddies at pointValue each once the photograph goes to print.
 - type: ncNewsGrading
   id: Default
-  corpse: 40
-  downed: 25
-  action: 20
+  corpse: 25
+  downed: 15
+  action: 15
   actionWindow: 15
-  police: 10
-  trauma: 15
-  fire: 15
-  boss: 50
-  wantedPerLevel: 10
-  gang: 5
-  gangCrowd: 15
+  police: 8
+  trauma: 12
+  fire: 10
+  boss: 40
+  wantedPerLevel: 8
+  gang: 4
+  gangCrowd: 10
   crowdSize: 3
   oldNews: 600
-  extraSubject: 5
-  maximumCrowdBonus: 25
-  centerBonus: 0.4
+  extraSubject: 3
+  maximumCrowdBonus: 15
+  centerBonus: 0.3
   freshFor: 300
   staleAfter: 1800
   staleShare: 0.5
   repeatShare: 0.5
-  pointValue: 5
-  gradeThresholds: [ 120, 80, 50, 25 ]
+  pointValue: 2
+  gradeThresholds: [ 150, 100, 60, 30 ]
   policeFactions: [ NCPolice ]
   policeDepartments: [ NCPD ]
   traumaFactions: [ NCTraumaTeam ]
