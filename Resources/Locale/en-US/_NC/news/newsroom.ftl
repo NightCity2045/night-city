@@ -59,6 +59,10 @@ nc-newsroom-published = Published. Your royalty: { $royalty } €$.
 
 nc-news-byline-staff = News54 staff
 nc-news-bulletin = [font size=14][bold][color=#E0403A]NEWS54[/color] · { $headline }[/bold][/font]
-    { $text }
-    { $pictures }
+    { $lead }
+    { $links }
     — [italic]{ $byline }, News54[/italic]
+nc-news-link-photo = Photo { $number }
+nc-news-link-read = Read
+nc-news-article-title = News54
+nc-news-article-byline = By { $byline }, News54

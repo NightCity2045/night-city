@@ -148,8 +148,33 @@ public static class NCNewsLimits
     public const int MaximumHeadline = 80;
     public const int MaximumText = 800;
 
-    /// <summary>The chat markup tag that shows a photograph: <c>[ncphoto=12/]</c>.</summary>
-    public const string PhotoTag = "ncphoto";
+    /// <summary>Characters of the story's text quoted in the chat bulletin; the rest is read in the article.</summary>
+    public const int LeadLength = 200;
+
+    /// <summary>
+    /// The chat markup tag for a clickable News54 link: <c>[ncnewslink="Photo 1" link="photo:12"/]</c> opens a
+    /// photograph, <c>link="article:3"</c> an article.
+    /// </summary>
+    public const string LinkTag = "ncnewslink";
+}
+
+/// <summary>A published News54 story, sent to every client when it goes out and to anyone who asks for it later.</summary>
+[Serializable, NetSerializable]
+public sealed class NCNewsArticleEvent(int id, string headline, string text, string byline, List<int> photoIds)
+    : EntityEventArgs
+{
+    public readonly int Id = id;
+    public readonly string Headline = headline;
+    public readonly string Text = text;
+    public readonly string Byline = byline;
+    public readonly List<int> PhotoIds = photoIds;
+}
+
+/// <summary>Client to server: send me this round's article.</summary>
+[Serializable, NetSerializable]
+public sealed class NCNewsArticleRequestEvent(int id) : EntityEventArgs
+{
+    public readonly int Id = id;
 }
 
 [Serializable, NetSerializable]

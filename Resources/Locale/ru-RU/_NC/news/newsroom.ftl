@@ -62,6 +62,10 @@ nc-newsroom-published = Опубликовано. Ваш гонорар: { $roya
 
 nc-news-byline-staff = редакция News54
 nc-news-bulletin = [font size=14][bold][color=#E0403A]NEWS54[/color] · { $headline }[/bold][/font]
-    { $text }
-    { $pictures }
+    { $lead }
+    { $links }
     — [italic]{ $byline }, News54[/italic]
+nc-news-link-photo = Фото { $number }
+nc-news-link-read = Читать
+nc-news-article-title = News54
+nc-news-article-byline = Автор: { $byline }, News54

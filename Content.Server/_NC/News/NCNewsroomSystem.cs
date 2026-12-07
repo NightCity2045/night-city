@@ -87,6 +87,11 @@ public sealed partial class NCNewsroomSystem : EntitySystem
     private readonly Dictionary<EntityUid, TimeSpan> _lastHit = new();
     private readonly Dictionary<EntityUid, TimeSpan> _downSince = new();
     private readonly Dictionary<int, TimeSpan> _nextStory = new();
+    private readonly Dictionary<int, NCNewsArticleEvent> _articles = new();
+    private int _nextArticle = 1;
+
+    /// <summary>The bulletin's text in chat; its own markup colours the masthead.</summary>
+    private static readonly Color BulletinColor = Color.FromHex("#D8D8D8");
 
     public NCNewsGradingPrototype Grading => _prototypes.Index<NCNewsGradingPrototype>(NCNewsGradingPrototype.DefaultId);
 
@@ -108,7 +113,9 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             _lastHit.Clear();
             _downSince.Clear();
             _nextStory.Clear();
+            _articles.Clear();
         });
+        SubscribeNetworkEvent<NCNewsArticleRequestEvent>(OnArticleRequest);
     }
 
     #region Events in the city
@@ -486,18 +493,29 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         var photos = TakeFiled(filer, chosen);
         _nextStory[filer] = now + grading.PublishCooldown;
 
-        // The bulletin: the photographs are drawn in chat by the client's photograph tag.
-        var pictures = string.Join(" ", photos.Select(photo => $"[{NCNewsLimits.PhotoTag}={photo.PhotoId}/]"));
         var byline = _idCards.TryFindIdCard(user, out var card) && !string.IsNullOrWhiteSpace(card.Comp.FullName)
             ? card.Comp.FullName!
             : Loc.GetString("nc-news-byline-staff");
+
+        // The whole story goes to every client for the article window; the chat gets the lead and links to it.
+        var article = new NCNewsArticleEvent(_nextArticle++, headline, text, byline,
+            photos.Select(photo => photo.PhotoId).ToList());
+        _articles[article.Id] = article;
+        RaiseNetworkEvent(article);
+
+        var links = new List<string>();
+        for (var i = 0; i < article.PhotoIds.Count; i++)
+            links.Add(Link(Loc.GetString("nc-news-link-photo", ("number", i + 1)), $"photo:{article.PhotoIds[i]}"));
+        links.Add(Link(Loc.GetString("nc-news-link-read"), $"article:{article.Id}"));
+
+        var lead = text.Length > NCNewsLimits.LeadLength ? text[..NCNewsLimits.LeadLength].TrimEnd() + "…" : text;
         var wrapped = Loc.GetString("nc-news-bulletin",
             ("headline", FormattedMessage.EscapeText(headline)),
-            ("text", FormattedMessage.EscapeText(text)),
-            ("pictures", pictures),
+            ("lead", FormattedMessage.EscapeText(lead)),
+            ("links", string.Join("  ", links)),
             ("byline", FormattedMessage.EscapeText(byline)));
         var plain = $"{headline}: {text}";
-        _chat.ChatMessageToAll(ChatChannel.Radio, plain, wrapped, default, false, true);
+        _chat.ChatMessageToAll(ChatChannel.Radio, plain, wrapped, default, false, true, BulletinColor);
         _radio.Broadcast(NCRadioSystem.NewsFm, Loc.GetString("nc-radio-news-fm-host"),
             Loc.GetString("nc-radio-news-fm-bulletin", ("headline", headline), ("text", text), ("byline", byline)));
         if (grading.PublishSound is { } sound)
@@ -513,6 +531,18 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         _adminLog.Add(LogType.Chat, LogImpact.Medium,
             $"{ToPrettyString(user):player} published News54 story \"{headline}\" with photographs [{string.Join(", ", chosen)}]: {text}");
         return true;
+    }
+
+    /// <summary>A clickable News54 link in the chat bulletin, drawn by the client's link tag.</summary>
+    private static string Link(string label, string target)
+    {
+        return $"[{NCNewsLimits.LinkTag}=\"{label.Replace("\"", "'")}\" link=\"{target}\"/]";
+    }
+
+    private void OnArticleRequest(NCNewsArticleRequestEvent args, EntitySessionEventArgs session)
+    {
+        if (_articles.TryGetValue(args.Id, out var article))
+            RaiseNetworkEvent(article, session.SenderSession);
     }
 
     /// <summary>One line of plain text, trimmed to the limit; markup is escaped when the bulletin is built.</summary>
