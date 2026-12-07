@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Engine sounds: recordings of a real engine held at steady speeds. The client blends the two loops around the
+# engine's RPM and pitches them to it (NCVehicleEngineAudioSystem). The two top loops are the highest recording
+# pitched up, for the 4000-7000 RPM the real recording never held.
+- type: ncVehicleEngineSound
+  id: NCEngineSoundSedanI4
+  exterior:
+  - rpm: 840
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/ext_idle.ogg }
+  - rpm: 1470
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/ext_low.ogg }
+  - rpm: 2010
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/ext_mid.ogg }
+  - rpm: 2550
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/ext_high.ogg }
+  - rpm: 4080
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/ext_high2.ogg }
+  - rpm: 5865
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/ext_high3.ogg }
+  interior:
+  - rpm: 840
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/int_idle.ogg }
+  - rpm: 1470
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/int_low.ogg }
+  - rpm: 2010
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/int_mid.ogg }
+  - rpm: 2550
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/int_high.ogg }
+  - rpm: 4080
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/int_high2.ogg }
+  - rpm: 5865
+    sound: { path: /Audio/_NC/Vehicle/Engine/SedanI4/int_high3.ogg }
+  stopExterior:
+    path: /Audio/_NC/Vehicle/Engine/SedanI4/ext_stop.ogg
+  stopInterior:
+    path: /Audio/_NC/Vehicle/Engine/SedanI4/int_stop.ogg
+  maxPitch: 1.8
