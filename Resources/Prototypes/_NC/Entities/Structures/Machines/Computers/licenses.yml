@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# City Hall licence terminal: buys and renews licences from the bank account against the user's own SIN or CIN.
+# Mappers place it at City Hall.
+- type: entity
+  parent: BaseComputer
+  id: NCLicenseTerminal
+  name: City Hall licence terminal
+  description: Weapons, demolitions, driving and pilot's licences. Bring your own SIN or CIN.
+  components:
+  - type: NCLicenseTerminal
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      state: computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      state: id
+    - map: [ "computerLayerKeys" ]
+      state: id_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: PointLight
+    color: "#3FD0FF"
+  - type: ActivatableUI
+    key: enum.NCLicenseTerminalUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.NCLicenseTerminalUiKey.Key:
+        type: NCLicenseTerminalBoundUserInterface

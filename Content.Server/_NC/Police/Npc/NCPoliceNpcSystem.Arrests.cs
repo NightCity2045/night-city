@@ -3,6 +3,7 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using System.Linq;
+using Content.Server._NC.Licenses;
 using Content.Server._NC.LivingCity.Identity;
 using Content.Server._NC.LivingCity.Police;
 using Content.Server.Administration.Logs;
@@ -38,6 +39,7 @@ public sealed partial class NCPoliceNpcSystem
     [Dependency] private SharedBuckleSystem _buckle = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private NCPoliceRecordsSystem _records = default!;
+    [Dependency] private NCLicenseSystem _licenses = default!;
     [Dependency] private NCPoliceFineRegistrySystem _fines = default!;
 
     private sealed record Detention(EntityUid Body, TimeSpan ReleaseAt, List<EntityUid> Cuffs);
@@ -72,6 +74,7 @@ public sealed partial class NCPoliceNpcSystem
 
         var article = Loc.GetString(level.Article);
         var paid = Book(wanted, level, article);
+        _licenses.ApplyArrest(body, wanted.Profile);
 
         var cell = PickCell();
         var cellTime = cell != null ? level.CellTime : NoCellTime;

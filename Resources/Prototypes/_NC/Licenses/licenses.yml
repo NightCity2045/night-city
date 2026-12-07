@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# City Hall licences (Night City 2045 sourcebook prices). Bought at the City Hall licence terminal against the buyer's
+# own SIN or CIN, kept per character. Durations count active world time; without a duration the licence is for good.
+- type: ncLicense
+  id: NCLicenseWeapons
+  name: nc-license-weapons-name
+  description: nc-license-weapons-desc
+  price: 500
+  duration: 604800 # 168 hours
+  fine: 1000
+  article: nc-license-weapons-article
+  priority: 0
+
+- type: ncLicense
+  id: NCLicenseExplosives
+  name: nc-license-explosives-name
+  description: nc-license-explosives-desc
+  price: 1000
+  duration: 604800 # 168 hours
+  fine: 2000
+  article: nc-license-explosives-article
+  priority: 1
+
+- type: ncLicense
+  id: NCLicenseDriver
+  name: nc-license-driver-name
+  description: nc-license-driver-desc
+  price: 100
+  fine: 200
+  article: nc-license-driver-article
+  priority: 2
+
+- type: ncLicense
+  id: NCLicensePilot
+  name: nc-license-pilot-name
+  description: nc-license-pilot-desc
+  price: 500
+  fine: 1000
+  article: nc-license-pilot-article
+  priority: 3

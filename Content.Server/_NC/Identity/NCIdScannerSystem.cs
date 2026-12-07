@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using System.Linq;
+using Content.Server._NC.Licenses;
 using Content.Server.Administration;
 using Content.Shared._NC.Identity;
 using Content.Shared.Access.Components;
@@ -26,7 +28,7 @@ namespace Content.Server._NC.Identity;
 /// card is theirs, whether its number is on record at all. With the face uncovered it also takes a face code that the
 /// NCPD records search resolves to a name. A forged SIN card is blank until its first owner writes a name into it.
 /// </summary>
-public sealed class NCIdScannerSystem : EntitySystem
+public sealed partial class NCIdScannerSystem : EntitySystem
 {
     private const int MaximumNameLength = 32;
 
@@ -36,6 +38,7 @@ public sealed class NCIdScannerSystem : EntitySystem
     [Dependency] private SharedIdCardSystem _idCards = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private QuickDialogSystem _dialogs = default!;
+    [Dependency] private NCLicenseSystem _licenses = default!;
 
     public override void Initialize()
     {
@@ -132,6 +135,17 @@ public sealed class NCIdScannerSystem : EntitySystem
             message.AddMarkupOrThrow(Loc.GetString(!forged && cardName == trueName
                 ? "nc-id-scanner-match"
                 : "nc-id-scanner-mismatch"));
+        }
+
+        // City Hall licences belong to the person the biometrics name, not to the card.
+        if (HasComp<NCPlayerCharacterComponent>(target))
+        {
+            var licenses = _licenses.HeldLicenses(target);
+            message.PushNewline();
+            message.AddMarkupOrThrow(licenses.Count == 0
+                ? Loc.GetString("nc-id-scanner-licenses-none")
+                : Loc.GetString("nc-id-scanner-licenses",
+                    ("licenses", string.Join(", ", licenses.Select(license => Loc.GetString(license.Name))))));
         }
 
         if (!NCIdentityNames.FaceHidden(target, EntityManager) &&
