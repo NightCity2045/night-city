@@ -48,6 +48,6 @@ cmd-ncloan-hint-user = <user>
 
 ent-NCLoanSharkTygerClaws = Лао «Плавник» Чен
     .desc = Деньги «Тигриных когтей». Даёт в долг всем, улыбается всем, ничего не забывает.
-ent-NCMobHumanLoanCollectorTygerClaws = { ent-NCMobHumanGangTygerClawsEnforcer }
-    .desc = { ent-NCMobHumanGangTygerClawsEnforcer.desc }
+ent-NCMobHumanLoanCollectorTygerClaws = коллектор (Тигриные когти)
+    .desc = Выбивает долги для «Тигриных когтей». С дубинкой и без терпения.
     .suffix = Коллектор

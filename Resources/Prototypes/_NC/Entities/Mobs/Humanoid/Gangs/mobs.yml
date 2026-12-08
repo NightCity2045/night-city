@@ -655,8 +655,14 @@
     factions: [ NCArasakaRemnant ]
   - type: FactionException
 
-# Sent by the Tyger Claws loan shark after a late debtor: walks up, demands the debt, beats it out of them.
+# Sent by the Tyger Claws loan shark after a late debtor: walks up, demands the debt, beats it out of them. They
+# carry truncheons, not blades: the shark wants the debtor down and paying, not dead.
 - type: entity
-  parent: NCMobHumanGangTygerClawsEnforcer
+  parent: NCMobHumanGangTygerClawsBase
   id: NCMobHumanLoanCollectorTygerClaws
+  name: collector (Tyger Claws)
   suffix: Loan collector
+  description: A Tyger Claws debt collector with a truncheon and no patience.
+  components:
+  - type: Loadout
+    prototypes: [ NCLoanCollectorTygerClawsGear ]
