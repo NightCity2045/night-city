@@ -154,8 +154,8 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
         wanted.Level = level;
         wanted.RaisedAt = now;
         ShowLevel(wanted, settings);
-        _dispatch.Notify(body, Loc.GetString("nc-police-wanted-header"),
-            Loc.GetString("nc-police-wanted-raised", ("level", level), ("reason", Loc.GetString(reason))));
+        _dispatch.Notify(body, () => Loc.GetString("nc-police-wanted-header"),
+            () => Loc.GetString("nc-police-wanted-raised", ("level", level), ("reason", Loc.GetString(reason))));
 
         // The officers on shift hear of it first.
         if (_dispatch.CountMembers(NCDispatchSystem.PoliceService) > 0)
@@ -168,8 +168,8 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
         else
         {
             // Nobody on shift to take a call: the dispatcher puts it out on the band for whoever listens.
-            _radio.Broadcast(NCRadioSystem.PoliceBand, Loc.GetString("nc-radio-dispatcher-ncpd"),
-                Loc.GetString("nc-radio-dispatch-wanted", ("level", level),
+            _radio.Broadcast(NCRadioSystem.PoliceBand, () => Loc.GetString("nc-radio-dispatcher-ncpd"),
+                () => Loc.GetString("nc-radio-dispatch-wanted", ("level", level),
                     ("suspect", Content.Shared.IdentityManagement.Identity.Name(body, EntityManager)),
                     ("location", _dispatch.DescribeLocation(body)), ("reason", Loc.GetString(reason))));
         }
@@ -219,7 +219,7 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
             wanted.LastSeen = now;
             if (wanted.Level <= 0)
             {
-                _dispatch.Notify(body, Loc.GetString("nc-police-wanted-header"), Loc.GetString("nc-police-wanted-lost"));
+                _dispatch.Notify(body, () => Loc.GetString("nc-police-wanted-header"), () => Loc.GetString("nc-police-wanted-lost"));
                 Clear(wanted);
                 return;
             }

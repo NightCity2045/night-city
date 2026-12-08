@@ -71,7 +71,7 @@ public sealed partial class NCCyberwareSystem
         module.Service.Firmware = Comp<NCCyberwareFirmwareCardComponent>(card).Firmware;
         if (TryComp<NCCyberwareAssemblyComponent>(expectedModule, out var assembly)) assembly.ValidatedRevision = null;
         RecordService(expectedModule, NCCyberwareServiceOperation.Firmware, Guid.NewGuid());
-        _assemblyPopup.PopupEntity(Loc.GetString("nc-cyberware-service-flashed"), bench, user);
+        _assemblyPopup.PopupEntity(() => Loc.GetString("nc-cyberware-service-flashed"), bench, user);
         return true;
     }
 

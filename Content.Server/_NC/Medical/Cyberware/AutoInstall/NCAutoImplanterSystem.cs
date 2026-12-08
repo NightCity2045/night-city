@@ -51,12 +51,12 @@ public sealed partial class NCAutoImplanterSystem : EntitySystem
 
         if (!_install.TryAutoInstall(user, item, out var failure))
         {
-            _popup.PopupEntity(Loc.GetString(failure), implanter, user, PopupType.MediumCaution);
+            _popup.PopupEntity(() => Loc.GetString(failure), implanter, user, PopupType.MediumCaution);
             return false;
         }
 
         var name = _prototypes.Index<EntityPrototype>(item).Name;
-        _popup.PopupEntity(Loc.GetString("nc-auto-implant-done", ("implant", name)), implanter, user, PopupType.Medium);
+        _popup.PopupEntity(() => Loc.GetString("nc-auto-implant-done", ("implant", name)), implanter, user, PopupType.Medium);
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(user):user} got {item} from the auto-implanter {ToPrettyString(implanter):implanter}");
         return true;

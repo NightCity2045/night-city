@@ -94,7 +94,7 @@ public sealed partial class NCBloodBankSystem : EntitySystem
         if (!_interaction.InRangeUnobstructed(args.User, donor, InteractionRange) ||
             !_blood.TryWithdraw(donor, bag.Comp.Volume, bag.Comp.DonorFloorFraction, out var drawn, out var group))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-draw-refused"), donor, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-draw-refused"), donor, args.User);
             return;
         }
 
@@ -107,7 +107,7 @@ public sealed partial class NCBloodBankSystem : EntitySystem
         Dirty(filled, component);
         QueueDel(bag.Owner);
         _hands.TryPickupAnyHand(args.User, filled);
-        _popup.PopupEntity(Loc.GetString("nc-lab-draw-done"), donor, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-lab-draw-done"), donor, args.User);
     }
 
     private EntityUid? GetWholeBag(Entity<NCBloodCentrifugeComponent> centrifuge)
@@ -127,13 +127,13 @@ public sealed partial class NCBloodBankSystem : EntitySystem
         args.Handled = true;
         if (!_power.IsPowered(centrifuge.Owner))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-unpowered"), centrifuge, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-unpowered"), centrifuge, args.User);
             return;
         }
 
         if (GetWholeBag(centrifuge) == null)
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-centrifuge-needs-whole"), centrifuge, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-centrifuge-needs-whole"), centrifuge, args.User);
             return;
         }
 
@@ -144,7 +144,7 @@ public sealed partial class NCBloodBankSystem : EntitySystem
             DistanceThreshold = InteractionRange,
         };
         if (_doAfter.TryStartDoAfter(doAfter))
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-started"), centrifuge, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-started"), centrifuge, args.User);
     }
 
     /// <summary>Splits a whole-blood bag into a bag of red cells and a bag of plasma, keeping group and donor.</summary>
@@ -164,7 +164,7 @@ public sealed partial class NCBloodBankSystem : EntitySystem
         Split(centrifuge.Comp.RedCellsPrototype, NCBloodComponent.RedCells, source, coordinates, args.User);
         Split(centrifuge.Comp.PlasmaPrototype, NCBloodComponent.Plasma, source, coordinates, args.User);
         QueueDel(whole);
-        _popup.PopupEntity(Loc.GetString("nc-lab-centrifuge-done"), centrifuge, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-lab-centrifuge-done"), centrifuge, args.User);
     }
 
     private void Split(EntProtoId prototype, NCBloodComponent kind, NCBloodBagComponent source, EntityCoordinates coordinates, EntityUid user)

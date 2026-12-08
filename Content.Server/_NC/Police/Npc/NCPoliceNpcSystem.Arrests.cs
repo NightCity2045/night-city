@@ -86,9 +86,9 @@ public sealed partial class NCPoliceNpcSystem
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"The NPC police arrested {ToPrettyString(body):player} at wanted level {wanted.Level} ({article}, fine {level.Fine})");
 
-        _popup.PopupEntity(Loc.GetString("nc-police-arrested-others", ("suspect", Name(body))), body,
+        _popup.PopupEntity(() => Loc.GetString("nc-police-arrested-others", ("suspect", Name(body))), body,
             Robust.Shared.Player.Filter.PvsExcept(body), true, PopupType.Medium);
-        _dispatch.Notify(body, Loc.GetString("nc-police-wanted-header"), Loc.GetString(
+        _dispatch.Notify(body, () => Loc.GetString("nc-police-wanted-header"), () => Loc.GetString(
             paid ? "nc-police-arrested-paid" : "nc-police-arrested-unpaid",
             ("article", article),
             ("fine", level.Fine),
@@ -192,6 +192,6 @@ public sealed partial class NCPoliceNpcSystem
         if (exits.Count > 0)
             MoveTo(body, Transform(_random.Pick(exits)).Coordinates);
 
-        _popup.PopupEntity(Loc.GetString("nc-police-released"), body, body, PopupType.Medium);
+        _popup.PopupEntity(() => Loc.GetString("nc-police-released"), body, body, PopupType.Medium);
     }
 }

@@ -157,10 +157,10 @@ public sealed partial class NCMoraleSystem : EntitySystem
         {
             case NCMoraleState.Surrendered:
                 Surrender(ent);
-                _popup.PopupEntity(Loc.GetString("nc-morale-surrender", ("name", name)), ent, PopupType.Medium);
+                _popup.PopupEntity(() => Loc.GetString("nc-morale-surrender", ("name", name)), ent, PopupType.Medium);
                 break;
             case NCMoraleState.Fleeing:
-                _popup.PopupEntity(Loc.GetString("nc-morale-flee", ("name", name)), ent, PopupType.Medium);
+                _popup.PopupEntity(() => Loc.GetString("nc-morale-flee", ("name", name)), ent, PopupType.Medium);
                 break;
         }
 

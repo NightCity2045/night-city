@@ -65,7 +65,7 @@ public sealed partial class NCPharmaAdministrationSystem : EntitySystem
         if (!_doAfter.TryStartDoAfter(doAfter))
             return false;
 
-        _popup.PopupEntity(Loc.GetString("nc-pharma-administer-started"), patient, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-administer-started"), patient, user);
         return true;
     }
 
@@ -96,10 +96,10 @@ public sealed partial class NCPharmaAdministrationSystem : EntitySystem
         if (!_interaction.InRangeUnobstructed(args.User, patient, InteractionRange) ||
             !_batches.TryAdministerDose(args.User, patient, container, out _))
         {
-            _popup.PopupEntity(Loc.GetString("nc-pharma-administer-failed"), patient, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-administer-failed"), patient, args.User);
             return;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-pharma-administer-complete"), patient, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-administer-complete"), patient, args.User);
     }
 }

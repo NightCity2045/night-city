@@ -44,6 +44,7 @@ public sealed partial class NCAcquaintanceSystem : EntitySystem
     private const float IntroduceAllRange = 5f;
     private const float FaceRange = 10f;
 
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private ITaskManager _tasks = default!;
@@ -283,7 +284,7 @@ public sealed partial class NCAcquaintanceSystem : EntitySystem
         name = FormattedMessage.RemoveMarkupPermissive(name).Trim();
         if (name.Length == 0 || name.Length > MaximumNameLength)
         {
-            _popup.PopupEntity(Loc.GetString("nc-identity-introduce-invalid", ("max", MaximumNameLength)), user, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-identity-introduce-invalid", ("max", MaximumNameLength)), user, user);
             return false;
         }
 
@@ -303,24 +304,24 @@ public sealed partial class NCAcquaintanceSystem : EntitySystem
             {
                 book.Known[character] = name;
                 book.Pending.Remove(character);
-                _popup.PopupEntity(Loc.GetString("nc-identity-introduced-to-you", ("who", stranger), ("name", name)),
+                _popup.PopupEntity(() => Loc.GetString("nc-identity-introduced-to-you", ("who", stranger), ("name", name)),
                     user, listener);
             }
             else if (old != name)
             {
                 book.Pending[character] = name;
-                _popup.PopupEntity(Loc.GetString("nc-identity-renamed-to-you", ("old", old), ("name", name)),
+                _popup.PopupEntity(() => Loc.GetString("nc-identity-renamed-to-you", ("old", old), ("name", name)),
                     user, listener);
             }
         }
 
         if (told == 0)
         {
-            _popup.PopupEntity(Loc.GetString("nc-identity-introduce-nobody"), user, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-identity-introduce-nobody"), user, user);
             return false;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-identity-introduced", ("name", name)), user, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-identity-introduced", ("name", name)), user, user);
         RefreshAll();
         return true;
     }
@@ -333,7 +334,7 @@ public sealed partial class NCAcquaintanceSystem : EntitySystem
             return false;
 
         book.Known[character] = name;
-        _popup.PopupEntity(Loc.GetString("nc-identity-accepted", ("name", name)), subject, viewer);
+        _popup.PopupEntity(() => Loc.GetString("nc-identity-accepted", ("name", name)), subject, viewer);
         RefreshAll();
         return true;
     }
@@ -394,12 +395,16 @@ public sealed partial class NCAcquaintanceSystem : EntitySystem
     /// </summary>
     public string RadioWrapped(Content.Server.Radio.RadioReceiveEvent args, EntityUid listener)
     {
+        using var culture = _culture.Use(listener);
         var wrapped = args.ChatMsg.Message.WrappedMessage;
-        if (args.SpeakerName is not { Length: > 0 } original ||
-            ChatName(args.MessageSource, listener, voice: true, faceInSight: false) is not { } heard)
-        {
+        var heard = args.SpeakerName is { Length: > 0 }
+            ? ChatName(args.MessageSource, listener, voice: true, faceInSight: false)
+            : null;
+        if (args.NCWrap != null && (heard != null || !_culture.InServerCulture))
+            return args.NCWrap(heard != null ? FormattedMessage.EscapeText(heard) : null);
+
+        if (args.SpeakerName is not { Length: > 0 } original || heard == null)
             return wrapped;
-        }
 
         var at = wrapped.IndexOf(original, StringComparison.Ordinal);
         return at < 0

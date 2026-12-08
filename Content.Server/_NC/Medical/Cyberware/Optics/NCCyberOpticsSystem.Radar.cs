@@ -47,7 +47,7 @@ public sealed partial class NCCyberOpticsSystem
         args.Handled = true;
         if (!_blocker.CanInteract(args.User, ent) || !_interaction.InRangeUnobstructed(args.User, ent.Owner, 1.5f)) return;
         ent.Comp.User = args.User;
-        if (TryStartRadar(ent, args.User)) _popup.PopupEntity(Loc.GetString("nc-optics-radar-active"), ent, args.User);
+        if (TryStartRadar(ent, args.User)) _popup.PopupEntity(() => Loc.GetString("nc-optics-radar-active"), ent, args.User);
     }
 
     private bool TryStartRadarFor(EntityUid user) => FindRadar(user) is { } radar && TryStartRadar(radar, user);

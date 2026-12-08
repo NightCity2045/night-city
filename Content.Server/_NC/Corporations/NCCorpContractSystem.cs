@@ -292,7 +292,7 @@ public sealed partial class NCCorpContractSystem : EntitySystem
         var slots = GetOpenContracts(corporation);
         if (!IsEmployee(user, corporation))
         {
-            _popup.PopupEntity(Loc.GetString("nc-corp-sales-not-employee"), console, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-corp-sales-not-employee"), console, user);
             return false;
         }
 
@@ -306,13 +306,13 @@ public sealed partial class NCCorpContractSystem : EntitySystem
         var match = Match(contract, GetGoods(GetPallets(console)));
         if (!match.TrueForAll(entry => entry.Progress.Have >= entry.Progress.Need))
         {
-            _popup.PopupEntity(Loc.GetString("nc-corp-sales-incomplete"), console, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-corp-sales-incomplete"), console, user);
             return false;
         }
 
         if (!_bank.TryPayContract(sales.Department, sales.Corporation, contract.Reward, sales.DepartmentShare, contract.ID, user))
         {
-            _popup.PopupEntity(Loc.GetString("nc-bank-offline"), console, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-bank-offline"), console, user);
             return false;
         }
 
@@ -321,7 +321,7 @@ public sealed partial class NCCorpContractSystem : EntitySystem
         if (_open.TryGetValue(corporation, out var open))
             open[slot] = Draw(corporation, open);
 
-        _popup.PopupEntity(Loc.GetString("nc-corp-sales-fulfilled",
+        _popup.PopupEntity(() => Loc.GetString("nc-corp-sales-fulfilled",
             ("contract", Loc.GetString(contract.Name)),
             ("reward", contract.Reward)), console, user);
         return true;

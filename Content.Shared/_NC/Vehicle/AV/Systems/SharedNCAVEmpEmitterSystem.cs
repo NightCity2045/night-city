@@ -55,7 +55,7 @@ public abstract partial class SharedNCAVEmpEmitterSystem : EntitySystem
         Audio.PlayPredicted(ent.Comp.ToggleSound, ent, user);
         if (user != null)
         {
-            Popup.PopupEntity(Loc.GetString(ent.Comp.Enabled ? "nc-av-emp-armed" : "nc-av-emp-disarmed"),
+            Popup.PopupEntity(() => Loc.GetString(ent.Comp.Enabled ? "nc-av-emp-armed" : "nc-av-emp-disarmed"),
                 ent, user.Value);
         }
 
@@ -68,7 +68,7 @@ public abstract partial class SharedNCAVEmpEmitterSystem : EntitySystem
             return true;
 
         if (!quiet && user != null)
-            Popup.PopupEntity(Loc.GetString("nc-av-emp-not-anchored"), ent, user.Value);
+            Popup.PopupEntity(() => Loc.GetString("nc-av-emp-not-anchored"), ent, user.Value);
         return false;
     }
 

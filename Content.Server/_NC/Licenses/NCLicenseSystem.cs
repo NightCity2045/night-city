@@ -297,7 +297,7 @@ public sealed partial class NCLicenseSystem : EntitySystem
             var article = Loc.GetString(prototype.Article);
             var paid = _bank.TryGetCharacterAccount(body, out var account) && account.Balance >= prototype.Fine &&
                        _bank.TryPayService(account, "NCPD", prototype.Fine, article, null);
-            _popup.PopupEntity(Loc.GetString(paid ? "nc-license-arrest-paid" : "nc-license-arrest-unpaid",
+            _popup.PopupEntity(() => Loc.GetString(paid ? "nc-license-arrest-paid" : "nc-license-arrest-unpaid",
                 ("article", article), ("fine", prototype.Fine)), body, body, PopupType.MediumCaution);
             if (!paid)
                 _ = BookFineAsync(character, article, prototype.Fine);
@@ -356,20 +356,20 @@ public sealed partial class NCLicenseSystem : EntitySystem
 
         if (!TryGetHolder(user, out var character, out _) || !_books.TryGetValue(character, out var book))
         {
-            _popup.PopupEntity(Loc.GetString("nc-license-error-no-id"), terminal, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-license-error-no-id"), terminal, user);
             return false;
         }
 
         if (license.Duration == null && HasLicense(character, license.ID))
         {
-            _popup.PopupEntity(Loc.GetString("nc-license-error-held"), terminal, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-license-error-held"), terminal, user);
             return false;
         }
 
         if (!_bank.TryGetCharacterAccount(user, out var account) ||
             !_bank.TryPayPurchase(account, license.Price, Loc.GetString(license.Name), user))
         {
-            _popup.PopupEntity(Loc.GetString("nc-license-error-funds"), terminal, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-license-error-funds"), terminal, user);
             return false;
         }
 
@@ -384,7 +384,7 @@ public sealed partial class NCLicenseSystem : EntitySystem
             book[license.ID] = -1;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-license-bought", ("license", Loc.GetString(license.Name))), terminal, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-license-bought", ("license", Loc.GetString(license.Name))), terminal, user);
         return true;
     }
 

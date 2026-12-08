@@ -91,7 +91,7 @@ public sealed partial class NCPharmaPurifierSystem : EntitySystem
         args.Handled = true;
         purifier.Comp.FilterCharges += cartridge.Charges;
         QueueDel(args.Used);
-        _popup.PopupEntity(Loc.GetString("nc-pharma-purifier-refilled"), purifier, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-purifier-refilled"), purifier, args.User);
     }
 
     private void OnActivate(Entity<NCPharmaPurifierComponent> purifier, ref NCLabMachineStartEvent args)
@@ -102,25 +102,25 @@ public sealed partial class NCPharmaPurifierSystem : EntitySystem
         args.Handled = true;
         if (!_power.IsPowered(purifier.Owner))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-unpowered"), purifier, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-unpowered"), purifier, args.User);
             return;
         }
 
         if (purifier.Comp.FilterCharges <= 0)
         {
-            _popup.PopupEntity(Loc.GetString("nc-pharma-purifier-no-filter"), purifier, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-purifier-no-filter"), purifier, args.User);
             return;
         }
 
         if (!_waste.CanTake(purifier.Owner, WastePerPass))
         {
-            _popup.PopupEntity(Loc.GetString("nc-pharma-waste-full"), purifier, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-waste-full"), purifier, args.User);
             return;
         }
 
         if (GetSource(purifier) == null)
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-empty"), purifier, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-empty"), purifier, args.User);
             return;
         }
 
@@ -131,7 +131,7 @@ public sealed partial class NCPharmaPurifierSystem : EntitySystem
             DistanceThreshold = InteractionRange,
         };
         if (_doAfter.TryStartDoAfter(doAfter))
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-started"), purifier, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-started"), purifier, args.User);
     }
 
     private EntityUid? GetSource(Entity<NCPharmaPurifierComponent> purifier)
@@ -163,7 +163,7 @@ public sealed partial class NCPharmaPurifierSystem : EntitySystem
         var purity = source.Purity + (gained - source.Purity) * quality;
         // NC: the cleaned material goes back into the canister as a composition; contamination stays what it was.
         _sources.Fill(item, source.Feedstock, units, purity, source.Contaminants);
-        _popup.PopupEntity(Loc.GetString("nc-pharma-purifier-done",
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-purifier-done",
             ("purity", purity.ToString("P1")), ("units", units.ToString("0.#"))), purifier, args.User);
     }
 }

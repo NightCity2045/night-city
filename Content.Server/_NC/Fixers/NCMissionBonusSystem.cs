@@ -23,6 +23,7 @@ public sealed partial class NCMissionBonusSystem : EntitySystem
 {
     private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(1);
 
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -106,7 +107,7 @@ public sealed partial class NCMissionBonusSystem : EntitySystem
         }
 
         if (bonus.Message is { } message)
-            Notify(bonus.Crew, Loc.GetString(message, ("reward", bonus.Reward)));
+            Notify(bonus.Crew, () => Loc.GetString(message, ("reward", bonus.Reward)));
 
         if (bonus.Kind == NCMissionBonusKind.Deliver)
             QueueDel(ent);
@@ -114,7 +115,7 @@ public sealed partial class NCMissionBonusSystem : EntitySystem
             RemCompDeferred<NCMissionBonusComponent>(ent);
     }
 
-    private void Notify(List<int> crew, string message)
+    private void Notify(List<int> crew, Func<string> message)
     {
         foreach (var session in _players.Sessions)
         {
@@ -122,7 +123,7 @@ public sealed partial class NCMissionBonusSystem : EntitySystem
                 _reputation.TryGetProfile(entity, out var profile) &&
                 crew.Contains(profile))
             {
-                _chat.DispatchServerMessage(session, message);
+                _chat.DispatchServerMessage(session, _culture.For(session, message));
             }
         }
     }
@@ -134,6 +135,6 @@ public sealed partial class NCMissionBonusSystem : EntitySystem
 
         args.Handled = true;
         RemComp<NCShackledComponent>(ent);
-        _popup.PopupEntity(Loc.GetString("nc-mission-shackles-open"), ent, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-mission-shackles-open"), ent, args.User);
     }
 }

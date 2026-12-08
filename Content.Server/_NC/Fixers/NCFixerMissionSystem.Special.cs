@@ -61,7 +61,7 @@ public sealed partial class NCFixerMissionSystem
                     continue;
 
                 active.ReconVisited.Add(point);
-                Notify(active, Loc.GetString("nc-fixer-recon-progress",
+                Notify(active, () => Loc.GetString("nc-fixer-recon-progress",
                     ("done", active.ReconVisited.Count), ("total", active.ReconTargets.Count)));
                 break;
             }
@@ -108,7 +108,7 @@ public sealed partial class NCFixerMissionSystem
 
         active.LaunderTarget = shell.Number;
         active.TargetName = Loc.GetString("nc-fixer-launder-target", ("amount", mission.LaunderAmount), ("account", shell.Number));
-        Notify(active, Loc.GetString("nc-fixer-launder-credited", ("amount", mission.LaunderAmount), ("account", shell.Number)));
+        Notify(active, () => Loc.GetString("nc-fixer-launder-credited", ("amount", mission.LaunderAmount), ("account", shell.Number)));
         return true;
     }
 
@@ -129,7 +129,7 @@ public sealed partial class NCFixerMissionSystem
             if (active.Laundered >= mission.LaunderAmount)
                 Complete(active, mission);
             else
-                Notify(active, Loc.GetString("nc-fixer-launder-progress",
+                Notify(active, () => Loc.GetString("nc-fixer-launder-progress",
                     ("done", active.Laundered), ("total", mission.LaunderAmount)));
         }
     }
@@ -142,7 +142,7 @@ public sealed partial class NCFixerMissionSystem
             return;
 
         var taken = _bank.TakeBack(account, owed, mission.ID);
-        Notify(active, Loc.GetString("nc-fixer-launder-taken", ("amount", taken)));
+        Notify(active, () => Loc.GetString("nc-fixer-launder-taken", ("amount", taken)));
     }
 
     #endregion

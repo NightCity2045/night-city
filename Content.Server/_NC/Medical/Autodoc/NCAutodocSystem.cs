@@ -172,7 +172,7 @@ public sealed partial class NCAutodocSystem : SharedNCAutodocSystem
             if (account == null)
             {
                 if (payer is { } user)
-                    Popup.PopupEntity(Loc.GetString("nc-autodoc-no-money", ("price", price)), autodoc, user);
+                    Popup.PopupEntity(() => Loc.GetString("nc-autodoc-no-money", ("price", price)), autodoc, user);
                 return false;
             }
 
@@ -180,7 +180,7 @@ public sealed partial class NCAutodocSystem : SharedNCAutodocSystem
                     payer))
             {
                 if (payer is { } user)
-                    Popup.PopupEntity(Loc.GetString("nc-autodoc-no-money", ("price", price)), autodoc, user);
+                    Popup.PopupEntity(() => Loc.GetString("nc-autodoc-no-money", ("price", price)), autodoc, user);
                 return false;
             }
         }
@@ -198,7 +198,7 @@ public sealed partial class NCAutodocSystem : SharedNCAutodocSystem
 
         _adminLog.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(payer):user} started an autodoc treatment of {ToPrettyString(patient):patient} for {price} on {ToPrettyString(autodoc):autodoc}");
-        Popup.PopupEntity(Loc.GetString("nc-autodoc-started"), autodoc);
+        Popup.PopupEntity(() => Loc.GetString("nc-autodoc-started"), autodoc);
         UpdateUi(autodoc);
         return true;
     }
@@ -223,7 +223,7 @@ public sealed partial class NCAutodocSystem : SharedNCAutodocSystem
             return true;
 
         if (user != null)
-            Popup.PopupEntity(Loc.GetString(error), autodoc, user.Value);
+            Popup.PopupEntity(() => Loc.GetString(error), autodoc, user.Value);
         return false;
     }
 
@@ -247,7 +247,7 @@ public sealed partial class NCAutodocSystem : SharedNCAutodocSystem
         Stop(autodoc);
         _adminLog.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(autodoc):autodoc} finished treating {ToPrettyString(patient):patient}");
-        Popup.PopupEntity(Loc.GetString("nc-autodoc-finished"), autodoc);
+        Popup.PopupEntity(() => Loc.GetString("nc-autodoc-finished"), autodoc);
     }
 
     /// <summary>The treatment was cut short: the payment goes back.</summary>
@@ -257,7 +257,7 @@ public sealed partial class NCAutodocSystem : SharedNCAutodocSystem
             _bank.RefundService(autodoc.Comp.Department, account, autodoc.Comp.Paid, Loc.GetString("nc-autodoc-service"));
 
         if (!TerminatingOrDeleted(autodoc))
-            Popup.PopupEntity(Loc.GetString("nc-autodoc-aborted"), autodoc);
+            Popup.PopupEntity(() => Loc.GetString("nc-autodoc-aborted"), autodoc);
         Stop(autodoc);
     }
 

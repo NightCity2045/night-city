@@ -98,7 +98,7 @@ public sealed partial class NCPhotoSystem : EntitySystem
         var from = _transform.GetMapCoordinates(user);
         if (center.MapId != from.MapId || (center.Position - from.Position).Length() > camera.Comp.Range)
         {
-            _popup.PopupEntity(Loc.GetString("nc-photo-too-far"), user, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-photo-too-far"), user, user);
             return false;
         }
 
@@ -106,7 +106,7 @@ public sealed partial class NCPhotoSystem : EntitySystem
         var taken = _taken.GetValueOrDefault(session.UserId);
         if (taken >= PhotosPerRound)
         {
-            _popup.PopupEntity(Loc.GetString("nc-photo-out-of-film"), user, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-photo-out-of-film"), user, user);
             return false;
         }
 

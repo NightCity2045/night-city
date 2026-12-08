@@ -54,7 +54,7 @@ public sealed partial class NCEvidenceBagSystem : EntitySystem
         Dirty(ent);
         _appearance.SetData(ent, NCEvidenceBagVisuals.State, ent.Comp.State);
         if (holder != null)
-            _popup.PopupEntity(Loc.GetString("nc-evidence-bag-sealed"), ent, holder.Owner);
+            _popup.PopupEntity(() => Loc.GetString("nc-evidence-bag-sealed"), ent, holder.Owner);
     }
 
     private void OnRemoved(Entity<NCEvidenceBagComponent> ent, ref EntRemovedFromContainerMessage args)

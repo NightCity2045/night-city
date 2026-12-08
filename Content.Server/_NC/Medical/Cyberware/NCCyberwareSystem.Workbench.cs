@@ -64,7 +64,7 @@ public sealed partial class NCCyberwareSystem
         {
             args.Handled = true;
             if (!TryStartFactoryPreparation(bench.AsNullable(), args.User, args.Used))
-                _assemblyPopup.PopupEntity(Loc.GetString("nc-cyber-production-preparation-failed"), bench, args.User);
+                _assemblyPopup.PopupEntity(() => Loc.GetString("nc-cyber-production-preparation-failed"), bench, args.User);
             return;
         }
         if ((HasComp<Content.Shared._NC.Medical.Cyberware.Optics.NCOpticControllerComponent>(args.Used) ||
@@ -81,7 +81,7 @@ public sealed partial class NCCyberwareSystem
                 : TryRepairAssembly(bench.AsNullable(), args.User, args.Used);
         args.Handled = true;
         if (!accepted)
-            _assemblyPopup.PopupEntity(Loc.GetString("nc-cyberware-bench-rejected"), bench, args.User);
+            _assemblyPopup.PopupEntity(() => Loc.GetString("nc-cyberware-bench-rejected"), bench, args.User);
     }
 
     public bool CanOperateWorkbench(Entity<NCCyberwareWorkbenchComponent?> bench, EntityUid user)
@@ -171,7 +171,7 @@ public sealed partial class NCCyberwareSystem
         assembly.ValidatedRevision = passed ? expectedRevision : null;
         module.FactoryPrepared = false;
         RecordService(moduleUid, NCCyberwareServiceOperation.Tested, Guid.NewGuid());
-        _assemblyPopup.PopupEntity(Loc.GetString(passed ? "nc-cyberware-bench-test-passed" :
+        _assemblyPopup.PopupEntity(() => Loc.GetString(passed ? "nc-cyberware-bench-test-passed" :
             "nc-cyberware-bench-test-failed"), bench, user);
         return passed;
     }

@@ -52,7 +52,7 @@ public sealed partial class NCRadioSystem : EntitySystem
             args.Cancelled = true;
             var holder = Transform(args.RadioSource).ParentUid;
             if (holder.IsValid())
-                _popup.PopupEntity(Loc.GetString("nc-radio-news-fm-receive-only"), holder, holder);
+                _popup.PopupEntity(() => Loc.GetString("nc-radio-news-fm-receive-only"), holder, holder);
             return;
         }
 
@@ -76,17 +76,18 @@ public sealed partial class NCRadioSystem : EntitySystem
 
     /// <summary>
     /// Says a line on a band in the name of <paramref name="speaker"/>, as the city's dispatchers and News54 FM do:
-    /// everyone listening on the band hears it, wherever they are.
+    /// everyone listening on the band hears it, wherever they are. Both are built again in each listener's language.
     /// </summary>
-    public void Broadcast(ProtoId<RadioChannelPrototype> channel, string speaker, string message)
+    public void Broadcast(ProtoId<RadioChannelPrototype> channel, Func<string> speaker, Func<string> message)
     {
-        if (!_prototypes.TryIndex(channel, out var band) || string.IsNullOrWhiteSpace(message))
+        var text = message();
+        if (!_prototypes.TryIndex(channel, out var band) || string.IsNullOrWhiteSpace(text))
             return;
 
         var voice = Spawn(null, Robust.Shared.Map.MapCoordinates.Nullspace);
-        _meta.SetEntityName(voice, speaker);
+        _meta.SetEntityName(voice, speaker());
         EnsureComp<NCRadioBroadcasterComponent>(voice);
-        _radio.SendRadioMessage(voice, message, band, voice);
+        _radio.SendRadioMessage(voice, text, band, voice, localizedMessage: message, localizedSpeaker: speaker);
         QueueDel(voice);
     }
 
@@ -96,11 +97,11 @@ public sealed partial class NCRadioSystem : EntitySystem
         if (!_prototypes.TryIndex(incident.Service, out var service) || service.RadioChannel is not { } channel)
             return;
 
-        var text = Loc.GetString("nc-radio-dispatch-incident",
-            ("id", incident.Id),
-            ("location", incident.LocationText),
-            ("message", incident.Message));
-        Broadcast(channel, Loc.GetString("nc-radio-dispatcher", ("service", Loc.GetString(service.Name))), text);
+        Broadcast(channel, () => Loc.GetString("nc-radio-dispatcher", ("service", Loc.GetString(service.Name))),
+            () => Loc.GetString("nc-radio-dispatch-incident",
+                ("id", incident.Id),
+                ("location", incident.LocationText),
+                ("message", incident.Message)));
     }
 
     #endregion

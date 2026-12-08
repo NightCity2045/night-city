@@ -291,6 +291,7 @@ When a local player action should feel immediate, check whether it should be pre
 - Use specific `kebab-case` localization IDs.
 - Do not compare localized strings or expose raw enum `ToString()` output to players.
 - Treat localization as mandatory work, not optional polish.
+- Players pick their own language (en-US or ru-RU) while the server localizes in en-US, so server-built text must be built in the recipient's language (`NCRecipientCultureSystem`, `Content.Server/_NC/Localization`): build text for one player inside `Use(session)`/`For(session, () => ...)`; pass popups as `() => Loc.GetString(...)` (the `Func<string>` overloads of the popup system build them once per language among the recipients); make NPCs speak or emote with `ChatSystem.TrySendLocalizedICMessage`; broadcast on the radio with `NCRadioSystem.Broadcast(channel, () => speaker, () => text)`; group many recipients with `GroupByCulture`. Verb and examine requests and verb execution already run in the requester's language, and the chat wrappers (say, whisper, emote, LOOC, radio) are built per listener. Never capture `ref` event args in such a delegate, and keep side effects out of it (it may run once per language, or not at all).
 
 ## Rider MCP
 

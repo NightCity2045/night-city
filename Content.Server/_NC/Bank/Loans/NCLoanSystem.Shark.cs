@@ -96,19 +96,19 @@ public sealed partial class NCLoanSystem
     {
         if (!TryGetBook(user, out _, out var book) || !_worldTime.TryGetCurrentTime(out _, out var world))
         {
-            _popup.PopupEntity(Loc.GetString("nc-loan-error-unavailable"), shark, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-loan-error-unavailable"), shark, user);
             return false;
         }
 
         if (book.Shark != null)
         {
-            _popup.PopupEntity(Loc.GetString("nc-loan-shark-error-has-loan"), shark, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-loan-shark-error-has-loan"), shark, user);
             return false;
         }
 
         if (amount < shark.Comp.MinimumLoan || amount > SharkLimit(shark.Comp, user) || amount > int.MaxValue)
         {
-            _popup.PopupEntity(Loc.GetString("nc-loan-error-amount"), shark, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-loan-error-amount"), shark, user);
             return false;
         }
 
@@ -124,7 +124,7 @@ public sealed partial class NCLoanSystem
             LastAccrual = now,
         };
         _bank.GiveCashTo(user, (int) amount);
-        _popup.PopupEntity(Loc.GetString("nc-loan-shark-lent", ("amount", amount),
+        _popup.PopupEntity(() => Loc.GetString("nc-loan-shark-lent", ("amount", amount),
             ("minutes", (int) shark.Comp.Term.TotalMinutes)), shark, user, PopupType.Medium);
         return true;
     }
@@ -153,7 +153,7 @@ public sealed partial class NCLoanSystem
 
         if (!TryGetBook(payer, out var character, out var book) || book.Shark is not { } loan)
         {
-            _popup.PopupEntity(Loc.GetString("nc-loan-shark-no-debt"), receiver, payer);
+            _popup.PopupEntity(() => Loc.GetString("nc-loan-shark-no-debt"), receiver, payer);
             return false;
         }
 
@@ -162,7 +162,7 @@ public sealed partial class NCLoanSystem
             return false;
 
         var closed = Repay(book, loan, paid, isBank: false);
-        _popup.PopupEntity(Loc.GetString(closed ? "nc-loan-shark-paid-off" : "nc-loan-shark-paid",
+        _popup.PopupEntity(() => Loc.GetString(closed ? "nc-loan-shark-paid-off" : "nc-loan-shark-paid",
             ("paid", paid), ("owed", loan.Owed)), receiver, payer, PopupType.Medium);
         if (closed)
             CallOffCollectors(character);

@@ -72,7 +72,7 @@ public sealed partial class NCMallorianAltFireSystem : EntitySystem
         var available = _gun.GetAmmoCount(weapon.Owner);
         if (available <= 0)
         {
-            _popup.PopupCursor(Loc.GetString("gun-magazine-fired-empty"), user);
+            _popup.PopupCursor(() => Loc.GetString("gun-magazine-fired-empty"), user);
             _audio.PlayPredicted(gun.SoundEmpty, weapon.Owner, user);
             args.Handled = true;
             return;

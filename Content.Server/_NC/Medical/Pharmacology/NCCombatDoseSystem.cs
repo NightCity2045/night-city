@@ -50,7 +50,7 @@ public sealed partial class NCCombatDoseSystem : EntitySystem
         ent.Comp.Charges--;
         _audio.PlayPvs(ent.Comp.Sound, ent);
         _popup.PopupEntity(
-            Loc.GetString("nc-combat-dose-injects", ("user", Content.Shared.IdentityManagement.Identity.Entity(ent, EntityManager))),
+            () => Loc.GetString("nc-combat-dose-injects", ("user", Content.Shared.IdentityManagement.Identity.Entity(ent, EntityManager))),
             ent,
             PopupType.MediumCaution);
         return true;

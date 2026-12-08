@@ -49,6 +49,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private const float CleanupPlayerRange = 12f;
     private const float ReconRange = 2f;
 
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -518,7 +519,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         // Outsiders have no pool at a corporate board; say why instead of failing silently.
         if (!CanWorkFor(fixer.Comp.Fixer, user))
         {
-            _popup.PopupEntity(Loc.GetString("nc-fixer-not-employee"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-not-employee"), fixer, user);
             return false;
         }
 
@@ -549,19 +550,19 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
 
         if (TryGetMission(profileId, out _))
         {
-            _popup.PopupEntity(Loc.GetString("nc-fixer-already-busy"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-already-busy"), fixer, user);
             return false;
         }
 
         if (!CanWorkFor(fixer.Comp.Fixer, user))
         {
-            _popup.PopupEntity(Loc.GetString("nc-fixer-not-employee"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-not-employee"), fixer, user);
             return false;
         }
 
         if (_reputation.GetReputation(profileId) < mission.MinimumReputation)
         {
-            _popup.PopupEntity(Loc.GetString("nc-fixer-not-trusted"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-not-trusted"), fixer, user);
             return false;
         }
 
@@ -578,14 +579,14 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         if (!TryStart(active, mission, user))
         {
             Cleanup(active);
-            _popup.PopupEntity(Loc.GetString("nc-fixer-mission-unavailable"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-mission-unavailable"), fixer, user);
             return false;
         }
 
         _active[profileId] = active;
         RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0));
         SyncMissionInfo(active);
-        Notify(active, Loc.GetString("nc-fixer-mission-taken", ("mission", Loc.GetString(mission.Name))));
+        Notify(active, () => Loc.GetString("nc-fixer-mission-taken", ("mission", Loc.GetString(mission.Name))));
         return true;
     }
 
@@ -863,7 +864,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         if (payment == NCFixerPayment.Employer && fixer.Employer is { } employer &&
             _bank.TryPayContract(employer, fixer.EmployerCorporation ?? employer, reward, fixer.EmployerShare, mission.ID, null))
         {
-            Notify(active, Loc.GetString("nc-fixer-mission-paid-employer", ("mission", name), ("reward", reward)));
+            Notify(active, () => Loc.GetString("nc-fixer-mission-paid-employer", ("mission", name), ("reward", reward)));
             Finish(active);
             return;
         }
@@ -873,7 +874,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             var cash = _bank.SpawnCash(Transform(drop).Coordinates, (int) reward);
             if (!_entityStorage.Insert(cash, drop))
                 _transform.SetCoordinates(cash, Transform(drop).Coordinates);
-            Notify(active, Loc.GetString("nc-fixer-mission-paid-drop", ("mission", name), ("reward", reward)));
+            Notify(active, () => Loc.GetString("nc-fixer-mission-paid-drop", ("mission", name), ("reward", reward)));
             Finish(active);
             return;
         }
@@ -881,7 +882,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         // In person and by transfer, or when the other ways were not possible: the fixer pays whoever of the crew
         // comes back for it.
         active.Status = NCFixerMissionStatus.AwaitingPayment;
-        Notify(active, Loc.GetString(payment == NCFixerPayment.Transfer
+        Notify(active, () => Loc.GetString(payment == NCFixerPayment.Transfer
             ? "nc-fixer-mission-collect-transfer"
             : "nc-fixer-mission-come-back", ("mission", name)));
         Cleanup(active);
@@ -897,7 +898,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             _reputation.AddReputation(profile, -mission.ReputationLoss);
         }
 
-        Notify(active, message);
+        Notify(active, () => message);
         if (mission.Kind == NCFixerMissionKind.Laundering && active.LaunderTarget != null)
             TakeBackLaundering(active, mission);
 
@@ -983,14 +984,14 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         return false;
     }
 
-    private void Notify(ActiveMission active, string message)
+    private void Notify(ActiveMission active, Func<string> message)
     {
         foreach (var mindId in Minds(active))
         {
             if (TryComp<MindComponent>(mindId, out var mind) && mind.UserId is { } userId &&
                 _players.TryGetSessionById(userId, out var session))
             {
-                _chat.DispatchServerMessage(session, message);
+                _chat.DispatchServerMessage(session, _culture.For(session, message));
             }
         }
     }
@@ -1013,7 +1014,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
     {
         if (ent.Comp.Hacked || FindMissionByTerminal(ent) is not { } hackMission)
         {
-            _popup.PopupEntity(Loc.GetString("nc-mission-terminal-empty"), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-mission-terminal-empty"), ent, user);
             return false;
         }
 
@@ -1030,7 +1031,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             return false;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-mission-terminal-hacking"), ent, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-mission-terminal-hacking"), ent, user);
         return true;
     }
 
@@ -1058,7 +1059,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         ent.Comp.Hacked = true;
         active.Item = SpawnMissionEntity(active, item, Transform(ent).Coordinates);
         _hands.TryPickupAnyHand(user, active.Item.Value);
-        _popup.PopupEntity(Loc.GetString("nc-mission-terminal-hacked"), ent, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-mission-terminal-hacked"), ent, user);
         return true;
     }
 
@@ -1125,12 +1126,12 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         var payment = mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
         if (payment == NCFixerPayment.Transfer && _bank.TryPayFixer(profileId, reward, mission.ID))
         {
-            _popup.PopupEntity(Loc.GetString("nc-fixer-paid-transfer", ("reward", reward)), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-paid-transfer", ("reward", reward)), ent, user);
         }
         else
         {
             _bank.GiveCashTo(user, (int) reward);
-            _popup.PopupEntity(Loc.GetString("nc-fixer-paid-in-person", ("reward", reward)), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-paid-in-person", ("reward", reward)), ent, user);
         }
 
         Finish(active);

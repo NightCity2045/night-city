@@ -152,7 +152,7 @@ public sealed partial class NCPharmacologySystem
         {
             var effect = dependence.Effects.Count > 0 ? dependence.Effects[0] : NCPsychoactiveEffect.Stimulation;
             _popup.PopupEntity(
-                Loc.GetString(NCPsychoactiveText.PhaseKey(phase), ("effect", NCPsychoactiveText.EffectId(effect))),
+                () => Loc.GetString(NCPsychoactiveText.PhaseKey(phase), ("effect", NCPsychoactiveText.EffectId(effect))),
                 body,
                 body,
                 PopupType.Small);

@@ -156,7 +156,7 @@ public sealed partial class NCCleanupSystem : EntitySystem
         var total = (long) goods.Count * rates.PricePerItem;
         if (!TryPay(rates, user, total, "depot", out var bonus))
         {
-            _popup.PopupEntity(Loc.GetString("nc-bank-offline"), depot, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-bank-offline"), depot, user);
             return false;
         }
 
@@ -168,7 +168,7 @@ public sealed partial class NCCleanupSystem : EntitySystem
         }
 
         _audio.PlayPvs(SendSound, depot);
-        _popup.PopupEntity(Loc.GetString("nc-cleanup-sent",
+        _popup.PopupEntity(() => Loc.GetString("nc-cleanup-sent",
             ("count", goods.Count),
             ("bonus", bonus),
             ("budget", total - bonus)), depot, user);
@@ -194,7 +194,7 @@ public sealed partial class NCCleanupSystem : EntitySystem
         if (!IsCleaner(user, rates))
         {
             if (!quiet)
-                _popup.PopupEntity(Loc.GetString("nc-cleanup-not-staff"), depot, user);
+                _popup.PopupEntity(() => Loc.GetString("nc-cleanup-not-staff"), depot, user);
             return false;
         }
 
@@ -202,7 +202,7 @@ public sealed partial class NCCleanupSystem : EntitySystem
         if (pallets.Count == 0)
         {
             if (!quiet)
-                _popup.PopupEntity(Loc.GetString("nc-cleanup-no-pallet"), depot, user);
+                _popup.PopupEntity(() => Loc.GetString("nc-cleanup-no-pallet"), depot, user);
             return false;
         }
 
@@ -210,7 +210,7 @@ public sealed partial class NCCleanupSystem : EntitySystem
         if (goods.Count == 0)
         {
             if (!quiet)
-                _popup.PopupEntity(Loc.GetString("nc-cleanup-nothing"), depot, user);
+                _popup.PopupEntity(() => Loc.GetString("nc-cleanup-nothing"), depot, user);
             return false;
         }
 
@@ -266,7 +266,7 @@ public sealed partial class NCCleanupSystem : EntitySystem
             return;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-cleanup-mopped", ("bonus", bonus), ("budget", total - bonus)),
+        _popup.PopupEntity(() => Loc.GetString("nc-cleanup-mopped", ("bonus", bonus), ("budget", total - bonus)),
             args.User, args.User);
     }
 

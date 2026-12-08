@@ -71,11 +71,11 @@ public sealed partial class SpeakOperator : HTNOperator
         }
 
         var speaker = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
-        _chat.TrySendInGameICMessage(
+        _chat.TrySendLocalizedICMessage( // NC: each listener hears the line in their own language
             speaker,
-            Loc.GetString(speechLocId),
+            () => Loc.GetString(speechLocId),
             InGameICChatType.Speak,
-            hideChat: Hidden,
+            Hidden ? ChatTransmitRange.HideChat : ChatTransmitRange.Normal,
             hideLog: Hidden
         );
 

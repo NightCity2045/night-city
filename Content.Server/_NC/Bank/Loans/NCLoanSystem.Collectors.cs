@@ -304,8 +304,7 @@ public sealed partial class NCLoanSystem
 
     private void Say(EntityUid speaker, LocId line, long amount)
     {
-        _chatSystem.TrySendInGameICMessage(speaker, Loc.GetString(line, ("amount", amount)),
-            InGameICChatType.Speak, ChatTransmitRange.Normal);
+        _chatSystem.TrySendLocalizedICMessage(speaker, () => Loc.GetString(line, ("amount", amount)), InGameICChatType.Speak);
     }
 
     private float Distance(EntityUid from, EntityUid to)

@@ -148,7 +148,7 @@ public sealed partial class NCFixerMissionSystem
             return;
         }
 
-        Notify(active, Loc.GetString("nc-fixer-tail-hideout", ("subject", Name(subject)),
+        Notify(active, () => Loc.GetString("nc-fixer-tail-hideout", ("subject", Name(subject)),
             ("place", _trackers.Where(subject))));
         Complete(active, mission);
     }

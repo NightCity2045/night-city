@@ -96,8 +96,20 @@ public abstract partial class SharedChatSystem
         if (didEmote && emote.ChatMessages.Count != 0)
         {
             // not all emotes are loc'd, but for the ones that are we pass in entity
-            var action = Loc.GetString(_random.Pick(emote.ChatMessages), ("entity", source));
-            SendEntityEmote(source, action, range, nameOverride, hideLog: hideLog, checkEmote: false, ignoreActionBlocker: ignoreActionBlocker);
+            // NC-Edit-Start: the server builds the line again in each viewer's language.
+            var messageId = _random.Pick(emote.ChatMessages);
+            string Render() => Loc.GetString(messageId, ("entity", source));
+            var action = Render();
+            NCLocalizedText = Render;
+            try
+            {
+                SendEntityEmote(source, action, range, nameOverride, hideLog: hideLog, checkEmote: false, ignoreActionBlocker: ignoreActionBlocker);
+            }
+            finally
+            {
+                NCLocalizedText = null;
+            }
+            // NC-Edit-End
         }
 
         return didEmote;

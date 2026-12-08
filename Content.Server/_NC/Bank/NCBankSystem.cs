@@ -56,6 +56,7 @@ public sealed partial class NCBankSystem : EntitySystem
     public const int MaximumSalary = 100000;
     private const int HistoryLength = 50;
 
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IPlayerManager _players = default!;
@@ -302,9 +303,9 @@ public sealed partial class NCBankSystem : EntitySystem
                 if (created && !Deleted(mob))
                     GiveCash(mob, Configuration.CharacterOpeningCash);
 
-                _chat.DispatchServerMessage(session, Loc.GetString("nc-bank-spawn-account",
+                _chat.DispatchServerMessage(session, _culture.For(session, () => Loc.GetString("nc-bank-spawn-account",
                     ("number", local.Number),
-                    ("balance", local.Balance)));
+                    ("balance", local.Balance))));
                 return;
             }
 
@@ -316,9 +317,9 @@ public sealed partial class NCBankSystem : EntitySystem
             if (opened.Created && !Deleted(mob))
                 GiveCash(mob, Configuration.CharacterOpeningCash);
 
-            _chat.DispatchServerMessage(session, Loc.GetString("nc-bank-spawn-account",
+            _chat.DispatchServerMessage(session, _culture.For(session, () => Loc.GetString("nc-bank-spawn-account",
                 ("number", account.Number),
-                ("balance", account.Balance)));
+                ("balance", account.Balance))));
         }
         catch (Exception exception)
         {
@@ -758,15 +759,15 @@ public sealed partial class NCBankSystem : EntitySystem
             if (departmentAccount.Balance < salary)
             {
                 Apply(departmentAccount, NCBankTransactionKind.SalaryMissed, 0, 0, employee.Number, jobId);
-                _chat.DispatchServerMessage(session, Loc.GetString("nc-bank-salary-missed"));
+                _chat.DispatchServerMessage(session, _culture.For(session, () => Loc.GetString("nc-bank-salary-missed")));
                 continue;
             }
 
             Apply(departmentAccount, NCBankTransactionKind.Salary, -salary, 0, employee.Number, jobId);
             Apply(employee, NCBankTransactionKind.Salary, salary, 0, departmentAccount.Number, jobId);
-            _chat.DispatchServerMessage(session, Loc.GetString("nc-bank-salary-paid",
+            _chat.DispatchServerMessage(session, _culture.For(session, () => Loc.GetString("nc-bank-salary-paid",
                 ("amount", salary),
-                ("balance", employee.Balance)));
+                ("balance", employee.Balance))));
         }
     }
 

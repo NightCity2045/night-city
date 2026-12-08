@@ -17,6 +17,7 @@ namespace Content.Server.Verbs
         [Dependency] private HandsSystem _hands = default!;
         [Dependency] private PopupSystem _popupSystem = default!;
         [Dependency] private IAdminManager _adminMgr = default!;
+        [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _ncCulture = default!; // NC
 
         public override void Initialize()
         {
@@ -24,6 +25,8 @@ namespace Content.Server.Verbs
 
             SubscribeNetworkEvent<RequestServerVerbsEvent>(HandleVerbRequest);
         }
+
+        protected override IDisposable? UseSenderCulture(Robust.Shared.Player.ICommonSession session) => _ncCulture.Use(session); // NC
 
         private void HandleVerbRequest(RequestServerVerbsEvent args, EntitySessionEventArgs eventArgs)
         {
@@ -59,6 +62,7 @@ namespace Content.Server.Verbs
                     Log.Error($"Unknown verb type received: {key}");
             }
 
+            using var culture = _ncCulture.Use(player); // NC: verb names in the requester's language, so they match the client's
             var response =
                 new VerbsResponseEvent(args.EntityUid, GetLocalVerbs(GetEntity(args.EntityUid), attached, verbTypes, force));
             RaiseNetworkEvent(response, player.Channel);

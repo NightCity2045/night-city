@@ -49,7 +49,7 @@ public sealed partial class NCFixerMissionSystem
         }
 
         if (taken && args.User is { } user)
-            _popup.PopupEntity(Loc.GetString("nc-fixer-drop-taken"), drop.Owner, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-drop-taken"), drop.Owner, user);
     }
 
     /// <summary>

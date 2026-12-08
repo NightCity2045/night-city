@@ -78,19 +78,19 @@ public sealed partial class NCPharmaStationSystem : EntitySystem
     {
         if (!_power.IsPowered(machine))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-unpowered"), machine, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-unpowered"), machine, user);
             return false;
         }
 
         if (GetLoaded(machine, slotId) == null)
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-empty"), machine, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-empty"), machine, user);
             return false;
         }
 
         if (!_waste.CanTake(machine, waste))
         {
-            _popup.PopupEntity(Loc.GetString("nc-pharma-waste-full"), machine, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-waste-full"), machine, user);
             return false;
         }
 
@@ -102,7 +102,7 @@ public sealed partial class NCPharmaStationSystem : EntitySystem
         if (!_doAfter.TryStartDoAfter(args))
             return false;
 
-        _popup.PopupEntity(Loc.GetString("nc-lab-machine-started"), machine, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-started"), machine, user);
         return true;
     }
 
@@ -141,7 +141,7 @@ public sealed partial class NCPharmaStationSystem : EntitySystem
             Entity<SolutionComponent> Solution) brew = default;
         if (unknownPool == null && !TryReadBrew(machine.Comp, item, out brew))
         {
-            _popup.PopupEntity(Loc.GetString("nc-pharma-brew-unusable"), machine, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-brew-unusable"), machine, args.User);
             return;
         }
 
@@ -155,11 +155,11 @@ public sealed partial class NCPharmaStationSystem : EntitySystem
                 _batches.TryIsolateCompound(pool, item, Name(args.User), out var formula, out var codename))
             {
                 QueueDel(item);
-                _popup.PopupEntity(Loc.GetString("nc-pharma-isolated", ("name", codename)), machine, args.User);
+                _popup.PopupEntity(() => Loc.GetString("nc-pharma-isolated", ("name", codename)), machine, args.User);
                 return;
             }
 
-            _popup.PopupEntity(Loc.GetString("nc-pharma-isolation-failed"), machine, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-isolation-failed"), machine, args.User);
             return;
         }
 
@@ -173,7 +173,7 @@ public sealed partial class NCPharmaStationSystem : EntitySystem
         // The jug stays in the machine, empty: the extract is a liquid in a new canister.
         _solutions.RemoveAllSolution(brew.Solution);
         _hands.TryPickupAnyHand(args.User, extract);
-        _popup.PopupEntity(Loc.GetString("nc-pharma-extracted"), machine, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-extracted"), machine, args.User);
     }
 
     /// <summary>
@@ -265,12 +265,12 @@ public sealed partial class NCPharmaStationSystem : EntitySystem
         if (!_batches.TryTreatBatch(pack.BatchId, machine.Comp.Treatment, machine.Comp.GapClosed,
                 machine.Comp.StabilityCost, quality, Name(args.User)))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-wrong-sample"), machine, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-wrong-sample"), machine, args.User);
             return;
         }
 
         _waste.Add(machine, machine.Comp.WastePerRun);
-        _popup.PopupEntity(Loc.GetString("nc-pharma-treated"), machine, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-treated"), machine, args.User);
     }
 
     // ---- filling station -------------------------------------------------------------------------------
@@ -297,9 +297,9 @@ public sealed partial class NCPharmaStationSystem : EntitySystem
         var spilled = _actions.Resolve(args.User, "NCBiotechFill", machine.Owner).Quality < SkillThreshold &&
                       _batches.TrySpillDose(item, Name(args.User));
         if (spilled)
-            _popup.PopupEntity(Loc.GetString("nc-pharma-fill-spilled"), machine, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-fill-spilled"), machine, args.User);
         var packs = _batches.TryRepack(item, machine.Comp.DosesPerPack, Transform(machine).Coordinates, Name(args.User));
-        _popup.PopupEntity(Loc.GetString(packs > 0 ? "nc-pharma-filled" : "nc-lab-machine-wrong-sample",
+        _popup.PopupEntity(() => Loc.GetString(packs > 0 ? "nc-pharma-filled" : "nc-lab-machine-wrong-sample",
             ("count", packs)), machine, args.User);
     }
 }

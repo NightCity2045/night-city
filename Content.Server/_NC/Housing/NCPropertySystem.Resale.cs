@@ -208,7 +208,7 @@ public sealed partial class NCPropertySystem
         if (!Deleted(user))
             IssueCards(user, property, lease);
 
-        Notify(seller, Loc.GetString("nc-property-sold", ("property", property.Name), ("price", price)));
+        Notify(seller, () => Loc.GetString("nc-property-sold", ("property", property.Name), ("price", price)));
         return (true, string.Empty);
     }
 }

@@ -47,7 +47,7 @@ public sealed partial class NCVehicleTowSystem : EntitySystem
         if (!args.Handled && TryUseCable(ent, args.User, args.Used))
         {
             args.Handled = true;
-            _popup.PopupEntity(Loc.GetString(HasComp<NCVehicleTowLinkComponent>(ent)
+            _popup.PopupEntity(() => Loc.GetString(HasComp<NCVehicleTowLinkComponent>(ent)
                 ? "nc-vehicle-tow-attached" : "nc-vehicle-tow-first"), ent, args.User);
         }
     }

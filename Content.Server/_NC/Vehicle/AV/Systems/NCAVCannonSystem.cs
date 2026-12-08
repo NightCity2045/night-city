@@ -112,13 +112,13 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
     {
         if (ent.Comp.Gunner is { } other && other != user && !TerminatingOrDeleted(other))
         {
-            Popup.PopupEntity(Loc.GetString("nc-av-cannon-busy"), ent, user);
+            Popup.PopupEntity(() => Loc.GetString("nc-av-cannon-busy"), ent, user);
             return false;
         }
 
         if (!_access.IsAllowed(user, ent))
         {
-            Popup.PopupEntity(Loc.GetString("nc-av-cannon-denied"), ent, user);
+            Popup.PopupEntity(() => Loc.GetString("nc-av-cannon-denied"), ent, user);
             return false;
         }
 
@@ -126,7 +126,7 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
         if (!_hands.TryPickupAnyHand(user, controls))
         {
             QueueDel(controls);
-            Popup.PopupEntity(Loc.GetString("nc-av-cannon-hands-full"), ent, user);
+            Popup.PopupEntity(() => Loc.GetString("nc-av-cannon-hands-full"), ent, user);
             return false;
         }
 
@@ -136,7 +136,7 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
         ent.Comp.Gunner = user;
         ent.Comp.HeldControls = controls;
         StartGunnerView(ent, user, controls);
-        Popup.PopupEntity(Loc.GetString("nc-av-cannon-taken", ("ammo", ent.Comp.Ammo)), ent, user);
+        Popup.PopupEntity(() => Loc.GetString("nc-av-cannon-taken", ("ammo", ent.Comp.Ammo)), ent, user);
         return true;
     }
 
@@ -206,13 +206,13 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
         args.Handled = true;
         if (ent.Comp.Ammo >= ent.Comp.MaxAmmo)
         {
-            Popup.PopupEntity(Loc.GetString("nc-av-cannon-full"), ent, args.User);
+            Popup.PopupEntity(() => Loc.GetString("nc-av-cannon-full"), ent, args.User);
             return;
         }
 
         ent.Comp.Ammo = ent.Comp.MaxAmmo;
         QueueDel(args.Used);
-        Popup.PopupEntity(Loc.GetString("nc-av-cannon-reloaded", ("ammo", ent.Comp.Ammo)), ent, args.User);
+        Popup.PopupEntity(() => Loc.GetString("nc-av-cannon-reloaded", ("ammo", ent.Comp.Ammo)), ent, args.User);
     }
 
     private void OnConsoleExamined(Entity<NCAVCannonComponent> ent, ref ExaminedEvent args)
@@ -242,7 +242,7 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
         {
             _audio.PlayPvs(ent.Comp.EmptySound, ent);
             if (gunner != null)
-                Popup.PopupEntity(Loc.GetString("nc-av-cannon-empty"), ent, gunner.Value);
+                Popup.PopupEntity(() => Loc.GetString("nc-av-cannon-empty"), ent, gunner.Value);
             return false;
         }
 
@@ -304,7 +304,7 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
         if (impact.MapId == gridXform.MapID && NearHull((grid, gridXform), impact.Position, ent.Comp.SafeDistance))
         {
             if (gunner != null)
-                Popup.PopupEntity(Loc.GetString("nc-av-cannon-too-close"), ent, gunner.Value);
+                Popup.PopupEntity(() => Loc.GetString("nc-av-cannon-too-close"), ent, gunner.Value);
             return false;
         }
 

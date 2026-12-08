@@ -150,7 +150,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         // NC: a trace from a scene, a fingerprint, DNA or a gun's serial, leads to the person behind it.
         if (_forensicLookup.TryLookup(query, out var matchKind, out var matchName, out var matchDetail))
         {
-            _popup.PopupEntity(Loc.GetString($"nc-forensic-lookup-{matchKind.ToString().ToLowerInvariant()}",
+            _popup.PopupEntity(() => Loc.GetString($"nc-forensic-lookup-{matchKind.ToString().ToLowerInvariant()}",
                 ("name", matchName), ("detail", matchDetail)), uid, user);
             if (matchKind == Content.Server._NC.Forensics.NCForensicMatchKind.WeaponUnregistered)
                 return;
@@ -166,7 +166,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         catch (Exception exception)
         {
             Log.Error($"NCPD record search failed at {uid}: {exception}");
-            _popup.PopupEntity(Loc.GetString("nc-police-records-error"), uid, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-police-records-error"), uid, user);
         }
     }
 
@@ -227,7 +227,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         catch (Exception exception)
         {
             Log.Error($"NCPD status update failed for character {target.Value}: {exception}");
-            _popup.PopupEntity(Loc.GetString("nc-police-records-error"), uid, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-police-records-error"), uid, user);
         }
     }
 
@@ -485,7 +485,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         if (_access.IsAllowed(user, console))
             return true;
 
-        _popup.PopupEntity(Loc.GetString("nc-police-records-access-denied"), console, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-police-records-access-denied"), console, user);
         return false;
     }
 
@@ -514,7 +514,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
     private void HandleDatabaseError(EntityUid console, EntityUid user, string operation, Exception exception)
     {
         Log.Error($"NCPD records failed to {operation} at {console}: {exception}");
-        _popup.PopupEntity(Loc.GetString("nc-police-records-error"), console, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-police-records-error"), console, user);
     }
 
     private async Task SendViewAsync(

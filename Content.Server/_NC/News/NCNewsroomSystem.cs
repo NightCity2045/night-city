@@ -50,6 +50,8 @@ namespace Content.Server._NC.News;
 /// </summary>
 public sealed partial class NCNewsroomSystem : EntitySystem
 {
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
+    [Dependency] private Robust.Server.Player.IPlayerManager _players = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -312,7 +314,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         var filer = FilerKey(user);
         if (!IsStaff(user))
         {
-            _popup.PopupEntity(Loc.GetString("nc-newsroom-staff-only"), terminal, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-newsroom-staff-only"), terminal, user);
             return false;
         }
 
@@ -320,14 +322,14 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         if (!_photos.TryGetRecord(id, out var record) || record.Image is not { Length: > 0 } ||
             !_shots.TryGetValue(id, out var shot))
         {
-            _popup.PopupEntity(Loc.GetString("nc-newsroom-blank"), terminal, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-newsroom-blank"), terminal, user);
             return false;
         }
 
         var filed = _filed.GetValueOrDefault(filer);
         if (_filed.Values.Any(list => list.Any(entry => entry.PhotoId == id)))
         {
-            _popup.PopupEntity(Loc.GetString("nc-newsroom-already-filed"), terminal, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-newsroom-already-filed"), terminal, user);
             return false;
         }
 
@@ -372,7 +374,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
             _covered.Add(subject);
 
         QueueDel(photo);
-        _popup.PopupEntity(Loc.GetString("nc-newsroom-filed", ("grade", entry.Grade), ("value", entry.Value)),
+        _popup.PopupEntity(() => Loc.GetString("nc-newsroom-filed", ("grade", entry.Grade), ("value", entry.Value)),
             terminal, user, PopupType.Medium);
         UpdateUi(terminal);
         return true;
@@ -472,14 +474,14 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         var filer = FilerKey(user);
         if (!IsStaff(user))
         {
-            _popup.PopupEntity(Loc.GetString("nc-newsroom-staff-only"), terminal, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-newsroom-staff-only"), terminal, user);
             return false;
         }
 
         var now = _timing.CurTime;
         if (_nextStory.TryGetValue(filer, out var next) && now < next)
         {
-            _popup.PopupEntity(Loc.GetString("nc-newsroom-cooldown",
+            _popup.PopupEntity(() => Loc.GetString("nc-newsroom-cooldown",
                 ("seconds", (int) Math.Ceiling((next - now).TotalSeconds))), terminal, user);
             return false;
         }
@@ -489,7 +491,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         var chosen = photoIds.Distinct().Take(NCNewsLimits.MaximumPhotos).ToList();
         if (headline.Length == 0)
         {
-            _popup.PopupEntity(Loc.GetString("nc-newsroom-no-headline"), terminal, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-newsroom-no-headline"), terminal, user);
             return false;
         }
 
@@ -512,21 +514,29 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         RaiseNetworkEvent(article);
         PostToDiscord(article);
 
-        var links = new List<string>();
-        for (var i = 0; i < article.PhotoIds.Count; i++)
-            links.Add(Link(Loc.GetString("nc-news-link-photo", ("number", i + 1)), $"photo:{article.PhotoIds[i]}"));
-        links.Add(Link(Loc.GetString("nc-news-link-read"), $"article:{article.Id}"));
-
+        // The bulletin's frame and links are built in each reader's language.
         var lead = text.Length > NCNewsLimits.LeadLength ? text[..NCNewsLimits.LeadLength].TrimEnd() + "…" : text;
-        var wrapped = Loc.GetString("nc-news-bulletin",
-            ("headline", FormattedMessage.EscapeText(headline)),
-            ("lead", FormattedMessage.EscapeText(lead)),
-            ("links", string.Join("  ", links)),
-            ("byline", FormattedMessage.EscapeText(byline)));
         var plain = $"{headline}: {text}";
-        _chat.ChatMessageToAll(ChatChannel.Radio, plain, wrapped, default, false, true, BulletinColor);
-        _radio.Broadcast(NCRadioSystem.NewsFm, Loc.GetString("nc-radio-news-fm-host"),
-            Loc.GetString("nc-radio-news-fm-bulletin", ("headline", headline), ("text", text), ("byline", byline)));
+        var first = true;
+        foreach (var (language, readers) in _culture.GroupByCulture(_players.Sessions))
+        {
+            using var culture = _culture.Use(language);
+            var links = new List<string>();
+            for (var i = 0; i < article.PhotoIds.Count; i++)
+                links.Add(Link(Loc.GetString("nc-news-link-photo", ("number", i + 1)), $"photo:{article.PhotoIds[i]}"));
+            links.Add(Link(Loc.GetString("nc-news-link-read"), $"article:{article.Id}"));
+
+            var wrapped = Loc.GetString("nc-news-bulletin",
+                ("headline", FormattedMessage.EscapeText(headline)),
+                ("lead", FormattedMessage.EscapeText(lead)),
+                ("links", string.Join("  ", links)),
+                ("byline", FormattedMessage.EscapeText(byline)));
+            _chat.ChatMessageToMany(ChatChannel.Radio, plain, wrapped, default, false, first,
+                readers.Select(reader => reader.Channel), BulletinColor);
+            first = false;
+        }
+        _radio.Broadcast(NCRadioSystem.NewsFm, () => Loc.GetString("nc-radio-news-fm-host"),
+            () => Loc.GetString("nc-radio-news-fm-bulletin", ("headline", headline), ("text", text), ("byline", byline)));
         if (grading.PublishSound is { } sound)
             _audio.PlayGlobal(sound, Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
 
@@ -535,7 +545,7 @@ public sealed partial class NCNewsroomSystem : EntitySystem
         if (value > 0 && _bank.TryGetCharacterAccount(user, out var account))
             _bank.TryPayNews(grading.BankDepartment, account, value, grading.AuthorShare, headline, out royalty);
 
-        _popup.PopupEntity(Loc.GetString("nc-newsroom-published", ("royalty", royalty)), terminal, user,
+        _popup.PopupEntity(() => Loc.GetString("nc-newsroom-published", ("royalty", royalty)), terminal, user,
             PopupType.Medium);
         _adminLog.Add(LogType.Chat, LogImpact.Medium,
             $"{ToPrettyString(user):player} published News54 story \"{headline}\" with photographs [{string.Join(", ", chosen)}]: {text}");

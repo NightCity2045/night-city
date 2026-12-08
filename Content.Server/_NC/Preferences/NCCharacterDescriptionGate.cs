@@ -18,6 +18,7 @@ namespace Content.Server._NC.Preferences;
 /// </summary>
 public sealed partial class NCCharacterDescriptionGate : EntitySystem
 {
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -33,8 +34,8 @@ public sealed partial class NCCharacterDescriptionGate : EntitySystem
             return true;
         }
 
-        _chat.DispatchServerMessage(player, Loc.GetString("nc-character-description-required",
-            ("length", NCCharacterDescriptionRules.Length(profile.FlavorText)), ("minimum", minimum)));
+        _chat.DispatchServerMessage(player, _culture.For(player, () => Loc.GetString("nc-character-description-required",
+            ("length", NCCharacterDescriptionRules.Length(profile.FlavorText)), ("minimum", minimum))));
         return false;
     }
 }

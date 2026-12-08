@@ -34,8 +34,8 @@ public sealed partial class NCNeuralHardwareSystem
         var definition = _prototypes.Index(hardware.Profile);
         var heat = definition.HeatShutdownThreshold > 0 ? hardware.Heat / definition.HeatShutdownThreshold * 100 : 0;
         var cooldown = _abilities.TryGetFunctionState(module, out var state) ? Math.Ceiling(state.CooldownMs / 1000d) : 0;
-        _popup.PopupEntity(Loc.GetString("nc-neural-reading", ("name", Name(module)), ("heat", MathF.Round(heat)), ("cooldown", cooldown)), user, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-neural-reading", ("name", Name(module)), ("heat", MathF.Round(heat)), ("cooldown", cooldown)), user, user);
         if (Comp<NCNeuralHardwareComponent>(module).Kind == NCNeuralKind.ChipSocket)
-            _popup.PopupEntity(Loc.GetString("nc-neural-socket-empty"), user, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-neural-socket-empty"), user, user);
     }
 }

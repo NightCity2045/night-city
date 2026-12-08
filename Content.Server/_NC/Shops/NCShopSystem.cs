@@ -68,14 +68,14 @@ public sealed partial class NCShopSystem : EntitySystem
         var user = args.Actor;
         if (!_bank.TryGetCharacterAccount(user, out var account))
         {
-            _popup.PopupEntity(Loc.GetString("nc-shop-error-no-account"), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-shop-error-no-account"), ent, user);
             return;
         }
 
         if (TryBuy(ent, user, account, args.Index, out var error))
-            _popup.PopupEntity(Loc.GetString("nc-shop-bought"), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-shop-bought"), ent, user);
         else
-            _popup.PopupEntity(Loc.GetString(error), ent, user);
+            _popup.PopupEntity(() => Loc.GetString(error), ent, user);
 
         UpdateUi(ent);
     }

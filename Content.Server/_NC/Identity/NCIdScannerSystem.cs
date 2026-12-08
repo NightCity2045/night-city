@@ -74,7 +74,7 @@ public sealed partial class NCIdScannerSystem : EntitySystem
             DistanceThreshold = scanner.Comp.Range,
         });
         if (started)
-            _popup.PopupEntity(Loc.GetString("nc-id-scanner-target"), target, target, PopupType.Medium);
+            _popup.PopupEntity(() => Loc.GetString("nc-id-scanner-target"), target, target, PopupType.Medium);
         return started;
     }
 
@@ -195,7 +195,7 @@ public sealed partial class NCIdScannerSystem : EntitySystem
 
         if (name.Length == 0 || name.Length > MaximumNameLength)
         {
-            _popup.PopupEntity(Loc.GetString("nc-identity-introduce-invalid", ("max", MaximumNameLength)), card, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-identity-introduce-invalid", ("max", MaximumNameLength)), card, user);
             return false;
         }
 
@@ -203,7 +203,7 @@ public sealed partial class NCIdScannerSystem : EntitySystem
             return false;
 
         card.Comp.Named = true;
-        _popup.PopupEntity(Loc.GetString("nc-forged-id-named", ("name", name)), card, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-forged-id-named", ("name", name)), card, user);
         return true;
     }
 

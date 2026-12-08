@@ -96,7 +96,7 @@ public sealed partial class NCHazardSystem : EntitySystem
 
                 _damageable.TryChangeDamage(mob.Owner, zone.Damage * factor, interruptsDoAfters: false, origin: uid);
                 if (zone.Warning is { } warning && zone.Warned.Add(mob))
-                    _popup.PopupEntity(Loc.GetString(warning), mob, mob, PopupType.MediumCaution);
+                    _popup.PopupEntity(() => Loc.GetString(warning), mob, mob, PopupType.MediumCaution);
             }
         }
     }
@@ -131,7 +131,7 @@ public sealed partial class NCHazardSystem : EntitySystem
                 _audio.PlayPvs(collapse.CreakSound, uid);
                 foreach (var mob in _mobs)
                 {
-                    _popup.PopupEntity(Loc.GetString("nc-hazard-collapse-warning"), mob, mob, PopupType.LargeCaution);
+                    _popup.PopupEntity(() => Loc.GetString("nc-hazard-collapse-warning"), mob, mob, PopupType.LargeCaution);
                 }
 
                 continue;
@@ -149,7 +149,7 @@ public sealed partial class NCHazardSystem : EntitySystem
 
                 _damageable.TryChangeDamage(mob.Owner, collapse.Damage, origin: uid);
                 _stun.TryKnockdown(mob.Owner, collapse.Knockdown);
-                _popup.PopupEntity(Loc.GetString("nc-hazard-collapse-hit"), mob, mob, PopupType.LargeCaution);
+                _popup.PopupEntity(() => Loc.GetString("nc-hazard-collapse-hit"), mob, mob, PopupType.LargeCaution);
             }
 
             if (collapse.Rubble is { } rubble)
@@ -193,7 +193,7 @@ public sealed partial class NCHazardSystem : EntitySystem
         _audio.PlayPvs(ent.Comp.FallSound, ent);
         _damageable.TryChangeDamage(args.Tripper, ent.Comp.Damage, origin: ent);
         _stun.TryKnockdown(args.Tripper, ent.Comp.Knockdown);
-        _popup.PopupEntity(Loc.GetString("nc-hazard-pitfall"), args.Tripper, args.Tripper, PopupType.LargeCaution);
+        _popup.PopupEntity(() => Loc.GetString("nc-hazard-pitfall"), args.Tripper, args.Tripper, PopupType.LargeCaution);
     }
 
     private void OnShockStep(Entity<NCShockTrapComponent> ent, ref StepTriggeredOffEvent args)
@@ -291,7 +291,7 @@ public sealed partial class NCHazardSystem : EntitySystem
 
         args.Handled = true;
         ent.Comp.DetonatesAt = null;
-        _popup.PopupEntity(Loc.GetString("nc-hazard-self-destruct-disarmed"), ent, args.User, PopupType.Large);
+        _popup.PopupEntity(() => Loc.GetString("nc-hazard-self-destruct-disarmed"), ent, args.User, PopupType.Large);
     }
 
     private void UpdateSelfDestructs(TimeSpan now)
@@ -310,7 +310,7 @@ public sealed partial class NCHazardSystem : EntitySystem
                 var seconds = (int) Math.Ceiling((at - now).TotalSeconds);
                 foreach (var mob in _mobs)
                 {
-                    _popup.PopupEntity(Loc.GetString("nc-hazard-self-destruct-countdown", ("seconds", seconds)),
+                    _popup.PopupEntity(() => Loc.GetString("nc-hazard-self-destruct-countdown", ("seconds", seconds)),
                         mob, mob, PopupType.LargeCaution);
                 }
             }
@@ -326,7 +326,7 @@ public sealed partial class NCHazardSystem : EntitySystem
             {
                 _damageable.TryChangeDamage(mob.Owner, charge.Damage, origin: uid);
                 _stun.TryKnockdown(mob.Owner, charge.Knockdown);
-                _popup.PopupEntity(Loc.GetString("nc-hazard-collapse-hit"), mob, mob, PopupType.LargeCaution);
+                _popup.PopupEntity(() => Loc.GetString("nc-hazard-collapse-hit"), mob, mob, PopupType.LargeCaution);
             }
 
             if (charge.Rubble is { } rubble)
@@ -369,7 +369,7 @@ public sealed partial class NCHazardSystem : EntitySystem
 
         args.Handled = true;
         ent.Comp.Disarmed = true;
-        _popup.PopupEntity(Loc.GetString("nc-hazard-trap-disarm-done"), ent, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-hazard-trap-disarm-done"), ent, args.User);
     }
 
     private void OnControlActivated(Entity<NCTrapControlComponent> ent, ref ActivateInWorldEvent args)
@@ -380,7 +380,7 @@ public sealed partial class NCHazardSystem : EntitySystem
         args.Handled = true;
         if (ent.Comp.Hacked)
         {
-            _popup.PopupEntity(Loc.GetString("nc-hazard-control-already"), ent, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-hazard-control-already"), ent, args.User);
             return;
         }
 
@@ -392,7 +392,7 @@ public sealed partial class NCHazardSystem : EntitySystem
                 NeedHand = true,
             }))
         {
-            _popup.PopupEntity(Loc.GetString("nc-hazard-control-hacking"), ent, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-hazard-control-hacking"), ent, args.User);
         }
     }
 
@@ -410,7 +410,7 @@ public sealed partial class NCHazardSystem : EntitySystem
                 trap.Disarmed = true;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-hazard-control-hacked"), ent, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-hazard-control-hacked"), ent, args.User);
     }
 
     #endregion

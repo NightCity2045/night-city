@@ -13,6 +13,14 @@ namespace Content.Shared.Verbs
         [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
         [Dependency] protected SharedContainerSystem ContainerSystem = default!;
 
+        // NC-Edit-Start
+        /// <summary>
+        /// Localizes in the sender's language while a verb they asked for is found and run, so labels built from names
+        /// match the ones their client sent.
+        /// </summary>
+        protected virtual IDisposable? UseSenderCulture(Robust.Shared.Player.ICommonSession session) => null;
+        // NC-Edit-End
+
         public override void Initialize()
         {
             base.Initialize();
@@ -28,6 +36,8 @@ namespace Content.Shared.Verbs
 
             if (!TryGetEntity(args.Target, out var target))
                 return;
+
+            using var culture = UseSenderCulture(eventArgs.SenderSession); // NC
 
             // It is possible that client-side prediction can cause this event to be raised after the target entity has
             // been deleted. So we need to check that the entity still exists.

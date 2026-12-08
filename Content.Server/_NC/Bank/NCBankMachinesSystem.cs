@@ -68,18 +68,18 @@ public sealed partial class NCBankMachinesSystem : EntitySystem
         var amount = GetCashInSlot(machine);
         if (amount <= 0 || _itemSlots.GetItemOrNull(machine, NCAtmComponent.CashSlotId) is not { } cash)
         {
-            _popup.PopupEntity(Loc.GetString("nc-bank-no-cash"), machine, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-bank-no-cash"), machine, user);
             return false;
         }
 
         if (!_bank.TryDeposit(account, amount, user, out var credited))
         {
-            _popup.PopupEntity(Loc.GetString("nc-bank-invalid-amount"), machine, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-bank-invalid-amount"), machine, user);
             return false;
         }
 
         QueueDel(cash);
-        _popup.PopupEntity(Loc.GetString("nc-bank-deposited", ("amount", credited), ("fee", amount - credited)), machine, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-bank-deposited", ("amount", credited), ("fee", amount - credited)), machine, user);
         return true;
     }
 
@@ -87,7 +87,7 @@ public sealed partial class NCBankMachinesSystem : EntitySystem
     {
         if (!_bank.TryWithdrawCash(account, amount, user))
         {
-            _popup.PopupEntity(Loc.GetString("nc-bank-insufficient-funds"), machine, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-bank-insufficient-funds"), machine, user);
             return;
         }
 
@@ -176,7 +176,7 @@ public sealed partial class NCBankMachinesSystem : EntitySystem
         if (TryGetTerminalAccount(ent, args.Actor, out _) &&
             !_bank.TrySetSalary(ent.Comp.Department, args.Job, args.Amount))
         {
-            _popup.PopupEntity(Loc.GetString("nc-bank-invalid-amount"), ent, args.Actor);
+            _popup.PopupEntity(() => Loc.GetString("nc-bank-invalid-amount"), ent, args.Actor);
         }
 
         UpdateTerminal(ent);
@@ -249,7 +249,7 @@ public sealed partial class NCBankMachinesSystem : EntitySystem
             if (Deleted(loader))
                 return;
 
-            _popup.PopupEntity(Loc.GetString(result switch
+            _popup.PopupEntity(() => Loc.GetString(result switch
             {
                 NCBankTransferResult.Success => "nc-bank-transfer-success",
                 NCBankTransferResult.AccountNotFound => "nc-bank-account-not-found",

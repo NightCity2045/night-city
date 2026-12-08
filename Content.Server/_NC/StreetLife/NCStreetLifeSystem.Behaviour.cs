@@ -214,8 +214,7 @@ public sealed partial class NCStreetLifeSystem
         StandStill(pedestrian, state == NCPedestrianState.HandsUp);
         _movementSpeed.RefreshMovementSpeedModifiers(pedestrian.Owner);
         if (state == NCPedestrianState.HandsUp)
-            _chat.TrySendInGameICMessage(pedestrian, Loc.GetString("nc-street-emote-hands-up"), InGameICChatType.Emote,
-                ChatTransmitRange.Normal);
+            _chat.TrySendLocalizedICMessage(pedestrian, () => Loc.GetString("nc-street-emote-hands-up"), InGameICChatType.Emote);
     }
 
     /// <summary>Stops where it is (hands up, at a stall) or walks on.</summary>
@@ -409,8 +408,8 @@ public sealed partial class NCStreetLifeSystem
             return;
 
         pedestrian.Comp.NextLine = now + settings.LineCooldown;
-        _chat.TrySendInGameICMessage(pedestrian, Loc.GetString(_random.Pick(lines), ("amount", amount)),
-            InGameICChatType.Speak, ChatTransmitRange.Normal);
+        var line = _random.Pick(lines);
+        _chat.TrySendLocalizedICMessage(pedestrian, () => Loc.GetString(line, ("amount", amount)), InGameICChatType.Speak);
     }
 
     #endregion

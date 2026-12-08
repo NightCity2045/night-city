@@ -44,6 +44,7 @@ public sealed partial class NCLoanSystem : EntitySystem
     private static readonly TimeSpan AccrualStep = TimeSpan.FromHours(1);
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(5);
 
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -243,12 +244,12 @@ public sealed partial class NCLoanSystem : EntitySystem
         if (isBank)
         {
             Score(book, loan.OverdueTerms == 1 ? terms.ScoreOverdue : terms.ScoreStillOverdue);
-            Notify(character, Loc.GetString("nc-loan-bank-overdue", ("owed", loan.Owed)));
+            Notify(character, () => Loc.GetString("nc-loan-bank-overdue", ("owed", loan.Owed)));
         }
         else
         {
             book.SharkLate = true;
-            Notify(character, Loc.GetString("nc-loan-shark-overdue", ("owed", loan.Owed)));
+            Notify(character, () => Loc.GetString("nc-loan-shark-overdue", ("owed", loan.Owed)));
         }
     }
 
@@ -290,10 +291,10 @@ public sealed partial class NCLoanSystem : EntitySystem
         return true;
     }
 
-    private void Notify(int character, string message)
+    private void Notify(int character, Func<string> message)
     {
         if (TryGetBody(character, out var body) && TryComp<ActorComponent>(body, out var actor))
-            _chat.DispatchServerMessage(actor.PlayerSession, message);
+            _chat.DispatchServerMessage(actor.PlayerSession, _culture.For(actor.PlayerSession, message));
     }
 
     private bool TryGetBody(int character, out EntityUid body)
@@ -425,7 +426,7 @@ public sealed partial class NCLoanSystem : EntitySystem
             return;
 
         var closed = Repay(book, loan, paid, isBank: true);
-        Notify(character, Loc.GetString(closed ? "nc-loan-bank-garnished-closed" : "nc-loan-bank-garnished",
+        Notify(character, () => Loc.GetString(closed ? "nc-loan-bank-garnished-closed" : "nc-loan-bank-garnished",
             ("paid", paid), ("owed", loan.Owed)));
     }
 

@@ -152,7 +152,7 @@ public sealed partial class NCDispatchSystem
         SetPlan(profileId, plan.ID, paidUntil);
         if (!quiet)
         {
-            _popup.PopupEntity(Loc.GetString(renewing ? "nc-trauma-renewed" : "nc-trauma-subscribed",
+            _popup.PopupEntity(() => Loc.GetString(renewing ? "nc-trauma-renewed" : "nc-trauma-subscribed",
                 ("plan", Loc.GetString(plan.Name)),
                 ("hours", (int) Math.Round(plan.Duration.TotalHours))), user, user);
         }
@@ -176,7 +176,7 @@ public sealed partial class NCDispatchSystem
             return true;
 
         if (!quiet)
-            _popup.PopupEntity(Loc.GetString(error), user, user);
+            _popup.PopupEntity(() => Loc.GetString(error), user, user);
         return false;
     }
 
@@ -188,7 +188,7 @@ public sealed partial class NCDispatchSystem
 
         SetPlan(profileId, null);
         if (!quiet)
-            _popup.PopupEntity(Loc.GetString("nc-trauma-unsubscribed"), user, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-trauma-unsubscribed"), user, user);
         return true;
     }
 
@@ -272,7 +272,7 @@ public sealed partial class NCDispatchSystem
             var planId = _plans[profileId].Plan;
             SetPlan(profileId, null);
             if (players.TryGetValue(profileId, out var session) && _prototypes.TryIndex(planId, out var plan))
-                _chat.DispatchServerMessage(session, Loc.GetString("nc-trauma-expired", ("plan", Loc.GetString(plan.Name))));
+                _chat.DispatchServerMessage(session, _culture.For(session, () => Loc.GetString("nc-trauma-expired", ("plan", Loc.GetString(plan.Name)))));
         }
     }
 

@@ -79,7 +79,7 @@ public sealed partial class NCLabSystem : EntitySystem
         args.Handled = true;
         if (sampler.Comp.Charges <= 0)
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-sampler-empty"), sampler, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-sampler-empty"), sampler, args.User);
             return;
         }
 
@@ -123,7 +123,7 @@ public sealed partial class NCLabSystem : EntitySystem
             drug.Concentration *= quality;
         data.WoundInfection *= quality;
         _hands.TryPickupAnyHand(args.User, vial);
-        _popup.PopupEntity(Loc.GetString("nc-lab-sample-taken"), patient, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-lab-sample-taken"), patient, args.User);
     }
 
     /// <summary>A sample is only worth reading while its vial still holds the sample fluid.</summary>
@@ -164,13 +164,13 @@ public sealed partial class NCLabSystem : EntitySystem
         args.Handled = true;
         if (!_power.IsPowered(machine.Owner))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-unpowered"), machine, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-unpowered"), machine, args.User);
             return;
         }
 
         if (GetLoaded(machine) == null)
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-empty"), machine, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-empty"), machine, args.User);
             return;
         }
 
@@ -181,7 +181,7 @@ public sealed partial class NCLabSystem : EntitySystem
             DistanceThreshold = InteractionRange,
         };
         if (_doAfter.TryStartDoAfter(doAfter))
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-started"), machine, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-started"), machine, args.User);
     }
 
     private void OnAnalyzerStatus(Entity<NCLabAnalyzerComponent> machine, ref NCLabMachineStatusEvent args)
@@ -210,7 +210,7 @@ public sealed partial class NCLabSystem : EntitySystem
         string title;
         if (HasComp<NCLabSampleComponent>(loaded) && !HasSampleFluid(loaded))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-sample-spoiled"), machine, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-sample-spoiled"), machine, args.User);
             return;
         }
 
@@ -241,7 +241,7 @@ public sealed partial class NCLabSystem : EntitySystem
         }
         else
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-wrong-sample"), machine, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-wrong-sample"), machine, args.User);
             return;
         }
 
@@ -350,7 +350,7 @@ public sealed partial class NCLabSystem : EntitySystem
 
         if (pickup)
             _hands.TryPickupAnyHand(user, paper);
-        _popup.PopupEntity(Loc.GetString("nc-lab-machine-done"), machine, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-done"), machine, user);
     }
 
     private static string InfectionKey(float infection) =>

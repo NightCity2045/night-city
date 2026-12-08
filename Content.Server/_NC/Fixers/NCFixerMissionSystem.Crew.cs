@@ -188,8 +188,8 @@ public sealed partial class NCFixerMissionSystem
         }
 
         active.Invited.Add(targetProfile);
-        _popup.PopupEntity(Loc.GetString("nc-fixer-crew-invited", ("leader", Name(leader))), target, target);
-        _popup.PopupEntity(Loc.GetString("nc-fixer-crew-invite-sent", ("member", Name(target))), fixer, leader);
+        _popup.PopupEntity(() => Loc.GetString("nc-fixer-crew-invited", ("leader", Name(leader))), target, target);
+        _popup.PopupEntity(() => Loc.GetString("nc-fixer-crew-invite-sent", ("member", Name(target))), fixer, leader);
         return true;
     }
 
@@ -218,7 +218,7 @@ public sealed partial class NCFixerMissionSystem
         ReinforceForCrew(active);
         SyncMissionInfo(active);
         RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0, leader: false));
-        Notify(active, Loc.GetString("nc-fixer-crew-joined", ("member", Name(user))));
+        Notify(active, () => Loc.GetString("nc-fixer-crew-joined", ("member", Name(user))));
         return true;
     }
 
@@ -230,8 +230,8 @@ public sealed partial class NCFixerMissionSystem
 
         active.Crew.RemoveAll(member => member.ProfileId == profileId);
         SyncMissionInfo(active);
-        Notify(active, Loc.GetString("nc-fixer-crew-left", ("member", Name(user))));
-        _popup.PopupEntity(Loc.GetString("nc-fixer-crew-you-left"), user, user);
+        Notify(active, () => Loc.GetString("nc-fixer-crew-left", ("member", Name(user))));
+        _popup.PopupEntity(() => Loc.GetString("nc-fixer-crew-you-left"), user, user);
         return true;
     }
 

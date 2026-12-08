@@ -122,7 +122,7 @@ public sealed partial class NCPharmaWasteSystem : EntitySystem
         args.Handled = true;
         if (!_slots.TryGetSlot(bin, bin.Comp.Slot, out var slot) || slot.Item is not { } canister)
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-empty"), bin, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-empty"), bin, args.User);
             return;
         }
 
@@ -155,20 +155,20 @@ public sealed partial class NCPharmaWasteSystem : EntitySystem
 
         if (!_power.IsPowered(uid))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-unpowered"), uid, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-unpowered"), uid, user);
             return false;
         }
 
         var waste = contents.GetTotalPrototypeQuantity(canister.Reagent);
         if (waste <= FixedPoint2.Zero)
         {
-            _popup.PopupEntity(Loc.GetString("nc-pharma-waste-nothing"), uid, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-waste-nothing"), uid, user);
             return false;
         }
 
         _solutions.RemoveReagent(solution.Value, canister.Reagent.Id, waste);
         canister.Age = TimeSpan.Zero;
-        _popup.PopupEntity(Loc.GetString("nc-pharma-waste-disposed"), uid, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-waste-disposed"), uid, user);
         return true;
     }
 
@@ -203,7 +203,7 @@ public sealed partial class NCPharmaWasteSystem : EntitySystem
             fumes.AddReagent(Fumes, FixedPoint2.New(8));
             var smoke = Spawn(SmokeEntity, Transform(uid).Coordinates);
             _smoke.StartSmoke(smoke, fumes, 10f, 4);
-            _popup.PopupEntity(Loc.GetString("nc-pharma-waste-leak"), uid, PopupType.MediumCaution);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-waste-leak"), uid, PopupType.MediumCaution);
         }
     }
 }

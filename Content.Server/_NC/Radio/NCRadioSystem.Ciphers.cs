@@ -198,7 +198,7 @@ public sealed partial class NCRadioSystem
         }
 
         if (user is { } actor)
-            _popup.PopupEntity(Loc.GetString("nc-radio-cipher-changed", ("keys", updated)), actor, actor);
+            _popup.PopupEntity(() => Loc.GetString("nc-radio-cipher-changed", ("keys", updated)), actor, actor);
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(user):user} changed the {organization} radio cipher; {updated} staff keys moved to it");
         return true;

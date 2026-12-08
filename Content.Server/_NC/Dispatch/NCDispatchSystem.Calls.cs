@@ -70,7 +70,7 @@ public sealed partial class NCDispatchSystem
         Announce(incident);
         if (!quiet)
         {
-            _popup.PopupEntity(Loc.GetString(incident.Uncovered ? "nc-dispatch-call-sent-uncovered" : "nc-dispatch-call-sent",
+            _popup.PopupEntity(() => Loc.GetString(incident.Uncovered ? "nc-dispatch-call-sent-uncovered" : "nc-dispatch-call-sent",
                 ("id", incident.Id)), caller, caller);
         }
 
@@ -103,7 +103,7 @@ public sealed partial class NCDispatchSystem
             return true;
 
         if (!quiet)
-            _popup.PopupEntity(Loc.GetString(error), caller, caller);
+            _popup.PopupEntity(() => Loc.GetString(error), caller, caller);
         return false;
     }
 
@@ -144,7 +144,7 @@ public sealed partial class NCDispatchSystem
             return true;
 
         if (!quiet)
-            _popup.PopupEntity(Loc.GetString(error), responder, responder);
+            _popup.PopupEntity(() => Loc.GetString(error), responder, responder);
         return false;
     }
 
@@ -154,7 +154,7 @@ public sealed partial class NCDispatchSystem
         if (GetIncident(id) is not { } incident || !IsMember(user, incident.Service))
         {
             if (!quiet)
-                _popup.PopupEntity(Loc.GetString("nc-dispatch-not-found"), user, user);
+                _popup.PopupEntity(() => Loc.GetString("nc-dispatch-not-found"), user, user);
             return false;
         }
 

@@ -80,7 +80,7 @@ public sealed partial class NCSurgeryInteractionSystem : EntitySystem
             ? TryStageCyberware(args.User, patient, graft.Owner)
             : TryStageGraft(args.User, patient, graft.Owner);
         _popup.PopupEntity(
-            Loc.GetString(staged
+            () => Loc.GetString(staged
                 ? "nc-medical-surgery-graft-staged"
                 : "nc-medical-surgery-graft-incompatible"),
             patient,
@@ -109,11 +109,11 @@ public sealed partial class NCSurgeryInteractionSystem : EntitySystem
         args.Handled = true;
         if (!TryStageCyberware(args.User, patient, cyberware.Owner))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-surgery-graft-incompatible"), patient, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-surgery-graft-incompatible"), patient, args.User);
             return;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-medical-surgery-graft-staged"), patient, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-medical-surgery-graft-staged"), patient, args.User);
         _freeform.TryOpenSession(args.User, patient);
     }
 
@@ -277,7 +277,7 @@ public sealed partial class NCSurgeryInteractionSystem : EntitySystem
                 MetaData(candidate.TargetRegion).EntityName))
             .ToList();
         RaiseNetworkEvent(new NCSurgeryDirectChoiceOffer(offerId, options), actor.PlayerSession);
-        _popup.PopupEntity(Loc.GetString("nc-medical-surgery-direct-choose"), patient, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-medical-surgery-direct-choose"), patient, args.User);
     }
 
     private void OnDirectChoice(NCSurgeryDirectChoiceRequest request, EntitySessionEventArgs args)
@@ -616,7 +616,7 @@ public sealed partial class NCSurgeryInteractionSystem : EntitySystem
         if (result == NCSurgeryInteractionNotice.StepStarted)
         {
             _popup.PopupEntity(
-                Loc.GetString("nc-medical-surgery-step-started", ("step", stepName)),
+                () => Loc.GetString("nc-medical-surgery-step-started", ("step", stepName)),
                 patient,
                 user);
             return;
@@ -628,7 +628,7 @@ public sealed partial class NCSurgeryInteractionSystem : EntitySystem
     private void PopupStartFailure(EntityUid patient, EntityUid user, NCSurgeryInteractionNotice reason)
     {
         _popup.PopupEntity(
-            Loc.GetString("nc-medical-surgery-start-failed", ("reason", reason)),
+            () => Loc.GetString("nc-medical-surgery-start-failed", ("reason", reason)),
             patient,
             user);
     }
@@ -777,7 +777,7 @@ public sealed partial class NCSurgeryInteractionSystem : EntitySystem
         var key = result.Status is NCSurgeryStepResolutionStatus.Resolved or NCSurgeryStepResolutionStatus.Completed
             ? "nc-medical-surgery-step-complete"
             : "nc-medical-surgery-step-failed";
-        _popup.PopupEntity(Loc.GetString(key, ("reason", result.Failure)), patient, args.User);
+        _popup.PopupEntity(() => Loc.GetString(key, ("reason", result.Failure)), patient, args.User);
         var procedureCompleted = result.Status == NCSurgeryStepResolutionStatus.Completed;
         if (procedureCompleted)
             RemComp<NCSurgeryGameplaySelectionComponent>(args.User);
@@ -995,6 +995,6 @@ public sealed partial class NCSurgeryInteractionSystem : EntitySystem
 
     private void PopupInvalid(EntityUid patient, EntityUid user)
     {
-        _popup.PopupEntity(Loc.GetString("nc-medical-interaction-invalidated"), patient, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-medical-interaction-invalidated"), patient, user);
     }
 }

@@ -81,7 +81,7 @@ public sealed partial class NCVehicleInfrastructureSystem : EntitySystem
                 if (TryPark(ent, bay, args.Actor))
                     return;
         }
-        _popup.PopupEntity(Loc.GetString("nc-vehicle-infrastructure-unavailable"), ent, args.Actor);
+        _popup.PopupEntity(() => Loc.GetString("nc-vehicle-infrastructure-unavailable"), ent, args.Actor);
     }
 
     private bool CanMove(EntityUid car, EntityUid user, float maximumSpeed)

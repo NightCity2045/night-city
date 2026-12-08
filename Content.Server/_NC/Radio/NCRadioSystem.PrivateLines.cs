@@ -45,7 +45,7 @@ public sealed partial class NCRadioSystem
         args.Channel = null;
         if (TunedPda(args.Source) is not { } pda)
         {
-            _popup.PopupEntity(Loc.GetString("nc-private-line-no-pda"), args.Source, args.Source);
+            _popup.PopupEntity(() => Loc.GetString("nc-private-line-no-pda"), args.Source, args.Source);
             return;
         }
 

@@ -99,7 +99,7 @@ public sealed partial class NCVehicleOwnershipSystem : EntitySystem
             return false;
         if (!CanOwnAnother(user))
         {
-            _popup.PopupEntity(Loc.GetString("nc-vehicle-limit", ("count", MaximumOwnedCars)), uid, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-vehicle-limit", ("count", MaximumOwnedCars)), uid, user);
             return false;
         }
         return TryChangeOwner(uid, user);
@@ -283,7 +283,7 @@ public sealed partial class NCVehicleOwnershipSystem : EntitySystem
             return false;
         if (!CanOwnAnother(buyer))
         {
-            _popup.PopupEntity(Loc.GetString("nc-vehicle-limit", ("count", MaximumOwnedCars)), uid, buyer);
+            _popup.PopupEntity(() => Loc.GetString("nc-vehicle-limit", ("count", MaximumOwnedCars)), uid, buyer);
             return false;
         }
 
@@ -293,7 +293,7 @@ public sealed partial class NCVehicleOwnershipSystem : EntitySystem
             if (!_bank.TryGetCharacterAccount(buyer, out var buyerAccount) ||
                 !_bank.TryGetCharacterAccount(seller, out var sellerAccount))
             {
-                _popup.PopupEntity(Loc.GetString("nc-vehicle-sale-no-account"), uid, buyer);
+                _popup.PopupEntity(() => Loc.GetString("nc-vehicle-sale-no-account"), uid, buyer);
                 return false;
             }
 
@@ -310,7 +310,7 @@ public sealed partial class NCVehicleOwnershipSystem : EntitySystem
 
             if (result != NCBankTransferResult.Success)
             {
-                _popup.PopupEntity(Loc.GetString(result == NCBankTransferResult.InsufficientFunds
+                _popup.PopupEntity(() => Loc.GetString(result == NCBankTransferResult.InsufficientFunds
                     ? "nc-vehicle-sale-funds"
                     : "nc-vehicle-sale-failed"), uid, buyer);
                 return false;

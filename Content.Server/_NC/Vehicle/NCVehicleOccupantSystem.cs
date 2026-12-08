@@ -203,7 +203,7 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         // does not count as an obstacle.
         args.Handled = TryExit(ent, occupant, ignore: args.User);
         if (!args.Handled)
-            _popup.PopupEntity(Loc.GetString("nc-vehicle-pull-out-blocked"), ent, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-vehicle-pull-out-blocked"), ent, args.User);
     }
 
     private IEnumerable<EntityUid> GetOccupants(EntityUid uid)

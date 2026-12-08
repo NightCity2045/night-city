@@ -92,7 +92,7 @@ public sealed partial class NCNeuralHardwareSystem : EntitySystem
             var roll = new Random(unchecked((int) resolution.DeriveSeed(sequence ^ 0x4B455245))).NextDouble();
             if (roll >= chance || !_cyberware.TryBeginAbilityLoad(uid, 2)) return false;
             _cyberware.TrySetLoad(uid, 0);
-            _popup.PopupEntity(Loc.GetString("nc-neural-dodged", ("user", target)), target, PopupType.Small);
+            _popup.PopupEntity(() => Loc.GetString("nc-neural-dodged", ("user", target)), target, PopupType.Small);
             return true;
         }
         return false;
@@ -123,7 +123,7 @@ public sealed partial class NCNeuralHardwareSystem : EntitySystem
             {
                 // Firmware cutoff ahead of the native thermal shutdown, so overheating stays a player choice to avoid.
                 if (_abilities.TrySetEnabled(body, uid, false))
-                    _popup.PopupEntity(Loc.GetString("nc-neural-sandevistan-cutoff"), body, body, PopupType.MediumCaution);
+                    _popup.PopupEntity(() => Loc.GetString("nc-neural-sandevistan-cutoff"), body, body, PopupType.MediumCaution);
                 continue;
             }
             activeBodies.Add(body);

@@ -123,7 +123,7 @@ public sealed partial class NCGpsTrackerSystem : EntitySystem
         tracker.Comp.Host = host;
         EnsureComp<NCGpsTrackerHostComponent>(host);
         if (user != null)
-            _popup.PopupEntity(Loc.GetString("nc-gps-tracker-planted"), host, user.Value);
+            _popup.PopupEntity(() => Loc.GetString("nc-gps-tracker-planted"), host, user.Value);
         return true;
     }
 
@@ -132,18 +132,18 @@ public sealed partial class NCGpsTrackerSystem : EntitySystem
         receiver.Comp.Trackers.RemoveAll(uid => TerminatingOrDeleted(uid));
         if (receiver.Comp.Trackers.Contains(tracker.Owner))
         {
-            _popup.PopupEntity(Loc.GetString("nc-gps-receiver-already"), receiver, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-gps-receiver-already"), receiver, user);
             return false;
         }
 
         if (receiver.Comp.Trackers.Count >= receiver.Comp.MaximumTrackers)
         {
-            _popup.PopupEntity(Loc.GetString("nc-gps-receiver-full"), receiver, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-gps-receiver-full"), receiver, user);
             return false;
         }
 
         receiver.Comp.Trackers.Add(tracker.Owner);
-        _popup.PopupEntity(Loc.GetString("nc-gps-receiver-paired", ("code", tracker.Comp.Code)), receiver, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-gps-receiver-paired", ("code", tracker.Comp.Code)), receiver, user);
         return true;
     }
 
@@ -237,7 +237,7 @@ public sealed partial class NCGpsTrackerSystem : EntitySystem
 
     private void StartSweep(Entity<NCBugSweeperComponent> sweeper, EntityUid user, EntityUid target)
     {
-        _popup.PopupEntity(Loc.GetString("nc-bug-sweeper-start"), target, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-bug-sweeper-start"), target, user);
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, sweeper.Comp.SweepTime,
             new NCBugSweepDoAfterEvent(), sweeper, target, sweeper)
         {

@@ -67,12 +67,12 @@ public sealed partial class NCFixerMissionSystem
             if (state.Milestone == 0 && now >= state.HackOpensAt)
             {
                 state.Milestone = 1;
-                Notify(active, Loc.GetString("nc-heist-network-open"));
+                Notify(active, () => Loc.GetString("nc-heist-network-open"));
             }
             else if (state.Milestone == 1 && share >= 0.75)
             {
                 state.Milestone = 2;
-                Notify(active, Loc.GetString("nc-heist-breach-almost"));
+                Notify(active, () => Loc.GetString("nc-heist-breach-almost"));
             }
 
             if (now < state.BreachDoneAt)
@@ -87,13 +87,13 @@ public sealed partial class NCFixerMissionSystem
             state.AlarmAt = null;
             var delay = heist.SquadDelayMin + (heist.SquadDelayMax - heist.SquadDelayMin) * _random.NextDouble();
             state.SquadAt = now + delay;
-            Notify(active, Loc.GetString("nc-heist-alarm", ("minutes", Math.Max(1, (int) Math.Round(delay.TotalMinutes)))));
+            Notify(active, () => Loc.GetString("nc-heist-alarm", ("minutes", Math.Max(1, (int) Math.Round(delay.TotalMinutes)))));
         }
 
         if (state.SquadAt is { } squad && now >= squad && !state.SquadIn && active.Objective is { } place)
         {
             state.SquadIn = true;
-            Notify(active, Loc.GetString("nc-heist-squad"));
+            Notify(active, () => Loc.GetString("nc-heist-squad"));
             SpawnEncounter(active, heist.Squad, place, place);
         }
     }
@@ -122,7 +122,7 @@ public sealed partial class NCFixerMissionSystem
             }
         }
 
-        Notify(active, Loc.GetString(state.Silenced ? "nc-heist-breached-silent" : "nc-heist-breached"));
+        Notify(active, () => Loc.GetString(state.Silenced ? "nc-heist-breached-silent" : "nc-heist-breached"));
         if (!state.Silenced)
             state.AlarmAt = now + heist.AlarmDelay;
     }
@@ -151,7 +151,7 @@ public sealed partial class NCFixerMissionSystem
         if (active.Heist is not { } state || state.Breached || _timing.CurTime >= state.HackOpensAt)
             return true;
 
-        _popup.PopupEntity(Loc.GetString("nc-heist-network-closed"), terminal, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-heist-network-closed"), terminal, user);
         return false;
     }
 
@@ -171,7 +171,7 @@ public sealed partial class NCFixerMissionSystem
 
             state.Silenced = true;
             state.Steered = true;
-            Notify(active, Loc.GetString("nc-heist-silenced"));
+            Notify(active, () => Loc.GetString("nc-heist-silenced"));
             return false;
         }
 
@@ -184,7 +184,7 @@ public sealed partial class NCFixerMissionSystem
             return true;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-heist-no-witness"), terminal, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-heist-no-witness"), terminal, user);
         return false;
     }
 }

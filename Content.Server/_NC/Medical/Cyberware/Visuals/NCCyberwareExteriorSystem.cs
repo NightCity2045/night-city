@@ -107,7 +107,7 @@ public sealed partial class NCCyberwareExteriorSystem : EntitySystem
         if (TryComp<VisualOrganComponent>(target, out var visual)) exterior.SkinColor = visual.Profile.SkinColor;
         exterior.ProjectionInitialized = false;
         RefreshExterior((target, exterior));
-        _popup.PopupEntity(Loc.GetString("nc-cyberware-finish-applied"), target, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-cyberware-finish-applied"), target, user);
         QueueDel(kit);
         return true;
     }

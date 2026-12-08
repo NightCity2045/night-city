@@ -315,14 +315,14 @@ public sealed partial class NCPawnSystem : EntitySystem
             return false;
         if (HoldsUnsold(item))
         {
-            _popup.PopupEntity(Loc.GetString("nc-pawn-empty-first"), shop, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-pawn-empty-first"), shop, user);
             return false;
         }
 
         payout = GetPayout(shop, item);
         if (payout > 0)
             return true;
-        _popup.PopupEntity(Loc.GetString("nc-pawn-refused", ("item", item)), shop, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-pawn-refused", ("item", item)), shop, user);
         return false;
     }
 

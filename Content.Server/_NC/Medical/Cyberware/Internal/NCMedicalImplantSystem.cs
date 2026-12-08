@@ -129,7 +129,7 @@ public sealed partial class NCMedicalImplantSystem : EntitySystem
         state.Delivered += dose;
         state.CooldownSeconds = state.IntervalSeconds;
         Changed(body);
-        _popup.PopupEntity(Loc.GetString("nc-medical-implant-injected", ("dose", dose)), body, body);
+        _popup.PopupEntity(() => Loc.GetString("nc-medical-implant-injected", ("dose", dose)), body, body);
         return true;
     }
 
@@ -141,7 +141,7 @@ public sealed partial class NCMedicalImplantSystem : EntitySystem
     }
 
     private void ShowReading(EntityUid body, NCMedicalImplantComponent reading) =>
-        _popup.PopupEntity(Loc.GetString("nc-medical-implant-reading", ("oxygen", reading.Oxygen),
+        _popup.PopupEntity(() => Loc.GetString("nc-medical-implant-reading", ("oxygen", reading.Oxygen),
             ("perfusion", reading.Perfusion), ("pain", reading.Pain), ("blood", reading.Blood)), body, body, PopupType.Large);
 
     private bool CanManage(EntityUid uid, EntityUid user) =>
@@ -187,7 +187,7 @@ public sealed partial class NCMedicalImplantSystem : EntitySystem
                 Add("nc-medical-implant-read", () => { if (TryGetReading(user, out var reading)) ShowReading(user, reading); });
                 continue;
             }
-            Add("nc-medical-implant-dose", () => { if (!TryInject(uid, user)) _popup.PopupEntity(Loc.GetString("nc-medical-implant-blocked"), user, user); });
+            Add("nc-medical-implant-dose", () => { if (!TryInject(uid, user)) _popup.PopupEntity(() => Loc.GetString("nc-medical-implant-blocked"), user, user); });
             Add("nc-medical-implant-load", () => TryLoad(uid, user));
             Add("nc-medical-implant-unload", () => TryUnload(uid, user));
             Add("nc-medical-implant-auto", () => { module.State.Automatic = !module.State.Automatic && TryGetReading(user, out _); ShowSettings(uid, user, module); });

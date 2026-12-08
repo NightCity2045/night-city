@@ -65,7 +65,7 @@ public sealed partial class ChatSystem
     ///     Sends a chat message to the given players in range of the source entity.
     /// </summary>
     private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null,
-        Func<EntityUid, string?>? wrapFor = null) // NC: a listener-specific message, e.g. the speaker under the name this listener knows
+        Func<EntityUid?, (string Message, string Wrapped)>? renderFor = null) // NC: built per listener, in their language
     {
         foreach (var (session, data) in GetRecipients(source, VoiceRange))
         {
@@ -74,10 +74,14 @@ public sealed partial class ChatSystem
                 continue;
             var entHideChat = entRange == MessageRangeCheckResult.HideChat;
             // NC-Edit-Start
-            var wrapped = wrapFor != null && session.AttachedEntity is { } listener
-                ? wrapFor(listener) ?? wrappedMessage
-                : wrappedMessage;
-            _chatManager.ChatMessageToOne(channel, message, wrapped, source, entHideChat, session.Channel, author: author);
+            var (text, wrapped) = (message, wrappedMessage);
+            if (renderFor != null)
+            {
+                using var culture = _ncCulture.Use(session);
+                (text, wrapped) = renderFor(session.AttachedEntity);
+            }
+
+            _chatManager.ChatMessageToOne(channel, text, wrapped, source, entHideChat, session.Channel, author: author);
             // NC-Edit-End
         }
 

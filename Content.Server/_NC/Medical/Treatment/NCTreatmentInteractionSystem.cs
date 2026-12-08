@@ -83,7 +83,7 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
 
         if (_doAfter.TryStartDoAfter(doAfter))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-treatment-started"), patient, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-treatment-started"), patient, user);
             return true;
         }
 
@@ -105,7 +105,7 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
             !TryComp<NCWoundContainerComponent>(patient.Owner, out var wounds) ||
             !wounds.Wounds.ContainsKey(args.WoundId))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-interaction-invalidated"), patient.Owner, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-interaction-invalidated"), patient.Owner, args.User);
             return;
         }
 
@@ -117,7 +117,7 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
             args.Capability);
         var result = _treatment.ApplyPressure(patient.Owner, args.WoundId, context, capability.Profile);
         _popup.PopupEntity(
-            Loc.GetString(result.Succeeded ? "nc-medical-treatment-complete" : "nc-medical-treatment-failed",
+            () => Loc.GetString(result.Succeeded ? "nc-medical-treatment-complete" : "nc-medical-treatment-failed",
                 ("reason", result.Outcome)),
             patient.Owner,
             args.User);
@@ -138,7 +138,7 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
                 out _,
                 out _))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-treatment-no-target"), patient, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-treatment-no-target"), patient, args.User);
         }
     }
 
@@ -210,7 +210,7 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
 
         if (_doAfter.TryStartDoAfter(doAfter))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-treatment-started"), patient, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-treatment-started"), patient, user);
             return true;
         }
 
@@ -226,7 +226,7 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
         args.Handled = true;
         if (!TryValidate(item, args.User, patient, args.Capability, out var capability, true, true))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-interaction-invalidated"), patient, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-interaction-invalidated"), patient, args.User);
             return;
         }
 
@@ -240,7 +240,7 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
         if (!result.Succeeded)
         {
             _popup.PopupEntity(
-                Loc.GetString("nc-medical-treatment-failed", ("reason", result.Outcome)),
+                () => Loc.GetString("nc-medical-treatment-failed", ("reason", result.Outcome)),
                 patient,
                 args.User);
             return;

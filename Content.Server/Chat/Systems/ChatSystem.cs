@@ -45,6 +45,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private ReplacementAccentSystem _wordreplacement = default!;
     [Dependency] private ExamineSystemShared _examineSystem = default!;
     [Dependency] private Content.Server._NC.Identity.NCAcquaintanceSystem _acquaintances = default!; // NC
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _ncCulture = default!; // NC
     [Dependency] private EntityQuery<GhostHearingComponent> _ghostHearingQuery = default!;
 
     private bool _loocEnabled = true;

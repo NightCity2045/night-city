@@ -444,7 +444,7 @@ public sealed partial class NCSkillSystem : EntitySystem
             if (progress != null)
                 progress.NextNotice = _timing.RealTime + TimeSpan.FromSeconds(1);
 
-            _popup.PopupEntity(Loc.GetString("nc-skill-denied"), weapon, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-skill-denied"), weapon, user);
         }
 
         return false;

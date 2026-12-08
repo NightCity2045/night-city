@@ -20,6 +20,6 @@ public abstract partial class InventorySystem
         if (!_ncNetManager.IsClient)
             return;
 
-        _popup.PopupCursor(Loc.GetString(reason), actor);
+        _popup.PopupCursor(() => Loc.GetString(reason), actor);
     }
 }

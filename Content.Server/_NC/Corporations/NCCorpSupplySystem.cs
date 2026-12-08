@@ -124,7 +124,7 @@ public sealed partial class NCCorpSupplySystem : EntitySystem
         _orders.Add(order);
         if (!quiet)
         {
-            _popup.PopupEntity(Loc.GetString("nc-corp-supply-ordered",
+            _popup.PopupEntity(() => Loc.GetString("nc-corp-supply-ordered",
                 ("id", order.Id),
                 ("minutes", (int) Math.Ceiling(catalog.LeadTime.TotalMinutes))), console, user);
         }
@@ -164,7 +164,7 @@ public sealed partial class NCCorpSupplySystem : EntitySystem
             return true;
 
         if (!quiet)
-            _popup.PopupEntity(Loc.GetString(error), console, user);
+            _popup.PopupEntity(() => Loc.GetString(error), console, user);
         return false;
     }
 
@@ -339,7 +339,7 @@ public sealed partial class NCCorpSupplySystem : EntitySystem
         SetPhase(ship, NCCorpSupplyShipPhase.Unloading, _timing.CurTime);
         _audio.PlayPvs(ship.Comp.DoorsSound, ship);
         if (user != null)
-            _popup.PopupEntity(Loc.GetString("nc-corp-supply-unloaded", ("id", order.Id)), ship, user.Value);
+            _popup.PopupEntity(() => Loc.GetString("nc-corp-supply-unloaded", ("id", order.Id)), ship, user.Value);
         RefreshConsoles();
         return true;
     }
@@ -391,17 +391,14 @@ public sealed partial class NCCorpSupplySystem : EntitySystem
         if (!_prototypes.TryIndex(order.Corporation, out var sales))
             return;
 
-        var location = Loc.GetString("nc-dispatch-location-unknown");
-        if (order.Pad is { } pad)
-            location = _dispatch.DescribeLocation(pad);
-
-        var header = Loc.GetString("nc-corp-supply-notification-header", ("corporation", Loc.GetString(sales.Name)));
-        var text = Loc.GetString("nc-corp-supply-landed", ("id", order.Id), ("location", location));
+        string Header() => Loc.GetString("nc-corp-supply-notification-header", ("corporation", Loc.GetString(sales.Name)));
+        string Text() => Loc.GetString("nc-corp-supply-landed", ("id", order.Id),
+            ("location", order.Pad is { } pad ? _dispatch.DescribeLocation(pad) : Loc.GetString("nc-dispatch-location-unknown")));
         var query = EntityQueryEnumerator<MindContainerComponent>();
         while (query.MoveNext(out var uid, out var mind))
         {
             if (mind.HasMind && _contracts.IsEmployee(uid, order.Corporation))
-                _dispatch.Notify(uid, header, text);
+                _dispatch.Notify(uid, Header, Text);
         }
     }
 

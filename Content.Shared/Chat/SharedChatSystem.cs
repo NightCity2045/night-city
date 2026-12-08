@@ -44,6 +44,12 @@ public abstract partial class SharedChatSystem : EntitySystem
     public static readonly string DefaultChannelPrefix = $"{RadioChannelPrefix}{DefaultChannelKey}";
     public static readonly ProtoId<SpeechVerbPrototype> DefaultSpeechVerb = "Default";
 
+    /// <summary>
+    /// NC: builds the text of the IC message being sent in the current localization culture, so the server can build it
+    /// again for listeners who play in another language. Set only for the duration of one send.
+    /// </summary>
+    protected Func<string>? NCLocalizedText;
+
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
