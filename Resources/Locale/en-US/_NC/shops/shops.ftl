@@ -81,6 +81,7 @@ nc-shop-category-weapons = Weapons
 nc-shop-category-magazines = Magazines
 nc-shop-category-ammo = Ammunition
 nc-shop-category-armor = Armor
+nc-shop-category-explosives = Explosives
 nc-shop-category-gear = Gear
 nc-shop-category-fabricators = Fabricators
 nc-shop-category-neural = Neural and optics

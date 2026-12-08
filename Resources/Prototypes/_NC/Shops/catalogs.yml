@@ -2429,3 +2429,39 @@
     category: NCShopCatAmmo
     price: 400
     stock: 4
+  - item: ExGrenade
+    category: NCShopCatExplosives
+    price: 800
+    stock: 4
+  - item: GrenadeShrapnel
+    category: NCShopCatExplosives
+    price: 1000
+    stock: 3
+  - item: GrenadeIncendiary
+    category: NCShopCatExplosives
+    price: 900
+    stock: 3
+  - item: GrenadeFlashBang
+    category: NCShopCatExplosives
+    price: 300
+    stock: 4
+  - item: SmokeGrenade
+    category: NCShopCatExplosives
+    price: 150
+    stock: 6
+  - item: TearGasGrenade
+    category: NCShopCatExplosives
+    price: 350
+    stock: 4
+  - item: EmpGrenade
+    category: NCShopCatExplosives
+    price: 1200
+    stock: 3
+  - item: PipeBomb
+    category: NCShopCatExplosives
+    price: 400
+    stock: 4
+  - item: C4
+    category: NCShopCatExplosives
+    price: 2500
+    stock: 3

@@ -81,6 +81,7 @@ nc-shop-category-weapons = Оружие
 nc-shop-category-magazines = Магазины
 nc-shop-category-ammo = Патроны
 nc-shop-category-armor = Броня
+nc-shop-category-explosives = Взрывчатка
 nc-shop-category-gear = Снаряжение
 nc-shop-category-fabricators = Фабрикаторы
 nc-shop-category-neural = Нейро и оптика
