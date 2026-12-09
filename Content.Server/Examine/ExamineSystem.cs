@@ -12,6 +12,7 @@ namespace Content.Server.Examine
     public sealed partial class ExamineSystem : ExamineSystemShared
     {
         [Dependency] private VerbSystem _verbSystem = default!;
+        [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _ncCulture = default!; // NC
 
         private readonly FormattedMessage _entityNotFoundMessage = new();
         private readonly FormattedMessage _entityOutOfRangeMessage = new();
@@ -49,6 +50,7 @@ namespace Content.Server.Examine
             var session = eventArgs.SenderSession;
             var channel = player.Channel;
             var entity = GetEntity(request.NetEntity);
+            using var culture = _ncCulture.Use(session); // NC: the reply in the examiner's language
 
             if (session.AttachedEntity is not {Valid: true} playerEnt
                 || !Exists(entity))

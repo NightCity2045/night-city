@@ -1,0 +1,115 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Private line PDA program: tunes the PDA to a code; whoever carries it in hand or in the ID slot talks on :k with
+# every PDA on the same code. Preinstalled in every PDA next to the bank program.
+- type: entity
+  parent: BasePDACartridge
+  id: NCPrivateLineCartridge
+  name: private line cartridge
+  description: A PDA program that turns the PDA into a radio on a private code.
+  components:
+  - type: Sprite
+    state: cart-c
+  - type: UIFragment
+    ui: !type:NCPrivateLineCartridgeUi
+  - type: Cartridge
+    programName: nc-private-line-program-name
+    icon:
+      sprite: Objects/Devices/communication.rsi
+      state: walkietalkie
+  - type: NCPrivateLineCartridge
+
+# Police scanner: listens to the NCPD band and 911 and plays them out loud; it cannot transmit. Switch it on and off
+# by activating it. The black market sells it and News54 media start with one.
+- type: entity
+  parent: BaseItem
+  id: NCPoliceScanner
+  name: police scanner
+  description: A receiver locked on the NCPD band and 911. Every call, every unit, out loud.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: walkietalkie
+      color: "#9FB8E8"
+    - state: walkietalkie-on
+      map: [ "enum.RadioDeviceVisualLayers.Speaker" ]
+      visible: false
+  - type: Item
+    sprite: Objects/Devices/communication.rsi
+    heldPrefix: walkietalkie
+    size: Small
+  - type: RadioSpeaker
+    channels:
+    - NCPD
+    - NCEmergency
+  - type: Speech
+    speechVerb: Robotic
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.RadioDeviceVisuals.Speaker:
+        enum.RadioDeviceVisualLayers.Speaker:
+          True: { visible: true }
+          False: { visible: false }
+  - type: StaticPrice
+    price: 800
+
+
+# Handheld radios on an organization's band: they talk (held close) and listen there.
+
+- type: entity
+  parent: RadioHandheld
+  id: NCRadioHandheldNCPD
+  name: NCPD radio
+  description: A handheld radio on the NCPD band.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: NCPD
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - NCPD
+  - type: Sprite
+    sprite: Objects/Devices/securityhandy.rsi
+  - type: Item
+    sprite: Objects/Devices/securityhandy.rsi
+    heldPrefix: walkietalkie
+
+- type: entity
+  parent: RadioHandheld
+  id: NCRadioHandheldTraumaTeam
+  name: Trauma Team radio
+  description: A handheld radio on the Trauma Team band.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: NCTraumaTeam
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - NCTraumaTeam
+  - type: Sprite
+    sprite: Objects/Devices/securityhandy.rsi
+  - type: Item
+    sprite: Objects/Devices/securityhandy.rsi
+    heldPrefix: walkietalkie
+
+- type: entity
+  parent: RadioHandheld
+  id: NCRadioHandheldMilitech
+  name: Militech radio
+  description: A handheld radio on the Militech band.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: NCMilitech
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - NCMilitech
+  - type: Sprite
+    sprite: Objects/Devices/securityhandy.rsi
+  - type: Item
+    sprite: Objects/Devices/securityhandy.rsi
+    heldPrefix: walkietalkie

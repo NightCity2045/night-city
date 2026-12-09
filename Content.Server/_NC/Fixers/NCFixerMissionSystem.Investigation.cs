@@ -50,7 +50,7 @@ public sealed partial class NCFixerMissionSystem
 
         ent.Comp.Scanned = true;
         var clues = Clues(active).ToList();
-        Notify(active, Loc.GetString("nc-fixer-investigation-progress",
+        Notify(active, () => Loc.GetString("nc-fixer-investigation-progress",
             ("done", clues.Count(clue => clue.Comp.Scanned)), ("total", clues.Count)));
     }
 

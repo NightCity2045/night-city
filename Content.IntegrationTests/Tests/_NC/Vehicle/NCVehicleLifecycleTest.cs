@@ -200,7 +200,7 @@ public sealed partial class NCVehicleLifecycleTest : GameTest
 
     [Test]
     [RunOnSide(Side.Server)]
-    public void PhysicalKeysCashSaleAndTrunkRejectStaleOrUnauthorizedActions()
+    public void PhysicalKeysSaleAndTrunkRejectStaleOrUnauthorizedActions()
     {
         Server.System<SharedMapSystem>().CreateMap(out var mapId);
         var coordinates = new MapCoordinates(Vector2.Zero, mapId);
@@ -228,20 +228,20 @@ public sealed partial class NCVehicleLifecycleTest : GameTest
         trunk = new StorageInteractAttemptEvent(true);
         SEntMan.EventBus.RaiseLocalEvent(car, ref trunk);
         Assert.That(trunk.Cancelled, Is.False);
-        Assert.That(ownership.TryOffer(car, seller, 100), Is.True);
+        // A paid sale goes through the bank (covered by the bank's own tests); a gift needs no account.
+        Assert.That(ownership.TryOffer(car, seller, 0), Is.True);
         var state = SEntMan.GetComponent<NCVehicleAccessComponent>(car);
         var revision = state.SaleRevision;
-        Assert.That(ownership.TryBuy(car, buyer, 100, revision), Is.False, "No physical money, no transfer.");
-        var cash = Server.System<StackSystem>().SpawnAtPosition(150, "Credit", SEntMan.GetComponent<TransformComponent>(buyer).Coordinates);
-        Assert.That(Server.System<SharedHandsSystem>().TryPickup(buyer, cash), Is.True);
-        Assert.That(ownership.TryBuy(car, buyer, 101, revision), Is.False, "The buyer must accept the displayed price.");
-        Assert.That(ownership.TryBuy(car, buyer, 100, revision), Is.True);
-        Assert.That(SEntMan.GetComponent<StackComponent>(cash).Count, Is.EqualTo(50));
+        Assert.That(ownership.TryBuyAsync(car, buyer, 1, revision).GetAwaiter().GetResult(), Is.False,
+            "The buyer must accept the displayed price.");
+        Assert.That(ownership.TryBuyAsync(car, buyer, 0, revision + 1).GetAwaiter().GetResult(), Is.False,
+            "A stale offer cannot be accepted.");
+        Assert.That(ownership.TryBuyAsync(car, buyer, 0, revision).GetAwaiter().GetResult(), Is.True);
         Assert.That(state.Owner, Is.EqualTo(buyer));
         Assert.That(access.HasKey(car, seller), Is.False, "Every old key must be revoked by the handover.");
         Assert.That(access.HasKey(car, buyer), Is.True);
-        Assert.That(ownership.TryBuy(car, buyer, 100, revision), Is.False);
-        Assert.That(SEntMan.GetComponent<StackComponent>(cash).Count, Is.EqualTo(50), "Replayed acceptance cannot debit twice.");
+        Assert.That(ownership.TryBuyAsync(car, buyer, 0, revision).GetAwaiter().GetResult(), Is.False,
+            "A replayed acceptance changes nothing.");
         // Remove channel-less actor markers before the normal player/network update during teardown.
         SEntMan.RemoveComponent<ActorComponent>(seller);
         SEntMan.RemoveComponent<ActorComponent>(buyer);

@@ -1,73 +1,84 @@
 {
-  "version": 1,
-  "license": "CC-BY-SA-3.0",
-  "copyright": "Made by Night City build (dnopasta228)",
-  "size": {
-    "x": 32,
-    "y": 32
-  },
-  "states": [
-	{
-      "name": "civil"
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made by Night City build (dnopasta228); News54 card recoloured from the Zhirafa card.",
+    "size": {
+        "x": 32,
+        "y": 32
     },
-    {
-      "name": "biotechnica"
-    },
-    {
-      "name": "biotechnica-inhand-right",
+    "states": [
+        {
+            "name": "civil"
+        },
+        {
+            "name": "biotechnica"
+        },
+        {
+            "name": "biotechnica-inhand-right",
             "directions": 4
-    },
-    {
-      "name": "biotechnica-inhand-left",
+        },
+        {
+            "name": "biotechnica-inhand-left",
             "directions": 4
-    },
-	{
-      "name": "head-biotechnica"
-    },
-    {
-      "name": "militech"
-    },
-    {
-      "name": "militech-inhand-right",
+        },
+        {
+            "name": "head-biotechnica"
+        },
+        {
+            "name": "militech"
+        },
+        {
+            "name": "militech-inhand-right",
             "directions": 4
-    },
-    {
-      "name": "militech-inhand-left",
+        },
+        {
+            "name": "militech-inhand-left",
             "directions": 4
-    },
-    {
-      "name": "head-militech"
-    },
-    {
-      "name": "trauma-team"
-    },
-    {
-      "name": "trauma-team-inhand-right",
+        },
+        {
+            "name": "head-militech"
+        },
+        {
+            "name": "trauma-team"
+        },
+        {
+            "name": "trauma-team-inhand-right",
             "directions": 4
-    },
-    {
-      "name": "trauma-team-inhand-left",
+        },
+        {
+            "name": "trauma-team-inhand-left",
             "directions": 4
-    },
-    {
-      "name": "head-trauma-team"
-    },
-    {
-      "name": "zhirafa"
-    },
-    {
-      "name": "zhirafa-inhand-right",
+        },
+        {
+            "name": "head-trauma-team"
+        },
+        {
+            "name": "zhirafa"
+        },
+        {
+            "name": "zhirafa-inhand-right",
             "directions": 4
-    },
-    {
-      "name": "zhirafa-inhand-left",
+        },
+        {
+            "name": "zhirafa-inhand-left",
             "directions": 4
-    },
-    {
-      "name": "head-zhirafa"
-    },
-    {
-      "name": "ncpd"
-    }
-  ]
+        },
+        {
+            "name": "head-zhirafa"
+        },
+        {
+            "name": "ncpd"
+        },
+        {
+            "name": "news54"
+        },
+        {
+            "name": "news54-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "news54-inhand-left",
+            "directions": 4
+        }
+    ]
 }

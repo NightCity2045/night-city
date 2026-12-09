@@ -1,0 +1,18 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      x:Class="Content.Client._NC.Licenses.NCLicenseTerminalWindow"
+                      Title="{Loc 'nc-license-terminal-title'}"
+                      SetSize="520 480"
+                      MinSize="380 320">
+    <BoxContainer Margin="10" Orientation="Vertical" SeparationOverride="8">
+        <Label Name="HolderLabel" />
+        <Label Name="BalanceLabel" />
+        <Label Text="{Loc 'nc-license-terminal-hint'}" FontColorOverride="#888888" />
+        <PanelContainer StyleClasses="LowDivider" />
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="Lines" Orientation="Vertical" SeparationOverride="10" />
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

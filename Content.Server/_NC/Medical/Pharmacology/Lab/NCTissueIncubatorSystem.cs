@@ -90,11 +90,11 @@ public sealed partial class NCTissueIncubatorSystem : EntitySystem
                 _hands.TryPickupAnyHand(args.User, tissue);
                 incubator.Comp.Phase = NCTissuePhase.Idle;
                 incubator.Comp.Output = null;
-                _popup.PopupEntity(Loc.GetString("nc-lab-incubator-collected"), incubator, args.User);
+                _popup.PopupEntity(() => Loc.GetString("nc-lab-incubator-collected"), incubator, args.User);
                 break;
             case NCTissuePhase.Growing:
                 var remaining = Math.Max(0, (int) incubator.Comp.Remaining.TotalSeconds);
-                _popup.PopupEntity(Loc.GetString("nc-lab-incubator-growing", ("seconds", remaining)), incubator, args.User);
+                _popup.PopupEntity(() => Loc.GetString("nc-lab-incubator-growing", ("seconds", remaining)), incubator, args.User);
                 break;
             default:
                 TryStart(incubator, args.User);
@@ -126,14 +126,14 @@ public sealed partial class NCTissueIncubatorSystem : EntitySystem
     {
         if (!_power.IsPowered(incubator.Owner))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-unpowered"), incubator, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-unpowered"), incubator, user);
             return;
         }
 
         if (!_slots.TryGetSlot(incubator.Owner, incubator.Comp.Slot, out var slot) ||
             slot.Item is not { } seed || !TryComp<NCTissueSeedComponent>(seed, out var seedData))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-incubator-no-seed"), incubator, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-incubator-no-seed"), incubator, user);
             return;
         }
 
@@ -142,7 +142,7 @@ public sealed partial class NCTissueIncubatorSystem : EntitySystem
         incubator.Comp.Total = seedData.Duration;
         incubator.Comp.Output = seedData.Output;
         QueueDel(seed);
-        _popup.PopupEntity(Loc.GetString("nc-lab-incubator-started"), incubator, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-lab-incubator-started"), incubator, user);
     }
 
     public override void Update(float frameTime)

@@ -111,14 +111,14 @@ public sealed partial class NCLabMachineUiSystem : EntitySystem
     {
         if (!_power.IsPowered(machine.Owner))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-unpowered"), machine, args.Actor);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-unpowered"), machine, args.Actor);
             return;
         }
 
         var start = new NCLabMachineStartEvent(args.Actor);
         RaiseLocalEvent(machine, ref start);
         if (!start.Handled)
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-cannot-start"), machine, args.Actor);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-cannot-start"), machine, args.Actor);
         else
             machine.Comp.Runner = args.Actor;
 
@@ -137,7 +137,7 @@ public sealed partial class NCLabMachineUiSystem : EntitySystem
         // A machine at work keeps what is in it.
         if (FindRun(machine, out _, out _))
         {
-            _popup.PopupEntity(Loc.GetString("nc-lab-machine-busy"), machine, args.Actor);
+            _popup.PopupEntity(() => Loc.GetString("nc-lab-machine-busy"), machine, args.Actor);
             return;
         }
 

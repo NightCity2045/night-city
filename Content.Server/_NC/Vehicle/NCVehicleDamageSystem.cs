@@ -286,7 +286,7 @@ public sealed partial class NCVehicleDamageSystem : EntitySystem
                     occupants.Add((occupant, seat));
         foreach (var (occupant, seat) in occupants)
         {
-            _popup.PopupEntity(Loc.GetString(deltaV >= body.SevereImpactDeltaV
+            _popup.PopupEntity(() => Loc.GetString(deltaV >= body.SevereImpactDeltaV
                 ? "nc-vehicle-impact-severe" : deltaV >= body.ModerateImpactDeltaV
                     ? "nc-vehicle-impact-moderate" : "nc-vehicle-impact-light"), uid, occupant);
             var felt = deltaV * (airbag && seat.Belted ? body.AirbagTransfer : 1);
@@ -313,7 +313,7 @@ public sealed partial class NCVehicleDamageSystem : EntitySystem
             return;
         occupant.Comp.DazedUntil = until;
         Dirty(occupant);
-        _popup.PopupEntity(Loc.GetString("nc-vehicle-dazed"), occupant, occupant, PopupType.MediumCaution);
+        _popup.PopupEntity(() => Loc.GetString("nc-vehicle-dazed"), occupant, occupant, PopupType.MediumCaution);
         if (TryComp<NCVehicleDriveComponent>(occupant.Comp.Vehicle, out var drive) && drive.Driver == occupant.Owner)
         {
             drive.GasHeld = false;

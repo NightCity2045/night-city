@@ -24,7 +24,7 @@
     eyes: ClothingEyesGlassesSecurity
     gloves: NCMilitechCombatGloves
     id: MilitechSecuritySpecialistPDA
-    ears: ClothingHeadsetEngineering
+    ears: NCClothingHeadsetMilitech
     belt: NCMilitechStandardBelt
     armor: NCMilitechArmoredVest
   storage:
@@ -32,7 +32,7 @@
     - Handcuffs
     - Handcuffs
     - HoloprojectorSecurity
-    - RadioHandheldSecurity
+    - NCRadioHandheldMilitech
 
 - type: jobIcon
   parent: JobIcon

@@ -23,12 +23,13 @@
     head: ClothingHeadHatWarden
     eyes: ClothingEyesGlassesSecurity
     id: NCPDLieutenantPDA
-    ears: ClothingHeadsetSecurity
+    ears: NCClothingHeadsetNCPD
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBulletproof
     neck: NCPDWarrantCard
   storage:
     back:
+    - NCIdScanner
     - NCPDWarrantCardBrown
     - WantedListCartridge
     - NCDoorRam
@@ -40,7 +41,7 @@
     - Handcuffs
     - Handcuffs
     - HoloprojectorSecurity
-    - RadioHandheldSecurity
+    - NCRadioHandheldNCPD
 
 - type: jobIcon
   parent: JobIcon

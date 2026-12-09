@@ -15,6 +15,8 @@ public sealed class NCAtmBoundUserInterface(EntityUid owner, Enum uiKey) : Bound
         _window = this.CreateWindow<NCAtmWindow>();
         _window.OnDeposit += () => SendMessage(new NCBankDepositMessage());
         _window.OnWithdraw += amount => SendMessage(new NCBankWithdrawMessage(amount));
+        _window.OnBorrow += amount => SendMessage(new Content.Shared._NC.Bank.Loans.NCLoanBorrowMessage(amount));
+        _window.OnRepay += amount => SendMessage(new Content.Shared._NC.Bank.Loans.NCLoanRepayMessage(amount));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

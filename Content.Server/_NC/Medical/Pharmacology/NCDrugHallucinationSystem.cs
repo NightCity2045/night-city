@@ -59,15 +59,15 @@ public sealed partial class NCDrugHallucinationSystem : EntitySystem
                 _audio.PlayStatic(Footsteps, only, AroundUser(body, 1f, 2.5f), true, AudioParams.Default.WithVolume(-2f));
                 break;
             case NCDrugHallucination.Whispers:
-                _popup.PopupEntity(Loc.GetString($"nc-hallucination-whisper-{_random.Next(1, WhisperLines + 1)}"),
+                _popup.PopupEntity(() => Loc.GetString($"nc-hallucination-whisper-{_random.Next(1, WhisperLines + 1)}"),
                     body, body, PopupType.Small);
                 break;
             case NCDrugHallucination.Paranoia:
-                _popup.PopupEntity(Loc.GetString($"nc-hallucination-paranoia-{_random.Next(1, ParanoiaLines + 1)}"),
+                _popup.PopupEntity(() => Loc.GetString($"nc-hallucination-paranoia-{_random.Next(1, ParanoiaLines + 1)}"),
                     body, body, PopupType.MediumCaution);
                 break;
             case NCDrugHallucination.Elation:
-                _popup.PopupEntity(Loc.GetString($"nc-hallucination-elation-{_random.Next(1, ElationLines + 1)}"),
+                _popup.PopupEntity(() => Loc.GetString($"nc-hallucination-elation-{_random.Next(1, ElationLines + 1)}"),
                     body, body, PopupType.Medium);
                 break;
         }

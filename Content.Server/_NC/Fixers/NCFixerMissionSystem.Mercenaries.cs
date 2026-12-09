@@ -221,7 +221,7 @@ public sealed partial class NCFixerMissionSystem
         if (error == null)
             return true;
 
-        _popup.PopupEntity(Loc.GetString(error), fixer, leader);
+        _popup.PopupEntity(() => Loc.GetString(error), fixer, leader);
         return false;
     }
 
@@ -474,7 +474,7 @@ public sealed partial class NCFixerMissionSystem
 
     private void Bark(EntityUid merc, LocId line)
     {
-        _popup.PopupEntity(Loc.GetString(line), merc, PopupType.Small);
+        _popup.PopupEntity(() => Loc.GetString(line), merc, PopupType.Small);
     }
 
     #endregion

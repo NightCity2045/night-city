@@ -1,3 +1,4 @@
+using Content.Shared.CCVar; // NC
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
 
@@ -15,6 +16,7 @@ public sealed partial class HumanoidProfileEditor
     /// </summary>
     public void RefreshFlavorText()
     {
+        _allowFlavorText = _cfgManager.GetCVar(CCVars.FlavorText); // NC: follow the server's value when it arrives
         if (_allowFlavorText)
         {
             if (_flavorText != null)
@@ -55,6 +57,7 @@ public sealed partial class HumanoidProfileEditor
         if (_flavorTextEdit != null)
         {
             _flavorTextEdit.TextRope = new Rope.Leaf(Profile?.FlavorText ?? "");
+            _flavorText?.UpdateCounter(); // NC
         }
     }
 }

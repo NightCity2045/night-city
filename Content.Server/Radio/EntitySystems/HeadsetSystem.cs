@@ -13,6 +13,8 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private RadioSystem _radio = default!;
 
+    [Dependency] private Content.Server._NC.Identity.NCAcquaintanceSystem _acquaintances = default!; // NC
+
     public override void Initialize()
     {
         base.Initialize();
@@ -110,6 +112,14 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
         }
 
         if (TryComp(parent, out ActorComponent? actor))
-            _netMan.ServerSendMessage(args.ChatMsg, actor.PlayerSession.Channel);
+        {
+            // NC-Edit-Start: the speaker goes by the name this listener knows them by.
+            var wrapped = _acquaintances.RadioWrapped(args, parent);
+            var msg = wrapped == args.ChatMsg.Message.WrappedMessage
+                ? args.ChatMsg
+                : new MsgChatMessage { Message = new ChatMessage(args.ChatMsg.Message) { WrappedMessage = wrapped } };
+            _netMan.ServerSendMessage(msg, actor.PlayerSession.Channel);
+            // NC-Edit-End
+        }
     }
 }

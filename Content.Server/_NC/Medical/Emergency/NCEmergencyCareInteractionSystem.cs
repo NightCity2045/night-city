@@ -64,7 +64,7 @@ public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
         args.Handled = true;
         if (!TryValidateItem(item, args.User, patient, item.Comp.Capability, out var capability))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-interaction-invalidated"), patient, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-interaction-invalidated"), patient, args.User);
             return;
         }
 
@@ -84,7 +84,7 @@ public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
         };
 
         if (_doAfter.TryStartDoAfter(doAfter))
-            _popup.PopupEntity(Loc.GetString("nc-medical-emergency-started"), patient, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-emergency-started"), patient, args.User);
     }
 
     private void OnItemDoAfter(Entity<NCEmergencyCareItemComponent> item, ref NCEmergencyCareDoAfterEvent args)
@@ -95,7 +95,7 @@ public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
         args.Handled = true;
         if (!TryValidateItem(item, args.User, patient, args.Capability, out var capability))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-interaction-invalidated"), patient, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-interaction-invalidated"), patient, args.User);
             return;
         }
 
@@ -141,7 +141,7 @@ public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
 
         args.Handled = true;
         if (!TryStartCpr(args.User, patient.Owner, out _, out _))
-            _popup.PopupEntity(Loc.GetString("nc-medical-interaction-invalidated"), patient.Owner, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-interaction-invalidated"), patient.Owner, args.User);
     }
 
     /// <summary>Contributes to the diagnostic system's single medical-body verb subscription.</summary>
@@ -209,7 +209,7 @@ public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
 
         if (_doAfter.TryStartDoAfter(doAfter))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-cpr-started"), patient, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-cpr-started"), patient, user);
             return true;
         }
 
@@ -226,7 +226,7 @@ public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
         args.Handled = true;
         if (!CanStartCpr(args.User, patient.Owner, out _))
         {
-            _popup.PopupEntity(Loc.GetString("nc-medical-interaction-invalidated"), patient.Owner, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-medical-interaction-invalidated"), patient.Owner, args.User);
             return;
         }
 
@@ -292,14 +292,14 @@ public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
                 0f,
                 result.CurrentValue - result.PreviousValue) / profile.NominalBloodVolume * 100f);
             _popup.PopupEntity(
-                Loc.GetString("nc-medical-transfusion-complete", ("percent", restoredPercent)),
+                () => Loc.GetString("nc-medical-transfusion-complete", ("percent", restoredPercent)),
                 patient,
                 user);
             return;
         }
 
         var key = result.Succeeded ? "nc-medical-emergency-complete" : "nc-medical-emergency-failed";
-        _popup.PopupEntity(Loc.GetString(key, ("reason", result.Outcome)), patient, user);
+        _popup.PopupEntity(() => Loc.GetString(key, ("reason", result.Outcome)), patient, user);
     }
 
     private EntProtoId? GetPrototypeId(EntityUid entity)

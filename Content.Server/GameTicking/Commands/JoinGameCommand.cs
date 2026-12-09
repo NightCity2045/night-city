@@ -77,6 +77,11 @@ namespace Content.Server.GameTicking.Commands
                 return;
             }
 
+            // NC-Edit-Start: a character without a description cannot join the round.
+            if (!_entManager.System<Content.Server._NC.Preferences.NCCharacterDescriptionGate>().CanEnterRound(player))
+                return;
+            // NC-Edit-End
+
             if (_adminManager.IsAdmin(player) && _cfg.GetCVar(CCVars.AdminDeadminOnJoin))
             {
                 _adminManager.DeAdmin(player);

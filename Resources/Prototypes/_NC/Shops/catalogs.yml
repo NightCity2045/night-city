@@ -1416,6 +1416,14 @@
   id: NCShopTools
   name: nc-shop-tools
   entries:
+  - item: NCIdScanner
+    category: NCShopCatElectronics
+    price: 500
+    stock: 3
+  - item: NCPressCamera
+    category: NCShopCatElectronics
+    price: 600
+    stock: 3
   - item: FlashlightLantern
     category: NCShopCatElectronics
     price: 30
@@ -1817,6 +1825,26 @@
   id: NCShopBlackMarket
   name: nc-shop-black-market
   entries:
+  - item: NCForgedSINCard
+    category: NCShopCatGear
+    price: 1500
+    stock: 3
+  - item: NCPoliceScanner
+    category: NCShopCatGear
+    price: 1200
+    stock: 3
+  - item: RadioJammer
+    category: NCShopCatGear
+    price: 4000
+    stock: 2
+  - item: NCEncryptionKeyMilitech
+    category: NCShopCatGear
+    price: 2500
+    stock: 1
+  - item: NCEncryptionKeyBiotechnica
+    category: NCShopCatGear
+    price: 2500
+    stock: 1
   # clinical pharmacology
   - item: NCSyringeTraumaAnalgesic
     category: NCShopCatPharma
@@ -2465,3 +2493,44 @@
     category: NCShopCatExplosives
     price: 2500
     stock: 3
+
+- type: ncShopCatalog
+  id: NCShopCarDealer
+  name: nc-shop-car-dealer
+  entries:
+  - item: NCVehicleMakigaiMaiMai2045
+    category: NCShopCatCarsEconomy
+    price: 4000
+    stock: -1
+  - item: NCVehicleThortonGalena2045
+    category: NCShopCatCarsEconomy
+    price: 6000
+    stock: -1
+  - item: NCVehicleArcherQuartz2045
+    category: NCShopCatCarsEconomy
+    price: 8000
+    stock: -1
+  - item: NCVehicleThortonColby2045
+    category: NCShopCatCarsUtility
+    price: 10000
+    stock: -1
+  - item: NCVehicleVillefortAlvarado2045
+    category: NCShopCatCarsLuxury
+    price: 16000
+    stock: -1
+  - item: NCVehicleMizutaniShion2045
+    category: NCShopCatCarsSport
+    price: 20000
+    stock: -1
+  - item: NCVehicleQuadraType662045
+    category: NCShopCatCarsSport
+    price: 24000
+    stock: -1
+  - item: NCVehicleQuadraTurboR2045
+    category: NCShopCatCarsSport
+    price: 35000
+    stock: -1
+  - item: NCVehicleRayfieldCaliburn2045
+    category: NCShopCatCarsSport
+    price: 60000
+    stock: -1

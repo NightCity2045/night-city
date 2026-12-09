@@ -1,12 +1,16 @@
 ﻿- type: entity
   parent: IDCardStandard
   id: NCIDCardStandard
-  name: Base card ID card
+  name: Base card CIN card
   abstract: true
   components:
   - type: Sprite
     sprite: _NC/Objects/Misc/id_cards.rsi
     scale: 0.8,0.8
+  # Corporate cards carry a Corporate Identification Number; the resident's card below is a SIN card.
+  - type: IdCard
+    nameLocId: nc-cin-card-owner-name
+    fullNameLocId: nc-cin-card-owner-full-name
 
 
 
@@ -15,13 +19,16 @@
 - type: entity
   parent: NCIDCardStandard
   id: CivilIDCard
-  name: civil ID card
+  name: SIN card
   components:
   - type: Sprite
     layers:
     - state: civil
   - type: PresetIdCard
     job: Passenger
+  - type: IdCard
+    nameLocId: nc-sin-card-owner-name
+    fullNameLocId: nc-sin-card-owner-full-name
   - type: Item
     heldPrefix: civil
 
@@ -30,7 +37,7 @@
 - type: entity
   parent: NCIDCardStandard
   id: BiotechnicaIDCard
-  name: biotechnica ID card
+  name: biotechnica CIN card
   abstract: true
   components:
   - type: Sprite
@@ -42,7 +49,7 @@
 - type: entity
   parent: BiotechnicaIDCard
   id: BiotechnicaBotanistIDCard
-  name: Biotechnica botanist ID card
+  name: Biotechnica botanist CIN card
   components:
   - type: PresetIdCard
     job: BiotechnicaBotanist
@@ -50,7 +57,7 @@
 - type: entity
   parent: BiotechnicaIDCard
   id: BiotechnicaChiefIDCard
-  name: Biotechnica chief ID card
+  name: Biotechnica chief CIN card
   components:
   - type: Sprite
     layers:
@@ -61,7 +68,7 @@
 - type: entity
   parent: BiotechnicaIDCard
   id: BiotechnicaMedTechIDCard
-  name: Biotechnica med tech ID card
+  name: Biotechnica med tech CIN card
   components:
   - type: PresetIdCard
     job: BiotechnicaMedTech
@@ -69,7 +76,7 @@
 - type: entity
   parent: BiotechnicaIDCard
   id: BiotechnicaNetrunnerIDCard
-  name: Biotechnica netrunner ID card
+  name: Biotechnica netrunner CIN card
   components:
   - type: PresetIdCard
     job: BiotechnicaNetrunner
@@ -77,7 +84,7 @@
 - type: entity
   parent: BiotechnicaIDCard
   id: BiotechnicaOperativeIDCard
-  name: Biotechnica operative ID card
+  name: Biotechnica operative CIN card
   components:
   - type: PresetIdCard
     job: BiotechnicaOperative
@@ -85,7 +92,7 @@
 - type: entity
   parent: BiotechnicaIDCard
   id: BiotechnicaOperativeLeadIDCard
-  name: Biotechnica operative lead ID card
+  name: Biotechnica operative lead CIN card
   components:
   - type: PresetIdCard
     job: BiotechnicaOperativeLead
@@ -93,7 +100,7 @@
 - type: entity
   parent: BiotechnicaIDCard
   id: BiotechnicaParamedicIDCard
-  name: Biotechnica paramedic ID card
+  name: Biotechnica paramedic CIN card
   components:
   - type: PresetIdCard
     job: BiotechnicaParamedic
@@ -101,7 +108,7 @@
 - type: entity
   parent: BiotechnicaIDCard
   id: BiotechnicaRiggerIDCard
-  name: Biotechnica rigger ID card
+  name: Biotechnica rigger CIN card
   components:
   - type: PresetIdCard
     job: BiotechnicaRigger
@@ -109,7 +116,7 @@
 - type: entity
   parent: BiotechnicaIDCard
   id: BiotechnicaTechIDCard
-  name: Biotechnica tech ID card
+  name: Biotechnica tech CIN card
   components:
   - type: PresetIdCard
     job: BiotechnicaTech
@@ -122,7 +129,7 @@
 - type: entity
   parent: NCIDCardStandard
   id: MilitechIDCard
-  name: Militech ID card
+  name: Militech CIN card
   abstract: true
   components:
   - type: Sprite
@@ -134,7 +141,7 @@
 - type: entity
   parent: MilitechIDCard
   id: MilitechChiefIDCard
-  name: Militech chief ID card
+  name: Militech chief CIN card
   components:
   - type: Sprite
     layers:
@@ -145,7 +152,7 @@
 - type: entity
   parent: MilitechIDCard
   id: MilitechCombatMedicIDCard
-  name: Militech combat medic ID card
+  name: Militech combat medic CIN card
   components:
   - type: PresetIdCard
     job: MilitechCombatMedic
@@ -153,7 +160,7 @@
 - type: entity
   parent: MilitechIDCard
   id: MilitechNetrunnerIDCard
-  name: Militech netrunner ID card
+  name: Militech netrunner CIN card
   components:
   - type: PresetIdCard
     job: MilitechNetrunner
@@ -161,7 +168,7 @@
 - type: entity
   parent: MilitechIDCard
   id: MilitechOperativeIDCard
-  name: Militech operative ID card
+  name: Militech operative CIN card
   components:
   - type: PresetIdCard
     job: MilitechOperative
@@ -169,7 +176,7 @@
 - type: entity
   parent: MilitechIDCard
   id: MilitechOperativeLeadIDCard
-  name: Militech operative lead ID card
+  name: Militech operative lead CIN card
   components:
   - type: PresetIdCard
     job: MilitechOperativeLead
@@ -177,7 +184,7 @@
 - type: entity
   parent: MilitechIDCard
   id: MilitechQuartermasterIDCard
-  name: Militech quartermaster ID card
+  name: Militech quartermaster CIN card
   components:
   - type: PresetIdCard
     job: MilitechQuartermaster
@@ -185,7 +192,7 @@
 - type: entity
   parent: MilitechIDCard
   id: MilitechRiggerIDCard
-  name: Militech rigger ID card
+  name: Militech rigger CIN card
   components:
   - type: PresetIdCard
     job: MilitechRigger
@@ -193,7 +200,7 @@
 - type: entity
   parent: MilitechIDCard
   id: MilitechSecuritySpecialistIDCard
-  name: Militech security specialist ID card
+  name: Militech security specialist CIN card
   components:
   - type: PresetIdCard
     job: MilitechSecuritySpecialist
@@ -201,7 +208,7 @@
 - type: entity
   parent: MilitechIDCard
   id: MilitechTechIDCard
-  name: Militech tech ID card
+  name: Militech tech CIN card
   components:
   - type: PresetIdCard
     job: MilitechTech
@@ -218,6 +225,9 @@
   - type: Sprite
     layers:
     - state: ncpd
+  - type: IdCard
+    nameLocId: nc-ncpd-access-card-owner-name
+    fullNameLocId: nc-ncpd-access-card-owner-full-name
   - type: Item
     heldPrefix: ncpd
 
@@ -290,7 +300,7 @@
 - type: entity
   parent: NCIDCardStandard
   id: TraumaTeamIDCard
-  name: trauma team ID card
+  name: trauma team CIN card
   abstract: true
   components:
   - type: Sprite
@@ -302,7 +312,7 @@
 - type: entity
   parent: TraumaTeamIDCard
   id: TraumaTeamChiefIDCard
-  name: trauma team Chief ID card
+  name: trauma team Chief CIN card
   components:
   - type: Sprite
     layers:
@@ -313,7 +323,7 @@
 - type: entity
   parent: TraumaTeamIDCard
   id: TraumaTeamOperativeIDCard
-  name: trauma team operative ID card
+  name: trauma team operative CIN card
   components:
   - type: Sprite
     layers:
@@ -328,7 +338,7 @@
 - type: entity
   parent: TraumaTeamOperativeIDCard
   id: TraumaTeamParamedicIDCard
-  name: trauma team paramedic ID card
+  name: trauma team paramedic CIN card
   components:
   - type: Sprite
     layers:
@@ -344,11 +354,32 @@
 
 
 
+# News54
+- type: entity
+  parent: NCIDCardStandard
+  id: News54IDCard
+  name: News54 CIN card
+  abstract: true
+  components:
+  - type: Sprite
+    layers:
+    - state: news54
+  - type: Item
+    heldPrefix: news54
+
+- type: entity
+  parent: News54IDCard
+  id: NCMediaIDCard
+  name: News54 media CIN card
+  components:
+  - type: PresetIdCard
+    job: NCMedia
+
 # Zhirafa
 - type: entity
   parent: NCIDCardStandard
   id: ZhirafaIDCard
-  name: zhirafa ID card
+  name: zhirafa CIN card
   abstract: true
   components:
   - type: Sprite
@@ -360,7 +391,7 @@
 - type: entity
   parent: ZhirafaIDCard
   id: ZhirafaJanitorIDCard
-  name: zhirafa janitor ID card
+  name: zhirafa janitor CIN card
   components:
   - type: PresetIdCard
     job: ZhirafaJanitor
@@ -368,7 +399,7 @@
 - type: entity
   parent: ZhirafaIDCard
   id: ZhirafaChiefIDCard
-  name: zhirafa chief ID card
+  name: zhirafa chief CIN card
   components:
   - type: Sprite
     layers:

@@ -106,7 +106,7 @@ public sealed partial class NCAVHullSystem : EntitySystem
             return true;
 
         if (!quiet)
-            _popup.PopupEntity(Loc.GetString("nc-av-shutters-denied"), hull, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-av-shutters-denied"), hull, user);
         return false;
     }
 

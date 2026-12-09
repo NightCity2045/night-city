@@ -59,6 +59,7 @@ public sealed class NCDepartmentStartingGearTest : GameTest
         "MilitechTech",
         "MilitechQuartermaster",
         "ZhirafaJanitor",
+        "NCMedia",
     ];
 
     private static readonly string[] RequiredSlots = ["jumpsuit", "back", "shoes", "id"];

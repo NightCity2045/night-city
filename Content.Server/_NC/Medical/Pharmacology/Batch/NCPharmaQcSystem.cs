@@ -131,7 +131,7 @@ public sealed partial class NCPharmaQcSystem : EntitySystem
         analyzer.Comp.LastReport = report;
         analyzer.Comp.LastLabel = batch.Label;
         analyzer.Comp.LastBatchState = batch.QcState;
-        _popup.PopupEntity(Loc.GetString("nc-pharma-qc-finished", ("code", batch.BatchCode)), analyzer);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-qc-finished", ("code", batch.BatchCode)), analyzer);
         UpdateUi(analyzer, NCPharmaQcNotice.Finished);
     }
 

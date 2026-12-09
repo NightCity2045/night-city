@@ -60,6 +60,8 @@
           BiotechnicaBotanist: [ 12, 12 ]
           #Zhirafa
           ZhirafaJanitor: [ 12, 12 ]
+          #News54
+          NCMedia: [ 3, 3 ]
           #Residents
           Passenger: [ -1, -1 ] #infinite
       - type: NCStationZLevels

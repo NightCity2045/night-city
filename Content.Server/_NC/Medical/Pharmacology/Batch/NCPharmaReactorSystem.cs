@@ -256,13 +256,13 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
         if (!run.Warned && state.Instability >= profile.WarningInstability)
         {
             run.Warned = true;
-            _popup.PopupEntity(Loc.GetString("nc-pharma-reactor-popup-warning"), reactor, PopupType.MediumCaution);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-reactor-popup-warning"), reactor, PopupType.MediumCaution);
         }
 
         if (!state.Degraded && state.Instability >= profile.DegradeInstability)
         {
             state.Degraded = true;
-            _popup.PopupEntity(Loc.GetString("nc-pharma-reactor-popup-degraded"), reactor, PopupType.MediumCaution);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-reactor-popup-degraded"), reactor, PopupType.MediumCaution);
         }
 
         if (!run.Released && state.Instability >= profile.ReleaseInstability)
@@ -287,7 +287,7 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
         solution.AddReagent(Fumes, FixedPoint2.New(amount));
         var smoke = Spawn(SmokeEntity, Transform(reactor).Coordinates);
         _smoke.StartSmoke(smoke, solution, 12f, ventilated ? 3 : 7);
-        _popup.PopupEntity(Loc.GetString("nc-pharma-reactor-popup-release"), reactor, PopupType.LargeCaution);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-reactor-popup-release"), reactor, PopupType.LargeCaution);
     }
 
     /// <summary>A scrubber near the reactor that is switched on, anchored, powered and drawing air in.</summary>
@@ -316,7 +316,7 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
         // Level IV needs a reaction that is hazardous by nature and a run pushed to the very edge.
         var severe = profile.Hazardous && run.State.Instability >= 0.98f;
         _popup.PopupEntity(
-            Loc.GetString(severe ? "nc-pharma-reactor-popup-severe" : "nc-pharma-reactor-popup-rupture"),
+            () => Loc.GetString(severe ? "nc-pharma-reactor-popup-severe" : "nc-pharma-reactor-popup-rupture"),
             reactor,
             PopupType.LargeCaution);
         if (severe)
@@ -377,7 +377,7 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
             packs++;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-pharma-reactor-popup-finished", ("code", batch.BatchCode)), reactor);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-reactor-popup-finished", ("code", batch.BatchCode)), reactor);
         UpdateUi(reactor, degraded ? NCPharmaReactorNotice.Degraded : notice);
     }
 

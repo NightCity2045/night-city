@@ -245,7 +245,7 @@ public sealed partial class NCHumanitySystem : EntitySystem
         {
             MarkChanged(body, before.Stage != state.Stage);
             if (before.Stage != state.Stage)
-                _popup.PopupEntity(Loc.GetString(StageMessage(state.Stage)), body, body, PopupType.LargeCaution);
+                _popup.PopupEntity(() => Loc.GetString(StageMessage(state.Stage)), body, body, PopupType.LargeCaution);
         }
         return true;
     }
@@ -270,7 +270,7 @@ public sealed partial class NCHumanitySystem : EntitySystem
         if (TryCollectPackages(body, new(StringComparer.Ordinal), out var modules))
             ApplyEnhancementRestrictions(modules, state.Stage);
         if (previousStage != state.Stage)
-            _popup.PopupEntity(Loc.GetString(StageMessage(state.Stage)), body, body, PopupType.LargeCaution);
+            _popup.PopupEntity(() => Loc.GetString(StageMessage(state.Stage)), body, body, PopupType.LargeCaution);
         _scheduler.Schedule(body);
         return true;
     }

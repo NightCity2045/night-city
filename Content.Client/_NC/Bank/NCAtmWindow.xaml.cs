@@ -12,11 +12,15 @@ public sealed partial class NCAtmWindow : FancyWindow
 {
     public event Action? OnDeposit;
     public event Action<long>? OnWithdraw;
+    public event Action<long>? OnBorrow;
+    public event Action<long>? OnRepay;
 
     public NCAtmWindow()
     {
         RobustXamlLoader.Load(this);
         DepositButton.OnPressed += _ => OnDeposit?.Invoke();
+        LoanPanel.OnBorrow += amount => OnBorrow?.Invoke(amount);
+        LoanPanel.OnRepay += amount => OnRepay?.Invoke(amount);
         WithdrawButton.OnPressed += _ =>
         {
             if (NCBankFormat.TryParseAmount(WithdrawEdit.Text, out var amount))
@@ -33,5 +37,6 @@ public sealed partial class NCAtmWindow : FancyWindow
         FeeLabel.Text = NCBankFormat.Percent(state.FeeBasisPoints);
         CashLabel.Text = NCBankFormat.Money(state.CashInSlot);
         DepositButton.Disabled = state.CashInSlot <= 0;
+        LoanPanel.UpdateState(state.Loan, false, 0);
     }
 }

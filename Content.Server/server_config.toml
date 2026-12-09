@@ -41,7 +41,8 @@ ipintel_bad_rating = 0.95
 
 [ic]
 # Allows visibility and editing of flavor text (character descriptions)
-flavor_text = false
+# NC: character descriptions are required (nc.character_description_min_length), so the editor must show them.
+flavor_text = true
 
 [admin]
 # Should players be able to see their own notes?

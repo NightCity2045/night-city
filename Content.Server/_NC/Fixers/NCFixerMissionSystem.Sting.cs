@@ -60,7 +60,7 @@ public sealed partial class NCFixerMissionSystem
 
             active.Escorting = true;
             Follow(active, true);
-            Notify(active, Loc.GetString("nc-fixer-escort-joined", ("partner", Name(partner))));
+            Notify(active, () => Loc.GetString("nc-fixer-escort-joined", ("partner", Name(partner))));
         }
 
         // A point is passed once the partner has been led to it; each one raises the next moment of the talk.
@@ -78,11 +78,11 @@ public sealed partial class NCFixerMissionSystem
 
             var index = active.ReconVisited.Count;
             active.ReconVisited.Add(point);
-            Notify(active, Loc.GetString("nc-fixer-recon-progress",
+            Notify(active, () => Loc.GetString("nc-fixer-recon-progress",
                 ("done", active.ReconVisited.Count), ("total", active.ReconTargets.Count)));
             if (index < mission.Moments.Count && _conversations.TrySetNode(partner, mission.Moments[index]))
             {
-                Notify(active, Loc.GetString("nc-fixer-escort-moment", ("partner", Name(partner))));
+                Notify(active, () => Loc.GetString("nc-fixer-escort-moment", ("partner", Name(partner))));
                 OpenTalkForCrew(active, partner);
             }
 

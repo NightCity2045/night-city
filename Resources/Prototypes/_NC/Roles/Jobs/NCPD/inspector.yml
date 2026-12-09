@@ -24,12 +24,13 @@
     eyes: ClothingEyesGlassesSecurity
     gloves: ClothingHandsGlovesForensic
     id: NCPDInspectorPDA
-    ears: ClothingHeadsetSecurity
+    ears: NCClothingHeadsetNCPD
     belt: ClothingBeltSecurity
     armor: ClothingOuterVestDetective
     neck: NCPDWarrantCard
   storage:
     back:
+    - NCIdScanner
     - NCPDWarrantCardBrown
     - ForensicPad
     - ForensicScanner
@@ -44,7 +45,7 @@
     - Handcuffs
     - Handcuffs
     - HoloprojectorSecurity
-    - RadioHandheldSecurity
+    - NCRadioHandheldNCPD
 
 - type: jobIcon
   parent: JobIcon

@@ -152,22 +152,22 @@ public sealed partial class NCElevatorSystem : EntitySystem
 
         if (!TryGetCalledCabin((button.Owner, button.Comp), out var cabin, out var depth))
         {
-            _popup.PopupEntity(Loc.GetString("nc-elevator-call-unlinked"), button, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-elevator-call-unlinked"), button, user);
             return false;
         }
         if (cabin.Comp.TargetDepth != null)
         {
-            _popup.PopupEntity(Loc.GetString("nc-elevator-busy"), button, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-elevator-busy"), button, user);
             return false;
         }
         if (!CanCall(cabin, depth, out var offset, out var failure))
         {
-            _popup.PopupEntity(Loc.GetString(failure!), button, user);
+            _popup.PopupEntity(() => Loc.GetString(failure!), button, user);
             return false;
         }
         if (offset == 0)
         {
-            _popup.PopupEntity(Loc.GetString("nc-elevator-call-here"), button, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-elevator-call-here"), button, user);
             return true;
         }
 
@@ -175,11 +175,11 @@ public sealed partial class NCElevatorSystem : EntitySystem
         if (!TryStartTrip(cabin, offset, out failure))
         {
             StopTrip(cabin, failure);
-            _popup.PopupEntity(Loc.GetString(failure!), button, user);
+            _popup.PopupEntity(() => Loc.GetString(failure!), button, user);
             return false;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-elevator-call-accepted"), button, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-elevator-call-accepted"), button, user);
         return true;
     }
 

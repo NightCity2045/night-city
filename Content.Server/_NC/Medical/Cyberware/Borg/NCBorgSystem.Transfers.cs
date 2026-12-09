@@ -84,7 +84,7 @@ public sealed partial class NCBorgSystem
         };
         if (!valid)
         {
-            _popup.PopupEntity(Loc.GetString("nc-borg-transfer-unavailable"), target, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-borg-transfer-unavailable"), target, user);
             return false;
         }
         var organBody = kind == NCBorgTransferKind.Convert ? target : kind == NCBorgTransferKind.Dock ? target : core.Owner;
@@ -134,7 +134,7 @@ public sealed partial class NCBorgSystem
                           NCBorgTransferKind.Undock => TryUndock(core.AsNullable(), args.User),
                           _ => false,
                       });
-        _popup.PopupEntity(Loc.GetString(success ? "nc-borg-transfer-complete" : "nc-borg-transfer-unavailable"),
+        _popup.PopupEntity(() => Loc.GetString(success ? "nc-borg-transfer-complete" : "nc-borg-transfer-unavailable"),
             core, args.User);
     }
 

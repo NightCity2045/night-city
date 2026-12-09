@@ -24,14 +24,14 @@
     id: MilitechOperativePDA
     gloves: NCMilitechCombatGloves
     head: NCMilitechStandardHelmet
-    ears: ClothingHeadsetEngineering
+    ears: NCClothingHeadsetMilitech
     belt: NCMilitechStandardBelt
     armor: NCMilitechArmoredVest
   storage:
     belt:
     - Handcuffs
     - HoloprojectorSecurity
-    - RadioHandheldSecurity
+    - NCRadioHandheldMilitech
 
 - type: jobIcon
   parent: JobIcon

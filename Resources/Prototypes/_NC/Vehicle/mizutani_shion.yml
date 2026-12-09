@@ -45,7 +45,7 @@
   engineInertia: 0.32
   clutchTorque: 650
   steeringRate: 6.5
-  steeringAngle: 0.55
+  steeringAngle: 0.8
   keyboardSteeringRate: 4.5
   wheelbase: 2.4
   centerOfGravityHeight: 0.36
@@ -162,7 +162,7 @@
       chassis:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.825,-1.95,0.825,1.95"
+          bounds: "-0.719,-1.531,0.719,1.531"
         density: 201
         restitution: 0.05
         mask:

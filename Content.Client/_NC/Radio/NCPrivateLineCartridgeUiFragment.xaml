@@ -1,0 +1,17 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<radio:NCPrivateLineCartridgeUiFragment xmlns="https://spacestation14.io"
+                                        xmlns:radio="clr-namespace:Content.Client._NC.Radio"
+                                        Orientation="Vertical"
+                                        Margin="5"
+                                        HorizontalExpand="True"
+                                        VerticalExpand="True">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
+        <Label Name="StatusLabel" StyleClasses="LabelHeading" />
+        <RichTextLabel Name="HintLabel" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <LineEdit Name="CodeEdit" HorizontalExpand="True" PlaceHolder="{Loc 'nc-private-line-code-placeholder'}" />
+            <Button Name="SetButton" Text="{Loc 'nc-private-line-set'}" />
+            <Button Name="OffButton" Text="{Loc 'nc-private-line-off'}" />
+        </BoxContainer>
+    </BoxContainer>
+</radio:NCPrivateLineCartridgeUiFragment>

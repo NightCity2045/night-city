@@ -20,7 +20,7 @@
     back: ClothingBackpackMedical
     shoes: ClothingShoesColorWhite
     id: NCMedicalPsychologistPDA
-    ears: ClothingHeadsetMedical
+    ears: NCClothingHeadsetMedCenter
     outerClothing: ClothingOuterCoatLab
 
 - type: jobIcon

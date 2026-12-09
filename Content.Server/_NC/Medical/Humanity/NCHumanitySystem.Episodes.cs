@@ -280,7 +280,7 @@ public sealed partial class NCHumanitySystem
         brain.Comp.State.SupportCooldown = 60f;
         brain.Comp.State.Stress = Math.Max(0f, brain.Comp.State.Stress - 5f);
         MarkChanged(patient);
-        _popup.PopupEntity(Loc.GetString("nc-psychosis-grounded"), patient, patient, PopupType.Medium);
+        _popup.PopupEntity(() => Loc.GetString("nc-psychosis-grounded"), patient, patient, PopupType.Medium);
         _scheduler.Schedule(patient);
     }
 

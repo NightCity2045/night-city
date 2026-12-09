@@ -1,0 +1,19 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      x:Class="Content.Client._NC.News.NCNewsArticleWindow"
+                      Title="{Loc 'nc-news-article-title'}"
+                      SetSize="640 640"
+                      MinSize="420 360">
+    <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+        <BoxContainer Margin="14" Orientation="Vertical" SeparationOverride="10">
+            <Label Text="NEWS54" FontColorOverride="#E0403A" StyleClasses="LabelHeading" />
+            <RichTextLabel Name="HeadlineLabel" />
+            <Label Name="BylineLabel" FontColorOverride="#999999" />
+            <PanelContainer StyleClasses="LowDivider" />
+            <RichTextLabel Name="TextLabel" />
+            <BoxContainer Name="Photos" Orientation="Vertical" SeparationOverride="8" />
+        </BoxContainer>
+    </ScrollContainer>
+</controls:FancyWindow>

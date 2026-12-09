@@ -56,6 +56,7 @@ public sealed partial class NCDispatchSystem : EntitySystem
 
     public const int MaximumMessageLength = 120;
 
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -220,8 +221,8 @@ public sealed partial class NCDispatchSystem : EntitySystem
         if (!_prototypes.TryIndex(incident.Service, out var service))
             return;
 
-        var header = Loc.GetString("nc-dispatch-notification-header", ("service", Loc.GetString(service.Name)));
-        var text = Loc.GetString("nc-dispatch-notification-new",
+        string Header() => Loc.GetString("nc-dispatch-notification-header", ("service", Loc.GetString(service.Name)));
+        string Text() => Loc.GetString("nc-dispatch-notification-new",
             ("id", incident.Id),
             ("kind", KindName(incident.Kind)),
             ("location", incident.LocationText),
@@ -232,10 +233,12 @@ public sealed partial class NCDispatchSystem : EntitySystem
         foreach (var (uid, memberService, _) in _members)
         {
             if (memberService == incident.Service)
-                Notify(uid, header, text);
+                Notify(uid, Header, Text);
         }
 
         _dirty = true;
+        var announced = new NCDispatchIncidentAnnouncedEvent(incident);
+        RaiseLocalEvent(ref announced);
     }
 
     private void TellCaller(NCDispatchIncident incident, string text)
@@ -246,20 +249,22 @@ public sealed partial class NCDispatchSystem : EntitySystem
             return;
         }
 
-        Notify(caller, Loc.GetString("nc-dispatch-notification-header", ("service", Loc.GetString(service.Name))), text);
+        Notify(caller, () => Loc.GetString("nc-dispatch-notification-header", ("service", Loc.GetString(service.Name))), () => text);
     }
 
     /// <summary>A PDA notification when the person carries a PDA, a chat line otherwise.</summary>
-    public void Notify(EntityUid person, string header, string text)
+    /// <remarks>Header and text are built in the person's language.</remarks>
+    public void Notify(EntityUid person, Func<string> header, Func<string> text)
     {
+        using var culture = _culture.Use(person);
         if (FindPda(person) is { } pda)
         {
-            _cartridgeLoader.SendNotification(pda, header, text);
+            _cartridgeLoader.SendNotification(pda, header(), text());
             return;
         }
 
         if (TryComp<ActorComponent>(person, out var actor))
-            _chat.DispatchServerMessage(actor.PlayerSession, $"{header}: {text}");
+            _chat.DispatchServerMessage(actor.PlayerSession, $"{header()}: {text()}");
     }
 
     private EntityUid? FindPda(EntityUid person)

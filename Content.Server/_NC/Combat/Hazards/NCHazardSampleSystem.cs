@@ -53,7 +53,7 @@ public sealed partial class NCHazardSampleSystem : EntitySystem
         Refill(ent);
         if (ent.Comp.Stock < 1f)
         {
-            _popup.PopupEntity(Loc.GetString("nc-hazard-sample-spent"), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-hazard-sample-spent"), ent, user);
             return false;
         }
 
@@ -64,7 +64,7 @@ public sealed partial class NCHazardSampleSystem : EntitySystem
             NeedHand = true,
         });
         if (started)
-            _popup.PopupEntity(Loc.GetString("nc-hazard-sample-start"), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-hazard-sample-start"), ent, user);
         return started;
     }
 
@@ -81,7 +81,7 @@ public sealed partial class NCHazardSampleSystem : EntitySystem
         var units = MathF.Min(ent.Comp.UnitsPerDraw, MathF.Min(ent.Comp.Stock, solution.AvailableVolume.Float()));
         if (units < 0.5f)
         {
-            _popup.PopupEntity(Loc.GetString(ent.Comp.Stock < 1f ? "nc-hazard-sample-spent" : "nc-hazard-sample-full"),
+            _popup.PopupEntity(() => Loc.GetString(ent.Comp.Stock < 1f ? "nc-hazard-sample-spent" : "nc-hazard-sample-full"),
                 ent, args.User);
             return;
         }
@@ -90,7 +90,7 @@ public sealed partial class NCHazardSampleSystem : EntitySystem
             return;
 
         ent.Comp.Stock = MathF.Max(0f, ent.Comp.Stock - accepted.Float());
-        _popup.PopupEntity(Loc.GetString("nc-hazard-sample-done", ("units", accepted.Float())), ent, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-hazard-sample-done", ("units", accepted.Float())), ent, args.User);
     }
 
     private void OnExamined(Entity<NCHazardSampleComponent> ent, ref ExaminedEvent args)

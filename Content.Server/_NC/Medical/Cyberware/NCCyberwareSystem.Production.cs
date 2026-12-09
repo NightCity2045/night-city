@@ -75,7 +75,7 @@ public sealed partial class NCCyberwareSystem
         QueueDel(wrap);
         module.FactoryPrepared = true;
         RecordService(expectedModule, NCCyberwareServiceOperation.Prepared, Guid.NewGuid());
-        _assemblyPopup.PopupEntity(Loc.GetString("nc-cyber-production-prepared"), bench, user);
+        _assemblyPopup.PopupEntity(() => Loc.GetString("nc-cyber-production-prepared"), bench, user);
         return true;
     }
 }

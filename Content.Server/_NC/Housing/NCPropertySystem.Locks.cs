@@ -75,7 +75,7 @@ public sealed partial class NCPropertySystem
     {
         if (!CanToggleLock(user, door))
         {
-            _popup.PopupEntity(Loc.GetString(door.Comp.Broken ? "nc-property-lock-broken" : "nc-property-lock-no-key"),
+            _popup.PopupEntity(() => Loc.GetString(door.Comp.Broken ? "nc-property-lock-broken" : "nc-property-lock-no-key"),
                 door, user);
             return false;
         }
@@ -86,7 +86,7 @@ public sealed partial class NCPropertySystem
         door.Comp.Locked = locked;
         Dirty(door);
         _audio.PlayPvs(locked ? LockSound : UnlockSound, door, AudioParams.Default.WithVolume(-4f));
-        _popup.PopupEntity(Loc.GetString(locked ? "nc-property-lock-locked" : "nc-property-lock-unlocked"), door, user);
+        _popup.PopupEntity(() => Loc.GetString(locked ? "nc-property-lock-locked" : "nc-property-lock-unlocked"), door, user);
         return true;
     }
 
@@ -150,7 +150,7 @@ public sealed partial class NCPropertySystem
     {
         if (!IsSecured(door))
         {
-            _popup.PopupEntity(Loc.GetString("nc-property-break-not-locked"), door, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-property-break-not-locked"), door, user);
             return false;
         }
 
@@ -164,7 +164,7 @@ public sealed partial class NCPropertySystem
         if (started)
         {
             _audio.PlayPvs(pick.Comp.Sound, door, AudioParams.Default.WithVolume(-8f).WithMaxDistance(3f));
-            _popup.PopupEntity(Loc.GetString("nc-property-lockpick-start"), door, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-property-lockpick-start"), door, user);
         }
 
         return started;
@@ -188,18 +188,18 @@ public sealed partial class NCPropertySystem
             Dirty(ent);
             ReleaseBolts(ent);
             _audio.PlayPvs(UnlockSound, ent, AudioParams.Default.WithVolume(-8f).WithMaxDistance(3f));
-            _popup.PopupEntity(Loc.GetString("nc-property-lockpick-done"), ent, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-property-lockpick-done"), ent, args.User);
             return;
         }
 
         if (_random.Prob(Math.Clamp(pick.BreakChance, 0f, 1f)))
         {
-            _popup.PopupEntity(Loc.GetString("nc-property-lockpick-snapped"), ent, args.User, PopupType.MediumCaution);
+            _popup.PopupEntity(() => Loc.GetString("nc-property-lockpick-snapped"), ent, args.User, PopupType.MediumCaution);
             QueueDel(used);
             return;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-property-lockpick-failed"), ent, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-property-lockpick-failed"), ent, args.User);
     }
 
     /// <summary>Starts ramming a locked door. False when the lock is already open or broken.</summary>
@@ -207,7 +207,7 @@ public sealed partial class NCPropertySystem
     {
         if (!IsSecured(door))
         {
-            _popup.PopupEntity(Loc.GetString("nc-property-break-not-locked"), door, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-property-break-not-locked"), door, user);
             return false;
         }
 
@@ -236,7 +236,7 @@ public sealed partial class NCPropertySystem
         if (ent.Comp.Blows < ram.Blows)
         {
             _audio.PlayPvs(ram.BlowSound, ent, AudioParams.Default.WithVolume(4f).WithMaxDistance(20f));
-            _popup.PopupEntity(Loc.GetString("nc-property-ram-blow"), ent, PopupType.LargeCaution);
+            _popup.PopupEntity(() => Loc.GetString("nc-property-ram-blow"), ent, PopupType.LargeCaution);
             args.Repeat = true;
             return;
         }
@@ -246,7 +246,7 @@ public sealed partial class NCPropertySystem
         Dirty(ent);
         ReleaseBolts(ent);
         _audio.PlayPvs(ram.BreakSound, ent, AudioParams.Default.WithVolume(4f).WithMaxDistance(20f));
-        _popup.PopupEntity(Loc.GetString("nc-property-ram-broken"), ent, PopupType.LargeCaution);
+        _popup.PopupEntity(() => Loc.GetString("nc-property-ram-broken"), ent, PopupType.LargeCaution);
     }
 
     /// <summary>Whether a break-in has something to open: the property lock is shut or the airlock bolts are down.</summary>

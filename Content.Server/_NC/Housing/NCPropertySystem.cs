@@ -83,6 +83,7 @@ public sealed partial class NCPropertySystem : EntitySystem
     private static readonly TimeSpan DeniedPopupCooldown = TimeSpan.FromSeconds(2);
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private NCPersistenceModeSystem _persistence = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -521,12 +522,12 @@ public sealed partial class NCPropertySystem : EntitySystem
             if (lease.PaidUntil <= now)
             {
                 Vacate(lease);
-                Notify(tenant, Loc.GetString("nc-property-evicted", ("property", name)));
+                Notify(tenant, () => Loc.GetString("nc-property-evicted", ("property", name)));
             }
             else if (!lease.Warned && lease.PaidUntil.Elapsed - now.Elapsed <= Config.WarningTime)
             {
                 lease.Warned = true;
-                Notify(tenant, Loc.GetString("nc-property-expiring", ("property", name)));
+                Notify(tenant, () => Loc.GetString("nc-property-expiring", ("property", name)));
             }
         }
     }
@@ -554,14 +555,14 @@ public sealed partial class NCPropertySystem : EntitySystem
         }
     }
 
-    private void Notify(int profileId, string message)
+    private void Notify(int profileId, Func<string> message)
     {
         foreach (var session in _players.Sessions)
         {
             if (_preferences.TryGetSelectedNCCharacterId(session.UserId, out var character) && character.IsValid &&
                 character.Value == profileId)
             {
-                _chat.DispatchServerMessage(session, message);
+                _chat.DispatchServerMessage(session, _culture.For(session, message));
             }
         }
     }
@@ -604,7 +605,7 @@ public sealed partial class NCPropertySystem : EntitySystem
         if (args.User is { } denied && _timing.CurTime >= _deniedPopups.GetValueOrDefault(denied))
         {
             _deniedPopups[denied] = _timing.CurTime + DeniedPopupCooldown;
-            _popup.PopupEntity(Loc.GetString("nc-property-door-locked"), ent, denied);
+            _popup.PopupEntity(() => Loc.GetString("nc-property-door-locked"), ent, denied);
         }
     }
 

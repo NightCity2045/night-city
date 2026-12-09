@@ -139,7 +139,8 @@ public sealed partial class NCVehicleDriveSystem : EntitySystem
             drive.LongitudinalSlip = 0;
             drive.LateralSlip = 0;
             var acceleration = (-rotation).RotateVec((body.LinearVelocity - drive.PreviousVelocity) / dt);
-            UpdateRollover(uid, drive, body, acceleration.X, dt);
+            // Side grip beyond a real tyre's is a map-scale allowance; the chassis rolls on the real share of it.
+            UpdateRollover(uid, drive, body, acceleration.X / tuning.CorneringGrip, dt);
             drive.PreviousVelocity = body.LinearVelocity;
             for (var substep = 0; substep < steps; substep++)
                 Step(uid, drive, body, tuning, rotation, acceleration, surfaces, step, 1f / steps);
@@ -275,7 +276,13 @@ public sealed partial class NCVehicleDriveSystem : EntitySystem
             xy += contact.X * contact.Y;
         }
         var weight = body.Mass * tuning.Gravity;
-        var moment = weight * (drive.AssemblyCenter - centroid) - body.Mass * tuning.CenterOfGravityHeight * acceleration;
+        // Side load transfer follows the real share of the cornering force, so the inner tyres keep their load.
+        var transfer = new Vector2(acceleration.X / tuning.CorneringGrip, acceleration.Y);
+        var moment = weight * (drive.AssemblyCenter - centroid) - body.Mass * tuning.CenterOfGravityHeight * transfer;
+        // Full lock at speed would only scrub the front tyres; the lock shrinks to the angle that turns tightest.
+        var steeringAngle = NCVehicleDriveMath.SpeedSteeringLimit(
+            tuning.SteeringAngle * (calibration?.SteeringMultiplier ?? 1), body.LinearVelocity.Length(),
+            tuning.Wheelbase, tuning.Friction * tuning.CorneringGrip * tuning.Gravity, tuning.SpeedSteeringMargin);
         var totalLoad = 0f;
         foreach (var wheel in tuning.Wheels)
             totalLoad += NCVehicleDriveMath.NormalLoad(wheel.Position - centroid, xx, yy, xy, weight, moment, tuning.Wheels.Count);
@@ -290,7 +297,7 @@ public sealed partial class NCVehicleDriveSystem : EntitySystem
                 NCVehiclePerformanceCompiler.Get(drive.AssemblyFunctions, NCVehicleFunction.Suspension, i);
             var offset = rotation.RotateVec(wheel.Position - drive.AssemblyCenter);
             var velocity = body.LinearVelocity + new Vector2(-offset.Y, offset.X) * body.AngularVelocity;
-            var heading = rotation + new Angle(wheel.Steered ? drive.Steering * tuning.SteeringAngle * (calibration?.SteeringMultiplier ?? 1) *
+            var heading = rotation + new Angle(wheel.Steered ? drive.Steering * steeringAngle *
                 NCVehiclePerformanceCompiler.Get(drive.AssemblyFunctions, NCVehicleFunction.Steering) : 0);
             var forward = heading.RotateVec(Vector2.UnitY);
             var right = heading.RotateVec(Vector2.UnitX);
@@ -323,7 +330,7 @@ public sealed partial class NCVehicleDriveSystem : EntitySystem
             if (electronics && tuning.StabilityControl && drive.HandbrakeApplication < 0.1f && roadSpeed > tuning.LowSpeed)
             {
                 // ESC requests selective tyre braking; available grip still bounds its yaw correction.
-                var targetYaw = longitudinal * MathF.Tan(drive.Steering * tuning.SteeringAngle * (calibration?.SteeringMultiplier ?? 1)) / tuning.Wheelbase;
+                var targetYaw = longitudinal * MathF.Tan(drive.Steering * steeringAngle) / tuning.Wheelbase;
                 var yawError = targetYaw - body.AngularVelocity;
                 if (wheel.Steered && wheel.Position.X * yawError < 0)
                     braking += Math.Min(tuning.StabilityBrakeLimit, Math.Abs(yawError) * tuning.StabilityGain) *
@@ -346,9 +353,11 @@ public sealed partial class NCVehicleDriveSystem : EntitySystem
             drive.LongitudinalSlip = Math.Max(drive.LongitudinalSlip, Math.Abs(slip));
             drive.LateralSlip = Math.Max(drive.LateralSlip,
                 Math.Abs(lateral) / Math.Max(Math.Abs(longitudinal), tuning.LowSpeed));
+            // The handbrake slides the rear out as before: it eases the extra cornering grip away with the plain one.
             var lateralGrip = wheel.Handbrake
-                ? 1 - drive.HandbrakeApplication * (1 - tuning.HandbrakeLateralGrip)
-                : 1;
+                ? (1 - drive.HandbrakeApplication * (1 - tuning.HandbrakeLateralGrip)) *
+                    (tuning.CorneringGrip - drive.HandbrakeApplication * (tuning.CorneringGrip - 1))
+                : tuning.CorneringGrip;
             var force = NCVehicleDriveMath.LimitGripEllipse(new Vector2(
                 -lateral * tuning.LateralStiffness,
                 slip * tuning.LongitudinalStiffness), grip, lateralGrip);
@@ -426,6 +435,8 @@ public sealed partial class NCVehicleDriveSystem : EntitySystem
             !NCVehicleDriveMath.Nonnegative(value.ClutchTorque) ||
             !NCVehicleDriveMath.Nonnegative(value.ClutchCoupling) ||
             !NCVehicleDriveMath.Nonnegative(value.SteeringAngle) ||
+            !NCVehicleDriveMath.Positive(value.CorneringGrip) ||
+            !NCVehicleDriveMath.Nonnegative(value.SpeedSteeringMargin) ||
             !NCVehicleDriveMath.Nonnegative(value.SteeringReturn) ||
             !NCVehicleDriveMath.Nonnegative(value.Friction) ||
             !NCVehicleDriveMath.Nonnegative(value.LongitudinalStiffness) ||

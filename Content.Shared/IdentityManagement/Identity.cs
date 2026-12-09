@@ -40,6 +40,9 @@ public static class Identity
         var identName = ent.GetComponent<MetaDataComponent>(ident.Value).EntityName;
         if (viewer == null || !CanSeeThroughIdentity(uid, viewer.Value, ent))
         {
+            // NC: a player character the viewer has been introduced to goes by that name while the face is in view.
+            if (viewer != null && Content.Shared._NC.Identity.NCIdentityNames.TryGetSeenName(uid, viewer.Value, ent, out var seen))
+                return seen;
             return identName;
         }
         if (uidName == identName)

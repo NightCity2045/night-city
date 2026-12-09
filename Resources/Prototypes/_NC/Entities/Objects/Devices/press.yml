@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Press camera: used on a spot in sight (up to 10 tiles), it photographs the 9x7 tile frame around it as the
+# photographer sees it; the photograph lands in their hands. Use a photograph in hand to look at it.
+- type: entity
+  parent: BaseItem
+  id: NCPressCamera
+  name: press camera
+  description: A News54 press camera. Point, shoot, and the city has its front page.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/travel_camera.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Clothing
+    slots:
+    - NECK
+    sprite: Objects/Devices/travel_camera.rsi
+  - type: NCPressCamera
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseItem
+  id: NCPhotograph
+  name: photograph
+  description: A glossy print. Use it in hand to take a look.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/photograph.rsi
+    state: black
+  - type: Item
+    size: Tiny
+  - type: NCPhoto

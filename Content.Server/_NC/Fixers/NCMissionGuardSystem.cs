@@ -399,7 +399,8 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
         if (lines.Count == 0)
             return;
 
-        _chat.TrySendInGameICMessage(guard, Loc.GetString(_random.Pick(lines)), InGameICChatType.Speak, false);
+        var line = _random.Pick(lines);
+        _chat.TrySendLocalizedICMessage(guard, () => Loc.GetString(line), InGameICChatType.Speak);
     }
 }
 

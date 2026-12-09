@@ -80,7 +80,7 @@ public sealed partial class NCPropertySystem
 
     private void Report(Entity<NCRealEstateTerminalComponent> ent, EntityUid user, bool success, string done, string error)
     {
-        _popup.PopupEntity(Loc.GetString(success ? done : error), ent, user);
+        _popup.PopupEntity(() => Loc.GetString(success ? done : error), ent, user);
         UpdateAgencies();
     }
 

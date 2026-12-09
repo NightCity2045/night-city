@@ -205,7 +205,7 @@ public sealed partial class NCPharmaSynthesisSystem : EntitySystem
         if (!_batches.TryCreateBatch(formula, profile, inputs, producer, ToPrettyString(station), out var batch))
         {
             Log.Error($"Synthesis of {formula} at {ToPrettyString(station)} produced no batch.");
-            _popup.PopupEntity(Loc.GetString("nc-pharma-station-failed"), station);
+            _popup.PopupEntity(() => Loc.GetString("nc-pharma-station-failed"), station);
             UpdateUi(station, NCPharmaStationNotice.Failed);
             return;
         }
@@ -222,7 +222,7 @@ public sealed partial class NCPharmaSynthesisSystem : EntitySystem
             packs++;
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-pharma-station-finished", ("code", batch.BatchCode)), station);
+        _popup.PopupEntity(() => Loc.GetString("nc-pharma-station-finished", ("code", batch.BatchCode)), station);
         UpdateUi(station, NCPharmaStationNotice.Finished);
     }
 

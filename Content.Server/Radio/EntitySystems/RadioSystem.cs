@@ -31,6 +31,8 @@ public sealed partial class RadioSystem : EntitySystem
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
 
+    [Dependency] private Content.Server._NC.Identity.NCAcquaintanceSystem _acquaintances = default!; // NC
+
     public override void Initialize()
     {
         base.Initialize();
@@ -59,7 +61,7 @@ public sealed partial class RadioSystem : EntitySystem
         _chatManager.ChatMessageToOne(
             ChatChannel.Radio,
             message.Message,
-            message.WrappedMessage,
+            _acquaintances.RadioWrapped(args, uid),
             args.MessageSource,
             message.HideChat,
             actor.PlayerSession.Channel,
@@ -82,7 +84,8 @@ public sealed partial class RadioSystem : EntitySystem
     /// </summary>
     /// <param name="messageSource">Entity that spoke the message</param>
     /// <param name="radioSource">Entity that picked up the message and will send it, e.g. headset</param>
-    public void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true)
+    public void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true,
+        Func<string>? localizedMessage = null, Func<string>? localizedSpeaker = null) // NC: built again in each listener's language
     {
         // TODO if radios ever garble / modify messages, feedback-prevention needs to be handled better than this.
         if (!_messages.Add(message))
@@ -104,14 +107,22 @@ public sealed partial class RadioSystem : EntitySystem
             ? FormattedMessage.EscapeText(message)
             : message;
 
-        var wrappedMessage = Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
+        // NC-Edit-Start: the wrapper can be built again in another listener's language.
+        var verbId = _random.Pick(speech.SpeechVerbStrings);
+        string Wrap(string speakerName, string text) => Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
             ("color", channel.Color),
             ("fontType", speech.FontId),
             ("fontSize", speech.FontSize),
-            ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
+            ("verb", Loc.GetString(verbId)),
             ("channel", $"\\[{channel.LocalizedName}\\]"),
-            ("name", name),
-            ("message", content));
+            ("name", speakerName),
+            ("message", text));
+
+        var wrappedMessage = Wrap(name, content);
+        string NCWrap(string? heard) => Wrap(
+            heard ?? (localizedSpeaker != null ? FormattedMessage.EscapeText(localizedSpeaker()) : name),
+            localizedMessage == null ? content : escapeMarkup ? FormattedMessage.EscapeText(localizedMessage()) : localizedMessage());
+        // NC-Edit-End
 
         // most radios are relayed to chat, so lets parse the chat message beforehand
         var chat = new ChatMessage(
@@ -121,7 +132,9 @@ public sealed partial class RadioSystem : EntitySystem
             NetEntity.Invalid,
             null);
         var chatMsg = new MsgChatMessage { Message = chat };
-        var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg);
+        // NC: a voice changer speaks for itself; a true voice is named per listener.
+        var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg,
+            evt.VoiceName == MetaData(messageSource).EntityName ? name : null, NCWrap);
 
         var sendAttemptEv = new RadioSendAttemptEvent(channel, radioSource);
         RaiseLocalEvent(ref sendAttemptEv);

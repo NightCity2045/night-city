@@ -1,0 +1,117 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Night City headsets: the organization's key and the common key (city frequency and News54 FM).
+
+- type: entity
+  parent: ClothingHeadset
+  id: NCClothingHeadsetNCPD
+  name: NCPD headset
+  description: A police band headset. Dispatch never sleeps.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - NCEncryptionKeyNCPD
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: _NC/Clothing/Ears/Headsets/ncpd.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Ears/Headsets/ncpd.rsi
+
+- type: entity
+  parent: ClothingHeadset
+  id: NCClothingHeadsetTraumaTeam
+  name: Trauma Team headset
+  description: Trauma Team comms. Every second counts.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - NCEncryptionKeyTraumaTeam
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: _NC/Clothing/Ears/Headsets/trauma.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Ears/Headsets/trauma.rsi
+
+- type: entity
+  parent: ClothingHeadset
+  id: NCClothingHeadsetMedCenter
+  name: MedCenter headset
+  description: MedCenter staff comms.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - NCEncryptionKeyMedCenter
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: _NC/Clothing/Ears/Headsets/medcenter.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Ears/Headsets/medcenter.rsi
+
+- type: entity
+  parent: ClothingHeadset
+  id: NCClothingHeadsetMilitech
+  name: Militech headset
+  description: Militech field office comms, encrypted.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - NCEncryptionKeyMilitech
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: _NC/Clothing/Ears/Headsets/militech.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Ears/Headsets/militech.rsi
+
+- type: entity
+  parent: ClothingHeadset
+  id: NCClothingHeadsetBiotechnica
+  name: Biotechnica headset
+  description: Biotechnica field office comms, encrypted.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - NCEncryptionKeyBiotechnica
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: _NC/Clothing/Ears/Headsets/biotechnica.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Ears/Headsets/biotechnica.rsi
+
+- type: entity
+  parent: ClothingHeadset
+  id: NCClothingHeadsetZhirafa
+  name: Zhirafa headset
+  description: Zhirafa municipal services comms.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - NCEncryptionKeyZhirafa
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: _NC/Clothing/Ears/Headsets/zhirafa.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Ears/Headsets/zhirafa.rsi
+
+- type: entity
+  parent: ClothingHeadset
+  id: NCClothingHeadsetNews54
+  name: News54 headset
+  description: The newsroom in your ear.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - NCEncryptionKeyNews54
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: _NC/Clothing/Ears/Headsets/news54.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Ears/Headsets/news54.rsi

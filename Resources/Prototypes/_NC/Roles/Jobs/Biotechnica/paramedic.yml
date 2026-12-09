@@ -27,7 +27,7 @@
     mask: ClothingMaskBiotechnicaMedtech
     gloves: ClothingHandsGlovesBiotechnica
     id: BiotechnicaParamedicPDA
-    ears: ClothingHeadsetScience
+    ears: NCClothingHeadsetBiotechnica
     belt: ClothingBeltMedicalFilled
     armor: ClothingOuterArmorBiotechBulletproof
     outerClothing: ClothingOuterCoatBiotechnicaMedtechAdvanced

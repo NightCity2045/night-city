@@ -366,7 +366,7 @@ public sealed partial class NCCyberwareSystem
             _ => null,
         };
         if (message != null)
-            _assemblyPopup.PopupEntity(Loc.GetString(message), body, body);
+            _assemblyPopup.PopupEntity(() => Loc.GetString(message), body, body);
     }
 
     private static float EffectivePowerLoad(NCCyberwareComponent module, NCCyberwarePrototype profile, TimeSpan now)

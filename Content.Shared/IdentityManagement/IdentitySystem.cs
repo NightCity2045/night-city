@@ -243,6 +243,15 @@ public sealed partial class IdentitySystem : EntitySystem
         var ev = new SeeIdentityAttemptEvent();
 
         RaiseLocalEvent(target, ev);
+        // NC-Edit-Start: a player character is a stranger to everyone by default: sex and age, plus the name on a
+        // card they hold or wear. Who knows them by name sees it through Identity.Name with a viewer.
+        if (HasComp<Content.Shared._NC.Identity.NCPlayerCharacterComponent>(target))
+        {
+            var stranger = Content.Shared._NC.Identity.NCIdentityNames.Stranger(representation.TrueGender,
+                representation.AgeString);
+            return representation.PresumedName == null ? stranger : $"{stranger} ({representation.PresumedName})";
+        }
+        // NC-Edit-End
         return representation.ToStringKnown(!ev.Cancelled, ev.NameOverride);
     }
 

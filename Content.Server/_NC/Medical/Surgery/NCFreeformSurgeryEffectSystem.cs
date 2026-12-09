@@ -640,7 +640,7 @@ public sealed partial class NCFreeformSurgeryEffectSystem : EntitySystem
         if (!_hands.TryPickupAnyHand(context.Surgeon, extracted))
         {
             _popup.PopupEntity(
-                Loc.GetString("nc-medical-freeform-surgery-extracted-foreign-body-placed"),
+                () => Loc.GetString("nc-medical-freeform-surgery-extracted-foreign-body-placed"),
                 extracted,
                 context.Surgeon,
                 PopupType.SmallCaution);
@@ -685,7 +685,7 @@ public sealed partial class NCFreeformSurgeryEffectSystem : EntitySystem
             // NC: Detachment already placed the live entity at the patient's coordinates. Never hide a
             // successful extraction merely because the surgeon kept every hand occupied.
             _popup.PopupEntity(
-                Loc.GetString("nc-medical-freeform-surgery-extracted-organ-placed"),
+                () => Loc.GetString("nc-medical-freeform-surgery-extracted-organ-placed"),
                 detached,
                 context.Surgeon,
                 PopupType.SmallCaution);

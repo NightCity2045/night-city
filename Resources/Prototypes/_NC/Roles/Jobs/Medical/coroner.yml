@@ -24,7 +24,7 @@
     mask: ClothingMaskSterile
     gloves: ClothingHandsGlovesForensic
     id: NCMedicalCoronerPDA
-    ears: ClothingHeadsetMedical
+    ears: NCClothingHeadsetMedCenter
     belt: ClothingBeltMedicalFilled
     outerClothing: ClothingOuterCoatLab
   storage:

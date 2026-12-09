@@ -21,16 +21,17 @@
     shoes: ClothingShoesBootsJack
     eyes: ClothingEyesGlassesSecurity
     id: NCPDCadetPDA
-    ears: ClothingHeadsetSecurity
+    ears: NCClothingHeadsetNCPD
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBasicSlim
     pocket2: BookSecurity
   storage:
     back:
+    - NCIdScanner
     - WantedListCartridge
     belt:
     - Handcuffs
-    - RadioHandheldSecurity
+    - NCRadioHandheldNCPD
 
 - type: jobIcon
   parent: JobIcon

@@ -44,6 +44,10 @@ public static class NCBankFormat
             NCBankTransactionKind.ServiceRefund => "nc-bank-kind-service-refund",
             NCBankTransactionKind.CleanupBonus => "nc-bank-kind-cleanup-bonus",
             NCBankTransactionKind.CleanupIncome => "nc-bank-kind-cleanup-income",
+            NCBankTransactionKind.LoanIssued => "nc-bank-kind-loan-issued",
+            NCBankTransactionKind.LoanRepayment => "nc-bank-kind-loan-repayment",
+            NCBankTransactionKind.NewsRoyalty => "nc-bank-kind-news-royalty",
+            NCBankTransactionKind.NewsIncome => "nc-bank-kind-news-income",
             _ => "nc-bank-kind-unknown",
         });
     }

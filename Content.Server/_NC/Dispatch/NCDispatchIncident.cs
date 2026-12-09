@@ -52,3 +52,7 @@ public sealed class NCDispatchIncident
     public bool Refunded;
     public bool Arrived;
 }
+
+/// <summary>Raised when a new incident is announced to its service, for the radio dispatcher to read out.</summary>
+[ByRefEvent]
+public readonly record struct NCDispatchIncidentAnnouncedEvent(NCDispatchIncident Incident);

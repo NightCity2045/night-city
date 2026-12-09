@@ -11,6 +11,7 @@ public enum NCForensicMatchKind : byte
 {
     Fingerprint,
     Dna,
+    Face,
     WeaponRegistered,
     WeaponUnregistered,
 }
@@ -42,6 +43,18 @@ public sealed partial class NCForensicLookupSystem : EntitySystem
             if (string.Equals(print.Fingerprint, trimmed, StringComparison.OrdinalIgnoreCase))
             {
                 kind = NCForensicMatchKind.Fingerprint;
+                name = Name(uid);
+                return true;
+            }
+        }
+
+        // A face code from an ID scanner's photo.
+        var faces = EntityQueryEnumerator<Content.Shared._NC.Identity.NCPlayerCharacterComponent>();
+        while (faces.MoveNext(out var uid, out var face))
+        {
+            if (face.Faceprint.Length > 0 && string.Equals(face.Faceprint, trimmed, StringComparison.OrdinalIgnoreCase))
+            {
+                kind = NCForensicMatchKind.Face;
                 name = Name(uid);
                 return true;
             }

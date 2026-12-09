@@ -432,7 +432,7 @@ public sealed partial class NCBossSystem : EntitySystem
     private void Say(EntityUid boss, NCBossAbility ability)
     {
         if (ability.Line is { } line)
-            _chat.TrySendInGameICMessage(boss, Loc.GetString(line), InGameICChatType.Speak, ChatTransmitRange.Normal);
+            _chat.TrySendLocalizedICMessage(boss, () => Loc.GetString(line), InGameICChatType.Speak);
     }
 
     #endregion

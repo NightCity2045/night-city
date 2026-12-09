@@ -18,7 +18,7 @@ namespace Content.Server._NC.Combat.Guns;
 /// or a revolver cylinder after the spent casings come out. Driven by <see cref="NCCanReloadPrecondition"/> and
 /// <see cref="NCReloadGunOperator"/>.
 /// </summary>
-public sealed class NCNpcReloadSystem : EntitySystem
+public sealed partial class NCNpcReloadSystem : EntitySystem
 {
     /// <summary>How deep into bags and pouches an NPC looks for ammunition.</summary>
     private const int SearchDepth = 2;

@@ -218,3 +218,24 @@
   id: NCShopCatFinishes
   name: nc-shop-category-finishes
   priority: 65
+
+# ---- car dealer
+- type: ncShopCategory
+  id: NCShopCatCarsEconomy
+  name: nc-shop-category-cars-economy
+  priority: 0
+
+- type: ncShopCategory
+  id: NCShopCatCarsUtility
+  name: nc-shop-category-cars-utility
+  priority: 1
+
+- type: ncShopCategory
+  id: NCShopCatCarsLuxury
+  name: nc-shop-category-cars-luxury
+  priority: 2
+
+- type: ncShopCategory
+  id: NCShopCatCarsSport
+  name: nc-shop-category-cars-sport
+  priority: 3

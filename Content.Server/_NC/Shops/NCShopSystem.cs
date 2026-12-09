@@ -3,12 +3,14 @@
 using System.Linq;
 using Content.Server._NC.Bank;
 using Content.Shared._NC.Shops;
+using Content.Shared._NC.Vehicle.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Item;
 using Content.Shared.Popups;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._NC.Shops;
@@ -17,10 +19,15 @@ namespace Content.Server._NC.Shops;
 /// Shop vending machines. Each machine sells its catalog for money taken straight from the buyer's bank account
 /// (the money leaves the economy) and holds a fixed stock that refills every round. Small goods go into the
 /// buyer's hands; furniture and other big things appear at the nearest pickup point, or in front of the machine.
+/// Vehicles are delivered only onto a clear vehicle bay (<see cref="NCShopPickupPointComponent.Vehicles"/>) and
+/// raise <see cref="NCShopGoodsDispensedEvent"/> so the vehicle is registered to the buyer.
 /// </summary>
 public sealed partial class NCShopSystem : EntitySystem
 {
     private const float PickupRange = 8f;
+
+    /// <summary>How far a car dealer looks for its delivery bay.</summary>
+    private const float VehicleBayRange = 14f;
 
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IComponentFactory _factory = default!;
@@ -61,14 +68,14 @@ public sealed partial class NCShopSystem : EntitySystem
         var user = args.Actor;
         if (!_bank.TryGetCharacterAccount(user, out var account))
         {
-            _popup.PopupEntity(Loc.GetString("nc-shop-error-no-account"), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-shop-error-no-account"), ent, user);
             return;
         }
 
         if (TryBuy(ent, user, account, args.Index, out var error))
-            _popup.PopupEntity(Loc.GetString("nc-shop-bought"), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-shop-bought"), ent, user);
         else
-            _popup.PopupEntity(Loc.GetString(error), ent, user);
+            _popup.PopupEntity(() => Loc.GetString(error), ent, user);
 
         UpdateUi(ent);
     }
@@ -86,9 +93,35 @@ public sealed partial class NCShopSystem : EntitySystem
         }
 
         var entry = catalog.Entries[index];
-        if (stock[index] <= 0)
+        if (stock[index] == 0)
         {
             error = "nc-shop-error-sold-out";
+            return false;
+        }
+
+        // A vehicle needs a clear bay; nothing is charged when there is none.
+        EntityUid? bay = null;
+        if (IsVehicle(entry.Item))
+        {
+            bay = FindVehicleBay(shop);
+            if (bay == null)
+            {
+                error = "nc-shop-error-no-bay";
+                return false;
+            }
+
+            if (!IsBayClear(bay.Value))
+            {
+                error = "nc-shop-error-bay-occupied";
+                return false;
+            }
+        }
+
+        var attempt = new NCShopPurchaseAttemptEvent(user, entry.Item);
+        RaiseLocalEvent(ref attempt);
+        if (attempt.Error is { } refused)
+        {
+            error = refused;
             return false;
         }
 
@@ -98,8 +131,12 @@ public sealed partial class NCShopSystem : EntitySystem
             return false;
         }
 
-        stock[index]--;
-        var goods = Dispense(shop, user, entry.Item);
+        // A negative stock never runs out.
+        if (stock[index] > 0)
+            stock[index]--;
+        var goods = bay is { } vehicleBay ? DeliverVehicle(vehicleBay, entry.Item) : Dispense(shop, user, entry.Item);
+        var dispensed = new NCShopGoodsDispensedEvent(user);
+        RaiseLocalEvent(goods, ref dispensed);
         if (catalog.RegistersWeapons)
             _ballistics.TryRegister(goods, Name(user), Loc.GetString(catalog.Name));
         return true;
@@ -118,6 +155,80 @@ public sealed partial class NCShopSystem : EntitySystem
         return Spawn(item, GetPickupSpot(shop));
     }
 
+    private bool IsVehicle(EntProtoId item) =>
+        _prototypes.Index(item).TryGetComponent<NCVehicleComponent>(out _, _factory);
+
+    /// <summary>The nearest vehicle bay of a car dealer.</summary>
+    public EntityUid? FindVehicleBay(EntityUid shop)
+    {
+        var xform = Transform(shop);
+        var origin = _transform.GetWorldPosition(xform);
+        EntityUid? best = null;
+        var bestDistance = float.MaxValue;
+        foreach (var point in _lookup.GetEntitiesInRange<NCShopPickupPointComponent>(xform.Coordinates, VehicleBayRange))
+        {
+            if (!point.Comp.Vehicles)
+                continue;
+
+            var distance = (_transform.GetWorldPosition(point) - origin).LengthSquared();
+            if (distance < bestDistance)
+            {
+                bestDistance = distance;
+                best = point;
+            }
+        }
+
+        return best;
+    }
+
+    /// <summary>The bay's area in world space: its centre, its half size and its rotation.</summary>
+    private (MapCoordinates Centre, System.Numerics.Vector2 Half, Angle Rotation) BayArea(Entity<NCShopPickupPointComponent> bay)
+    {
+        var (position, rotation) = _transform.GetWorldPositionRotation(bay);
+        var centre = position + rotation.RotateVec(bay.Comp.Offset);
+        return (new MapCoordinates(centre, Transform(bay).MapID), bay.Comp.Size / 2, rotation);
+    }
+
+    /// <summary>Where a vehicle delivered to this bay stands and which way it faces.</summary>
+    public bool TryGetBayPlacement(EntityUid bay, out MapCoordinates centre, out Angle rotation)
+    {
+        centre = MapCoordinates.Nullspace;
+        rotation = Angle.Zero;
+        if (!TryComp<NCShopPickupPointComponent>(bay, out var point) || !point.Vehicles)
+            return false;
+        (centre, _, rotation) = BayArea((bay, point));
+        return true;
+    }
+
+    /// <summary>Whether nothing loose stands on the bay: no vehicle, person or object.</summary>
+    public bool IsBayClear(EntityUid bay)
+    {
+        if (!TryComp<NCShopPickupPointComponent>(bay, out var point))
+            return false;
+
+        var (centre, half, rotation) = BayArea((bay, point));
+        var box = new Box2Rotated(Box2.CenteredAround(centre.Position, half * 2), rotation, centre.Position);
+        foreach (var other in _lookup.GetEntitiesIntersecting(centre.MapId, box))
+        {
+            if (other == bay || Transform(other).Anchored)
+                continue;
+
+            if (TryComp<PhysicsComponent>(other, out var body) && body.CanCollide)
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Spawns a vehicle on the bay's centre, its nose pointing the bay's way.</summary>
+    private EntityUid DeliverVehicle(EntityUid bay, EntProtoId item)
+    {
+        var (centre, _, rotation) = BayArea((bay, Comp<NCShopPickupPointComponent>(bay)));
+        var vehicle = Spawn(item, centre);
+        _transform.SetWorldRotation(vehicle, rotation);
+        return vehicle;
+    }
+
     /// <summary>The nearest pickup point, or the tile in front of the machine.</summary>
     public EntityCoordinates GetPickupSpot(EntityUid shop)
     {
@@ -127,6 +238,10 @@ public sealed partial class NCShopSystem : EntitySystem
         var origin = _transform.GetWorldPosition(xform);
         foreach (var point in _lookup.GetEntitiesInRange<NCShopPickupPointComponent>(xform.Coordinates, PickupRange))
         {
+            // Vehicle bays take vehicles only.
+            if (point.Comp.Vehicles)
+                continue;
+
             var distance = (_transform.GetWorldPosition(point) - origin).LengthSquared();
             if (distance < bestDistance)
             {

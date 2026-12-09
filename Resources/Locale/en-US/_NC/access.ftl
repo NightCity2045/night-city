@@ -90,3 +90,4 @@ ent-NCAirlockZhirafaGeneralLocked = Zhirafa general airlock
 ent-NCAirlockZhirafaGeneralGlassLocked = Zhirafa general glass airlock
 ent-NCAirlockZhirafaCommandLocked = Zhirafa management airlock
 ent-NCAirlockZhirafaCommandGlassLocked = Zhirafa management glass airlock
+nc-access-news54-general = News54 general

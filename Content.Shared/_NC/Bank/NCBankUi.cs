@@ -29,9 +29,13 @@ public sealed record NCBankHistoryLine(
 public sealed record NCBankSalaryLine(ProtoId<JobPrototype> Job, int Amount);
 
 [Serializable, NetSerializable]
-public sealed class NCAtmUiState(bool available, string accountNumber, long balance, int feeBasisPoints, int cashInSlot)
+public sealed class NCAtmUiState(bool available, string accountNumber, long balance, int feeBasisPoints, int cashInSlot,
+    Loans.NCLoanSummary? loan = null)
     : BoundUserInterfaceState
 {
+    /// <summary>The holder's bank loan and credit, when the loan book has them.</summary>
+    public readonly Loans.NCLoanSummary? Loan = loan;
+
     public readonly bool Available = available;
     public readonly string AccountNumber = accountNumber;
     public readonly long Balance = balance;

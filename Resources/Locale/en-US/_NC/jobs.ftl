@@ -95,3 +95,7 @@ job-description-zhirafa-engineer = Maintains damaged urban infrastructure.
 nc-character-employment-resign = Resign
 nc-character-employment-resign-confirm = Confirm resignation
 nc-character-employment-current-position = Current position: {$job}
+
+nc-job-supervisors-news54-editors = the News54 editors
+job-name-nc-media = Media
+job-description-nc-media = Photographs what happens in Night City for News54 and sells the shots as news.

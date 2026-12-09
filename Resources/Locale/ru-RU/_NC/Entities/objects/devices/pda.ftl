@@ -63,3 +63,7 @@ ent-TraumaTeamParamedicPDA = КПК парамедика Trauma Team
 # Zhirafa
 ent-ZhirafaJanitorPDA = КПК уборщика Zhirafa
     .desc = Пахнет хлоркой. В основном корпоративной.
+
+# News54
+ent-NCMediaPDA = КПК медиа News54
+    .desc = Каждая зацепка, каждый источник, каждый дедлайн.

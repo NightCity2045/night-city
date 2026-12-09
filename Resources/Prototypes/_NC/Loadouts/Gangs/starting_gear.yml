@@ -25,6 +25,19 @@
   inhand:
   - Katana
 
+# Loan shark's collectors: the enforcer's outfit with a truncheon instead of a katana.
+- type: startingGear
+  id: NCLoanCollectorTygerClawsGear
+  equipment:
+    jumpsuit: NCGangTygerClawsTop
+    pants: NCGangTygerClawsPants
+    armor: NCGangTygerClawsVest
+    mask: NCGangTygerClawsMask
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - Truncheon
+
 - type: startingGear
   id: NCGangTygerClawsBossGear
   equipment:

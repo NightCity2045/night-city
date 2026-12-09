@@ -26,7 +26,7 @@
     eyes: ClothingEyesGlassesSecurity
     gloves: ClothingHandsGlovesBiotechnica
     id: BiotechnicaOperativeLeadPDA
-    ears: ClothingHeadsetScience
+    ears: NCClothingHeadsetBiotechnica
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBiotechBulletproof
   storage:

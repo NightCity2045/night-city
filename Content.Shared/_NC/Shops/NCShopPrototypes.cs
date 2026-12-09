@@ -50,7 +50,7 @@ public sealed partial class NCShopEntry
     [DataField(required: true)]
     public int Price;
 
-    /// <summary>How many the machine holds at the start of every round.</summary>
+    /// <summary>How many the machine holds at the start of every round; a negative stock never runs out.</summary>
     [DataField]
     public int Stock = 5;
 }

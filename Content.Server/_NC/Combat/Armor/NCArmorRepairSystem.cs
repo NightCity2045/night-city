@@ -64,7 +64,7 @@ public sealed partial class NCArmorRepairSystem : EntitySystem
         };
 
         if (_doAfter.TryStartDoAfter(doAfter))
-            _popup.PopupEntity(Loc.GetString("nc-armor-repair-started"), armor, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-armor-repair-started"), armor, args.User);
     }
 
     private void OnDoAfter(Entity<NCArmorRepairToolComponent> tool, ref NCArmorRepairDoAfterEvent args)
@@ -81,7 +81,7 @@ public sealed partial class NCArmorRepairSystem : EntitySystem
         }
 
         _popup.PopupEntity(
-            Loc.GetString(
+            () => Loc.GetString(
                 "nc-armor-repair-complete",
                 ("amount", (result.CurrentSp - result.PreviousSp).Float())),
             armor,
@@ -253,7 +253,7 @@ public sealed partial class NCArmorRepairSystem : EntitySystem
             NCArmorRepairOutcome.NoCompatibleSection => "nc-armor-repair-incompatible",
             _ => "nc-armor-repair-invalid",
         };
-        _popup.PopupEntity(Loc.GetString(message), armor, user);
+        _popup.PopupEntity(() => Loc.GetString(message), armor, user);
     }
 
     private static NCArmorRepairResult Empty(NCArmorRepairOutcome outcome)

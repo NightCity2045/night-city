@@ -62,7 +62,7 @@ public sealed partial class NCCyberwareAbilitySystem
                 return _medicalHardware.TryRead(body);
             if (!TryComp<NCPhysiologyComponent>(body, out var physiology) || !TryComp<NCCirculationComponent>(body, out var circulation))
                 return false;
-            _popup.PopupEntity(Loc.GetString("nc-cyberware-biomonitor-reading",
+            _popup.PopupEntity(() => Loc.GetString("nc-cyberware-biomonitor-reading",
                 ("oxygen", MathF.Round(physiology.Oxygenation * 100f)),
                 ("perfusion", MathF.Round(circulation.Perfusion * 100f)),
                 ("pain", MathF.Round(physiology.TotalPain)),
@@ -89,14 +89,14 @@ public sealed partial class NCCyberwareAbilitySystem
         _actions.SetToggled(module.Comp.Action, true);
         var message = profile.Kind == NCCyberwareAbilityKind.MotorBurst ? "nc-cyberware-ability-burst-visible" :
             profile.Kind == NCCyberwareAbilityKind.Blade ? "nc-cyberware-ability-blade-visible" : "nc-cyberware-ability-active-visible";
-        _popup.PopupEntity(Loc.GetString(message, ("user", body)), body, PopupType.MediumCaution);
+        _popup.PopupEntity(() => Loc.GetString(message, ("user", body)), body, PopupType.MediumCaution);
         _medical.TryMarkDirty(body, NCMedicalDirtyDomains.Persistence | NCMedicalDirtyDomains.Diagnostics);
         RefreshBody(body);
         return true;
     }
 
     private bool Fail(EntityUid body, string key)
-    { _popup.PopupEntity(Loc.GetString(key), body, body); return false; }
+    { _popup.PopupEntity(() => Loc.GetString(key), body, body); return false; }
 
     private void Stop(Entity<NCCyberwareAbilityComponent> module)
     {

@@ -26,10 +26,18 @@ public sealed partial class NCVehicleAccessSystem : EntitySystem
         if (!TryComp<NCVehicleAccessComponent>(vehicle, out var access) || !access.Registered)
             return false;
         foreach (var held in _hands.EnumerateHeld(user))
-            if (TryComp<NCVehicleKeyComponent>(held, out var key) && key.Vehicle == vehicle &&
-                key.Generation == access.KeyGeneration)
+            if (TryComp<NCVehicleKeyComponent>(held, out var key) && Fits(key, vehicle, access))
                 return true;
         return false;
+    }
+
+    /// <summary>Whether a key opens this car: the same car (by its lasting id when both have one) and generation.</summary>
+    public static bool Fits(NCVehicleKeyComponent key, EntityUid vehicle, NCVehicleAccessComponent access)
+    {
+        var sameCar = key.VehicleId != Guid.Empty && access.VehicleId != Guid.Empty
+            ? key.VehicleId == access.VehicleId
+            : key.Vehicle == vehicle;
+        return sameCar && key.Generation == access.KeyGeneration;
     }
 
     public bool CanIgnite(EntityUid vehicle, EntityUid user)

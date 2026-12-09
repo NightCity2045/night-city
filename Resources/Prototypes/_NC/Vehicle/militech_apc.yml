@@ -19,7 +19,7 @@
   clutchTorque: 1500
   steeringRate: 3.8
   keyboardSteeringRate: 3.5
-  steeringAngle: 0.46
+  steeringAngle: 0.67
   wheelbase: 2.9
   centerOfGravityHeight: 0.7
   friction: 1.08
@@ -96,7 +96,7 @@
       chassis:
         shape:
           !type:PhysShapeAabb
-          bounds: "-1.02,-1.92,1.02,1.92"
+          bounds: "-0.75,-1.812,0.75,1.812"
         density: 201
         restitution: 0.03
         mask: [MobMask]

@@ -3,7 +3,7 @@
   name: chat-radio-common
   keycode: ";"
   frequency: 1459
-  color: "#2cdb2c"
+  color: "#7FE3C4" # NC - the city frequency
   longRange: true # NC - Z-levels are separate maps; city radio needs no telecom server
 
 - type: radioChannel
@@ -24,7 +24,7 @@
 - type: radioChannel
   id: Engineering
   name: chat-radio-engineering
-  keycode: 'e'
+  keycode: '1' # NC - its letter went to a Night City channel
   frequency: 1357
   color: "#ff733c"
   longRange: true # NC - Z-levels are separate maps; city radio needs no telecom server
@@ -32,7 +32,7 @@
 - type: radioChannel
   id: Medical
   name: chat-radio-medical
-  keycode: 'm'
+  keycode: '2' # NC - its letter went to a Night City channel
   frequency: 1355
   color: "#57b8f0"
   longRange: true # NC - Z-levels are separate maps; city radio needs no telecom server
@@ -40,7 +40,7 @@
 - type: radioChannel
   id: Science
   name: chat-radio-science
-  keycode: 'n'
+  keycode: '3' # NC - its letter went to a Night City channel
   frequency: 1351
   color: "#cd7ccd"
   longRange: true # NC - Z-levels are separate maps; city radio needs no telecom server
@@ -72,7 +72,7 @@
 - type: radioChannel
   id: Syndicate
   name: chat-radio-syndicate
-  keycode: 't'
+  keycode: '4' # NC - its letter went to a Night City channel
   frequency: 1213
   color: "#8f4a4b"
   longRange: true
@@ -88,7 +88,7 @@
 - type: radioChannel
   id: Binary
   name: chat-radio-binary
-  keycode: 'b'
+  keycode: '5' # NC - its letter went to a Night City channel
   frequency: 1001
   color: "#5ed7aa"
   # long range since otherwise it'd defeat the point of a handheld radio independent of telecomms
@@ -115,7 +115,7 @@
 - type: radioChannel
   id: Mothership
   name: chat-radio-mothership
-  keycode: 'z'
+  keycode: '6' # NC - its letter went to a Night City channel
   frequency: 2003
   color: "#ff2222"
   # long range since I don't wanna make a special xenoborg telecomm server

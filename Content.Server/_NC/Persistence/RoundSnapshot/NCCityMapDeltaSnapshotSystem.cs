@@ -484,7 +484,10 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
         HasComp<ActorComponent>(uid) ||
         HasComp<NCElevatorCabinPartComponent>(uid) ||
         HasComp<MobStateComponent>(uid) ||
-        HasComp<Content.Shared._NC.Fixers.NCMissionEntityComponent>(uid);
+        HasComp<Content.Shared._NC.Fixers.NCMissionEntityComponent>(uid) ||
+        // NC: a car registered to a character is saved with the players' cars, not with the city.
+        TryComp<Content.Shared._NC.Vehicle.Components.NCVehicleAccessComponent>(uid, out var car) &&
+        Content.Server._NC.Vehicle.NCVehicleSnapshotSystem.IsPlayerVehicle(car);
 
     private bool IsWall(EntityUid uid) => _tags.HasTag(uid, WallTag);
 

@@ -6,6 +6,7 @@
   name: nc-emergency-service-ncpd
   department: NCPD
   account: NCPD
+  radioChannel: NCPD
   callCooldown: 120
   usesCoverage: true
 
@@ -16,6 +17,7 @@
   name: nc-emergency-service-trauma
   department: TraumaTeam
   account: TraumaTeam
+  radioChannel: NCTraumaTeam
   callPrice: 1000
   callResponseTime: 600
   callCooldown: 60

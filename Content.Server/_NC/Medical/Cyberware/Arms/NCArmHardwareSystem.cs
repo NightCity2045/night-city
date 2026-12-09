@@ -196,7 +196,7 @@ public sealed partial class NCArmHardwareSystem : EntitySystem
                 break;
         }
         if (success) { frame.ServiceRevision++; _abilities.RefreshBody(ent); _medical.TryMarkDirty(ent.Owner, NCMedicalDirtyDomains.Persistence | NCMedicalDirtyDomains.Diagnostics); }
-        _popup.PopupEntity(Loc.GetString(success ? "nc-arm-service-success" : "nc-arm-service-failed"), ent, args.User);
+        _popup.PopupEntity(() => Loc.GetString(success ? "nc-arm-service-success" : "nc-arm-service-failed"), ent, args.User);
     }
 
     private bool CanQuickService(EntityUid arm, EntityUid module, NCArmServiceOperation operation)

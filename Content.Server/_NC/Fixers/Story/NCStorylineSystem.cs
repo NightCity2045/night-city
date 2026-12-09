@@ -28,6 +28,7 @@ public sealed partial class NCStorylineSystem : EntitySystem
 {
     private static readonly TimeSpan ReadyCheckInterval = TimeSpan.FromSeconds(10);
 
+    [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -258,20 +259,20 @@ public sealed partial class NCStorylineSystem : EntitySystem
     private void Advance(NCStorylinePrototype story, StoryRun run, NCStoryOption option, NCActiveWorldTime now)
     {
         AddFlags(run, option.SetFlags);
-        var name = Loc.GetString(story.Name);
+        string Name() => Loc.GetString(story.Name);
         if (option.Next is { } nextId && story.GetChapter(nextId) is { } next)
         {
             MoveTo(run, next, now);
-            MessageTeam(run, next.Delay > TimeSpan.Zero
-                ? Loc.GetString("nc-story-chapter-done-wait", ("story", name))
-                : Loc.GetString("nc-story-chapter-done", ("story", name), ("fixers", FixerNames(next))));
+            MessageTeam(run, () => next.Delay > TimeSpan.Zero
+                ? Loc.GetString("nc-story-chapter-done-wait", ("story", Name()))
+                : Loc.GetString("nc-story-chapter-done", ("story", Name()), ("fixers", FixerNames(next))));
             return;
         }
 
         run.Status = StoryStatus.Completed;
-        MessageTeam(run, option.Ending is { } ending
+        MessageTeam(run, () => option.Ending is { } ending
             ? Loc.GetString(ending)
-            : Loc.GetString("nc-story-completed", ("story", name)));
+            : Loc.GetString("nc-story-completed", ("story", Name())));
         if (option.Ending is { } endingScene)
             NarrateTeam(run, story, endingScene);
     }
@@ -279,29 +280,29 @@ public sealed partial class NCStorylineSystem : EntitySystem
     private void Fail(NCStorylinePrototype story, StoryRun run, NCStoryOption option, NCActiveWorldTime now)
     {
         AddFlags(run, option.FailFlags);
-        var name = Loc.GetString(story.Name);
+        string Name() => Loc.GetString(story.Name);
         switch (option.OnFail)
         {
             case NCStoryFailure.Branch when option.FailNext is { } failId && story.GetChapter(failId) is { } branch:
                 MoveTo(run, branch, now);
-                MessageTeam(run, option.FailText is { } branchText
+                MessageTeam(run, () => option.FailText is { } branchText
                     ? Loc.GetString(branchText)
-                    : Loc.GetString("nc-story-chapter-failed-branch", ("story", name)));
+                    : Loc.GetString("nc-story-chapter-failed-branch", ("story", Name())));
                 if (option.FailText is { } branchScene)
                     NarrateTeam(run, story, branchScene);
                 break;
             case NCStoryFailure.End:
                 run.Status = StoryStatus.Ended;
-                MessageTeam(run, option.FailText is { } endText
+                MessageTeam(run, () => option.FailText is { } endText
                     ? Loc.GetString(endText)
-                    : Loc.GetString("nc-story-ended", ("story", name)));
+                    : Loc.GetString("nc-story-ended", ("story", Name())));
                 if (option.FailText is { } endScene)
                     NarrateTeam(run, story, endScene);
                 break;
             default:
                 run.AvailableAt = now.Advance(option.RetryDelay).Ticks;
                 run.Pending = option.RetryDelay > TimeSpan.Zero;
-                MessageTeam(run, Loc.GetString("nc-story-chapter-retry", ("story", name)));
+                MessageTeam(run, () => Loc.GetString("nc-story-chapter-retry", ("story", Name())));
                 break;
         }
     }
@@ -341,7 +342,7 @@ public sealed partial class NCStorylineSystem : EntitySystem
             }
 
             run.Pending = false;
-            MessageTeam(run, Loc.GetString("nc-story-chapter-ready",
+            MessageTeam(run, () => Loc.GetString("nc-story-chapter-ready",
                 ("story", Loc.GetString(story.Name)),
                 ("fixers", FixerNames(chapter))));
         }
@@ -477,10 +478,10 @@ public sealed partial class NCStorylineSystem : EntitySystem
         }
     }
 
-    private void MessageTeam(StoryRun run, string message)
+    private void MessageTeam(StoryRun run, Func<string> message)
     {
         foreach (var (session, _, _) in TeamInGame(run).ToList())
-            _chat.DispatchServerMessage(session, message);
+            _chat.DispatchServerMessage(session, _culture.For(session, message));
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)

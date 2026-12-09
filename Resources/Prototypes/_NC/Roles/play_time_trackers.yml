@@ -76,3 +76,6 @@
 
 - type: playTimeTracker
   id: NCJobZhirafaJanitor
+
+- type: playTimeTracker
+  id: NCJobMedia

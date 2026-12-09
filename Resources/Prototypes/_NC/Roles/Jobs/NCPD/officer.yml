@@ -21,12 +21,13 @@
     shoes: ClothingShoesBootsJack
     eyes: ClothingEyesGlassesSecurity
     id: NCPDOfficerPDA
-    ears: ClothingHeadsetSecurity
+    ears: NCClothingHeadsetNCPD
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBasic
     neck: NCPDBadgeSilver
   storage:
     back:
+    - NCIdScanner
     - WantedListCartridge
     - NCEvidenceBag
     - NCEvidenceBag
@@ -34,7 +35,7 @@
     - Handcuffs
     - Handcuffs
     - HoloprojectorSecurity
-    - RadioHandheldSecurity
+    - NCRadioHandheldNCPD
 - type: jobIcon
   parent: JobIcon
   id: JobIconNCPDOfficer

@@ -18,11 +18,30 @@ namespace Content.Client.FlavorText
             var loc = IoCManager.Resolve<ILocalizationManager>();
             CFlavorTextInput.Placeholder = new Rope.Leaf(loc.GetString("flavor-text-placeholder"));
             CFlavorTextInput.OnTextChanged  += _ => FlavorTextChanged();
+            UpdateCounter(); // NC
         }
 
         public void FlavorTextChanged()
         {
             OnFlavorTextChanged?.Invoke(Rope.Collapse(CFlavorTextInput.TextRope).Trim());
+            UpdateCounter(); // NC
         }
+
+        // NC-Edit-Start: the description is required to play; show how far along it is.
+        public void UpdateCounter()
+        {
+            var minimum = IoCManager.Resolve<Robust.Shared.Configuration.IConfigurationManager>()
+                .GetCVar(Content.Shared.CCVar.CCVars.NCCharacterDescriptionMinLength);
+            var length = Content.Shared._NC.Preferences.NCCharacterDescriptionRules.Length(
+                Rope.Collapse(CFlavorTextInput.TextRope));
+            CFlavorTextCounter.Visible = minimum > 0;
+            var complete = length >= minimum;
+            CFlavorTextCounter.Text = IoCManager.Resolve<ILocalizationManager>().GetString(complete
+                    ? "nc-character-description-counter-done"
+                    : "nc-character-description-counter",
+                ("length", length), ("minimum", minimum));
+            CFlavorTextCounter.FontColorOverride = complete ? Color.FromHex("#8FD18F") : Color.FromHex("#E3A59F");
+        }
+        // NC-Edit-End
     }
 }

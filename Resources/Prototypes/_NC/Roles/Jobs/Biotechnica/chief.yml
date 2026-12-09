@@ -26,7 +26,7 @@
     head: ClothingHeadHatBiotechCap
     eyes: ClothingEyesGlasses
     gloves: ClothingHandsGlovesBiotechnica
-    ears: ClothingHeadsetScience
+    ears: NCClothingHeadsetBiotechnica
     id: BiotechnicaChiefPDA
     armor: ClothingOuterArmorBiotechBulletproof
     outerClothing: ClothingOuterCoatBiotechnicaMedtechAdvanced

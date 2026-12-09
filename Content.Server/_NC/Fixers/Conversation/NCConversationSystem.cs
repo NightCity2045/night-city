@@ -203,7 +203,7 @@ public sealed partial class NCConversationSystem : EntitySystem
             (!_bank.TryGetCharacterAccount(user, out var account) ||
              !_bank.TryPayPurchase(account, option.Cost, $"talk:{conversation.ID}", user)))
         {
-            _popup.PopupEntity(Loc.GetString("nc-conversation-no-money", ("cost", option.Cost)), ent, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-conversation-no-money", ("cost", option.Cost)), ent, user);
             return false;
         }
 
@@ -349,7 +349,7 @@ public sealed partial class NCConversationSystem : EntitySystem
         ent.Comp.ChallengeOrigin = coordinates;
         ent.Comp.Reply = null;
         HoldCrowd(ent);
-        _popup.PopupEntity(Loc.GetString(arena != null ? "nc-conversation-challenge-arena" : "nc-conversation-challenge"),
+        _popup.PopupEntity(() => Loc.GetString(arena != null ? "nc-conversation-challenge-arena" : "nc-conversation-challenge"),
             fighter, user, PopupType.Medium);
         RefreshAll(ent);
     }

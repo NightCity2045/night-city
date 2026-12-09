@@ -226,7 +226,7 @@ public sealed partial class NCPoliceNpcSystem
             SetFollowTarget(officer, new EntityCoordinates(wanted.Body, Vector2.Zero));
         }
 
-        _popup.PopupEntity(Loc.GetString("nc-police-squad-arrived", ("level", wanted.Level)), wanted.Body, wanted.Body,
+        _popup.PopupEntity(() => Loc.GetString("nc-police-squad-arrived", ("level", wanted.Level)), wanted.Body, wanted.Body,
             PopupType.LargeCaution);
         return squad;
     }
@@ -302,7 +302,7 @@ public sealed partial class NCPoliceNpcSystem
             return;
 
         _said[speaker] = line;
-        _popup.PopupEntity(Loc.GetString(line), speaker, PopupType.Medium);
+        _popup.PopupEntity(() => Loc.GetString(line), speaker, PopupType.Medium);
     }
 
     private readonly Dictionary<EntityUid, LocId> _said = new();

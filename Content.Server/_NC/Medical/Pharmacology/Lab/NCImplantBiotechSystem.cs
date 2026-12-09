@@ -133,7 +133,7 @@ public sealed partial class NCImplantBiotechSystem : EntitySystem
         // Biotech products are for a module on the bench: once it is installed, the tissue is already around it.
         if (HasComp<NCImplantToleranceComponent>(module) || IsInstalled(module))
         {
-            _popup.PopupEntity(Loc.GetString("nc-implant-biotech-installed"), module, args.User);
+            _popup.PopupEntity(() => Loc.GetString("nc-implant-biotech-installed"), module, args.User);
             return;
         }
 
@@ -159,7 +159,7 @@ public sealed partial class NCImplantBiotechSystem : EntitySystem
         }
 
         QueueDel(args.Used);
-        _popup.PopupEntity(Loc.GetString("nc-implant-biotech-applied"), module, args.User);
+        _popup.PopupEntity(() => Loc.GetString("nc-implant-biotech-applied"), module, args.User);
     }
 
     private bool IsInstalled(Entity<NCCyberwareComponent> module) => FindBody(module.Owner) != null;
