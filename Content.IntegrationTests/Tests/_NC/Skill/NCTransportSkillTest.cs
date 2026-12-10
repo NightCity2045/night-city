@@ -103,13 +103,23 @@ public sealed class NCTransportSkillTest : GameTest
     public async Task ThePilotConsoleOpensOnlyForPilots()
     {
         var map = await Pair.CreateTestMap();
+        EntityUid console = default;
+        EntityUid untrained = default;
+        EntityUid pilot = default;
+        EntityUid mob = default;
         await Server.WaitAssertion(() =>
         {
-            var console = SEntMan.SpawnEntity("NCAVPilotConsole", map.GridCoords);
-            var untrained = SpawnCharacter(map.GridCoords, 900811);
-            var pilot = SpawnCharacter(map.GridCoords, 900812, "NCAVPilot");
-            var mob = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
+            console = SEntMan.SpawnEntity("NCAVPilotConsole", map.GridCoords);
+            untrained = SpawnCharacter(map.GridCoords, 900811);
+            pilot = SpawnCharacter(map.GridCoords, 900812, "NCAVPilot");
+            mob = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
+        });
 
+        // Let the console's power state settle: an unpowered console refuses everyone.
+        await Pair.RunTicksSync(10);
+
+        await Server.WaitAssertion(() =>
+        {
             bool Opens(EntityUid user)
             {
                 var attempt = new ActivatableUIOpenAttemptEvent(user, true);
@@ -117,9 +127,9 @@ public sealed class NCTransportSkillTest : GameTest
                 return !attempt.Cancelled;
             }
 
-            Assert.That(Opens(untrained), Is.False, "No skill, no flight console.");
+            Assert.That(Opens(mob), Is.True, "Mindless mobs are not held to skills, so the console itself is open.");
             Assert.That(Opens(pilot), Is.True);
-            Assert.That(Opens(mob), Is.True, "Mindless mobs are not held to skills.");
+            Assert.That(Opens(untrained), Is.False, "No skill, no flight console.");
         });
     }
 

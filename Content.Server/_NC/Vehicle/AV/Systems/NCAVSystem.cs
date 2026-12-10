@@ -120,12 +120,12 @@ public sealed partial class NCAVSystem : EntitySystem
     private void OnLifterStartup(Entity<NCAVLifterComponent> ent, ref ComponentStartup args) => _lifters.Add(ent);
     private void OnLifterShutdown(Entity<NCAVLifterComponent> ent, ref ComponentShutdown args) => _lifters.Remove(ent);
     // NC: the pilot console opens only for someone with the AV piloting skill.
-    private void OnPilotConsoleOpenAttempt(Entity<NCAVAvionicsComponent> ent, ref ActivatableUIOpenAttemptEvent args)
+    private void OnPilotConsoleOpenAttempt(EntityUid uid, NCAVAvionicsComponent avionics, ActivatableUIOpenAttemptEvent args)
     {
         if (args.Cancelled)
             return;
 
-        if (args.Silent ? !_skills.Permits(PilotSkill, args.User) : !_skills.TryUse(PilotSkill, ent, args.User))
+        if (args.Silent ? !_skills.Permits(PilotSkill, args.User) : !_skills.TryUse(PilotSkill, uid, args.User))
             args.Cancel();
     }
 
