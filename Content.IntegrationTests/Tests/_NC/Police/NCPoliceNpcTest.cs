@@ -19,7 +19,10 @@ using Content.Shared._NC.Identity;
 using Content.Shared._NC.Police;
 using Content.Shared.CCVar;
 using Content.Shared.Cuffs.Components;
+using Content.Shared.CombatMode;
 using Content.Shared.Mind;
+using Content.Shared.NPC.Systems;
+using Content.Shared.Roles;
 using Content.Shared.Mind.Components;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
@@ -113,6 +116,36 @@ public sealed class NCPoliceNpcTest : GameTest
     }
 
     /// <summary>With the cvar off nobody becomes wanted, and turning it off drops the wanted levels.</summary>
+    /// <summary>An NCPD player's stray blow on an NPC officer is friendly fire; anyone else's is fought back.</summary>
+    [Test]
+    public async Task OfficersForgiveColleaguesButNotOthers()
+    {
+        var map = await CreateCityMap();
+        await Server.WaitAssertion(() =>
+        {
+            var minds = Server.System<SharedMindSystem>();
+            var factions = Server.System<NpcFactionSystem>();
+            var officer = SEntMan.SpawnEntity("NCMobHumanPolicePatrol", map.GridCoords);
+            SEntMan.EnsureComponent<NCPoliceOfficerComponent>(officer);
+
+            var colleague = SEntMan.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(1, 0)));
+            var mind = minds.CreateMind(null).Owner;
+            minds.TransferTo(mind, colleague);
+            SEntMan.EnsureComponent<NCCharacterIdentityComponent>(mind).CharacterId = new NCCharacterId(900503);
+            Server.System<SharedRoleSystem>().MindAddJobRole(mind, jobPrototype: "NCPDOfficer");
+            var stranger = SEntMan.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(-1, 0)));
+
+            var shove = new DisarmedEvent(officer, colleague, 0f);
+            SEntMan.EventBus.RaiseLocalEvent(officer, ref shove);
+            shove = new DisarmedEvent(officer, stranger, 0f);
+            SEntMan.EventBus.RaiseLocalEvent(officer, ref shove);
+
+            var hostiles = factions.GetNearbyHostiles(officer, 5f).ToList();
+            Assert.That(hostiles, Does.Not.Contain(colleague), "An NCPD officer on duty is not turned on.");
+            Assert.That(hostiles, Does.Contain(stranger), "A stranger who shoves an officer is.");
+        });
+    }
+
     [Test]
     public async Task CvarSwitchesThePoliceOff()
     {
