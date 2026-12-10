@@ -23,6 +23,8 @@
 
 # A 3x4 tile pallet: the car stands on it facing the arrow. Its anchor is the lower middle tile of the second row,
 # so the pallet covers whole tiles; rotate it so the arrow points where the car's nose should.
+  - type: NCMapPlace
+    kind: NCMapPlaceCarDealer
 - type: entity
   id: NCVehicleDeliveryPallet
   name: car delivery pallet

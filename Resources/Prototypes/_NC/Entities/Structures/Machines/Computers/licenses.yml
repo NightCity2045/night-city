@@ -31,3 +31,5 @@
     interfaces:
       enum.NCLicenseTerminalUiKey.Key:
         type: NCLicenseTerminalBoundUserInterface
+  - type: NCMapPlace
+    kind: NCMapPlaceCityHall

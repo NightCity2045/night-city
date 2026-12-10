@@ -49,6 +49,9 @@
   - type: NCPawnShop
     name: nc-pawn-shop-golden-eddie
     payout: 0.35
+  - type: NCMapPlace
+    kind: NCMapPlacePawn
+    useName: true
 
 - type: entity
   parent: NCPawnShopBase
@@ -61,6 +64,9 @@
   - type: NCPawnShop
     name: nc-pawn-shop-second-chance
     payout: 0.5
+  - type: NCMapPlace
+    kind: NCMapPlacePawn
+    useName: true
 
 - type: entity
   parent: NCPawnShopBase
@@ -73,6 +79,9 @@
   - type: NCPawnShop
     name: nc-pawn-shop-fence
     payout: 0.65
+  - type: NCMapPlace
+    kind: NCMapPlacePawn
+    useName: true
 
 - type: entity
   parent: BaseCargoPallet

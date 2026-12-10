@@ -22,6 +22,17 @@
             </BoxContainer>
             <Label Name="EditStatusLabel" HorizontalExpand="True" ClipText="True" />
         </BoxContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4" Margin="0 0 0 4">
+            <Button Name="ShopsButton" Text="{Loc 'nc-city-map-layer-shops'}" ToggleMode="True" Pressed="True" />
+            <Button Name="ServicesButton" Text="{Loc 'nc-city-map-layer-services'}" ToggleMode="True" Pressed="True" />
+            <Button Name="OrganizationsButton" Text="{Loc 'nc-city-map-layer-organizations'}" ToggleMode="True" Pressed="True" />
+            <Button Name="UnderworldButton" Text="{Loc 'nc-city-map-layer-underworld'}" ToggleMode="True" Pressed="True" />
+            <Button Name="MarksButton" Text="{Loc 'nc-city-map-layer-marks'}" ToggleMode="True" Pressed="True" />
+            <Control MinWidth="12" />
+            <Button Name="MarkModeButton" Text="{Loc 'nc-city-map-mark-mode'}" ToggleMode="True" />
+            <LineEdit Name="MarkNameEdit" HorizontalExpand="True" PlaceHolder="{Loc 'nc-city-map-mark-placeholder'}" />
+            <Button Name="ClearMarksButton" Text="{Loc 'nc-city-map-mark-clear'}" />
+        </BoxContainer>
         <map:NCCityMapControl Name="MapControl" HorizontalExpand="True" VerticalExpand="True" />
     </BoxContainer>
 </controls:FancyWindow>

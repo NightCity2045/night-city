@@ -55,3 +55,6 @@
     interfaces:
       enum.NCLoanSharkUiKey.Key:
         type: NCLoanSharkBoundUserInterface
+  - type: NCMapPlace
+    kind: NCMapPlaceLoanShark
+    useName: true

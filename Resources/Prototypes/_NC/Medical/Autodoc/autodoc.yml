@@ -64,3 +64,5 @@
   - type: GuideHelp
     guides:
     - NCDoctor
+  - type: NCMapPlace
+    kind: NCMapPlaceAutodoc

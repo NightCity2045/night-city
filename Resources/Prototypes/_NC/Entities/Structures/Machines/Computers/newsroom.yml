@@ -31,3 +31,5 @@
     interfaces:
       enum.NCNewsroomUiKey.Key:
         type: NCNewsroomBoundUserInterface
+  - type: NCMapPlace
+    kind: NCMapPlaceNewsroom
