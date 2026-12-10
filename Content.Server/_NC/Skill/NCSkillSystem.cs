@@ -20,6 +20,12 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Players;
 using Content.Shared.Popups;
+using Content.Shared.Explosion.Components;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Trigger.Systems;
+using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Melee.Events;
+using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Player;
@@ -43,6 +49,9 @@ public sealed partial class NCSkillSystem : EntitySystem
     [Dependency] private ITaskManager _tasks = default!;
     [Dependency] private NCPersistenceModeSystem _persistence = default!;
 
+    private static readonly ProtoId<NCSkillPrototype> MeleeSkill = "NCMelee";
+    private static readonly ProtoId<NCSkillPrototype> ExplosivesSkill = "NCExplosives";
+
     private readonly Dictionary<NCCharacterId, Progress> _characters = new();
     private readonly Dictionary<EntityUid, Progress> _bodies = new();
     private readonly Dictionary<ICommonSession, NCSkillsEui> _windows = new();
@@ -62,6 +71,30 @@ public sealed partial class NCSkillSystem : EntitySystem
         SubscribeLocalEvent<NCSkillPermissionsComponent, NCPhysiologyChangedEvent>(OnPhysiologyChanged);
         SubscribeLocalEvent<NCRequiredSkillComponent, ShotAttemptedEvent>(OnShootAttempt);
         SubscribeLocalEvent<NCRequiredSkillComponent, NCWeaponUseAttemptEvent>(OnWeaponUseAttempt);
+
+        // Skills only permit: a held blade or club needs melee, arming an explosive needs explosives.
+        // Fists and throwing need nothing.
+        SubscribeLocalEvent<MeleeWeaponComponent, AttemptMeleeEvent>(OnMeleeAttempt);
+        SubscribeLocalEvent<ExplosiveComponent, UseInHandEvent>(OnExplosiveUse, before: [typeof(TriggerSystem)]);
+    }
+
+    private void OnMeleeAttempt(Entity<MeleeWeaponComponent> weapon, ref AttemptMeleeEvent args)
+    {
+        // The body's own fists, a gun's butt and weapons that name their own skill are not melee weapons.
+        if (args.Cancelled || weapon.Owner == args.User || HasComp<GunComponent>(weapon) ||
+            HasComp<NCRequiredSkillComponent>(weapon))
+        {
+            return;
+        }
+
+        if (!TryUse(MeleeSkill, weapon, args.User))
+            args.Cancelled = true;
+    }
+
+    private void OnExplosiveUse(Entity<ExplosiveComponent> bomb, ref UseInHandEvent args)
+    {
+        if (!args.Handled && !TryUse(ExplosivesSkill, bomb, args.User))
+            args.Handled = true;
     }
 
     private void OnSpawn(PlayerSpawnCompleteEvent args)
@@ -424,16 +457,23 @@ public sealed partial class NCSkillSystem : EntitySystem
 
     public bool TryUseWeapon(EntityUid weapon, EntityUid user)
     {
-        if (!TryComp<NCRequiredSkillComponent>(weapon, out var requirement))
-            return true;
+        return !TryComp<NCRequiredSkillComponent>(weapon, out var requirement) ||
+               TryUse(requirement.Skill, weapon, user);
+    }
 
+    /// <summary>
+    /// Whether <paramref name="user"/> may use <paramref name="item"/>, which needs <paramref name="skill"/>. Autonomous
+    /// actors (mobs with no mind, world machinery) always may; a player who may not is told so.
+    /// </summary>
+    public bool TryUse(ProtoId<NCSkillPrototype> skill, EntityUid item, EntityUid user)
+    {
         if (!_bodies.TryGetValue(user, out var progress))
         {
             // World machinery and autonomous actors have no player progression.
             if (!HasComp<ActorComponent>(user) && !_mind.TryGetMind(user, out _, out _))
                 return true;
         }
-        else if (progress.Ready && !progress.Dead && progress.Learned.Contains(requirement.Skill.Id))
+        else if (progress.Ready && !progress.Dead && progress.Learned.Contains(skill.Id))
         {
             return true;
         }
@@ -444,7 +484,7 @@ public sealed partial class NCSkillSystem : EntitySystem
             if (progress != null)
                 progress.NextNotice = _timing.RealTime + TimeSpan.FromSeconds(1);
 
-            _popup.PopupEntity(() => Loc.GetString("nc-skill-denied"), weapon, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-skill-denied"), item, user);
         }
 
         return false;

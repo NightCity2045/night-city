@@ -7,6 +7,8 @@
   id: NCBaseWeaponRifle556
   parent: BaseWeaponRifle
   components:
+  - type: NCRequiredSkill
+    skill: NCTacticalWeapons
   - type: GunRequiresWield
   - type: ItemSlots
     slots:
@@ -118,6 +120,8 @@
   name: Nomad sniper rifle
   description: A long-range 7.62mm rifle rebuilt to survive the open road.
   components:
+  - type: NCRequiredSkill
+    skill: NCTacticalWeapons
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Rifles/NomadSniperRifle/big.rsi
     layers:
