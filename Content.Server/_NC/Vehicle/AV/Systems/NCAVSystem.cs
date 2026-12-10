@@ -3,13 +3,16 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using System.Numerics;
+using Content.Server._NC.Skill;
 using Content.Server._NC.Vehicle.AV.Components;
 using Content.Server._NC.ZLevels.Core;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
+using Content.Shared._NC.Skill;
 using Content.Shared._NC.Vehicle.AV.Components;
 using Content.Shared._NC.ZLevels.Core.Components;
 using Content.Shared._NC.ZLevels.Core.EntitySystems;
+using Content.Shared.UserInterface;
 using Content.Shared.Camera;
 using Content.Shared.Doors.Components;
 using Content.Shared.Movement.Systems;
@@ -18,6 +21,7 @@ using Content.Shared.Shuttles.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
@@ -30,6 +34,8 @@ namespace Content.Server._NC.Vehicle.AV.Systems;
 /// </summary>
 public sealed partial class NCAVSystem : EntitySystem
 {
+    private static readonly ProtoId<NCSkillPrototype> PilotSkill = "NCAVPilot"; // NC
+
     private const float HeightEpsilon = 0.001f;
     private const float TileProbeHalfSize = 0.05f;
 
@@ -38,6 +44,7 @@ public sealed partial class NCAVSystem : EntitySystem
 
     [Dependency] private NCSharedZLevelsSystem _zLevels = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
@@ -76,6 +83,7 @@ public sealed partial class NCAVSystem : EntitySystem
         SubscribeLocalEvent<NCAVPilotComponent, ComponentStartup>(OnPilotStartup);
         SubscribeLocalEvent<NCAVPilotComponent, ComponentShutdown>(OnPilotShutdown);
         SubscribeLocalEvent<PilotComponent, GetEyePvsScaleEvent>(OnPilotPvsScale);
+        SubscribeLocalEvent<NCAVAvionicsComponent, ActivatableUIOpenAttemptEvent>(OnPilotConsoleOpenAttempt); // NC
         SubscribeLocalEvent<PhysicsUpdateBeforeSolveEvent>(OnPhysicsStep);
         InitializeCrash();
     }
@@ -111,6 +119,16 @@ public sealed partial class NCAVSystem : EntitySystem
 
     private void OnLifterStartup(Entity<NCAVLifterComponent> ent, ref ComponentStartup args) => _lifters.Add(ent);
     private void OnLifterShutdown(Entity<NCAVLifterComponent> ent, ref ComponentShutdown args) => _lifters.Remove(ent);
+    // NC: the pilot console opens only for someone with the AV piloting skill.
+    private void OnPilotConsoleOpenAttempt(Entity<NCAVAvionicsComponent> ent, ref ActivatableUIOpenAttemptEvent args)
+    {
+        if (args.Cancelled)
+            return;
+
+        if (args.Silent ? !_skills.Permits(PilotSkill, args.User) : !_skills.TryUse(PilotSkill, ent, args.User))
+            args.Cancel();
+    }
+
     private void OnPilotStartup(Entity<NCAVPilotComponent> ent, ref ComponentStartup args) => _pilots.Add(ent);
     private void OnPilotShutdown(Entity<NCAVPilotComponent> ent, ref ComponentShutdown args) => _pilots.Remove(ent);
 

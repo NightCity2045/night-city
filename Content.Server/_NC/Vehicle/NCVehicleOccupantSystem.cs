@@ -3,6 +3,8 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using System.Numerics;
+using Content.Server._NC.Skill;
+using Content.Shared._NC.Skill;
 using Content.Shared._NC.Vehicle;
 using Content.Shared._NC.Vehicle.Components;
 using Content.Shared._NC.Vehicle.Prototypes;
@@ -29,6 +31,8 @@ namespace Content.Server._NC.Vehicle;
 /// <summary>Round-local driver seat; the actor's entity remains alive inside its normal engine container.</summary>
 public sealed partial class NCVehicleOccupantSystem : EntitySystem
 {
+    private static readonly ProtoId<NCSkillPrototype> DrivingSkill = "NCDriving"; // NC
+
     private const string DriverContainer = "nc-vehicle-driver";
     private static readonly TimeSpan ForceEnterDelay = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan PullOutDelay = TimeSpan.FromSeconds(3);
@@ -44,6 +48,8 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedContentEyeSystem _contentEye = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
+
 
     /// <summary>The driver sees this much farther than on foot: the view is zoomed out by half.</summary>
     public const float DriverZoom = 1.5f;
@@ -267,17 +273,37 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
     /// <summary>Takes the first of <paramref name="seatIds"/> the user can enter, in the chassis' seat order.</summary>
     public bool TryEnterAny(EntityUid uid, EntityUid user, IReadOnlyList<string> seatIds)
     {
+        var skipped = false;
         foreach (var seatId in seatIds)
         {
+            // NC: without the driving skill the driver's seat is passed over for the next one.
+            if (IsDriverSeat(uid, seatId) && !_skills.Permits(DrivingSkill, user))
+            {
+                skipped = true;
+                continue;
+            }
+
             if (CanEnter(uid, user, seatId))
                 return TryEnter(uid, user, seatId);
         }
 
+        if (skipped)
+            _skills.TryUse(DrivingSkill, uid, user);
+
         return false;
+    }
+
+    private bool IsDriverSeat(EntityUid uid, string seatId)
+    {
+        return TryGetChassis(uid, out var chassis) && chassis!.Seats.TryGetValue(seatId, out var seat) && seat.Driver;
     }
 
     public bool TryEnter(EntityUid uid, EntityUid user, string seatId = "driver")
     {
+        // NC: the driver's seat needs the driving skill; passengers need nothing.
+        if (IsDriverSeat(uid, seatId) && !_skills.TryUse(DrivingSkill, uid, user))
+            return false;
+
         if (!CanEnter(uid, user, seatId) || !TryComp<NCVehicleDriveComponent>(uid, out var drive) ||
             !TrySeat(uid, user, seatId, out var definition))
             return false;

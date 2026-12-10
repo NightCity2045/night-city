@@ -479,21 +479,10 @@ public sealed partial class NCSkillSystem : EntitySystem
     /// </summary>
     public bool TryUse(ProtoId<NCSkillPrototype> skill, EntityUid item, EntityUid user)
     {
-        // The cvar nc.skills.enforced turns every skill requirement off.
-        if (!_enforced)
+        if (Permits(skill, user))
             return true;
 
-        if (!_bodies.TryGetValue(user, out var progress))
-        {
-            // World machinery and autonomous actors have no player progression.
-            if (!HasComp<ActorComponent>(user) && !_mind.TryGetMind(user, out _, out _))
-                return true;
-        }
-        else if (progress.Ready && !progress.Dead && progress.Learned.Contains(skill.Id))
-        {
-            return true;
-        }
-
+        _bodies.TryGetValue(user, out var progress);
         if (HasComp<ActorComponent>(user) &&
             (progress == null || _timing.RealTime >= progress.NextNotice))
         {
@@ -504,6 +493,22 @@ public sealed partial class NCSkillSystem : EntitySystem
         }
 
         return false;
+    }
+
+    /// <summary>The silent half of <see cref="TryUse"/>: whether <paramref name="user"/> may use what needs <paramref name="skill"/>.</summary>
+    public bool Permits(ProtoId<NCSkillPrototype> skill, EntityUid user)
+    {
+        // The cvar nc.skills.enforced turns every skill requirement off.
+        if (!_enforced)
+            return true;
+
+        if (!_bodies.TryGetValue(user, out var progress))
+        {
+            // World machinery and autonomous actors have no player progression.
+            return !HasComp<ActorComponent>(user) && !_mind.TryGetMind(user, out _, out _);
+        }
+
+        return progress.Ready && !progress.Dead && progress.Learned.Contains(skill.Id);
     }
 
     private sealed class Progress(NCCharacterId id)
