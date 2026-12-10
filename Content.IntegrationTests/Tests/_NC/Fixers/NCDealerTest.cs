@@ -20,7 +20,7 @@ using Robust.Shared.Map;
 
 namespace Content.IntegrationTests.Tests._NC.Fixers;
 
-/// <summary>The Dealer skill: fixers opened once, their jobs taken from anywhere, solo and paid by transfer.</summary>
+/// <summary>The Dealer skill: fixers opened once, their jobs taken from anywhere and paid by transfer.</summary>
 [TestFixture]
 [TestOf(typeof(NCDealerSystem))]
 [NonParallelizable]
@@ -95,7 +95,7 @@ public sealed class NCDealerTest : GameTest
     }
 
     [Test]
-    public async Task RemoteJobIsSoloAndPaidByTransferWithoutAFee()
+    public async Task RemoteJobTakesNoMercenariesAndIsPaidByTransferWithoutAFee()
     {
         var bank = Server.System<NCBankSystem>();
         var dealer = Server.System<NCDealerSystem>();
@@ -114,7 +114,6 @@ public sealed class NCDealerTest : GameTest
             SEntMan.SpawnEntity("NCFixerVlad", coords.Offset(new Vector2(60, 0)));
             SEntMan.SpawnEntity("NCMissionMarkerDeadDropNeutral", coords.Offset(new Vector2(4, 0)));
             user = SpawnDealer(bank, coords, profile, out account, "NCDealer1");
-            var mate = SpawnDealer(bank, coords, 900812, out _);
 
             Assert.That(dealer.TryAccept(user, "NCFixerVlad", 0), Is.False, "A fixer that was not opened gives nothing.");
             Assert.That(dealer.TryChoose(user, "NCFixerVlad"), Is.True);
@@ -124,10 +123,13 @@ public sealed class NCDealerTest : GameTest
             Assert.That(status, Is.EqualTo(NCFixerMissionStatus.Active));
             reward = SProtoMan.Index<NCFixerMissionPrototype>(mission).Reward;
 
-            var fixer = SEntMan.EntityQuery<NCFixerComponent>().First();
-            var entity = SEntMan.GetEntity(SEntMan.GetNetEntity(
-                SEntMan.EntityQuery<NCFixerComponent>().Select(c => c.Owner).First()));
-            Assert.That(missions.TryInvite((entity, fixer), user, mate), Is.False, "A remote job has no crew.");
+            // Player crew can still be invited, at the fixer; hired guns are not offered for a remote job.
+            var fixerUid = SEntMan.EntityQuery<NCFixerComponent>().Select(c => c.Owner).First();
+            var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
+            var mate = SpawnDealer(bank, SEntMan.GetComponent<TransformComponent>(fixerUid).Coordinates, 900812, out _);
+            Assert.That(missions.TryInvite(fixer, user, mate), Is.True, "A remote job can still take a player crew.");
+            var mercenary = SProtoMan.EnumeratePrototypes<NCMercenaryPrototype>().First().ID;
+            Assert.That(missions.CanHireMercenary(fixer, user, mercenary, out _), Is.False, "No hired guns for a remote job.");
 
             var spawned = missions.GetMissionEntities(profile);
             var brick = spawned.First(uid => SEntMan.GetComponent<MetaDataComponent>(uid).EntityPrototype?.ID == "NCMissionDrugBrick");

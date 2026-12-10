@@ -99,7 +99,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         public EntityUid Mind;
         public TimeSpan Deadline;
 
-        /// <summary>Taken through the Dealer PDA program: solo, no hired guns, paid by transfer the moment it is done.</summary>
+        /// <summary>Taken through the Dealer PDA program: no hired guns, paid by transfer to the leader the moment it is done. Player crew still joins at the fixer.</summary>
         public bool Remote;
         public NCFixerMissionStatus Status = NCFixerMissionStatus.Active;
         public EntityUid? Objective;
@@ -1216,7 +1216,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             var candidates = new List<NCFixerCrewCandidate>();
             if (TryGetMission(profileId, out var active))
             {
-                here = active.Fixer == ent.Comp.Fixer && !active.Remote;
+                here = active.Fixer == ent.Comp.Fixer;
                 var leader = active.ProfileId == profileId;
                 var crew = Minds(active)
                     .Select(mind => CompOrNull<MindComponent>(mind)?.OwnedEntity)
