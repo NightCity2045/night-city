@@ -1,0 +1,19 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<cartridges:NCDealerCartridgeUiFragment xmlns="https://spacestation14.io"
+                                        xmlns:cartridges="clr-namespace:Content.Client._NC.Fixers.Dealer"
+                                        Orientation="Vertical"
+                                        Margin="5"
+                                        HorizontalExpand="True"
+                                        VerticalExpand="True">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True" VerticalExpand="True">
+        <Label Name="UnavailableLabel" Text="{Loc 'nc-dealer-unavailable'}" Align="Center" Visible="False" />
+        <BoxContainer Name="Content" Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True" VerticalExpand="True">
+            <Label Name="SlotsLabel" StyleClasses="LabelKeyText" />
+            <Label Name="ActiveLabel" FontColorOverride="#FFD24A" Visible="False" />
+            <PanelContainer StyleClasses="LowDivider" />
+            <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                <BoxContainer Name="FixersContainer" Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True" />
+            </ScrollContainer>
+        </BoxContainer>
+    </BoxContainer>
+</cartridges:NCDealerCartridgeUiFragment>

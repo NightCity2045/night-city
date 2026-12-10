@@ -461,6 +461,13 @@ public sealed partial class NCSkillSystem : EntitySystem
                TryUse(requirement.Skill, weapon, user);
     }
 
+    /// <summary>Whether the body's character has learned the skill. False for bodies with no loaded progression.</summary>
+    public bool HasSkill(EntityUid body, ProtoId<NCSkillPrototype> skill)
+    {
+        return _bodies.TryGetValue(body, out var progress) && progress.Ready && !progress.Dead &&
+               progress.Learned.Contains(skill.Id);
+    }
+
     /// <summary>
     /// Whether <paramref name="user"/> may use <paramref name="item"/>, which needs <paramref name="skill"/>. Autonomous
     /// actors (mobs with no mind, world machinery) always may; a player who may not is told so.

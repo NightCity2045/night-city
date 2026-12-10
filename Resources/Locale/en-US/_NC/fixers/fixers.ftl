@@ -537,3 +537,4 @@ ent-NCFixerDeadDropMarianne = The Hope's back-room locker
     .desc = A locker in the back room of The Forlorn Hope. Things left here reach Marianne.
 ent-NCFixerDeadDropHarry = Harry's document bag
     .desc = A worn synthleather bag. Harry knows what goes into it.
+nc-fixer-mission-paid-remote = {$mission} done. {$reward} €$ wired to your account.

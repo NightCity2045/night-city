@@ -327,6 +327,10 @@ public sealed partial class NCFixerPrototype : IPrototype
     [DataField]
     public NCFixerPayment Payment = NCFixerPayment.DeadDrop;
 
+    /// <summary>Whether the Dealer skill can open this fixer's jobs in the PDA program (the six street fixers).</summary>
+    [DataField]
+    public bool Dealer;
+
     /// <summary>How many missions the fixer offers each character at once, drawn from the jobs it can take.</summary>
     [DataField]
     public int Offers = 5;

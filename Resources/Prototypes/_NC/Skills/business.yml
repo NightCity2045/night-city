@@ -1,0 +1,75 @@
+- type: ncSkillTree
+  id: NCBusiness
+  name: nc-skill-tree-business
+
+# Dealer I-VI: each level opens one more fixer whose jobs can be taken from the PDA. The fixer is picked once and kept.
+
+- type: ncSkill
+  id: NCDealer1
+  tree: NCBusiness
+  name: nc-skill-dealer-1
+  description: nc-skill-dealer-description
+  icon:
+    sprite: _NC/Interface/Misc/dealer_program.rsi
+    state: dealer
+  position: 0, 0
+
+- type: ncSkill
+  id: NCDealer2
+  tree: NCBusiness
+  name: nc-skill-dealer-2
+  description: nc-skill-dealer-description
+  icon:
+    sprite: _NC/Interface/Misc/dealer_program.rsi
+    state: dealer
+  prerequisites:
+  - NCDealer1
+  position: 2, 0
+
+- type: ncSkill
+  id: NCDealer3
+  tree: NCBusiness
+  name: nc-skill-dealer-3
+  description: nc-skill-dealer-description
+  icon:
+    sprite: _NC/Interface/Misc/dealer_program.rsi
+    state: dealer
+  prerequisites:
+  - NCDealer2
+  position: 4, 0
+
+- type: ncSkill
+  id: NCDealer4
+  tree: NCBusiness
+  name: nc-skill-dealer-4
+  description: nc-skill-dealer-description
+  icon:
+    sprite: _NC/Interface/Misc/dealer_program.rsi
+    state: dealer
+  prerequisites:
+  - NCDealer3
+  position: 4, 2
+
+- type: ncSkill
+  id: NCDealer5
+  tree: NCBusiness
+  name: nc-skill-dealer-5
+  description: nc-skill-dealer-description
+  icon:
+    sprite: _NC/Interface/Misc/dealer_program.rsi
+    state: dealer
+  prerequisites:
+  - NCDealer4
+  position: 2, 2
+
+- type: ncSkill
+  id: NCDealer6
+  tree: NCBusiness
+  name: nc-skill-dealer-6
+  description: nc-skill-dealer-description
+  icon:
+    sprite: _NC/Interface/Misc/dealer_program.rsi
+    state: dealer
+  prerequisites:
+  - NCDealer5
+  position: 0, 2

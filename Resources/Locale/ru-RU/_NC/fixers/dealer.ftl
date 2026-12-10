@@ -1,0 +1,13 @@
+nc-dealer-program-name = Делец
+nc-dealer-unavailable = Нет персонажа, который мог бы работать.
+nc-dealer-slots = Открыто фиксеров: {$used} из {$total}
+nc-dealer-no-skill = Выучи навык «Делец» (дерево «Бизнесс»), чтобы брать задания фиксеров отсюда.
+nc-dealer-busy = Задание в работе: {$mission}
+nc-dealer-awaiting = «{$mission}» выполнено. Заберите оплату у фиксера.
+nc-dealer-offer-terms = {$reward} €$ переводом · {$minutes} мин
+nc-dealer-choose-title = Открыть фиксера
+nc-dealer-choose-warning = Выбор навсегда. Удалённые задания одиночные: без команды, без наёмников, без сюжетных глав. Оплата переводом на твой счёт сразу после выполнения.
+nc-dealer-choose-confirm = Открыть {$fixer} навсегда?
+nc-dealer-choose-yes = Да
+nc-dealer-choose-no = Нет
+nc-dealer-cannot-choose = Этого фиксера открыть нельзя.

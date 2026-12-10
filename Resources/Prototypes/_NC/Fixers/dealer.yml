@@ -1,0 +1,15 @@
+# The PDA Dealer program (skill Dealer I-VI): jobs of the fixers a character opened, taken from anywhere.
+- type: entity
+  parent: BasePDACartridge
+  id: NCDealerCartridge
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:NCDealerCartridgeUi
+  - type: Cartridge
+    programName: nc-dealer-program-name
+    icon:
+      sprite: _NC/Interface/Misc/dealer_program.rsi
+      state: dealer
+  - type: NCDealerCartridge

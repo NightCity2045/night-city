@@ -150,8 +150,9 @@ public sealed partial class NCFixerMissionSystem
     /// <summary>The price of one merc for the job, or null when the job takes none (quiet kinds, story chapters).</summary>
     private long? MercenaryPrice(ActiveMission active)
     {
-        // Story chapters (weight 0) are the crew's own to play: no hired guns.
-        if (!_prototypes.TryIndex(active.Mission, out var mission) ||
+        // Story chapters (weight 0) are the crew's own to play: no hired guns. A job taken through the PDA is solo.
+        if (active.Remote ||
+            !_prototypes.TryIndex(active.Mission, out var mission) ||
             mission.Weight <= 0 ||
             !MercenaryKinds.Contains(mission.Kind) ||
             mission.Partner != null ||

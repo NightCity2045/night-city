@@ -5,6 +5,7 @@
   id: NCFixerInsider
   name: nc-fixer-insider-name
   description: nc-fixer-insider-desc
+  dealer: true
   payment: Transfer
   greetings:
   - nc-fixer-insider-greeting-1
@@ -16,6 +17,7 @@
   id: NCFixerVlad
   name: nc-fixer-vlad-name
   description: nc-fixer-vlad-desc
+  dealer: true
   payment: InPerson
   greetings:
   - nc-fixer-vlad-greeting-1
@@ -27,6 +29,7 @@
   id: NCFixerTabitha
   name: nc-fixer-tabitha-name
   description: nc-fixer-tabitha-desc
+  dealer: true
   payment: InPerson
   greetings:
   - nc-fixer-tabitha-greeting-1
@@ -38,6 +41,7 @@
   id: NCFixerFeng
   name: nc-fixer-feng-name
   description: nc-fixer-feng-desc
+  dealer: true
   payment: InPerson
   greetings:
   - nc-fixer-feng-greeting-1
@@ -49,6 +53,7 @@
   id: NCFixerVance
   name: nc-fixer-vance-name
   description: nc-fixer-vance-desc
+  dealer: true
   payment: Transfer
   greetings:
   - nc-fixer-vance-greeting-1
@@ -60,6 +65,7 @@
   id: NCFixerBotha
   name: nc-fixer-botha-name
   description: nc-fixer-botha-desc
+  dealer: true
   payment: InPerson
   greetings:
   - nc-fixer-botha-greeting-1

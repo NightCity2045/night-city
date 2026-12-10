@@ -180,6 +180,7 @@ public sealed partial class NCFixerMissionSystem
         if (!_reputation.TryGetProfile(leader, out var leaderProfile) ||
             !_active.TryGetValue(leaderProfile, out var active) ||
             active.Fixer != fixer.Comp.Fixer ||
+            active.Remote ||
             target == leader ||
             !CanJoin(fixer, target, active, requireInvite: false) ||
             !_reputation.TryGetProfile(target, out var targetProfile))
