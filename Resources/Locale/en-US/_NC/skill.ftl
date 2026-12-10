@@ -1,7 +1,17 @@
 nc-skill-title = Skills
 nc-skill-tree-weapons = Weapons
 nc-skill-pistols = Pistols
-nc-skill-pistols-description = Use pistols, including firing and reloading.
+nc-skill-pistols-description = Use pistols, revolvers and submachine guns, including firing and reloading.
+nc-skill-tactical-weapons = Tactical weapons
+nc-skill-tactical-weapons-description = Use rifles and sniper rifles.
+nc-skill-shotguns = Shotguns
+nc-skill-shotguns-description = Use shotguns, tube and magazine-fed.
+nc-skill-heavy-weapons = Heavy weapons
+nc-skill-heavy-weapons-description = Use grenade launchers and flamethrowers.
+nc-skill-explosives = Explosives
+nc-skill-explosives-description = Throw grenades and plant charges.
+nc-skill-melee = Melee
+nc-skill-melee-description = Fight with blades, blunt weapons and fists.
 # This line is fixed dialogue across locales.
 nc-skill-denied = Ты не умеешь этим пользоваться, чумба
 nc-skill-level = Level {$level} · XP {$xp} / {$next} · Skill points {$points}

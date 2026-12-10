@@ -2,6 +2,7 @@
   id: NCWeapons
   name: nc-skill-tree-weapons
 
+# Pistols cover revolvers and submachine guns too.
 - type: ncSkill
   id: NCPistols
   tree: NCWeapons
@@ -11,3 +12,57 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/Mallorian_Arms/big.rsi
     state: base
   position: 0, 0
+
+# Tactical weapons are rifles and sniper rifles.
+- type: ncSkill
+  id: NCTacticalWeapons
+  tree: NCWeapons
+  name: nc-skill-tactical-weapons
+  description: nc-skill-tactical-weapons-description
+  icon:
+    sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWAA/big.rsi
+    state: base
+  position: 2, 0
+
+- type: ncSkill
+  id: NCShotguns
+  tree: NCWeapons
+  name: nc-skill-shotguns
+  description: nc-skill-shotguns-description
+  icon:
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/Budget_Arms_Carnage/big.rsi
+    state: base
+  position: 4, 0
+
+# Heavy weapons are grenade launchers and flamethrowers.
+- type: ncSkill
+  id: NCHeavyWeapons
+  tree: NCWeapons
+  name: nc-skill-heavy-weapons
+  description: nc-skill-heavy-weapons-description
+  icon:
+    sprite: _NC/Objects/Weapons/Guns/Launchers/CowboyU56/big.rsi
+    state: base
+  position: 0, 2
+
+# Explosives are thrown grenades and planted charges.
+- type: ncSkill
+  id: NCExplosives
+  tree: NCWeapons
+  name: nc-skill-explosives
+  description: nc-skill-explosives-description
+  icon:
+    sprite: Objects/Weapons/Grenades/grenade.rsi
+    state: icon
+  position: 2, 2
+
+# Melee covers blades, blunt weapons and fists.
+- type: ncSkill
+  id: NCMelee
+  tree: NCWeapons
+  name: nc-skill-melee
+  description: nc-skill-melee-description
+  icon:
+    sprite: Objects/Weapons/Melee/combat_knife.rsi
+    state: icon
+  position: 4, 2
