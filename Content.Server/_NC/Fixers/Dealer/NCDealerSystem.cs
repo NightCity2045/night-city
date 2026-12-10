@@ -263,9 +263,9 @@ public sealed partial class NCDealerSystem : EntitySystem
 
         ProtoId<NCFixerMissionPrototype>? active = null;
         var awaiting = false;
-        if (_fixers.TryGetActiveMission(profile, out var mission, out var status))
+        if (_fixers.TryGetActiveMission(profile, out var current, out var status))
         {
-            active = mission;
+            active = current;
             awaiting = status == NCFixerMissionStatus.AwaitingPayment;
         }
 
