@@ -69,6 +69,30 @@ public sealed class NCShopTest : GameTest
     }
 
     /// <summary>
+    /// A purchase updates the open window in place: the same tabs and rows stay, so the list does not scroll back
+    /// to the top; only the stock, the buy buttons and the balance change.
+    /// </summary>
+    [Test]
+    public async Task PurchaseUpdatesTheWindowInPlace()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var catalog = CProtoMan.Index<NCShopCatalogPrototype>(new ProtoId<NCShopCatalogPrototype>("NCShopClothing"));
+            var lines = catalog.Entries.Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, entry.Stock)).ToList();
+            var window = new Content.Client._NC.Shops.NCShopWindow();
+            window.UpdateState(new NCShopUiState(catalog.ID, true, 100000, lines));
+            var tab = window.Tabs.GetChild(0);
+
+            var bought = lines.ToList();
+            bought[0] = bought[0] with { Stock = bought[0].Stock - 1 };
+            window.UpdateState(new NCShopUiState(catalog.ID, true, 100000 - bought[0].Price, bought));
+
+            Assert.That(window.Tabs.GetChild(0), Is.SameAs(tab), "The tab and its scroll position are kept.");
+            window.Close();
+        });
+    }
+
+    /// <summary>
     /// Goods, flatpacked furniture included, go into the buyer's hands; the account pays the price, stock
     /// runs out, and an empty account cannot buy.
     /// </summary>

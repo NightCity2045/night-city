@@ -22,6 +22,11 @@ public sealed partial class NCShopWindow : FancyWindow
     private string? _selectedCategory;
     private readonly List<string> _tabCategories = new();
 
+    /// <summary>The rows shown, by catalog line, so a purchase updates them in place and the scroll stays put.</summary>
+    private readonly Dictionary<int, LineRow> _rows = new();
+
+    private sealed record LineRow(Label Stock, Button Buy);
+
     public NCShopWindow()
     {
         RobustXamlLoader.Load(this);
@@ -58,8 +63,18 @@ public sealed partial class NCShopWindow : FancyWindow
             .ThenBy(id => id, StringComparer.Ordinal)
             .ToList();
 
+        // The same goods as shown: only stock, prices and what can be afforded change, so update the rows in place.
+        if (ordered.SequenceEqual(_tabCategories) && state.Lines.Count == _rows.Count &&
+            state.Lines.All(line => _rows.ContainsKey(line.Index)))
+        {
+            foreach (var line in state.Lines)
+                UpdateLine(_rows[line.Index], line, state);
+            return;
+        }
+
         Tabs.RemoveAllChildren();
         _tabCategories.Clear();
+        _rows.Clear();
         foreach (var id in ordered)
         {
             var lines = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4 };
@@ -92,26 +107,30 @@ public sealed partial class NCShopWindow : FancyWindow
         var name = _prototypes.TryIndex<EntityPrototype>(line.Item, out var prototype) ? prototype.Name : line.Item;
         var text = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, HorizontalExpand = true };
         text.AddChild(new Label { Text = name, ClipText = true });
-        text.AddChild(new Label
-        {
-            // A negative stock never runs out.
-            Text = line.Stock < 0
-                ? Loc.GetString("nc-shop-stock-unlimited")
-                : line.Stock > 0
-                    ? Loc.GetString("nc-shop-stock", ("count", line.Stock))
-                    : Loc.GetString("nc-shop-sold-out"),
-            FontColorOverride = line.Stock != 0 ? Color.FromHex("#AAAAAA") : Color.FromHex("#E3A59F"),
-        });
+        var stock = new Label();
+        text.AddChild(stock);
         row.AddChild(text);
 
-        var buy = new Button
-        {
-            Text = Loc.GetString("nc-shop-buy", ("price", line.Price)),
-            Disabled = !state.HasAccount || line.Stock == 0 || line.Price > state.Balance,
-            VerticalAlignment = VAlignment.Center,
-        };
+        var buy = new Button { VerticalAlignment = VAlignment.Center };
         buy.OnPressed += _ => OnBuy?.Invoke(line.Index);
         row.AddChild(buy);
+
+        var lineRow = new LineRow(stock, buy);
+        _rows[line.Index] = lineRow;
+        UpdateLine(lineRow, line, state);
         return row;
+    }
+
+    private static void UpdateLine(LineRow row, NCShopLine line, NCShopUiState state)
+    {
+        // A negative stock never runs out.
+        row.Stock.Text = line.Stock < 0
+            ? Loc.GetString("nc-shop-stock-unlimited")
+            : line.Stock > 0
+                ? Loc.GetString("nc-shop-stock", ("count", line.Stock))
+                : Loc.GetString("nc-shop-sold-out");
+        row.Stock.FontColorOverride = line.Stock != 0 ? Color.FromHex("#AAAAAA") : Color.FromHex("#E3A59F");
+        row.Buy.Text = Loc.GetString("nc-shop-buy", ("price", line.Price));
+        row.Buy.Disabled = !state.HasAccount || line.Stock == 0 || line.Price > state.Balance;
     }
 }
