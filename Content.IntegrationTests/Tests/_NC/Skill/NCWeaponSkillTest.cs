@@ -77,6 +77,32 @@ public sealed class NCWeaponSkillTest : GameTest
     }
 
     [Test]
+    public async Task TheCvarTurnsSkillRequirementsOff()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid untrained = default;
+        EntityUid blade = default;
+        await Server.WaitAssertion(() =>
+        {
+            untrained = SpawnCharacter(map.GridCoords, 900791);
+            blade = SEntMan.SpawnEntity("Machete", map.GridCoords);
+        });
+
+        bool Swing()
+        {
+            var attempt = new AttemptMeleeEvent(untrained);
+            SEntMan.EventBus.RaiseLocalEvent(blade, ref attempt);
+            return !attempt.Cancelled;
+        }
+
+        await Server.WaitAssertion(() => Assert.That(Swing(), Is.False, "Enforced by default."));
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.NCSkillsEnforced, false));
+        await Server.WaitAssertion(() => Assert.That(Swing(), Is.True, "Off, nobody is held to skills."));
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.NCSkillsEnforced, true));
+        await Server.WaitAssertion(() => Assert.That(Swing(), Is.False));
+    }
+
+    [Test]
     public async Task ExplosivesNeedTheirSkillToArmButNotToThrow()
     {
         var map = await Pair.CreateTestMap();

@@ -11,6 +11,7 @@ using Content.Server.Database;
 using Content.Server.EUI;
 using Content.Server.GameTicking;
 using Content.Server.Preferences.Managers;
+using Content.Shared.CCVar;
 using Content.Shared._NC.Identity;
 using Content.Shared._NC.Medical.Physiology;
 using Content.Shared._NC.Skill;
@@ -29,6 +30,7 @@ using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Player;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -48,6 +50,7 @@ public sealed partial class NCSkillSystem : EntitySystem
     [Dependency] private EuiManager _eui = default!;
     [Dependency] private ITaskManager _tasks = default!;
     [Dependency] private NCPersistenceModeSystem _persistence = default!;
+    [Dependency] private IConfigurationManager _config = default!;
 
     private static readonly ProtoId<NCSkillPrototype> MeleeSkill = "NCMelee";
     private static readonly ProtoId<NCSkillPrototype> ExplosivesSkill = "NCExplosives";
@@ -58,9 +61,11 @@ public sealed partial class NCSkillSystem : EntitySystem
     private readonly HashSet<Task> _pending = new();
     private TimeSpan _nextSample;
     private TimeSpan _nextSave;
+    private bool _enforced = true;
 
     public override void Initialize()
     {
+        Subs.CVar(_config, CCVars.NCSkillsEnforced, value => _enforced = value, true);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawn);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnAttached);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnDetached);
@@ -474,6 +479,10 @@ public sealed partial class NCSkillSystem : EntitySystem
     /// </summary>
     public bool TryUse(ProtoId<NCSkillPrototype> skill, EntityUid item, EntityUid user)
     {
+        // The cvar nc.skills.enforced turns every skill requirement off.
+        if (!_enforced)
+            return true;
+
         if (!_bodies.TryGetValue(user, out var progress))
         {
             // World machinery and autonomous actors have no player progression.
