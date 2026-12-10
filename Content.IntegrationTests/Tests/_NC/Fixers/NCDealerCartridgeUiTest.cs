@@ -43,6 +43,7 @@ public sealed class NCDealerCartridgeUiTest : GameTest
     [RunOnSide(Side.Client)]
     public void ProgramShowsPoolsAndConfirmsAChoice()
     {
+        var loc = Client.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>();
         var fragment = new NCDealerCartridgeUiFragment();
         var chosen = new List<ProtoId<NCFixerPrototype>>();
         var taken = new List<(ProtoId<NCFixerPrototype>, int)>();
@@ -55,21 +56,21 @@ public sealed class NCDealerCartridgeUiTest : GameTest
             ["NCFixerFeng"], null, false));
 
         var buttons = All<Button>(fragment).ToList();
-        var take = buttons.First(button => !button.Disabled && button.Text == Loc.GetString("nc-fixer-accept"));
+        var take = buttons.First(button => !button.Disabled && button.Text == loc.GetString("nc-fixer-accept"));
         Click(take);
         Assert.That(taken, Is.EqualTo(new[] { ((ProtoId<NCFixerPrototype>) "NCFixerVlad", 0) }));
 
         // The pick is for good: the first press only asks.
-        var choose = All<Button>(fragment).First(button => button.Text == Loc.GetString("nc-fixer-feng-name"));
+        var choose = All<Button>(fragment).First(button => button.Text == loc.GetString("nc-fixer-feng-name"));
         Click(choose);
         Assert.That(chosen, Is.Empty);
-        var yes = All<Button>(fragment).First(button => button.Text == Loc.GetString("nc-dealer-choose-yes"));
+        var yes = All<Button>(fragment).First(button => button.Text == loc.GetString("nc-dealer-choose-yes"));
         Click(yes);
         Assert.That(chosen, Is.EqualTo(new[] { (ProtoId<NCFixerPrototype>) "NCFixerFeng" }));
 
         // With a job running, nothing can be taken.
         fragment.UpdateState(new NCDealerCartridgeUiState(true, 1,
             [new NCDealerFixerView("NCFixerVlad", offers)], [], "NCFixerVladPush", false));
-        Assert.That(All<Button>(fragment).Where(button => button.Text == Loc.GetString("nc-fixer-accept")).All(button => button.Disabled), Is.True);
+        Assert.That(All<Button>(fragment).Where(button => button.Text == loc.GetString("nc-fixer-accept")).All(button => button.Disabled), Is.True);
     }
 }
