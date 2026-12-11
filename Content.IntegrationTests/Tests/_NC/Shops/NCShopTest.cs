@@ -142,6 +142,82 @@ public sealed class NCShopTest : GameTest
         });
     }
 
+    /// <summary>
+    /// Cash pays exactly the price from what the buyer carries, with no account needed; too little cash refuses
+    /// the sale and takes nothing; cars are sold through an account only; a street vendor takes cash only.
+    /// </summary>
+    [Test]
+    public async Task CashPaysTheExactPriceWithoutAnAccount()
+    {
+        var shops = Server.System<NCShopSystem>();
+        var bank = Server.System<NCBankSystem>();
+        var map = await Pair.CreateTestMap();
+
+        await Server.WaitAssertion(() =>
+        {
+            var coords = map.GridCoords;
+            var groceryUid = SEntMan.SpawnEntity("NCShopGroceriesVendomat", coords);
+            var buyer = SEntMan.SpawnEntity("MobHuman", coords.Offset(new System.Numerics.Vector2(1, 0)));
+            var grocery = new Entity<NCShopComponent>(groceryUid, SEntMan.GetComponent<NCShopComponent>(groceryUid));
+            var catalog = SProtoMan.Index(grocery.Comp.Catalog);
+            var bread = catalog.Entries.FindIndex(entry => entry.Item == "FoodBreadPlain");
+            var price = catalog.Entries[bread].Price;
+            var startStock = shops.GetStock(grocery)[bread];
+
+            // No cash: refused, nothing taken, stock untouched.
+            Assert.That(bank.CountCash(buyer), Is.Zero);
+            Assert.That(shops.TryBuyCash(grocery, buyer, bread, out var broke), Is.False);
+            Assert.That(broke, Is.EqualTo("nc-shop-error-funds-cash"));
+            Assert.That(shops.GetStock(grocery)[bread], Is.EqualTo(startStock));
+
+            // A little less than the price is still refused and nothing is taken.
+            bank.GiveCashTo(buyer, price - 1);
+            Assert.That(shops.TryBuyCash(grocery, buyer, bread, out _), Is.False);
+            Assert.That(bank.CountCash(buyer), Is.EqualTo(price - 1));
+
+            // Enough cash: exactly the price leaves, the goods arrive, no account was involved.
+            bank.GiveCashTo(buyer, 100);
+            var before = bank.CountCash(buyer);
+            Assert.That(shops.TryBuyCash(grocery, buyer, bread, out _), Is.True);
+            Assert.That(bank.CountCash(buyer), Is.EqualTo(before - price));
+            Assert.That(shops.GetStock(grocery)[bread], Is.EqualTo(startStock - 1));
+        });
+    }
+
+    [Test]
+    public async Task CarsTakeNoCashAndStreetVendorsTakeNothingElse()
+    {
+        var shops = Server.System<NCShopSystem>();
+        var bank = Server.System<NCBankSystem>();
+        var map = await Pair.CreateTestMap();
+
+        await Server.WaitAssertion(() =>
+        {
+            var coords = map.GridCoords;
+            var buyer = SEntMan.SpawnEntity("MobHuman", coords.Offset(new System.Numerics.Vector2(1, 0)));
+            bank.GiveCashTo(buyer, 1_000_000);
+            var account = new NCBankAccountRecord(990012, "NC-990012", 4252, null, 1_000_000);
+
+            var dealerUid = SEntMan.SpawnEntity("NCShopCarDealerTerminal", coords.Offset(new System.Numerics.Vector2(4, 0)));
+            var dealer = new Entity<NCShopComponent>(dealerUid, SEntMan.GetComponent<NCShopComponent>(dealerUid));
+            var carCatalog = SProtoMan.Index(dealer.Comp.Catalog);
+            Assert.That(carCatalog.Entries, Is.Not.Empty);
+            var cashBefore = bank.CountCash(buyer);
+            Assert.That(shops.TryBuyCash(dealer, buyer, 0, out var cars), Is.False);
+            Assert.That(cars, Is.EqualTo("nc-shop-error-cash-vehicle"));
+            Assert.That(bank.CountCash(buyer), Is.EqualTo(cashBefore), "A refused car sale takes no cash.");
+
+            var vendorUid = SEntMan.SpawnEntity("NCMobHumanStreetVendorFood", coords.Offset(new System.Numerics.Vector2(2, 0)));
+            var vendor = new Entity<NCShopComponent>(vendorUid, SEntMan.GetComponent<NCShopComponent>(vendorUid));
+            Assert.That(vendor.Comp.CashOnly, Is.True);
+            Assert.That(shops.TryBuy(vendor, buyer, account, 0, out var viaAccount), Is.False);
+            Assert.That(viaAccount, Is.EqualTo("nc-shop-error-cash-only"));
+            Assert.That(account.Balance, Is.EqualTo(1_000_000));
+            Assert.That(shops.TryBuyCash(vendor, buyer, 0, out _), Is.True);
+            Assert.That(bank.CountCash(buyer), Is.LessThan(cashBefore));
+        });
+    }
+
     /// <summary>The furniture store sells structures only as flatpacks that unpack into a real prototype.</summary>
     [Test]
     public async Task FurnitureComesFlatpacked()

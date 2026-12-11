@@ -16,7 +16,7 @@ public sealed partial class NCShopWindow : FancyWindow
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
 
-    public event Action<int>? OnBuy;
+    public event Action<int, bool>? OnBuy;
 
     /// <summary>The tab the buyer had open, kept across state updates.</summary>
     private string? _selectedCategory;
@@ -25,7 +25,7 @@ public sealed partial class NCShopWindow : FancyWindow
     /// <summary>The rows shown, by catalog line, so a purchase updates them in place and the scroll stays put.</summary>
     private readonly Dictionary<int, LineRow> _rows = new();
 
-    private sealed record LineRow(Label Stock, Button Buy);
+    private sealed record LineRow(Label Stock, Button Buy, Button BuyCash);
 
     public NCShopWindow()
     {
@@ -39,9 +39,12 @@ public sealed partial class NCShopWindow : FancyWindow
         if (catalog != null)
             Title = Loc.GetString(catalog.Name);
 
-        AccountLabel.Text = state.HasAccount
-            ? Loc.GetString("nc-shop-balance", ("amount", state.Balance))
-            : Loc.GetString("nc-shop-error-no-account");
+        AccountLabel.Text = state.CashOnly
+            ? Loc.GetString("nc-shop-cash", ("amount", state.Cash))
+            : state.HasAccount
+                ? Loc.GetString("nc-shop-balance-cash", ("amount", state.Balance), ("cash", state.Cash))
+                : Loc.GetString("nc-shop-error-no-account");
+        HintLabel.Text = Loc.GetString(state.CashOnly ? "nc-shop-hint-cash-only" : "nc-shop-hint");
 
         if (Tabs.ChildCount > 0 && Tabs.CurrentTab < _tabCategories.Count)
             _selectedCategory = _tabCategories[Tabs.CurrentTab];
@@ -111,11 +114,16 @@ public sealed partial class NCShopWindow : FancyWindow
         text.AddChild(stock);
         row.AddChild(text);
 
-        var buy = new Button { VerticalAlignment = VAlignment.Center };
-        buy.OnPressed += _ => OnBuy?.Invoke(line.Index);
-        row.AddChild(buy);
+        var buttons = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 2, VerticalAlignment = VAlignment.Center };
+        var buy = new Button();
+        buy.OnPressed += _ => OnBuy?.Invoke(line.Index, false);
+        buttons.AddChild(buy);
+        var buyCash = new Button();
+        buyCash.OnPressed += _ => OnBuy?.Invoke(line.Index, true);
+        buttons.AddChild(buyCash);
+        row.AddChild(buttons);
 
-        var lineRow = new LineRow(stock, buy);
+        var lineRow = new LineRow(stock, buy, buyCash);
         _rows[line.Index] = lineRow;
         UpdateLine(lineRow, line, state);
         return row;
@@ -131,6 +139,10 @@ public sealed partial class NCShopWindow : FancyWindow
                 : Loc.GetString("nc-shop-sold-out");
         row.Stock.FontColorOverride = line.Stock != 0 ? Color.FromHex("#AAAAAA") : Color.FromHex("#E3A59F");
         row.Buy.Text = Loc.GetString("nc-shop-buy", ("price", line.Price));
+        row.Buy.Visible = !state.CashOnly;
         row.Buy.Disabled = !state.HasAccount || line.Stock == 0 || line.Price > state.Balance;
+        row.BuyCash.Text = Loc.GetString("nc-shop-buy-cash", ("price", line.Price));
+        row.BuyCash.Visible = !line.Vehicle;
+        row.BuyCash.Disabled = line.Stock == 0 || line.Price > state.Cash;
     }
 }

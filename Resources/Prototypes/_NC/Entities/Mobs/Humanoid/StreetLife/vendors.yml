@@ -9,6 +9,7 @@
   components:
   - type: NCShop
     catalog: NCStreetVendorFood
+    cashOnly: true
   - type: NCPedestrian
     vendor: true
     wardrobe:
@@ -47,6 +48,7 @@
   components:
   - type: NCShop
     catalog: NCStreetVendorHustler
+    cashOnly: true
   - type: NCPedestrian
     vendor: true
     wardrobe:

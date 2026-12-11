@@ -1,16 +1,23 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-nc-shop-hint = Paid straight from your bank account. Stock refills every round.
+nc-shop-hint = Pay from your bank account or in cash. Stock refills every round.
+nc-shop-hint-cash-only = Cash only. No change, no questions.
 nc-shop-balance = Account: {$amount} €$
+nc-shop-balance-cash = Account: {$amount} €$ · Cash: {$cash} €$
+nc-shop-cash = Cash: {$amount} €$
 nc-shop-stock = In stock: {$count}
 nc-shop-stock-unlimited = Available
 nc-shop-sold-out = Sold out until next round
-nc-shop-buy = Buy · {$price} €$
+nc-shop-buy = Account · {$price} €$
+nc-shop-buy-cash = Cash · {$price} €$
 nc-shop-bought = Purchase complete.
 nc-shop-error-no-account = You need a bank account to buy here.
 nc-shop-error-unknown = That item is not sold here.
 nc-shop-error-sold-out = Sold out.
 nc-shop-error-funds = Not enough money on your account.
+nc-shop-error-funds-cash = Not enough cash on you.
+nc-shop-error-cash-only = This seller takes cash only.
+nc-shop-error-cash-vehicle = Cars are sold through your bank account only.
 nc-shop-error-no-bay = There is no delivery bay nearby.
 nc-shop-error-bay-occupied = The delivery bay is not clear. Move everything off it first.
 ent-NCShopVendomatBase = shop vendomat

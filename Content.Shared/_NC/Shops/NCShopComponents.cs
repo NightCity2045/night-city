@@ -13,6 +13,10 @@ public sealed partial class NCShopComponent : Component
 {
     [DataField(required: true)]
     public ProtoId<NCShopCatalogPrototype> Catalog;
+
+    /// <summary>The seller takes cash only, no bank account (street vendors).</summary>
+    [DataField]
+    public bool CashOnly;
 }
 
 /// <summary>Mapping marker where a nearby shop puts goods too big to hand over, like furniture.</summary>
