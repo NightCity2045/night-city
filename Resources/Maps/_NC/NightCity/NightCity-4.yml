@@ -2,9 +2,9 @@ meta:
   format: 7
   category: Map
   engineVersion: 284.0.2
-  forkId: ""
-  forkVersion: ""
-  time: 11/29/2026 09:24:34
+  forkId: EchoCyber
+  forkVersion: 7747f84a372ad286de656724f57843794b9fc4e7
+  time: 12/11/2026 05:18:51
   entityCount: 1277
 maps:
 - 1
@@ -33,7 +33,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Mapping NC ALife Test [-4]
+      name: NC34 [-4]
     - type: Transform
     - type: Map
       mapPaused: True
