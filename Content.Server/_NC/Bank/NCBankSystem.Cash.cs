@@ -60,7 +60,7 @@ public sealed partial class NCBankSystem
                 break;
 
             var take = (int) Math.Min(amount - taken, cash.Comp.Count);
-            if (take > 0 && _stacks.TryUse(cash, take))
+            if (take > 0 && _stacks.TryUse(cash.AsNullable(), take))
                 taken += take;
         }
 
