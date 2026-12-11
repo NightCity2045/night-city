@@ -150,12 +150,15 @@ public sealed partial class NCCityMapClientSystem : EntitySystem
             foreach (var mark in _marks)
             {
                 var label = mark.Label.Replace('\t', ' ').Replace('\n', ' ').Replace('\r', ' ');
-                writer.WriteLine(string.Join('\t',
-                    mark.NetworkId,
+                // An explicit array: the params-span overload would use an InlineArray the sandbox rejects.
+                writer.WriteLine(string.Join('\t', new[]
+                {
+                    mark.NetworkId.ToString(),
                     mark.Z.ToString(CultureInfo.InvariantCulture),
                     mark.Position.X.ToString("0.##", CultureInfo.InvariantCulture),
                     mark.Position.Y.ToString("0.##", CultureInfo.InvariantCulture),
-                    label));
+                    label,
+                }));
             }
         }
         catch (Exception exception)

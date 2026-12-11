@@ -87,7 +87,7 @@ public sealed partial class NCCityMapControl
 
     private void DrawPlaces(DrawingHandleScreen handle, MapLod lod)
     {
-        object? hovered = null;
+        (Vector2 At, string Text, Color Color)? hovered = null;
         var hoverDistance = PickRadius;
         var labelled = new List<(Vector2 At, string Text, Color Color)>();
 
@@ -154,8 +154,8 @@ public sealed partial class NCCityMapControl
         foreach (var (at, text, color) in labelled)
             DrawPlaceLabel(handle, at, text, color, avoidOverlap: true);
 
-        if (hovered is (Vector2 hoverAt, string hoverText, Color hoverColor))
-            DrawPlaceLabel(handle, hoverAt, hoverText, hoverColor, avoidOverlap: false);
+        if (hovered is { } hover)
+            DrawPlaceLabel(handle, hover.At, hover.Text, hover.Color, avoidOverlap: false);
     }
 
     private string PlaceLabel(NCCityMapPlace place, NCMapPlaceKindPrototype kind)
