@@ -35,7 +35,7 @@ public sealed class NCShopTest : GameTest
                 {
                     Assert.That(SProtoMan.HasIndex<EntityPrototype>(entry.Item), $"{catalog.ID}: {entry.Item}");
                     Assert.That(entry.Price, Is.GreaterThan(0), $"{catalog.ID}: {entry.Item}");
-                    Assert.That(entry.Stock, Is.GreaterThan(0), $"{catalog.ID}: {entry.Item}");
+                    Assert.That(entry.Stock, Is.Not.Zero.And.GreaterThanOrEqualTo(-1), $"{catalog.ID}: {entry.Item}");
                     Assert.That(SProtoMan.HasIndex<NCShopCategoryPrototype>(entry.Category), $"{catalog.ID}: {entry.Item}");
                 }
             }

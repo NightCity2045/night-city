@@ -205,7 +205,31 @@ public sealed class NCVehicleClientInteractionTest : InteractionTest
 
     private NCVehicleDriverHud GetDriverHud()
     {
-        var root = Client.ResolveDependency<IUserInterfaceManager>().StateRoot;
-        return GetControlFromChildren<NCVehicleDriverHud>(root, true);
+        var ui = Client.ResolveDependency<IUserInterfaceManager>();
+        foreach (var root in new Control?[] { ui.StateRoot, ui.ActiveScreen, ui.WindowRoot })
+        {
+            if (root == null)
+                continue;
+            var found = FindHud(root);
+            if (found != null)
+                return found;
+        }
+
+        Assert.Fail($"No driver HUD under the state root, the active screen or the window root; UI open on the client: " +
+                    $"{CUiSys.IsUiOpen(CEntMan.GetEntity(Target!.Value), NCVehicleUiKey.Driver)}");
+        return null!;
+    }
+
+    private static NCVehicleDriverHud? FindHud(Control parent)
+    {
+        if (parent is NCVehicleDriverHud hud)
+            return hud;
+        foreach (var child in parent.Children)
+        {
+            if (FindHud(child) is { } found)
+                return found;
+        }
+
+        return null;
     }
 }
