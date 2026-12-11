@@ -37,6 +37,7 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
     private static readonly TimeSpan ForceEnterDelay = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan PullOutDelay = TimeSpan.FromSeconds(3);
     [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
@@ -320,6 +321,8 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
             TryExit(uid, user, true);
             return false;
         }
+
+        _hints.TryShow(user, "NCHintDriving"); // NC
         return true;
     }
 

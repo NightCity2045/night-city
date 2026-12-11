@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using System.Threading.Tasks;
 using System.Numerics;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,6 +31,13 @@ namespace Content.IntegrationTests.Tests._NC.Vehicle;
 [TestFixture]
 public sealed class NCVehicleVisualWorkshopTest : InteractionTest
 {
+    // The driver's seat needs the Driving skill; these tests are about the car, not the skill.
+    public override async Task DoSetup()
+    {
+        await base.DoSetup();
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.NCSkillsEnforced, false));
+    }
+
     private uint _sequence;
 
     [Test]

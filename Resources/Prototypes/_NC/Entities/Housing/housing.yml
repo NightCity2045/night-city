@@ -16,6 +16,8 @@
   parent: BaseComputer
   id: NCRealEstateTerminal
   components:
+  - type: NCHintOnOpen
+    hint: NCHintRealEstate
   - type: NCRealEstateTerminal
   - type: Sprite
     layers:

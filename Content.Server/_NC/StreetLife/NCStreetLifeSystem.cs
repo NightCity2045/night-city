@@ -54,6 +54,7 @@ public sealed partial class NCStreetLifeSystem : EntitySystem
     private const string FollowRangeKey = "FollowRange";
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;

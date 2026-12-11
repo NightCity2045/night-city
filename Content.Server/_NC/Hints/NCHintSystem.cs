@@ -4,6 +4,7 @@ using Content.Server._NC.Skill;
 using Content.Shared._NC.Hints;
 using Content.Shared._NC.Identity;
 using Content.Shared._NC.Medical.Bleeding;
+using Content.Shared._NC.Medical.Cyberware;
 using Content.Shared.GameTicking;
 using Content.Shared.Mobs;
 using Content.Shared.UserInterface;
@@ -38,6 +39,7 @@ public sealed class NCHintSystem : EntitySystem
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawn);
         SubscribeLocalEvent<NCPlayerCharacterComponent, MobStateChangedEvent>(OnMobState);
         SubscribeLocalEvent<NCPlayerCharacterComponent, NCBleedingChangedEvent>(OnBleeding);
+        SubscribeLocalEvent<NCPlayerCharacterComponent, NCCyberwareInstalledEvent>(OnCyberwareInstalled);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
     }
 
@@ -68,6 +70,13 @@ public sealed class NCHintSystem : EntitySystem
     {
         if (args.NewMobState == MobState.Dead)
             TryShow(ent, "NCHintDeath");
+        else if (args.NewMobState == MobState.Critical)
+            TryShow(ent, "NCHintCritical");
+    }
+
+    private void OnCyberwareInstalled(Entity<NCPlayerCharacterComponent> ent, ref NCCyberwareInstalledEvent args)
+    {
+        TryShow(ent, "NCHintImplant");
     }
 
     private void OnBleeding(Entity<NCPlayerCharacterComponent> ent, ref NCBleedingChangedEvent args)

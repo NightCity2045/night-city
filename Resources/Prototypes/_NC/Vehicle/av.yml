@@ -64,6 +64,8 @@
   name: AV pilot console
   description: An autonomous flight console for piloting an AV.
   components:
+  - type: NCHintOnOpen
+    hint: NCHintAvPilot
   # The flight computer: damage weakens control and, past half, stabilisation. A welder mends it.
   - type: NCAVAvionics
   - type: NCRepairRequiresSkill

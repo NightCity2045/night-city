@@ -82,6 +82,7 @@ public sealed partial class NCStreetLifeSystem
 
             case NCPedestrianState.Approaching when Distance(at, victim!.Value) <= DemandRange:
                 SetState(mugger, NCPedestrianState.Demanding, null, now + settings.DemandTime);
+                _hints.TryShow(victim!.Value, "NCHintMugger"); // NC
                 Say(mugger, settings, settings.MugDemandLines, now, force: true, amount: comp.Demand);
                 break;
 

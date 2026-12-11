@@ -59,6 +59,11 @@ public sealed class NCHintTest : GameTest
                 ("NCShopGroceriesVendomat", "NCHintShop"),
                 ("NCPawnShopGoldenEddie", "NCHintPawn"),
                 ("NCLoanSharkTygerClaws", "NCHintLoanShark"),
+                ("NCLicenseTerminal", "NCHintLicense"),
+                ("NCComputerPoliceRecords", "NCHintRecords"),
+                ("NCAutodoc", "NCHintAutodoc"),
+                ("NCAVPilotConsole", "NCHintAvPilot"),
+                ("NCRealEstateTerminal", "NCHintRealEstate"),
             })
             {
                 var prototype = SProtoMan.Index<EntityPrototype>(id);
