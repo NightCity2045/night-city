@@ -4,7 +4,9 @@
 
 using System.Linq;
 using Content.Server._NC.Medical.Treatment;
+using Content.Server._NC.Skill; // NC
 using Content.Shared._NC.ActionResolution;
+using Content.Shared._NC.Medical;
 using Content.Shared._NC.Medical.Anatomy;
 using Content.Shared._NC.Medical.Emergency;
 using Content.Shared._NC.Medical.Physiology;
@@ -29,6 +31,7 @@ namespace Content.Server._NC.Medical.Emergency;
 public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -140,6 +143,10 @@ public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
             return;
 
         args.Handled = true;
+        // NC: chest compressions need first aid.
+        if (!_skills.TryUse(NCMedicalSkills.FirstAid, patient.Owner, args.User))
+            return;
+
         if (!TryStartCpr(args.User, patient.Owner, out _, out _))
             _popup.PopupEntity(() => Loc.GetString("nc-medical-interaction-invalidated"), patient.Owner, args.User);
     }
@@ -166,6 +173,7 @@ public sealed partial class NCEmergencyCareInteractionSystem : EntitySystem
             .OrderBy(candidate => candidate.ID, StringComparer.Ordinal)
             .FirstOrDefault()!;
         return user != patient && !Deleted(user) && !Deleted(patient) &&
+               _skills.Permits(NCMedicalSkills.FirstAid, user) && // NC
                HasComp<NCMedicalBodyComponent>(patient) && _standing.IsDown(patient) &&
                _hands.GetEmptyHandCount(user) > 0 && !_hands.TryGetActiveItem(user, out _) &&
                _actionBlocker.CanInteract(user, patient) &&

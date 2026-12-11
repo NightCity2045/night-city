@@ -13,6 +13,7 @@ using Content.Server.GameTicking;
 using Content.Server.Preferences.Managers;
 using Content.Shared.CCVar;
 using Content.Shared._NC.Identity;
+using Content.Shared._NC.Medical;
 using Content.Shared._NC.Medical.Physiology;
 using Content.Shared._NC.Skill;
 using Content.Shared.GameTicking;
@@ -22,8 +23,11 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Players;
 using Content.Shared.Popups;
 using Content.Shared.Explosion.Components;
+using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Medical;
 using Content.Shared.Trigger.Systems;
+using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Components;
@@ -76,6 +80,11 @@ public sealed partial class NCSkillSystem : EntitySystem
         SubscribeLocalEvent<NCSkillPermissionsComponent, NCPhysiologyChangedEvent>(OnPhysiologyChanged);
         SubscribeLocalEvent<NCRequiredSkillComponent, ShotAttemptedEvent>(OnShootAttempt);
         SubscribeLocalEvent<NCRequiredSkillComponent, NCWeaponUseAttemptEvent>(OnWeaponUseAttempt);
+        SubscribeLocalEvent<NCRequiredSkillComponent, ActivatableUIOpenAttemptEvent>(OnWindowOpenAttempt);
+
+        // A defibrillator needs first aid.
+        SubscribeLocalEvent<DefibrillatorComponent, AfterInteractEvent>(OnDefibrillatorInteract,
+            before: [typeof(SharedDefibrillatorSystem)]);
 
         // Skills only permit: a held blade or club needs melee, arming an explosive needs explosives.
         // Fists and throwing need nothing.
@@ -451,6 +460,25 @@ public sealed partial class NCSkillSystem : EntitySystem
     private void OnShootAttempt(Entity<NCRequiredSkillComponent> weapon, ref ShotAttemptedEvent args)
     {
         if (!args.Cancelled && !TryUseWeapon(weapon.Owner, args.User))
+            args.Cancel();
+    }
+
+    private void OnDefibrillatorInteract(Entity<DefibrillatorComponent> ent, ref AfterInteractEvent args)
+    {
+        if (args.Handled || args.Target == null)
+            return;
+
+        if (!TryUse(NCMedicalSkills.FirstAid, ent, args.User))
+            args.Handled = true;
+    }
+
+    // A machine with a window and NCRequiredSkill opens only for someone who has the skill.
+    private void OnWindowOpenAttempt(EntityUid uid, NCRequiredSkillComponent comp, ActivatableUIOpenAttemptEvent args)
+    {
+        if (args.Cancelled)
+            return;
+
+        if (args.Silent ? !Permits(comp.Skill, args.User) : !TryUse(comp.Skill, uid, args.User))
             args.Cancel();
     }
 

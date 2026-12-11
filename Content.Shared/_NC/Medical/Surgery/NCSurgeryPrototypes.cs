@@ -7,6 +7,7 @@ using Content.Shared._NC.Medical.Cyberware;
 using Content.Shared._NC.Medical.Physiology;
 using Content.Shared._NC.Medical.Wounds;
 using Content.Shared.Body;
+using Content.Shared._NC.Skill;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._NC.Medical.Surgery;
@@ -82,6 +83,10 @@ public sealed partial class NCSurgeryProcedurePrototype : IPrototype
 
     [DataField(required: true)]
     public List<ProtoId<NCAnatomyProfilePrototype>> CompatibleBodyProfiles { get; private set; } = [];
+
+    /// <summary>The skill a player surgeon needs for this procedure (NC skills only permit).</summary>
+    [DataField]
+    public ProtoId<NCSkillPrototype>? Skill { get; private set; }
 
     [DataField]
     public List<ProtoId<NCSurgeryAuthorizationPrototype>> RequiredAuthorizations { get; private set; } = [];

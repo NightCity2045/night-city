@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Medical; // NC
 using Content.Shared._NC.Medical.Cyberware.Internal;
 using System.Linq;
 using Content.Server.Medical.Components;
+using Content.Server._NC.Skill; // NC
 using Content.Server.Power.EntitySystems;
 using Content.Server.Players.RateLimiting;
 using Content.Server._NC.Medical.Cyberware;
@@ -57,6 +59,7 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
     private const int OrganTraversalLimit = 64;
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private NCAnatomySystem _anatomy = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -298,6 +301,13 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
 
         if (tool is { } toolUid)
         {
+            // NC: reading a scanner or a body scanner console needs the diagnostics skill.
+            if (!_skills.TryUse(NCMedicalSkills.Diagnostics, toolUid, actor))
+            {
+                failure = NCDiagnosticAccessFailure.SkillMissing;
+                return false;
+            }
+
             if (!TryComp<NCDiagnosticCapabilityComponent>(toolUid, out var observed) || !observed.Operational)
             {
                 failure = NCDiagnosticAccessFailure.ToolNotOperational;

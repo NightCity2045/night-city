@@ -47,6 +47,12 @@ public sealed partial class NCCyberwareSystem
         // The native ItemSlots handler owns cell insertion. Service routing must leave that interaction available.
         if (HasComp<Content.Shared.PowerCell.Components.PowerCellComponent>(args.Used))
             return;
+        // NC: working the bench needs the cyber technician skill.
+        if (!_skills.TryUse(NCMedicalSkills.CyberTech, bench, args.User))
+        {
+            args.Handled = true;
+            return;
+        }
         if (HasComp<Content.Shared.Paper.PaperComponent>(args.Used))
         {
             args.Handled = TryWriteServiceDocument(bench.AsNullable(), args.User, args.Used);
@@ -88,6 +94,7 @@ public sealed partial class NCCyberwareSystem
     {
         return Resolve(bench, ref bench.Comp, false) && !TerminatingOrDeleted(bench) &&
                Exists(user) && !TerminatingOrDeleted(user) &&
+               _skills.Permits(NCMedicalSkills.CyberTech, user) && // NC
                _assemblyBlocker.CanInteract(user, bench) &&
                _assemblyInteraction.InRangeUnobstructed(user, bench.Owner, 2f);
     }
@@ -252,6 +259,7 @@ public sealed partial class NCCyberwareSystem
     private void OnWorkbenchVerbs(Entity<NCCyberwareWorkbenchComponent> bench, ref GetVerbsEvent<InteractionVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract ||
+            !_skills.Permits(NCMedicalSkills.CyberTech, args.User) || // NC
             !TryGetServiceWorkpiece(bench.AsNullable(), out var moduleUid))
             return;
         var user = args.User;

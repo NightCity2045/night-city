@@ -3,7 +3,9 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using Content.Server._NC.Medical.Pharmacology.Batch;
+using Content.Server._NC.Skill;
 using Content.Shared._NC.Medical.Pharmacology.Lab;
+using Content.Shared._NC.Skill;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
@@ -65,6 +67,7 @@ public sealed partial class NCLabMachineUiSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private NCPharmaWasteSystem _waste = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
@@ -89,6 +92,11 @@ public sealed partial class NCLabMachineUiSystem : EntitySystem
             return;
 
         args.Handled = true;
+        // NC: a machine with NCRequiredSkill opens its window only for someone who has the skill.
+        if (TryComp<NCRequiredSkillComponent>(machine, out var required) &&
+            !_skills.TryUse(required.Skill, machine, args.User))
+            return;
+
         _ui.OpenUi(machine.Owner, NCLabMachineUiKey.Key, args.User);
     }
 

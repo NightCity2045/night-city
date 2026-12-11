@@ -5,6 +5,7 @@
 using System.Linq;
 using Content.Shared._NC.ActionResolution;
 using Content.Server._NC.Medical.Anatomy.Detachment;
+using Content.Server._NC.Skill; // NC
 using Content.Server._NC.Medical.Bleeding;
 using Content.Server._NC.Medical.Cyberware;
 using Content.Server._NC.Medical.Pharmacology;
@@ -32,6 +33,7 @@ public sealed partial class NCSurgerySystem : EntitySystem
     private static readonly EntProtoId LegacyExtractedForeignBody = "NCExtractedBullet";
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private NCMedicalBodySystem _medicalBodies = default!;
     [Dependency] private NCOrganDetachmentSystem _detachment = default!;
@@ -1955,6 +1957,10 @@ public sealed partial class NCSurgerySystem : EntitySystem
         EntityUid surgeonUid,
         NCSurgeryProcedurePrototype procedure)
     {
+        // NC: a player surgeon needs the procedure's skill; NPC clinicians are never held to skills.
+        if (procedure.Skill is { } skill && !_skills.TryUse(skill, surgeonUid, surgeonUid))
+            return false;
+
         if (procedure.RequiredAuthorizations.Count == 0)
             return true;
 
