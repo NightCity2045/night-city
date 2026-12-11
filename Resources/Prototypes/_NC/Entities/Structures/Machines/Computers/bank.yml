@@ -44,6 +44,8 @@
   parent: BaseComputer
   id: NCBankTerminalBase
   components:
+  - type: NCHintOnOpen
+    hint: NCHintFinance
   - type: Sprite
     layers:
     - map: [ "computerLayerBody" ]

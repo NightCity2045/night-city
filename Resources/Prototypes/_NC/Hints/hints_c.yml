@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# New-player hint cards, wave C: the organizations and the radio. Hints with `departments` go only to staff of them.
+
+- type: ncHint
+  id: NCHintFinance
+  title: nc-hint-finance-title
+  text: nc-hint-finance-text
+  departments:
+  - NCPD
+  - TraumaTeam
+  - MedicalNC
+  - Biotechnica
+  - Militech
+  - Zhirafa
+  - News54
+
+- type: ncHint
+  id: NCHintCorpSales
+  title: nc-hint-corp-sales-title
+  text: nc-hint-corp-sales-text
+  departments:
+  - Militech
+  - Biotechnica
+
+- type: ncHint
+  id: NCHintCorpSupply
+  title: nc-hint-corp-supply-title
+  text: nc-hint-corp-supply-text
+  departments:
+  - Militech
+  - Biotechnica
+
+- type: ncHint
+  id: NCHintDepot
+  title: nc-hint-depot-title
+  text: nc-hint-depot-text
+  departments:
+  - Zhirafa
+
+- type: ncHint
+  id: NCHintCleanupPay
+  title: nc-hint-cleanup-pay-title
+  text: nc-hint-cleanup-pay-text
+  departments:
+  - Zhirafa
+
+- type: ncHint
+  id: NCHintNewsroom
+  title: nc-hint-newsroom-title
+  text: nc-hint-newsroom-text
+  departments:
+  - News54
+
+- type: ncHint
+  id: NCHintPressCamera
+  title: nc-hint-press-camera-title
+  text: nc-hint-press-camera-text
+
+- type: ncHint
+  id: NCHintMonitor
+  title: nc-hint-monitor-title
+  text: nc-hint-monitor-text
+  departments:
+  - NCPD
+
+- type: ncHint
+  id: NCHintForensics
+  title: nc-hint-forensics-title
+  text: nc-hint-forensics-text
+  departments:
+  - NCPD
+
+- type: ncHint
+  id: NCHintDispatch
+  title: nc-hint-dispatch-title
+  text: nc-hint-dispatch-text
+  departments:
+  - NCPD
+  - TraumaTeam
+  - MedicalNC
+
+- type: ncHint
+  id: NCHintHeadset
+  title: nc-hint-headset-title
+  text: nc-hint-headset-text
+
+- type: ncHint
+  id: NCHintCipher
+  title: nc-hint-cipher-title
+  text: nc-hint-cipher-text
+
+- type: ncHint
+  id: NCHintScanner
+  title: nc-hint-scanner-title
+  text: nc-hint-scanner-text
+
+- type: ncHint
+  id: NCHintPrivateLine
+  title: nc-hint-private-line-title
+  text: nc-hint-private-line-text

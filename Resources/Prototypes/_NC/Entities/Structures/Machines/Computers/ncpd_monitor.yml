@@ -7,6 +7,8 @@
   description: The police network's view of the city. Every dot is a person; how fresh it is depends on the district.
   components:
   - type: NCPoliceMonitorConsole
+  - type: NCHintOnOpen
+    hint: NCHintMonitor
   - type: NCRequiredSkill
     skill: NCSurveillance
   - type: UserInterface

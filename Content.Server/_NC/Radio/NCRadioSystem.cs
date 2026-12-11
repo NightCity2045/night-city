@@ -28,6 +28,7 @@ public sealed partial class NCRadioSystem : EntitySystem
 
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 

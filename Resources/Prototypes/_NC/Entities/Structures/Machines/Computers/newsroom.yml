@@ -11,6 +11,8 @@
   description: File your shots here. The desk decides what makes the front page.
   components:
   - type: NCNewsroomTerminal
+  - type: NCHintOnOpen
+    hint: NCHintNewsroom
   - type: Sprite
     layers:
     - map: [ "computerLayerBody" ]

@@ -64,6 +64,13 @@ public sealed class NCHintTest : GameTest
                 ("NCAutodoc", "NCHintAutodoc"),
                 ("NCAVPilotConsole", "NCHintAvPilot"),
                 ("NCRealEstateTerminal", "NCHintRealEstate"),
+                ("NCBankTerminalNCPD", "NCHintFinance"),
+                ("NCBankTerminalMilitech", "NCHintFinance"),
+                ("NCCorpSalesConsoleMilitech", "NCHintCorpSales"),
+                ("NCCorpSupplyConsoleBiotechnica", "NCHintCorpSupply"),
+                ("NCCleanupDepotTerminal", "NCHintDepot"),
+                ("NCNewsroomTerminal", "NCHintNewsroom"),
+                ("NCComputerPoliceMonitor", "NCHintMonitor"),
             })
             {
                 var prototype = SProtoMan.Index<EntityPrototype>(id);
@@ -77,6 +84,30 @@ public sealed class NCHintTest : GameTest
             Assert.That(fixers, Is.Not.Empty);
             foreach (var fixer in fixers)
                 Assert.That(fixer.TryGetComponent<NCHintOnOpenComponent>(out _, SEntMan.ComponentFactory), Is.True, fixer.ID);
+        });
+    }
+
+    /// <summary>Organization hints name departments that exist, and the police scanner shows its hint in the hands.</summary>
+    [Test]
+    public async Task OrganizationHintsNameRealDepartments()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var gated = 0;
+            foreach (var hint in SProtoMan.EnumeratePrototypes<NCHintPrototype>())
+            {
+                foreach (var department in hint.Departments)
+                {
+                    gated++;
+                    Assert.That(SProtoMan.HasIndex(department), Is.True, $"{hint.ID}: {department}");
+                }
+            }
+
+            Assert.That(gated, Is.GreaterThan(10));
+
+            var scanner = SProtoMan.Index<EntityPrototype>("NCPoliceScanner");
+            Assert.That(scanner.TryGetComponent<NCHintOnPickupComponent>(out var pickup, SEntMan.ComponentFactory), Is.True);
+            Assert.That(pickup!.Hint.Id, Is.EqualTo("NCHintScanner"));
         });
     }
 
