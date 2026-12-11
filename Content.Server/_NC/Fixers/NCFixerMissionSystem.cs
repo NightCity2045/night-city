@@ -53,6 +53,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private NCSkillSystem _skills = default!; // NC
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -597,6 +598,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0));
         SyncMissionInfo(active);
         Notify(active, () => Loc.GetString("nc-fixer-mission-taken", ("mission", Loc.GetString(mission.Name))));
+        _hints.TryShow(user, "NCHintMissionTaken"); // NC
         return true;
     }
 

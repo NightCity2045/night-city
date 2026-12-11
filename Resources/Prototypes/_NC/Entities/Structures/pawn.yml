@@ -8,6 +8,8 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: NCHintOnOpen
+    hint: NCHintPawn
   - type: Transform
     anchored: true
   - type: Clickable

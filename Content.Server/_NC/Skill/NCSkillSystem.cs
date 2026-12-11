@@ -532,6 +532,14 @@ public sealed partial class NCSkillSystem : EntitySystem
                progress.Learned.Contains(skill.Id);
     }
 
+    /// <summary>Skill points the body's character has not spent yet. Zero for bodies with no loaded progression.</summary>
+    public int UnspentPoints(EntityUid body)
+    {
+        return _bodies.TryGetValue(body, out var progress) && progress.Ready && !progress.Dead
+            ? NCSkillProgression.Points(NCSkillProgression.Experience(progress.ActiveTicks), progress.Learned.Count)
+            : 0;
+    }
+
     /// <summary>
     /// Whether <paramref name="user"/> may use <paramref name="item"/>, which needs <paramref name="skill"/>. Autonomous
     /// actors (mobs with no mind, world machinery) always may; a player who may not is told so.

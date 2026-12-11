@@ -13,6 +13,8 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: NCHintOnOpen
+    hint: NCHintLoanShark
   - type: Transform
     anchored: true
   - type: Clickable

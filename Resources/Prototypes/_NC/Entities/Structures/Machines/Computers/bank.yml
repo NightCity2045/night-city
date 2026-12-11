@@ -4,6 +4,8 @@
   parent: BaseComputer
   id: NCATM
   components:
+  - type: NCHintOnOpen
+    hint: NCHintAtm
   - type: NCAtm
   - type: Sprite
     sprite: _NC/Structures/Machines/Bank/atm.rsi

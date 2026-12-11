@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<Control xmlns="https://spacestation14.io"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         x:Class="Content.Client._NC.Hints.NCHintsTab">
+    <BoxContainer Orientation="Vertical" Margin="12" SeparationOverride="8">
+        <CheckBox Name="EnabledBox" Text="{Loc 'nc-hints-option-enabled'}" />
+        <Label Text="{Loc 'nc-hints-option-hint'}" FontColorOverride="#888888" />
+        <Button Name="ResetButton" Text="{Loc 'nc-hints-option-reset'}" HorizontalAlignment="Left" />
+    </BoxContainer>
+</Control>

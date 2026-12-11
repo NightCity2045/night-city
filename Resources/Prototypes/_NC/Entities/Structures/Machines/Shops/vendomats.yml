@@ -6,6 +6,8 @@
   parent: BaseStructure
   id: NCShopVendomatBase
   components:
+  - type: NCHintOnOpen
+    hint: NCHintShop
   - type: Sprite
     layers:
     - state: off

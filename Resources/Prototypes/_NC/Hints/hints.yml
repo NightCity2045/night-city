@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# New-player hint cards, wave A. Each is shown once, at the first time the player does the thing it is about.
+
+- type: ncHint
+  id: NCHintStart
+  title: nc-hint-start-title
+  text: nc-hint-start-text
+
+- type: ncHint
+  id: NCHintResident
+  title: nc-hint-resident-title
+  text: nc-hint-resident-text
+
+- type: ncHint
+  id: NCHintMap
+  title: nc-hint-map-title
+  text: nc-hint-map-text
+  keys:
+    map: NCOpenCityMap
+
+- type: ncHint
+  id: NCHintStranger
+  title: nc-hint-stranger-title
+  text: nc-hint-stranger-text
+
+- type: ncHint
+  id: NCHintSkillPoints
+  title: nc-hint-skill-points-title
+  text: nc-hint-skill-points-text
+
+- type: ncHint
+  id: NCHintDeath
+  title: nc-hint-death-title
+  text: nc-hint-death-text
+
+- type: ncHint
+  id: NCHintAtm
+  title: nc-hint-atm-title
+  text: nc-hint-atm-text
+
+- type: ncHint
+  id: NCHintSalary
+  title: nc-hint-salary-title
+  text: nc-hint-salary-text
+
+- type: ncHint
+  id: NCHintShop
+  title: nc-hint-shop-title
+  text: nc-hint-shop-text
+
+- type: ncHint
+  id: NCHintPawn
+  title: nc-hint-pawn-title
+  text: nc-hint-pawn-text
+
+- type: ncHint
+  id: NCHintLoanShark
+  title: nc-hint-loan-shark-title
+  text: nc-hint-loan-shark-text
+
+- type: ncHint
+  id: NCHintLoan
+  title: nc-hint-loan-title
+  text: nc-hint-loan-text
+
+- type: ncHint
+  id: NCHintFixer
+  title: nc-hint-fixer-title
+  text: nc-hint-fixer-text
+
+- type: ncHint
+  id: NCHintMissionTaken
+  title: nc-hint-mission-taken-title
+  text: nc-hint-mission-taken-text
+  keys:
+    map: NCOpenCityMap
+
+- type: ncHint
+  id: NCHintWanted
+  title: nc-hint-wanted-title
+  text: nc-hint-wanted-text
+
+- type: ncHint
+  id: NCHintBleeding
+  title: nc-hint-bleeding-title
+  text: nc-hint-bleeding-text

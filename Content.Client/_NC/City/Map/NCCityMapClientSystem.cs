@@ -65,6 +65,7 @@ public sealed partial class NCCityMapClientSystem : EntitySystem
             return;
 
         _window = new NCCityMapWindow();
+        EntityManager.System<Content.Client._NC.Hints.NCHintClientSystem>().Show("NCHintMap"); // NC
         _window.OnClose += OnWindowClosed;
         _window.OnNameBuilding += (position, name) => RaiseNetworkEvent(new NCCityMapNameBuildingRequestEvent(position, name));
         _window.OnSaveDistrict += (id, name, vertices) => RaiseNetworkEvent(new NCCityMapSaveDistrictRequestEvent(id, name, vertices));

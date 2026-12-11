@@ -45,6 +45,7 @@ public sealed partial class NCLoanSystem : EntitySystem
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(5);
 
     [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!;
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -380,6 +381,7 @@ public sealed partial class NCLoanSystem : EntitySystem
             LastAccrual = now,
         };
         _bank.TryIssueLoan(account, amount, BankNote);
+        _hints.TryShow(user, "NCHintLoan"); // NC
         return true;
     }
 

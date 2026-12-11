@@ -42,6 +42,7 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
     private static readonly TimeSpan AttackMemory = TimeSpan.FromSeconds(20);
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedMindSystem _minds = default!;
@@ -153,6 +154,7 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
 
         wanted.Level = level;
         wanted.RaisedAt = now;
+        _hints.TryShow(body, "NCHintWanted"); // NC
         ShowLevel(wanted, settings);
         _dispatch.Notify(body, () => Loc.GetString("nc-police-wanted-header"),
             () => Loc.GetString("nc-police-wanted-raised", ("level", level), ("reason", Loc.GetString(reason))));
