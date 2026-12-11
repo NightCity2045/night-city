@@ -29,7 +29,7 @@ namespace Content.Server._NC.Hints;
 /// NC: sends new players their hint cards at the moment of a first action. A hint is sent once per player and round;
 /// the client remembers across rounds which ones it has already shown.
 /// </summary>
-public sealed class NCHintSystem : EntitySystem
+public sealed partial class NCHintSystem : EntitySystem
 {
     private static readonly TimeSpan SkillPointsAfter = TimeSpan.FromMinutes(5);
     private static readonly TimeSpan SkillPointsCheck = TimeSpan.FromSeconds(30);

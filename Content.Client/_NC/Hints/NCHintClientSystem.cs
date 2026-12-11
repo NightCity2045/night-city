@@ -19,7 +19,7 @@ namespace Content.Client._NC.Hints;
 /// player. On first join it asks once whether hints are wanted. Hints come from the server (<see cref="NCHintShowEvent"/>)
 /// or from client-side actions through <see cref="Show"/>.
 /// </summary>
-public sealed class NCHintClientSystem : EntitySystem
+public sealed partial class NCHintClientSystem : EntitySystem
 {
     private static readonly TimeSpan CardTime = TimeSpan.FromSeconds(15);
     private static readonly TimeSpan CardGap = TimeSpan.FromSeconds(1);
