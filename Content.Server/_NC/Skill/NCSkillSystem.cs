@@ -26,6 +26,10 @@ using Content.Shared.Explosion.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Medical;
+using Content.Shared.RCD.Components;
+using Content.Shared.RCD.Systems;
+using Content.Shared.Repairable;
+using Content.Shared.Tools.Systems;
 using Content.Shared.Trigger.Systems;
 using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Melee;
@@ -43,6 +47,7 @@ namespace Content.Server._NC.Skill;
 public sealed partial class NCSkillSystem : EntitySystem
 {
     [Dependency] private IServerPreferencesManager _preferences = default!;
+    [Dependency] private SharedToolSystem _tools = default!;
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -84,6 +89,11 @@ public sealed partial class NCSkillSystem : EntitySystem
 
         // A defibrillator needs first aid.
         SubscribeLocalEvent<DefibrillatorComponent, NCDefibrillatorUseAttemptEvent>(OnDefibrillatorUse);
+
+        // An RCD needs construction; AV fans and consoles are welded only with vehicle repair.
+        SubscribeLocalEvent<RCDComponent, NCRcdUseAttemptEvent>(OnRcdUse);
+        SubscribeLocalEvent<NCRepairRequiresSkillComponent, InteractUsingEvent>(OnRepairInteract,
+            before: [typeof(RepairableSystem)]);
 
         // Skills only permit: a held blade or club needs melee, arming an explosive needs explosives.
         // Fists and throwing need nothing.
@@ -460,6 +470,22 @@ public sealed partial class NCSkillSystem : EntitySystem
     {
         if (!args.Cancelled && !TryUseWeapon(weapon.Owner, args.User))
             args.Cancel();
+    }
+
+    private void OnRcdUse(EntityUid uid, RCDComponent comp, NCRcdUseAttemptEvent args)
+    {
+        if (!TryUse(NCTechSkills.Construction, uid, args.User))
+            args.Cancel();
+    }
+
+    private void OnRepairInteract(Entity<NCRepairRequiresSkillComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || !TryComp<RepairableComponent>(ent, out var repairable) ||
+            !_tools.HasQuality(args.Used, repairable.QualityNeeded.Id))
+            return;
+
+        if (!TryUse(ent.Comp.Skill, args.Used, args.User))
+            args.Handled = true;
     }
 
     private void OnDefibrillatorUse(EntityUid uid, DefibrillatorComponent comp, NCDefibrillatorUseAttemptEvent args)

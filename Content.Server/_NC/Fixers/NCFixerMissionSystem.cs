@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
+using Content.Shared._NC.Skill; // NC
+using Content.Server._NC.Skill; // NC
 using System.Linq;
 using Content.Server._NC.Factions;
 using Content.Server._NC.Bank;
@@ -50,6 +52,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private const float ReconRange = 2f;
 
     [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -1034,6 +1037,10 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         }
 
         if (!CanHackHeist(hackMission, user, ent))
+            return false;
+
+        // NC: hacking a mission terminal needs hacking.
+        if (!_skills.TryUse(NCTechSkills.Hacking, ent, user))
             return false;
 
         if (!_doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.HackTime, new NCMissionHackDoAfterEvent(), ent, ent)

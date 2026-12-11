@@ -7,6 +7,8 @@
   name: weapon fabricator
   description: Prints Night City firearms, their magazines and ammunition.
   components:
+  - type: NCRequiredSkill
+    skill: NCFabrication
   - type: Sprite
     sprite: Structures/Machines/techfab.rsi
     layers:

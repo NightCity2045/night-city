@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Skill; // NC
+using Content.Server._NC.Skill; // NC
 using Content.Shared._NC.Vehicle;
 using Content.Shared._NC.Vehicle.Components;
 using Content.Shared.DoAfter;
@@ -15,6 +17,7 @@ namespace Content.Server._NC.Vehicle;
 public sealed partial class NCVehiclePartRepairSystem : EntitySystem
 {
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -29,8 +32,17 @@ public sealed partial class NCVehiclePartRepairSystem : EntitySystem
 
     private void OnInteract(Entity<NCVehiclePartItemComponent> ent, ref InteractUsingEvent args)
     {
-        if (!args.Handled)
-            args.Handled = TryRepair(ent, args.User, args.Used);
+        if (args.Handled)
+            return;
+
+        // NC: mending a part with a repair kit needs vehicle repair.
+        if (HasComp<NCVehicleRepairKitComponent>(args.Used) && !_skills.TryUse(NCTechSkills.VehicleRepair, args.Used, args.User))
+        {
+            args.Handled = true;
+            return;
+        }
+
+        args.Handled = TryRepair(ent, args.User, args.Used);
     }
 
     public bool CanRepair(EntityUid uid, EntityUid user, EntityUid used)
