@@ -22,6 +22,9 @@ namespace Content.IntegrationTests.Tests._NC.Skill;
 [TestFixture]
 public sealed class NCTechSkillTest : GameTest
 {
+    private static readonly ProtoId<NCSkillPrototype> NCHacking = "NCHacking";
+    private static readonly ProtoId<NCSkillPrototype> NCElectronics = "NCElectronics";
+
     private EntityUid SpawnCharacter(EntityCoordinates coords, int profile, params string[] learned)
     {
         var minds = Server.System<SharedMindSystem>();
@@ -57,9 +60,9 @@ public sealed class NCTechSkillTest : GameTest
             foreach (var id in new[] { "NCElectronics", "NCHacking", "NCVehicleRepair", "NCFabrication", "NCConstruction" })
                 Assert.That(prototypes.Index<NCSkillPrototype>(id).Tree.Id, Is.EqualTo("NCTech"), id);
 
-            Assert.That(prototypes.Index<NCSkillPrototype>("NCHacking").Prerequisites.Select(p => p.Id),
+            Assert.That(prototypes.Index<NCSkillPrototype>(NCHacking).Prerequisites.Select(p => p.Id),
                 Is.EquivalentTo(new[] { "NCElectronics" }));
-            Assert.That(prototypes.Index<NCSkillPrototype>("NCElectronics").Prerequisites, Is.Empty);
+            Assert.That(prototypes.Index<NCSkillPrototype>(NCElectronics).Prerequisites, Is.Empty);
         });
     }
 

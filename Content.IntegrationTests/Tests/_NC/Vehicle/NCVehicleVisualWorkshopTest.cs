@@ -24,6 +24,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._NC.Vehicle;
 
@@ -31,6 +32,8 @@ namespace Content.IntegrationTests.Tests._NC.Vehicle;
 [TestFixture]
 public sealed class NCVehicleVisualWorkshopTest : InteractionTest
 {
+    private static readonly ProtoId<NCVehicleChassisPrototype> NCVehicleDevelopmentSedan = "NCVehicleDevelopmentSedan";
+
     // The driver's seat needs the Driving skill; these tests are about the car, not the skill.
     public override async Task DoSetup()
     {
@@ -45,7 +48,7 @@ public sealed class NCVehicleVisualWorkshopTest : InteractionTest
     {
         var changer = await SpawnEntity("NCVehicleTyreChanger", SEntMan.GetCoordinates(TargetCoords));
         var wheel = await SpawnEntity("NCVehicleFrontLeftRimItem", SEntMan.GetCoordinates(PlayerCoords));
-        var chassis = SProtoMan.Index<NCVehicleChassisPrototype>("NCVehicleDevelopmentSedan");
+        var chassis = SProtoMan.Index<NCVehicleChassisPrototype>(NCVehicleDevelopmentSedan);
         var rim = chassis.Slots["fl-rim"].DefaultPart!.Value;
         var tyre = chassis.Slots["fl-tyre"].DefaultPart!.Value;
         var expectedMass = SProtoMan.Index(rim).Mass + SProtoMan.Index(tyre).Mass;
@@ -299,7 +302,7 @@ public sealed class NCVehicleVisualWorkshopTest : InteractionTest
         });
         await RunTicks(5);
         var field = GetControlFromField<NCVehicleWorkshopField>("Field", GetWindow<NCVehicleServiceWindow>());
-        var chassis = SProtoMan.Index<NCVehicleChassisPrototype>("NCVehicleDevelopmentSedan");
+        var chassis = SProtoMan.Index<NCVehicleChassisPrototype>(NCVehicleDevelopmentSedan);
         var profile = SProtoMan.Index(chassis.Workshop!.Value);
         var node = profile.Nodes["battery"];
         var terminal = node.Position + chassis.Slots["battery"].WorkPoints["negative"].Position * node.Size;

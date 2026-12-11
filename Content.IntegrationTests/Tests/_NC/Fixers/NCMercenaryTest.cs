@@ -32,6 +32,9 @@ namespace Content.IntegrationTests.Tests._NC.Fixers;
 [NonParallelizable]
 public sealed class NCMercenaryTest : GameTest
 {
+    private static readonly ProtoId<NCMissionTierPrototype> NCMissionTierLow = "NCMissionTierLow";
+    private static readonly ProtoId<NCFixerMissionPrototype> NCFixerVladPush = "NCFixerVladPush";
+
     public override PoolSettings PoolSettings => new()
     {
         Connected = false,
@@ -61,7 +64,7 @@ public sealed class NCMercenaryTest : GameTest
         var missions = Server.System<NCFixerMissionSystem>();
         var bank = Server.System<NCBankSystem>();
         await PoolManager.WaitUntil(Server, () => bank.Ready);
-        var tier = SProtoMan.Index<NCMissionTierPrototype>("NCMissionTierLow");
+        var tier = SProtoMan.Index<NCMissionTierPrototype>(NCMissionTierLow);
         var savedPrice = tier.MercenaryPrice;
         var map = await Pair.CreateTestMap();
         await Server.WaitPost(() =>
@@ -102,7 +105,7 @@ public sealed class NCMercenaryTest : GameTest
 
                 account.Balance = 2000;
                 // A story chapter (weight 0) takes no hired guns.
-                var job = SProtoMan.Index<NCFixerMissionPrototype>("NCFixerVladPush");
+                var job = SProtoMan.Index<NCFixerMissionPrototype>(NCFixerVladPush);
                 var weight = job.Weight;
                 job.Weight = 0;
                 Assert.That(missions.TryHireMercenary(fixer, leader, "NCMercVladGunner"), Is.False,

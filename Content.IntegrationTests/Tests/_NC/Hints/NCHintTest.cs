@@ -19,6 +19,8 @@ namespace Content.IntegrationTests.Tests._NC.Hints;
 [NonParallelizable]
 public sealed class NCHintTest : GameTest
 {
+    private static readonly EntProtoId NCPoliceScanner = "NCPoliceScanner";
+
     public override PoolSettings PoolSettings => new()
     {
         Connected = false,
@@ -105,7 +107,7 @@ public sealed class NCHintTest : GameTest
 
             Assert.That(gated, Is.GreaterThan(10));
 
-            var scanner = SProtoMan.Index<EntityPrototype>("NCPoliceScanner");
+            var scanner = SProtoMan.Index<EntityPrototype>(NCPoliceScanner);
             Assert.That(scanner.TryGetComponent<NCHintOnPickupComponent>(out var pickup, SEntMan.ComponentFactory), Is.True);
             Assert.That(pickup!.Hint.Id, Is.EqualTo("NCHintScanner"));
         });

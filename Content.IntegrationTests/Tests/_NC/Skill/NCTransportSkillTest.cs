@@ -27,6 +27,10 @@ namespace Content.IntegrationTests.Tests._NC.Skill;
 [TestFixture]
 public sealed class NCTransportSkillTest : GameTest
 {
+    private static readonly ProtoId<NCSkillPrototype> NCDriving = "NCDriving";
+    private static readonly ProtoId<NCSkillPrototype> NCAVPilot = "NCAVPilot";
+    private static readonly ProtoId<NCSkillPrototype> NCAVGunner = "NCAVGunner";
+
     private EntityUid SpawnCharacter(EntityCoordinates coords, int profile, params string[] learned)
     {
         var minds = Server.System<SharedMindSystem>();
@@ -66,9 +70,9 @@ public sealed class NCTransportSkillTest : GameTest
                 Assert.That(skill.Tree.Id, Is.EqualTo("NCTransport"));
             }
 
-            Assert.That(prototypes.Index<NCSkillPrototype>("NCDriving").Prerequisites, Is.Empty);
-            Assert.That(prototypes.Index<NCSkillPrototype>("NCAVPilot").Prerequisites, Is.Empty);
-            Assert.That(prototypes.Index<NCSkillPrototype>("NCAVGunner").Prerequisites.Select(p => p.Id),
+            Assert.That(prototypes.Index<NCSkillPrototype>(NCDriving).Prerequisites, Is.Empty);
+            Assert.That(prototypes.Index<NCSkillPrototype>(NCAVPilot).Prerequisites, Is.Empty);
+            Assert.That(prototypes.Index<NCSkillPrototype>(NCAVGunner).Prerequisites.Select(p => p.Id),
                 Is.EquivalentTo(new[] { "NCAVPilot" }));
         });
     }

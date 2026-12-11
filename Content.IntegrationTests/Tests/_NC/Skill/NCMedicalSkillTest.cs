@@ -26,6 +26,10 @@ namespace Content.IntegrationTests.Tests._NC.Skill;
 [TestFixture]
 public sealed class NCMedicalSkillTest : GameTest
 {
+    private static readonly ProtoId<NCSkillPrototype> NCSurgeryII = "NCSurgeryII";
+    private static readonly ProtoId<NCSkillPrototype> NCCyberSurgery = "NCCyberSurgery";
+    private static readonly ProtoId<NCSkillPrototype> NCFirstAid = "NCFirstAid";
+
     private EntityUid SpawnCharacter(EntityCoordinates coords, int profile, params string[] learned)
     {
         var minds = Server.System<SharedMindSystem>();
@@ -67,11 +71,11 @@ public sealed class NCMedicalSkillTest : GameTest
             foreach (var id in ids)
                 Assert.That(prototypes.Index<NCSkillPrototype>(id).Tree.Id, Is.EqualTo("NCMedicine"), id);
 
-            Assert.That(prototypes.Index<NCSkillPrototype>("NCSurgeryII").Prerequisites.Select(p => p.Id),
+            Assert.That(prototypes.Index<NCSkillPrototype>(NCSurgeryII).Prerequisites.Select(p => p.Id),
                 Is.EquivalentTo(new[] { "NCSurgeryI" }));
-            Assert.That(prototypes.Index<NCSkillPrototype>("NCCyberSurgery").Prerequisites.Select(p => p.Id),
+            Assert.That(prototypes.Index<NCSkillPrototype>(NCCyberSurgery).Prerequisites.Select(p => p.Id),
                 Is.EquivalentTo(new[] { "NCSurgeryII" }));
-            Assert.That(prototypes.Index<NCSkillPrototype>("NCFirstAid").Prerequisites, Is.Empty);
+            Assert.That(prototypes.Index<NCSkillPrototype>(NCFirstAid).Prerequisites, Is.Empty);
         });
     }
 

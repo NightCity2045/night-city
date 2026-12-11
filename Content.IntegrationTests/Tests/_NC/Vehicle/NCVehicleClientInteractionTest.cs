@@ -206,7 +206,7 @@ public sealed class NCVehicleClientInteractionTest : InteractionTest
     private NCVehicleDriverHud GetDriverHud()
     {
         var ui = Client.ResolveDependency<IUserInterfaceManager>();
-        foreach (var root in new Control?[] { ui.StateRoot, ui.ActiveScreen, ui.WindowRoot })
+        foreach (var root in new Control[] { ui.StateRoot, ui.ActiveScreen, ui.WindowRoot })
         {
             if (root == null)
                 continue;
@@ -220,7 +220,7 @@ public sealed class NCVehicleClientInteractionTest : InteractionTest
         return null!;
     }
 
-    private static NCVehicleDriverHud? FindHud(Control parent)
+    private static NCVehicleDriverHud FindHud(Control parent)
     {
         if (parent is NCVehicleDriverHud hud)
             return hud;
