@@ -4,6 +4,8 @@
   parent: BaseComputer
   id: NCATM
   components:
+  - type: NCHintOnOpen
+    hint: NCHintAtm
   - type: NCAtm
   - type: Sprite
     sprite: _NC/Structures/Machines/Bank/atm.rsi
@@ -34,12 +36,16 @@
     interfaces:
       enum.NCBankUiKey.Atm:
         type: NCAtmBoundUserInterface
+  - type: NCMapPlace
+    kind: NCMapPlaceAtm
 
 - type: entity
   abstract: true
   parent: BaseComputer
   id: NCBankTerminalBase
   components:
+  - type: NCHintOnOpen
+    hint: NCHintFinance
   - type: Sprite
     layers:
     - map: [ "computerLayerBody" ]
@@ -75,6 +81,9 @@
   components:
   - type: NCBankTerminal
     department: NCPD
+  - type: NCMapPlace
+    kind: NCMapPlaceOffice
+    label: nc-map-place-office-ncpd
 
 - type: entity
   parent: NCBankTerminalBase
@@ -83,6 +92,9 @@
   components:
   - type: NCBankTerminal
     department: MedicalNC
+  - type: NCMapPlace
+    kind: NCMapPlaceOffice
+    label: nc-map-place-office-medcenter
 
 - type: entity
   parent: NCBankTerminalBase
@@ -91,6 +103,9 @@
   components:
   - type: NCBankTerminal
     department: TraumaTeam
+  - type: NCMapPlace
+    kind: NCMapPlaceOffice
+    label: nc-map-place-office-trauma-team
 
 - type: entity
   parent: NCBankTerminalBase
@@ -99,6 +114,9 @@
   components:
   - type: NCBankTerminal
     department: Militech
+  - type: NCMapPlace
+    kind: NCMapPlaceOffice
+    label: nc-map-place-office-militech
 
 - type: entity
   parent: NCBankTerminalBase
@@ -107,6 +125,9 @@
   components:
   - type: NCBankTerminal
     department: Biotechnica
+  - type: NCMapPlace
+    kind: NCMapPlaceOffice
+    label: nc-map-place-office-biotechnica
 
 - type: entity
   parent: NCBankTerminalBase
@@ -115,3 +136,6 @@
   components:
   - type: NCBankTerminal
     department: Zhirafa
+  - type: NCMapPlace
+    kind: NCMapPlaceOffice
+    label: nc-map-place-office-zhirafa

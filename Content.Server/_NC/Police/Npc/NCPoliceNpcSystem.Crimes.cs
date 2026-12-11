@@ -6,6 +6,9 @@ using Content.Server._NC.Combat.Damage;
 using Content.Server._NC.Dispatch;
 using Content.Server._NC.Fixers;
 using Content.Server._NC.Combat.Guns;
+using Content.Server.NPC.Systems;
+using Content.Shared.CombatMode;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Database._NC.Police;
@@ -21,6 +24,28 @@ public sealed partial class NCPoliceNpcSystem
         SubscribeLocalEvent<MobStateComponent, NCCombatImpactConfirmedEvent>(OnImpact);
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<NCPoliceStatusCommittedEvent>(OnStatusCommitted);
+        SubscribeLocalEvent<NCPoliceOfficerComponent, DamageChangedEvent>(OnOfficerDamaged,
+            after: [typeof(NPCRetaliationSystem)]);
+        SubscribeLocalEvent<NCPoliceOfficerComponent, DisarmedEvent>(OnOfficerDisarmed,
+            after: [typeof(NPCRetaliationSystem)]);
+    }
+
+    /// <summary>A stray hit from an NCPD officer on duty is friendly fire: the NPC officer does not turn on them.</summary>
+    private void OnOfficerDamaged(Entity<NCPoliceOfficerComponent> officer, ref DamageChangedEvent args)
+    {
+        if (args.DamageIncreased && args.Origin is { } origin)
+            ForgiveColleague(officer, origin);
+    }
+
+    private void OnOfficerDisarmed(Entity<NCPoliceOfficerComponent> officer, ref DisarmedEvent args)
+    {
+        ForgiveColleague(officer, args.Source);
+    }
+
+    private void ForgiveColleague(EntityUid officer, EntityUid attacker)
+    {
+        if (_dispatch.IsMember(attacker, NCDispatchSystem.PoliceService))
+            _factions.DeAggroEntity(officer, attacker);
     }
 
     private void OnGunFired(NCGunFiredEvent args)

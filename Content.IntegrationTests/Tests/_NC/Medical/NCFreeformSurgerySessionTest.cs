@@ -26,6 +26,8 @@ public sealed class NCFreeformSurgerySessionTest : GameTest
         var otherPatient = SEntMan.SpawnEntity("MobHuman", coordinates);
         var player = Server.PlayerMan.Sessions.Single();
         var previous = player.AttachedEntity;
+        // The surgeon here is a player body with no learned skills; this test is about the session, not skills.
+        Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.NCSkillsEnforced, false);
         try
         {
             Server.PlayerMan.SetAttachedEntity(player, surgeon);
@@ -46,6 +48,7 @@ public sealed class NCFreeformSurgerySessionTest : GameTest
         }
         finally
         {
+            Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.NCSkillsEnforced, true);
             Server.PlayerMan.SetAttachedEntity(player, previous);
             maps.DeleteMap(map);
         }

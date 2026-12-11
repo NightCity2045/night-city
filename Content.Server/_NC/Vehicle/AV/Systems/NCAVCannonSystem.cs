@@ -2,8 +2,10 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Server._NC.Skill;
 using Content.Server._NC.Vehicle.AV.Components;
 using Content.Server.Explosion.EntitySystems;
+using Content.Shared._NC.Skill;
 using Content.Shared._NC.Vehicle.AV.Components;
 using Content.Shared._NC.Vehicle.AV.Systems;
 using Content.Shared._NC.ZLevels.Core.Components;
@@ -19,6 +21,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
 
@@ -31,6 +34,7 @@ namespace Content.Server._NC.Vehicle.AV.Systems;
 /// </summary>
 public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
 {
+    private static readonly ProtoId<NCSkillPrototype> GunnerSkill = "NCAVGunner"; // NC
     private static readonly TimeSpan GunnerCheck = TimeSpan.FromSeconds(0.5);
 
     [Dependency] private IGameTiming _timing = default!;
@@ -41,6 +45,7 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
     [Dependency] private ExplosionSystem _explosions = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private NCSharedZLevelsSystem _zLevels = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private SharedContentEyeSystem _contentEye = default!;
@@ -121,6 +126,10 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
             Popup.PopupEntity(() => Loc.GetString("nc-av-cannon-denied"), ent, user);
             return false;
         }
+
+        // NC: the gunner console needs the AV gunner skill.
+        if (!_skills.TryUse(GunnerSkill, ent, user))
+            return false;
 
         var controls = Spawn(ent.Comp.Controls, Transform(user).Coordinates);
         if (!_hands.TryPickupAnyHand(user, controls))

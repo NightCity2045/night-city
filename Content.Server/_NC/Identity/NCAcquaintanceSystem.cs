@@ -45,6 +45,7 @@ public sealed partial class NCAcquaintanceSystem : EntitySystem
     private const float FaceRange = 10f;
 
     [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!;
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private ITaskManager _tasks = default!;
@@ -341,6 +342,10 @@ public sealed partial class NCAcquaintanceSystem : EntitySystem
 
     private void OnExamined(Entity<NCPlayerCharacterComponent> ent, ref ExaminedEvent args)
     {
+        // NC: the first stranger a player looks at gets the hint about introductions.
+        if (args.Examiner != ent.Owner && HasComp<NCPlayerCharacterComponent>(args.Examiner))
+            _hints.TryShow(args.Examiner, "NCHintStranger");
+
         if (BookOf(args.Examiner) is not { } book || ent.Comp.CharacterId <= 0)
             return;
 

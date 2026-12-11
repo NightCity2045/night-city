@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Skill; // NC
+using Content.Server._NC.Skill; // NC
 using System.Numerics;
 using Content.Shared._NC.Vehicle;
 using Content.Shared._NC.Vehicle.Components;
@@ -16,6 +18,7 @@ namespace Content.Server._NC.Vehicle;
 public sealed partial class NCVehicleDamageSystem
 {
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
@@ -31,6 +34,13 @@ public sealed partial class NCVehicleDamageSystem
     {
         if (args.Handled || !TryComp<NCVehicleRepairKitComponent>(args.Used, out var kit) || kit.Category != "Bodywork")
             return;
+
+        // NC: bodywork needs vehicle repair.
+        if (!_skills.TryUse(NCTechSkills.VehicleRepair, args.Used, args.User))
+        {
+            args.Handled = true;
+            return;
+        }
         var local = (-_transform.GetWorldRotation(ent)).RotateVec(_transform.GetWorldPosition(args.User) - _transform.GetWorldPosition(ent));
         string? selected = null;
         var distance = float.PositiveInfinity;

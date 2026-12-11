@@ -1,0 +1,38 @@
+- type: ncSkillTree
+  id: NCTransport
+  name: nc-skill-tree-transport
+
+# Driving: taking the wheel of a car. The driving licence is a separate matter of law.
+- type: ncSkill
+  id: NCDriving
+  tree: NCTransport
+  name: nc-skill-driving
+  description: nc-skill-driving-description
+  icon:
+    sprite: _NC/Objects/Vehicle/americar.rsi
+    state: keys
+  position: 0, 0
+
+# AV piloting: working the flight console of an AV.
+- type: ncSkill
+  id: NCAVPilot
+  tree: NCTransport
+  name: nc-skill-av-pilot
+  description: nc-skill-av-pilot-description
+  icon:
+    sprite: Structures/Machines/computers.rsi
+    state: shuttle
+  position: 2, 0
+
+# AV gunner: the 30 mm nose cannon console.
+- type: ncSkill
+  id: NCAVGunner
+  tree: NCTransport
+  name: nc-skill-av-gunner
+  description: nc-skill-av-gunner-description
+  icon:
+    sprite: _NC/Objects/Weapons/Guns/Launchers/CowboyU56/big.rsi
+    state: base
+  prerequisites:
+  - NCAVPilot
+  position: 4, 0

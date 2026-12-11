@@ -29,6 +29,7 @@ namespace Content.Server._NC.Vehicle;
 public sealed partial class NCVehicleOwnershipSystem : EntitySystem
 {
     [Dependency] private NCVehicleAccessSystem _access = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
@@ -173,6 +174,7 @@ public sealed partial class NCVehicleOwnershipSystem : EntitySystem
     private void OnBought(Entity<NCVehicleAccessComponent> ent, ref NCShopGoodsDispensedEvent args)
     {
         TryRegisterPurchasedVehicle(ent, args.Buyer);
+        _hints.TryShow(args.Buyer, "NCHintCarBought"); // NC
     }
 
     /// <summary>

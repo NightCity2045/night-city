@@ -179,6 +179,11 @@
   priority: 55
 
 - type: ncShopCategory
+  id: NCShopCatExplosives
+  name: nc-shop-category-explosives
+  priority: 55
+
+- type: ncShopCategory
   id: NCShopCatFabricators
   name: nc-shop-category-fabricators
   priority: 56

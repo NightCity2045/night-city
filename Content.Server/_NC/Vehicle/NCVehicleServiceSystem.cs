@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Skill; // NC
+using Content.Server._NC.Skill; // NC
 using System.Numerics;
 using Content.Server.Stack;
 using Content.Shared.Stacks;
@@ -27,6 +29,7 @@ namespace Content.Server._NC.Vehicle;
 public sealed partial class NCVehicleServiceSystem : EntitySystem
 {
     [Dependency] private NCVehicleAssemblySystem _assembly = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -172,6 +175,9 @@ public sealed partial class NCVehicleServiceSystem : EntitySystem
             Refresh(uid);
             return true;
         }
+        // NC: righting a car and servicing its slots need vehicle repair; the hood stays open to everyone.
+        if (!_skills.TryUse(NCTechSkills.VehicleRepair, uid, user))
+            return false;
         if (action == NCVehicleServiceAction.Right)
         {
             if (!CanRight(uid, user, chassis) || assembly.ReservedSlots.ContainsKey(string.Empty))

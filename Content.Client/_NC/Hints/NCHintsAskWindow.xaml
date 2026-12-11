@@ -1,0 +1,15 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      x:Class="Content.Client._NC.Hints.NCHintsAskWindow"
+                      Title="{Loc 'nc-hints-ask-title'}"
+                      MinSize="380 150">
+    <BoxContainer Orientation="Vertical" Margin="12" SeparationOverride="12">
+        <RichTextLabel Name="TextLabel" HorizontalExpand="True" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalAlignment="Center">
+            <Button Name="EnableButton" Text="{Loc 'nc-hints-ask-enable'}" MinWidth="120" />
+            <Button Name="DisableButton" Text="{Loc 'nc-hints-ask-disable'}" MinWidth="120" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

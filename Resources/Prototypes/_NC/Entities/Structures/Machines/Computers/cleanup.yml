@@ -6,6 +6,8 @@
   suffix: Zhirafa
   components:
   - type: NCCleanupDepot
+  - type: NCHintOnOpen
+    hint: NCHintDepot
   - type: Sprite
     layers:
     - map: [ "computerLayerBody" ]

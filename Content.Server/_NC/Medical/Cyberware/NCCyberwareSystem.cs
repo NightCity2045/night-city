@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Server._NC.Skill; // NC
+using Content.Shared._NC.Medical; // NC
 using System.Linq;
 using Content.Shared._NC.ActionResolution;
 using Content.Shared._NC.Medical.Anatomy;
@@ -23,6 +25,7 @@ public sealed partial class NCCyberwareSystem : EntitySystem
     private const int MaximumCyberwarePerBody = 64;
 
     [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedContainerSystem _containers = default!;

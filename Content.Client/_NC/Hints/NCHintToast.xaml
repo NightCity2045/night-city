@@ -1,0 +1,12 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                x:Class="Content.Client._NC.Hints.NCHintToast"
+                MouseFilter="Ignore"
+                MinWidth="280"
+                MaxWidth="320">
+    <BoxContainer Orientation="Vertical" SeparationOverride="3" MouseFilter="Ignore">
+        <Label Name="TitleLabel" Access="Public" FontColorOverride="#E3A53A" MouseFilter="Ignore" />
+        <RichTextLabel Name="TextLabel" MouseFilter="Ignore" />
+    </BoxContainer>
+</PanelContainer>

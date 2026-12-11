@@ -39,6 +39,12 @@ public sealed partial class NCCityMapWindow : FancyWindow
     public event Action<string, string, List<Vector2>>? OnSaveDistrict;
     public event Action<string>? OnDeleteDistrict;
 
+    /// <summary>The player's own marks changed (added, removed or cleared) and should be saved.</summary>
+    public event Action? OnMarksChanged;
+
+    private List<NCCityMapMark> _marks = [];
+    private bool _markMode;
+
     public NCCityMapWindow()
     {
         RobustXamlLoader.Load(this);
@@ -55,7 +61,65 @@ public sealed partial class NCCityMapWindow : FancyWindow
             _redrawId = string.Empty;
             SetMode(_mode);
         };
+        ShopsButton.OnToggled += args => MapControl.SetLayerVisible(NCMapPlaceLayer.Shops, args.Pressed);
+        ServicesButton.OnToggled += args => MapControl.SetLayerVisible(NCMapPlaceLayer.Services, args.Pressed);
+        OrganizationsButton.OnToggled += args => MapControl.SetLayerVisible(NCMapPlaceLayer.Organizations, args.Pressed);
+        UnderworldButton.OnToggled += args => MapControl.SetLayerVisible(NCMapPlaceLayer.Underworld, args.Pressed);
+        MarksButton.OnToggled += args => MapControl.SetMarksVisible(args.Pressed);
+        MarkModeButton.OnToggled += args => SetMarkMode(args.Pressed);
+        ClearMarksButton.OnPressed += _ => ClearMarks();
         SetMode(EditMode.None);
+    }
+
+    /// <summary>The player's own marks; the window edits this list in place and raises <see cref="OnMarksChanged"/>.</summary>
+    public void SetMarks(List<NCCityMapMark> marks)
+    {
+        _marks = marks;
+        MapControl.SetMarks(_marks);
+    }
+
+    private void SetMarkMode(bool on)
+    {
+        _markMode = on;
+        MarkModeButton.Pressed = on;
+        if (on)
+            SetMode(EditMode.None);
+    }
+
+    /// <summary>In mark mode a click puts a mark, or takes away the one clicked.</summary>
+    private void PlaceOrRemoveMark(Vector2 point)
+    {
+        if (MapControl.FindMark(point) is { } existing)
+        {
+            _marks.Remove(existing);
+        }
+        else
+        {
+            if (_marks.Count >= NCCityMapClientSystem.MaximumMarks)
+                return;
+
+            var (networkId, z) = MapControl.CurrentFloor;
+            if (networkId.Length == 0)
+                return;
+
+            var label = MarkNameEdit.Text.Trim();
+            if (label.Length == 0)
+                label = Loc.GetString("nc-city-map-mark-default", ("number", _marks.Count + 1));
+            if (label.Length > NCCityMapClientSystem.MaximumMarkLength)
+                label = label[..NCCityMapClientSystem.MaximumMarkLength];
+            _marks.Add(new NCCityMapMark(networkId, z, point, label));
+        }
+
+        MapControl.SetMarks(_marks);
+        OnMarksChanged?.Invoke();
+    }
+
+    private void ClearMarks()
+    {
+        var (networkId, _) = MapControl.CurrentFloor;
+        _marks.RemoveAll(mark => mark.NetworkId == networkId);
+        MapControl.SetMarks(_marks);
+        OnMarksChanged?.Invoke();
     }
 
     public void SetSource(EntityUid? gridUid)
@@ -95,6 +159,12 @@ public sealed partial class NCCityMapWindow : FancyWindow
     private void SetMode(EditMode mode)
     {
         _mode = mode;
+        if (mode != EditMode.None && _markMode)
+        {
+            _markMode = false;
+            MarkModeButton.Pressed = false;
+        }
+
         _districtId = string.Empty;
         _districtVertices = [];
         _redrawId = mode == EditMode.Draw ? _redrawId : string.Empty;
@@ -136,6 +206,12 @@ public sealed partial class NCCityMapWindow : FancyWindow
 
     private void OnMapClicked(Vector2 point)
     {
+        if (_markMode)
+        {
+            PlaceOrRemoveMark(point);
+            return;
+        }
+
         switch (_mode)
         {
             case EditMode.Building:

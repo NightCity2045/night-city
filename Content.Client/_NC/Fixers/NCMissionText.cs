@@ -46,6 +46,24 @@ public static class NCMissionText
         return true;
     }
 
+    /// <summary>The skills the mission needs, as one line; false when it needs none.</summary>
+    public static bool TrySkills(IPrototypeManager prototypes, NCFixerMissionPrototype mission, out string text)
+    {
+        text = string.Empty;
+        var names = new List<string>();
+        foreach (var skill in NCMissionSkills.Required(mission))
+        {
+            if (prototypes.TryIndex(skill, out var prototype))
+                names.Add(Loc.GetString(prototype.Name));
+        }
+
+        if (names.Count == 0)
+            return false;
+
+        text = Loc.GetString("nc-mission-skills-line", ("skills", string.Join(", ", names)));
+        return true;
+    }
+
     /// <summary>Minutes and seconds, never below zero.</summary>
     public static string Clock(TimeSpan left)
     {

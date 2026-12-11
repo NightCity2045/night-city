@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Skill; // NC
+using Content.Shared._NC.Medical; // NC
+using Content.Server._NC.Skill; // NC
 using System.Linq;
 using System.Numerics;
 using Content.Server._NC.Medical.Bleeding;
@@ -41,6 +44,7 @@ public sealed partial class NCFreeformSurgerySystem : EntitySystem
     private const int MaximumCyberwarePerRegion = 16;
 
     [Dependency] private Content.Server._NC.Medical.Cyberware.Abilities.NCCyberwareAbilitySystem _armAbilities = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -115,6 +119,10 @@ public sealed partial class NCFreeformSurgerySystem : EntitySystem
         {
             return false;
         }
+
+        // NC: opening the operative field needs the basic surgery skill.
+        if (!_skills.TryUse(NCMedicalSkills.SurgeryI, surgeon, surgeon))
+            return false;
 
         // Staging a graft or clicking another instrument reopens this same field. Preserve the token and
         // pending DoAfters instead of invalidating requests already sent by the surgeon's window.
@@ -300,6 +308,13 @@ public sealed partial class NCFreeformSurgerySystem : EntitySystem
             !_hands.TryGetActiveItem(surgeon, out var held) || held is not { } tool ||
             !CanUseArmTool(tool, surgeon) || !TryComp<NCSurgeryToolComponent>(tool, out var surgicalTool) || surgicalTool.Broken ||
             !TryResolveCapability(session, profile, surgicalTool, out var capability, out var definition, out _))
+        {
+            SendState(surgeon, session, args.SenderSession, false, NCFreeformSurgeryFailure.ToolUnavailable);
+            return;
+        }
+
+        // NC: each surgical gesture needs the skill of its tier.
+        if (!_skills.TryUse(SkillFor(definition.Action), tool, surgeon))
         {
             SendState(surgeon, session, args.SenderSession, false, NCFreeformSurgeryFailure.ToolUnavailable);
             return;
@@ -603,6 +618,25 @@ public sealed partial class NCFreeformSurgerySystem : EntitySystem
             result.Failure ?? NCFreeformSurgeryFailure.None);
     }
 
+    // NC: Surgery I is the open-and-close craft, Surgery II reaches organs, bone and limbs, cyber surgery handles implants.
+    private static ProtoId<NCSkillPrototype> SkillFor(NCFreeformSurgeryAction action)
+    {
+        return action switch
+        {
+            NCFreeformSurgeryAction.RepairOrgan or NCFreeformSurgeryAction.OpenBone or
+                NCFreeformSurgeryAction.Separate or NCFreeformSurgeryAction.Amputate or
+                NCFreeformSurgeryAction.Transplant => NCMedicalSkills.SurgeryII,
+            NCFreeformSurgeryAction.Cyberware or NCFreeformSurgeryAction.CalibrateCyberware or
+                NCFreeformSurgeryAction.DisconnectCyberware or NCFreeformSurgeryAction.RepairCyberware or
+                NCFreeformSurgeryAction.AnchorSkeletal or NCFreeformSurgeryAction.ConnectSkeletal or
+                NCFreeformSurgeryAction.TestSkeletal or NCFreeformSurgeryAction.DistributeDermal or
+                NCFreeformSurgeryAction.FixDermal or NCFreeformSurgeryAction.CheckDermal or
+                NCFreeformSurgeryAction.FixMedical or NCFreeformSurgeryAction.ConnectMedical or
+                NCFreeformSurgeryAction.CheckMedical => NCMedicalSkills.CyberSurgery,
+            _ => NCMedicalSkills.SurgeryI,
+        };
+    }
+
     private void OnAttach(NCFreeformSurgeryAttachRequest request, EntitySessionEventArgs args)
     {
         if (!TryResolveSession(request.SessionId, args, out var surgeon, out var session, out var profile, out var failure))
@@ -621,6 +655,13 @@ public sealed partial class NCFreeformSurgerySystem : EntitySystem
             !CanUseArmTool(tool, surgeon) || !TryComp<NCSurgeryToolComponent>(tool, out var surgicalTool) || surgicalTool.Broken ||
             !TryResolveCapability(session, profile, surgicalTool, out var capability, out var definition, out _) ||
             !definition.Attachable)
+        {
+            SendState(surgeon, session, args.SenderSession, false, NCFreeformSurgeryFailure.AttachmentUnavailable);
+            return;
+        }
+
+        // NC: attaching a retractor, drain or similar needs the skill of its tier.
+        if (!_skills.TryUse(SkillFor(definition.Action), tool, surgeon))
         {
             SendState(surgeon, session, args.SenderSession, false, NCFreeformSurgeryFailure.AttachmentUnavailable);
             return;

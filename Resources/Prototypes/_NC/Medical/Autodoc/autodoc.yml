@@ -8,6 +8,8 @@
   name: autodoc
   description: A clinic treatment pod. Lie down, let it read you, pay, and it closes you up with arms finer than any surgeon's. It will not touch chrome.
   components:
+  - type: NCHintOnOpen
+    hint: NCHintAutodoc
   - type: Sprite
     sprite: Structures/Machines/stasis_bed.rsi
     noRot: true
@@ -64,3 +66,5 @@
   - type: GuideHelp
     guides:
     - NCDoctor
+  - type: NCMapPlace
+    kind: NCMapPlaceAutodoc

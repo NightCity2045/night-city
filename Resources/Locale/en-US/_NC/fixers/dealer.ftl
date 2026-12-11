@@ -1,0 +1,13 @@
+nc-dealer-program-name = Dealer
+nc-dealer-unavailable = No character to work for.
+nc-dealer-slots = Fixers opened: {$used} of {$total}
+nc-dealer-no-skill = Learn the Dealer skill (Business tree) to take fixers' jobs from here.
+nc-dealer-busy = Job in progress: {$mission}
+nc-dealer-awaiting = Done: {$mission}. Collect the payment from the fixer.
+nc-dealer-offer-terms = {$reward} €$ by transfer · {$minutes} min
+nc-dealer-choose-title = Open a fixer
+nc-dealer-choose-warning = The choice is permanent. Remote jobs hire no guns and are not story chapters; a crew of players joins at the fixer. The pay is wired to your account when the job is done.
+nc-dealer-choose-confirm = Open {$fixer} for good?
+nc-dealer-choose-yes = Yes
+nc-dealer-choose-no = No
+nc-dealer-cannot-choose = You cannot open that fixer.

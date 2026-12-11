@@ -74,6 +74,7 @@ public sealed partial class NCStreetLifeSystem
                 if (comp.State != NCPedestrianState.HandsUp)
                 {
                     SetState(pedestrian, NCPedestrianState.HandsUp, aimer, now + settings.HandsUpTime);
+                    _hints.TryShow(aimer, "NCHintHandsUp"); // NC
                     Say(pedestrian, settings, settings.HandsUpLines, now, force: true);
                 }
                 else

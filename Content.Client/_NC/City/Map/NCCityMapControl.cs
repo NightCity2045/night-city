@@ -181,6 +181,7 @@ public sealed partial class NCCityMapControl : LayoutContainer
         _z = update.Z;
         _serverNotice = update.Notice;
         _markers.AddRange(update.Markers);
+        SetPlaces(update.Places);
 
         foreach (var source in update.Features)
         {
@@ -295,6 +296,7 @@ public sealed partial class NCCityMapControl : LayoutContainer
     protected override void MouseMove(GUIMouseMoveEventArgs args)
     {
         base.MouseMove(args);
+        _hover = args.RelativePixelPosition;
         if (!_dragging || _mapScale <= 0f)
             return;
 
@@ -352,6 +354,7 @@ public sealed partial class NCCityMapControl : LayoutContainer
             DrawLabels(handle, lod);
 
         DrawEditing(handle);
+        DrawPlaces(handle, lod);
         DrawUserMarker(handle);
         DrawContacts(handle);
         DrawOperationalMarkers(handle);

@@ -7,7 +7,7 @@
                       MinSize="380 360">
     <BoxContainer Margin="10" Orientation="Vertical" SeparationOverride="8">
         <Label Name="AccountLabel" />
-        <Label Text="{Loc 'nc-shop-hint'}" FontColorOverride="#888888" />
+        <Label Name="HintLabel" Text="{Loc 'nc-shop-hint'}" FontColorOverride="#888888" />
         <PanelContainer StyleClasses="LowDivider" />
         <TabContainer Name="Tabs" Access="Public" VerticalExpand="True" />
     </BoxContainer>

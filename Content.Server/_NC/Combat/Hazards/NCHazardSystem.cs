@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Skill; // NC
+using Content.Server._NC.Skill; // NC
 using Content.Server.Electrocution;
 using Content.Shared._NC.Combat.Hazards;
 using Content.Shared.Atmos.Components;
@@ -31,6 +33,7 @@ public sealed partial class NCHazardSystem : EntitySystem
     private static readonly string[] DisarmQualities = [SharedToolSystem.PulseQuality];
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -280,6 +283,13 @@ public sealed partial class NCHazardSystem : EntitySystem
             return;
         }
 
+        // NC: the same multitool work needs electronics.
+        if (!_skills.TryUse(NCTechSkills.Electronics, args.Used, args.User))
+        {
+            args.Handled = true;
+            return;
+        }
+
         args.Handled = _tools.UseTool(args.Used, args.User, ent, ent.Comp.DisarmTime, DisarmQualities,
             new NCSelfDestructDisarmDoAfterEvent(), out _);
     }
@@ -358,6 +368,13 @@ public sealed partial class NCHazardSystem : EntitySystem
         if (args.Handled || ent.Comp.Disarmed || !_tools.HasQuality(args.Used, SharedToolSystem.PulseQuality))
             return;
 
+        // NC: disarming a trap with a multitool needs electronics.
+        if (!_skills.TryUse(NCTechSkills.Electronics, args.Used, args.User))
+        {
+            args.Handled = true;
+            return;
+        }
+
         args.Handled = _tools.UseTool(args.Used, args.User, ent, ent.Comp.DisarmTime, DisarmQualities,
             new NCTrapDisarmDoAfterEvent(), out _);
     }
@@ -383,6 +400,10 @@ public sealed partial class NCHazardSystem : EntitySystem
             _popup.PopupEntity(() => Loc.GetString("nc-hazard-control-already"), ent, args.User);
             return;
         }
+
+        // NC: hacking a trap network's control panel needs hacking.
+        if (!_skills.TryUse(NCTechSkills.Hacking, ent, args.User))
+            return;
 
         if (_doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, ent.Comp.HackTime,
                 new NCTrapControlHackDoAfterEvent(), ent, ent)

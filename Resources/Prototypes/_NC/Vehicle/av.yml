@@ -30,6 +30,8 @@
           SheetSteel1:
             min: 2
             max: 4
+  - type: NCRepairRequiresSkill
+    skill: NCVehicleRepair
   - type: Repairable
     fuelCost: 15
     doAfterDelay: 6
@@ -62,8 +64,12 @@
   name: AV pilot console
   description: An autonomous flight console for piloting an AV.
   components:
+  - type: NCHintOnOpen
+    hint: NCHintAvPilot
   # The flight computer: damage weakens control and, past half, stabilisation. A welder mends it.
   - type: NCAVAvionics
+  - type: NCRepairRequiresSkill
+    skill: NCVehicleRepair
   - type: Repairable
     fuelCost: 10
     doAfterDelay: 5
@@ -347,6 +353,8 @@
   - type: ApcPowerReceiver
     needsPower: false
   - type: NCAVCannon
+  - type: NCRepairRequiresSkill
+    skill: NCVehicleRepair
   - type: Repairable
     fuelCost: 10
     doAfterDelay: 5

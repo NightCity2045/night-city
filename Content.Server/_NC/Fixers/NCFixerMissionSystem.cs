@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
+using Content.Shared._NC.Skill; // NC
+using Content.Server._NC.Skill; // NC
 using System.Linq;
 using Content.Server._NC.Factions;
 using Content.Server._NC.Bank;
@@ -50,6 +52,8 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private const float ReconRange = 2f;
 
     [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -98,6 +102,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         public int ProfileId;
         public EntityUid Mind;
         public TimeSpan Deadline;
+
+        /// <summary>Taken through the Dealer PDA program: no hired guns, paid by transfer to the leader the moment it is done. Player crew still joins at the fixer.</summary>
+        public bool Remote;
         public NCFixerMissionStatus Status = NCFixerMissionStatus.Active;
         public EntityUid? Objective;
         public EntityUid? Item;
@@ -511,7 +518,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
     }
 
     /// <summary>Gives the user the mission in an offer slot of this fixer.</summary>
-    public bool TryAccept(Entity<NCFixerComponent> fixer, int slot, EntityUid user)
+    public bool TryAccept(Entity<NCFixerComponent> fixer, int slot, EntityUid user, bool remote = false)
     {
         if (!_reputation.TryGetProfile(user, out var profileId))
             return false;
@@ -519,13 +526,13 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         // Outsiders have no pool at a corporate board; say why instead of failing silently.
         if (!CanWorkFor(fixer.Comp.Fixer, user))
         {
-            _popup.PopupEntity(() => Loc.GetString("nc-fixer-not-employee"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-not-employee"), remote ? user : fixer.Owner, user);
             return false;
         }
 
         var offers = GetOffers(fixer.Comp.Fixer, user);
         if (slot < 0 || slot >= offers.Count || offers[slot] is not { } missionId ||
-            !TryAcceptMission(fixer, missionId, user))
+            !TryAcceptMission(fixer, missionId, user, remote))
         {
             return false;
         }
@@ -538,8 +545,11 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
     /// <summary>
     /// Gives the user one specific mission of this fixer, whether it comes from the offer pool or from a story.
     /// </summary>
-    public bool TryAcceptMission(Entity<NCFixerComponent> fixer, ProtoId<NCFixerMissionPrototype> missionId, EntityUid user)
+    public bool TryAcceptMission(Entity<NCFixerComponent> fixer, ProtoId<NCFixerMissionPrototype> missionId, EntityUid user,
+        bool remote = false)
     {
+        // A remote job speaks to the taker, not to a fixer who may be across the city.
+        var at = remote ? user : fixer.Owner;
         if (!_reputation.TryGetProfile(user, out var profileId) ||
             !_minds.TryGetMind(user, out var mindId, out _) ||
             !_prototypes.TryIndex(missionId, out var mission) ||
@@ -550,19 +560,19 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
 
         if (TryGetMission(profileId, out _))
         {
-            _popup.PopupEntity(() => Loc.GetString("nc-fixer-already-busy"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-already-busy"), at, user);
             return false;
         }
 
         if (!CanWorkFor(fixer.Comp.Fixer, user))
         {
-            _popup.PopupEntity(() => Loc.GetString("nc-fixer-not-employee"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-not-employee"), at, user);
             return false;
         }
 
         if (_reputation.GetReputation(profileId) < mission.MinimumReputation)
         {
-            _popup.PopupEntity(() => Loc.GetString("nc-fixer-not-trusted"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-not-trusted"), at, user);
             return false;
         }
 
@@ -574,12 +584,13 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             ProfileId = profileId,
             Mind = mindId,
             Deadline = _timing.CurTime + mission.TimeLimit,
+            Remote = remote,
         };
 
         if (!TryStart(active, mission, user))
         {
             Cleanup(active);
-            _popup.PopupEntity(() => Loc.GetString("nc-fixer-mission-unavailable"), fixer, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-fixer-mission-unavailable"), at, user);
             return false;
         }
 
@@ -587,6 +598,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0));
         SyncMissionInfo(active);
         Notify(active, () => Loc.GetString("nc-fixer-mission-taken", ("mission", Loc.GetString(mission.Name))));
+        _hints.TryShow(user, "NCHintMissionTaken"); // NC
         return true;
     }
 
@@ -856,9 +868,17 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             _offers.Remove((active.Fixer, profile));
         }
 
-        var payment = mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
+        var payment = active.Remote ? NCFixerPayment.Transfer : mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
         var name = Loc.GetString(mission.Name);
         var reward = mission.Reward + active.BonusOwed;
+
+        // Taken through the PDA: the wire goes out the moment the job is done, no trip to the fixer and no fee.
+        if (active.Remote && _bank.TryPayFixer(active.ProfileId, reward, mission.ID))
+        {
+            Notify(active, () => Loc.GetString("nc-fixer-mission-paid-remote", ("mission", name), ("reward", reward)));
+            Finish(active);
+            return;
+        }
 
         var fixer = _prototypes.Index(active.Fixer);
         if (payment == NCFixerPayment.Employer && fixer.Employer is { } employer &&
@@ -1021,6 +1041,10 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         if (!CanHackHeist(hackMission, user, ent))
             return false;
 
+        // NC: hacking a mission terminal needs hacking.
+        if (!_skills.TryUse(NCTechSkills.Hacking, ent, user))
+            return false;
+
         if (!_doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.HackTime, new NCMissionHackDoAfterEvent(), ent, ent)
             {
                 BreakOnMove = true,
@@ -1123,7 +1147,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         }
 
         var reward = mission.Reward + active.BonusOwed;
-        var payment = mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
+        var payment = active.Remote ? NCFixerPayment.Transfer : mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
         if (payment == NCFixerPayment.Transfer && _bank.TryPayFixer(profileId, reward, mission.ID))
         {
             _popup.PopupEntity(() => Loc.GetString("nc-fixer-paid-transfer", ("reward", reward)), ent, user);

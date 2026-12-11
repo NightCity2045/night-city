@@ -71,6 +71,7 @@ public sealed partial class NCBankSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private NCPersistenceModeSystem _persistence = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!;
 
     private readonly Dictionary<int, NCBankAccountRecord> _accounts = new();
     private readonly Dictionary<int, NCBankAccountRecord> _byProfile = new();
@@ -768,6 +769,7 @@ public sealed partial class NCBankSystem : EntitySystem
             _chat.DispatchServerMessage(session, _culture.For(session, () => Loc.GetString("nc-bank-salary-paid",
                 ("amount", salary),
                 ("balance", employee.Balance))));
+            _hints.TryShow(mob, "NCHintSalary"); // NC
         }
     }
 

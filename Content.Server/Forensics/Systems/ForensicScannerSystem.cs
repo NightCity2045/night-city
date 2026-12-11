@@ -22,6 +22,7 @@ namespace Content.Server.Forensics
     public sealed partial class ForensicScannerSystem : EntitySystem
     {
         [Dependency] private IGameTiming _gameTiming = default!;
+        [Dependency] private Content.Server._NC.Hints.NCHintSystem _nchints = default!; // NC
         [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
         [Dependency] private UserInterfaceSystem _uiSystem = default!;
         [Dependency] private PopupSystem _popupSystem = default!;
@@ -113,6 +114,15 @@ namespace Content.Server.Forensics
         /// </remarks>
         private void StartScan(EntityUid uid, ForensicScannerComponent component, EntityUid user, EntityUid target)
         {
+            // NC-Edit-Start
+            var attempt = new Content.Server._NC.Forensics.NCForensicScanAttemptEvent(user);
+            RaiseLocalEvent(uid, attempt);
+            if (attempt.Cancelled)
+                return;
+
+            _nchints.TryShow(user, "NCHintForensics");
+            // NC-Edit-End
+
             _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, user, component.ScanDelay, new ForensicScannerDoAfterEvent(), uid, target: target, used: uid)
             {
                 BreakOnMove = true,

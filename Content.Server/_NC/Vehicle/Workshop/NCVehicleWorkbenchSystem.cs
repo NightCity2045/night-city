@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Server._NC.Skill; // NC
+using Content.Shared._NC.Skill; // NC
 using System.Numerics;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Containers.ItemSlots;
@@ -24,6 +26,7 @@ public sealed partial class NCVehicleWorkbenchSystem : EntitySystem
     public const string AssemblySlot = "assembly";
 
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -68,6 +71,12 @@ public sealed partial class NCVehicleWorkbenchSystem : EntitySystem
         }
         if (!CanOperate(ent, user, request, out _, out _, out _, out var profile, out _, out feedback))
             return false;
+        // NC: working the vehicle workbench needs vehicle repair.
+        if (!_skills.TryUse(NCTechSkills.VehicleRepair, ent, user))
+        {
+            feedback = "nc-workbench-busy";
+            return false;
+        }
         var used = _hands.GetActiveItem(user);
         var seconds = request.Action switch
         {

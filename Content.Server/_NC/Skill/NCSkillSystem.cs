@@ -11,7 +11,9 @@ using Content.Server.Database;
 using Content.Server.EUI;
 using Content.Server.GameTicking;
 using Content.Server.Preferences.Managers;
+using Content.Shared.CCVar;
 using Content.Shared._NC.Identity;
+using Content.Shared._NC.Medical;
 using Content.Shared._NC.Medical.Physiology;
 using Content.Shared._NC.Skill;
 using Content.Shared.GameTicking;
@@ -20,9 +22,25 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Players;
 using Content.Shared.Popups;
+using Content.Shared.Explosion.Components;
+using Content.Shared.Interaction;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Medical;
+using Content.Server._NC.Forensics;
+using Content.Server.Forensics;
+using Content.Shared.RCD.Components;
+using Content.Shared.RCD.Systems;
+using Content.Shared.Repairable;
+using Content.Shared.Tools.Systems;
+using Content.Shared.Trigger.Systems;
+using Content.Shared.UserInterface;
+using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Melee.Events;
+using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Player;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -31,6 +49,7 @@ namespace Content.Server._NC.Skill;
 public sealed partial class NCSkillSystem : EntitySystem
 {
     [Dependency] private IServerPreferencesManager _preferences = default!;
+    [Dependency] private SharedToolSystem _tools = default!;
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -42,6 +61,10 @@ public sealed partial class NCSkillSystem : EntitySystem
     [Dependency] private EuiManager _eui = default!;
     [Dependency] private ITaskManager _tasks = default!;
     [Dependency] private NCPersistenceModeSystem _persistence = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+
+    private static readonly ProtoId<NCSkillPrototype> MeleeSkill = "NCMelee";
+    private static readonly ProtoId<NCSkillPrototype> ExplosivesSkill = "NCExplosives";
 
     private readonly Dictionary<NCCharacterId, Progress> _characters = new();
     private readonly Dictionary<EntityUid, Progress> _bodies = new();
@@ -49,9 +72,11 @@ public sealed partial class NCSkillSystem : EntitySystem
     private readonly HashSet<Task> _pending = new();
     private TimeSpan _nextSample;
     private TimeSpan _nextSave;
+    private bool _enforced = true;
 
     public override void Initialize()
     {
+        Subs.CVar(_config, CCVars.NCSkillsEnforced, value => _enforced = value, true);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawn);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnAttached);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnDetached);
@@ -62,6 +87,40 @@ public sealed partial class NCSkillSystem : EntitySystem
         SubscribeLocalEvent<NCSkillPermissionsComponent, NCPhysiologyChangedEvent>(OnPhysiologyChanged);
         SubscribeLocalEvent<NCRequiredSkillComponent, ShotAttemptedEvent>(OnShootAttempt);
         SubscribeLocalEvent<NCRequiredSkillComponent, NCWeaponUseAttemptEvent>(OnWeaponUseAttempt);
+        SubscribeLocalEvent<NCRequiredSkillComponent, ActivatableUIOpenAttemptEvent>(OnWindowOpenAttempt);
+
+        // A defibrillator needs first aid.
+        SubscribeLocalEvent<DefibrillatorComponent, NCDefibrillatorUseAttemptEvent>(OnDefibrillatorUse);
+
+        // An RCD needs construction; AV fans and consoles are welded only with vehicle repair.
+        SubscribeLocalEvent<RCDComponent, NCRcdUseAttemptEvent>(OnRcdUse);
+        SubscribeLocalEvent<ForensicScannerComponent, NCForensicScanAttemptEvent>(OnForensicScan);
+        SubscribeLocalEvent<NCRepairRequiresSkillComponent, InteractUsingEvent>(OnRepairInteract,
+            before: [typeof(RepairableSystem)]);
+
+        // Skills only permit: a held blade or club needs melee, arming an explosive needs explosives.
+        // Fists and throwing need nothing.
+        SubscribeLocalEvent<MeleeWeaponComponent, AttemptMeleeEvent>(OnMeleeAttempt);
+        SubscribeLocalEvent<ExplosiveComponent, UseInHandEvent>(OnExplosiveUse, before: [typeof(TriggerSystem)]);
+    }
+
+    private void OnMeleeAttempt(Entity<MeleeWeaponComponent> weapon, ref AttemptMeleeEvent args)
+    {
+        // The body's own fists, a gun's butt and weapons that name their own skill are not melee weapons.
+        if (args.Cancelled || weapon.Owner == args.User || HasComp<GunComponent>(weapon) ||
+            HasComp<NCRequiredSkillComponent>(weapon))
+        {
+            return;
+        }
+
+        if (!TryUse(MeleeSkill, weapon, args.User))
+            args.Cancelled = true;
+    }
+
+    private void OnExplosiveUse(Entity<ExplosiveComponent> bomb, ref UseInHandEvent args)
+    {
+        if (!args.Handled && !TryUse(ExplosivesSkill, bomb, args.User))
+            args.Handled = true;
     }
 
     private void OnSpawn(PlayerSpawnCompleteEvent args)
@@ -416,6 +475,44 @@ public sealed partial class NCSkillSystem : EntitySystem
             args.Cancel();
     }
 
+    private void OnForensicScan(EntityUid uid, ForensicScannerComponent comp, NCForensicScanAttemptEvent args)
+    {
+        if (!TryUse(NCLawSkills.Forensics, uid, args.User))
+            args.Cancel();
+    }
+
+    private void OnRcdUse(EntityUid uid, RCDComponent comp, NCRcdUseAttemptEvent args)
+    {
+        if (!TryUse(NCTechSkills.Construction, uid, args.User))
+            args.Cancel();
+    }
+
+    private void OnRepairInteract(Entity<NCRepairRequiresSkillComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || !TryComp<RepairableComponent>(ent, out var repairable) ||
+            !_tools.HasQuality(args.Used, repairable.QualityNeeded.Id))
+            return;
+
+        if (!TryUse(ent.Comp.Skill, args.Used, args.User))
+            args.Handled = true;
+    }
+
+    private void OnDefibrillatorUse(EntityUid uid, DefibrillatorComponent comp, NCDefibrillatorUseAttemptEvent args)
+    {
+        if (!TryUse(NCMedicalSkills.FirstAid, uid, args.User))
+            args.Cancel();
+    }
+
+    // A machine with a window and NCRequiredSkill opens only for someone who has the skill.
+    private void OnWindowOpenAttempt(EntityUid uid, NCRequiredSkillComponent comp, ActivatableUIOpenAttemptEvent args)
+    {
+        if (args.Cancelled)
+            return;
+
+        if (args.Silent ? !Permits(comp.Skill, args.User) : !TryUse(comp.Skill, uid, args.User))
+            args.Cancel();
+    }
+
     private void OnWeaponUseAttempt(Entity<NCRequiredSkillComponent> weapon, ref NCWeaponUseAttemptEvent args)
     {
         if (!args.Cancelled && !TryUseWeapon(weapon.Owner, args.User))
@@ -424,30 +521,61 @@ public sealed partial class NCSkillSystem : EntitySystem
 
     public bool TryUseWeapon(EntityUid weapon, EntityUid user)
     {
-        if (!TryComp<NCRequiredSkillComponent>(weapon, out var requirement))
+        return !TryComp<NCRequiredSkillComponent>(weapon, out var requirement) ||
+               TryUse(requirement.Skill, weapon, user);
+    }
+
+    /// <summary>Whether the body's character has learned the skill. False for bodies with no loaded progression.</summary>
+    public bool HasSkill(EntityUid body, ProtoId<NCSkillPrototype> skill)
+    {
+        return _bodies.TryGetValue(body, out var progress) && progress.Ready && !progress.Dead &&
+               progress.Learned.Contains(skill.Id);
+    }
+
+    /// <summary>Skill points the body's character has not spent yet. Zero for bodies with no loaded progression.</summary>
+    public int UnspentPoints(EntityUid body)
+    {
+        return _bodies.TryGetValue(body, out var progress) && progress.Ready && !progress.Dead
+            ? NCSkillProgression.Points(NCSkillProgression.Experience(progress.ActiveTicks), progress.Learned.Count)
+            : 0;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="user"/> may use <paramref name="item"/>, which needs <paramref name="skill"/>. Autonomous
+    /// actors (mobs with no mind, world machinery) always may; a player who may not is told so.
+    /// </summary>
+    public bool TryUse(ProtoId<NCSkillPrototype> skill, EntityUid item, EntityUid user)
+    {
+        if (Permits(skill, user))
             return true;
 
-        if (!_bodies.TryGetValue(user, out var progress))
-        {
-            // World machinery and autonomous actors have no player progression.
-            if (!HasComp<ActorComponent>(user) && !_mind.TryGetMind(user, out _, out _))
-                return true;
-        }
-        else if (progress.Ready && !progress.Dead && progress.Learned.Contains(requirement.Skill.Id))
-        {
-            return true;
-        }
-
+        _bodies.TryGetValue(user, out var progress);
         if (HasComp<ActorComponent>(user) &&
             (progress == null || _timing.RealTime >= progress.NextNotice))
         {
             if (progress != null)
                 progress.NextNotice = _timing.RealTime + TimeSpan.FromSeconds(1);
 
-            _popup.PopupEntity(() => Loc.GetString("nc-skill-denied"), weapon, user);
+            _popup.PopupEntity(() => Loc.GetString("nc-skill-denied"), item, user);
         }
 
         return false;
+    }
+
+    /// <summary>The silent half of <see cref="TryUse"/>: whether <paramref name="user"/> may use what needs <paramref name="skill"/>.</summary>
+    public bool Permits(ProtoId<NCSkillPrototype> skill, EntityUid user)
+    {
+        // The cvar nc.skills.enforced turns every skill requirement off.
+        if (!_enforced)
+            return true;
+
+        if (!_bodies.TryGetValue(user, out var progress))
+        {
+            // World machinery and autonomous actors have no player progression.
+            return !HasComp<ActorComponent>(user) && !_mind.TryGetMind(user, out _, out _);
+        }
+
+        return progress.Ready && !progress.Dead && progress.Learned.Contains(skill.Id);
     }
 
     private sealed class Progress(NCCharacterId id)
