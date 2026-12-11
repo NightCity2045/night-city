@@ -30,6 +30,7 @@ nc-mission-info-giver = Заказчик: {$fixer}
 nc-mission-info-reward = Оплата: {$reward} €$
 nc-mission-info-reward-company = Оплата: {$reward} €$ компании
 nc-mission-tier-line = {$tier} · {$description}
+nc-mission-skills-line = Нужны навыки: {$skills}
 nc-mission-tier-low = Тир I · Низкая
 nc-mission-tier-low-desc = без охраны
 nc-mission-tier-moderate = Тир II · Средняя

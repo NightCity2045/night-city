@@ -26,6 +26,8 @@ using Content.Shared.Explosion.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Medical;
+using Content.Server._NC.Forensics;
+using Content.Server.Forensics;
 using Content.Shared.RCD.Components;
 using Content.Shared.RCD.Systems;
 using Content.Shared.Repairable;
@@ -92,6 +94,7 @@ public sealed partial class NCSkillSystem : EntitySystem
 
         // An RCD needs construction; AV fans and consoles are welded only with vehicle repair.
         SubscribeLocalEvent<RCDComponent, NCRcdUseAttemptEvent>(OnRcdUse);
+        SubscribeLocalEvent<ForensicScannerComponent, NCForensicScanAttemptEvent>(OnForensicScan);
         SubscribeLocalEvent<NCRepairRequiresSkillComponent, InteractUsingEvent>(OnRepairInteract,
             before: [typeof(RepairableSystem)]);
 
@@ -469,6 +472,12 @@ public sealed partial class NCSkillSystem : EntitySystem
     private void OnShootAttempt(Entity<NCRequiredSkillComponent> weapon, ref ShotAttemptedEvent args)
     {
         if (!args.Cancelled && !TryUseWeapon(weapon.Owner, args.User))
+            args.Cancel();
+    }
+
+    private void OnForensicScan(EntityUid uid, ForensicScannerComponent comp, NCForensicScanAttemptEvent args)
+    {
+        if (!TryUse(NCLawSkills.Forensics, uid, args.User))
             args.Cancel();
     }
 

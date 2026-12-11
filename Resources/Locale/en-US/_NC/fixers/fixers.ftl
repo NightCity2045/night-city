@@ -30,6 +30,7 @@ nc-mission-info-giver = Given by {$fixer}
 nc-mission-info-reward = Pay: {$reward} €$
 nc-mission-info-reward-company = Pay: {$reward} €$ to the company
 nc-mission-tier-line = {$tier} · {$description}
+nc-mission-skills-line = Needs: {$skills}
 nc-mission-tier-low = Tier I · Low
 nc-mission-tier-low-desc = no guard
 nc-mission-tier-moderate = Tier II · Moderate

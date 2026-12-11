@@ -14,6 +14,7 @@
             <Label Name="NameLabel" StyleClasses="LabelHeading" />
             <Label Name="KindLabel" FontColorOverride="#FF2A8A" />
             <Label Name="TierLabel" />
+            <Label Name="SkillsLabel" FontColorOverride="#E0B34A" Visible="False" />
             <Label Name="GiverLabel" FontColorOverride="#AAAAAA" />
             <RichTextLabel Name="DescriptionLabel" HorizontalExpand="True" />
             <PanelContainer StyleClasses="LowDivider" />
