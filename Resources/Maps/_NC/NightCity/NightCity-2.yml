@@ -2,9 +2,9 @@ meta:
   format: 7
   category: Map
   engineVersion: 284.0.2
-  forkId: ""
-  forkVersion: ""
-  time: 11/29/2026 09:24:38
+  forkId: EchoCyber
+  forkVersion: 7747f84a372ad286de656724f57843794b9fc4e7
+  time: 12/11/2026 05:18:52
   entityCount: 561
 maps:
 - 1
@@ -25,7 +25,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Mapping NC ALife Test [-2]
+      name: NC34 [-2]
     - type: Transform
     - type: Map
       mapPaused: True
@@ -164,13 +164,13 @@ entities:
         -13,15: 16843009
         -17,13: 13889313184910721024
         -16,13: 506381209866536704
-        -20,14: 264917869428864
+        -20,14: 264917877784575
         -19,14: 281474976710400
-        -22,14: 4228121604
-        -21,14: 4278190080
-        -22,13: 289360691352306940
-        -21,13: 255
-        -20,13: 9259542123273814271
+        -22,14: 4244438268
+        -21,14: 4294967295
+        -22,13: 18229723555195321596
+        -21,13: 18446744073709551615
+        -20,13: 18446744073709551615
         4,16: 16191
         2,13: 17940361794514059264
         3,13: 18446742974197923840
@@ -241,7 +241,7 @@ entities:
     - type: NCArmor
       sections:
       - section: NCArmorSectionPlateCarrierTorso
-        maxSp: 13
+        maxSp: 26
         currentSp: 13
   - uid: 45
     components:
@@ -251,7 +251,7 @@ entities:
     - type: NCArmor
       sections:
       - section: NCArmorSectionPlateCarrierTorso
-        maxSp: 13
+        maxSp: 26
         currentSp: 13
   - uid: 46
     components:
@@ -261,7 +261,7 @@ entities:
     - type: NCArmor
       sections:
       - section: NCArmorSectionPlateCarrierTorso
-        maxSp: 13
+        maxSp: 26
         currentSp: 13
   - uid: 47
     components:
@@ -271,7 +271,7 @@ entities:
     - type: NCArmor
       sections:
       - section: NCArmorSectionPlateCarrierTorso
-        maxSp: 13
+        maxSp: 26
         currentSp: 13
   - uid: 48
     components:
@@ -281,7 +281,7 @@ entities:
     - type: NCArmor
       sections:
       - section: NCArmorSectionPlateCarrierTorso
-        maxSp: 13
+        maxSp: 26
         currentSp: 13
   - uid: 49
     components:
@@ -291,7 +291,7 @@ entities:
     - type: NCArmor
       sections:
       - section: NCArmorSectionPlateCarrierTorso
-        maxSp: 13
+        maxSp: 26
         currentSp: 13
 - proto: ClothingUniformMilitech
   entities:
