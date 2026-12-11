@@ -6,11 +6,12 @@ using System.Reflection;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._NC.Identity;
 using Content.Server._NC.Medical.Cyberware;
+using Content.Server._NC.Medical.Surgery;
 using Content.Server._NC.Skill;
 using Content.Shared._NC.Identity;
 using Content.Shared._NC.Medical.Surgery;
 using Content.Shared._NC.Skill;
-using Content.Shared.Interaction;
+using Content.Shared._NC.Medical;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.UserInterface;
@@ -75,20 +76,17 @@ public sealed class NCMedicalSkillTest : GameTest
     }
 
     [Test]
-    public async Task EverySurgeryProcedureNamesItsSkill()
+    public async Task EverySurgeryProcedureMapsToAKnownMedicineSkill()
     {
         await Server.WaitAssertion(() =>
         {
             var prototypes = Server.ResolveDependency<IPrototypeManager>();
             foreach (var procedure in prototypes.EnumeratePrototypes<NCSurgeryProcedurePrototype>())
-                Assert.That(procedure.Skill, Is.Not.Null, procedure.ID);
+                Assert.That(prototypes.HasIndex(NCSurgerySystem.SkillFor(procedure.ID)), Is.True, procedure.ID);
 
-            Assert.That(prototypes.Index<NCSurgeryProcedurePrototype>("NCSurgeryDeepWoundTreatment").Skill!.Value.Id,
-                Is.EqualTo("NCSurgeryI"));
-            Assert.That(prototypes.Index<NCSurgeryProcedurePrototype>("NCSurgeryOrganTransplant").Skill!.Value.Id,
-                Is.EqualTo("NCSurgeryII"));
-            Assert.That(prototypes.Index<NCSurgeryProcedurePrototype>("NCSurgeryCyberwareInstallation").Skill!.Value.Id,
-                Is.EqualTo("NCCyberSurgery"));
+            Assert.That(NCSurgerySystem.SkillFor("NCSurgeryDeepWoundTreatment").Id, Is.EqualTo("NCSurgeryI"));
+            Assert.That(NCSurgerySystem.SkillFor("NCSurgeryOrganTransplant").Id, Is.EqualTo("NCSurgeryII"));
+            Assert.That(NCSurgerySystem.SkillFor("NCSurgeryCyberwareInstallation").Id, Is.EqualTo("NCCyberSurgery"));
         });
     }
 
@@ -103,6 +101,8 @@ public sealed class NCMedicalSkillTest : GameTest
         await Server.WaitAssertion(() =>
         {
             console = SEntMan.SpawnEntity("NCPharmaRdConsole", map.GridCoords);
+            // No power grid in the test map: the console would refuse everyone, so make it need no power.
+            Server.System<Content.Server.Power.EntitySystems.PowerReceiverSystem>().SetNeedsPower(console, false);
             untrained = SpawnCharacter(map.GridCoords, 900901);
             trained = SpawnCharacter(map.GridCoords, 900902, "NCPharmacology");
             mob = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
@@ -172,13 +172,13 @@ public sealed class NCMedicalSkillTest : GameTest
         {
             bool Blocked(EntityUid user)
             {
-                var interact = new AfterInteractEvent(user, defib, patient, map.GridCoords, true);
-                SEntMan.EventBus.RaiseLocalEvent(defib, ref interact);
-                return interact.Handled;
+                var attempt = new NCDefibrillatorUseAttemptEvent(user, patient);
+                SEntMan.EventBus.RaiseLocalEvent(defib, attempt);
+                return attempt.Cancelled;
             }
 
             Assert.That(Blocked(untrained), Is.True, "No first aid, no defibrillator.");
-            Assert.That(Blocked(trained), Is.False, "The skill passes the click on to the defibrillator itself.");
+            Assert.That(Blocked(trained), Is.False);
         });
     }
 }

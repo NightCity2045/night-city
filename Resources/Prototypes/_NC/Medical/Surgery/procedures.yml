@@ -4,7 +4,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryDeepWoundTreatment
-  skill: NCSurgeryI
   name: deep wound treatment
   description: Debrides and closes one explicitly selected deep wound.
   compatibleBodyProfiles: [ Human ]
@@ -41,7 +40,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryVascularRepair
-  skill: NCSurgeryI
   name: vascular repair
   description: Exposes and repairs a damaged vessel before definitive closure.
   compatibleBodyProfiles: [ Human ]
@@ -88,7 +86,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryFractureFixation
-  skill: NCSurgeryI
   name: open fracture fixation
   description: Reduces and fixates one materialized bone structure.
   compatibleBodyProfiles: [ Human ]
@@ -140,7 +137,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryExposeOrgan
-  skill: NCSurgeryII
   name: expose internal organ
   description: Opens a controlled path to one materialized internal organ for a following procedure.
   compatibleBodyProfiles: [ Human ]
@@ -193,7 +189,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryOrganRepair
-  skill: NCSurgeryII
   name: internal organ repair
   description: Repairs one already exposed vital or supporting organ.
   compatibleBodyProfiles: [ Human ]
@@ -240,7 +235,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryWoundIrrigation
-  skill: NCSurgeryI
   name: wound irrigation and decontamination
   description: Irrigates one contaminated deep wound before deterministic closure.
   compatibleBodyProfiles: [ Human ]
@@ -282,7 +276,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryForeignBodyExtraction
-  skill: NCSurgeryI
   name: embedded foreign body extraction
   description: Removes the object bound to one exact wound record and closes the access path.
   compatibleBodyProfiles: [ Human ]
@@ -324,7 +317,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryTendonRepair
-  skill: NCSurgeryI
   name: tendon reconstruction
   description: Repairs one ruptured or materially divided tendon set.
   compatibleBodyProfiles: [ Human ]
@@ -370,7 +362,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryPeripheralNerveRepair
-  skill: NCSurgeryI
   name: peripheral nerve reconstruction
   description: Restores one damaged organic nerve path under monitored conditions.
   compatibleBodyProfiles: [ Human ]
@@ -422,7 +413,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryCranialDecompression
-  skill: NCSurgeryII
   name: cranial hematoma evacuation
   description: Opens the cranial casing, evacuates retained blood and leaves a controlled drain.
   compatibleBodyProfiles: [ Human ]
@@ -467,7 +457,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryBrainRepair
-  skill: NCSurgeryII
   name: viable brain tissue repair
   description: Stabilizes damaged but not brain-dead neural tissue; it cannot reverse brain death.
   compatibleBodyProfiles: [ Human ]
@@ -514,7 +503,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryEyeRepair
-  skill: NCSurgeryII
   name: ocular reconstruction
   description: Repairs one damaged biological eye structure.
   compatibleBodyProfiles: [ Human ]
@@ -559,7 +547,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryOrganRemoval
-  skill: NCSurgeryII
   name: internal organ removal
   description: Separates, closes and removes one exact internal organ subtree.
   compatibleBodyProfiles: [ Human ]
@@ -603,7 +590,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryEyeRemoval
-  skill: NCSurgeryII
   name: damaged eye removal
   description: Removes the selected biological eye structure as a live detached graft.
   compatibleBodyProfiles: [ Human ]
@@ -646,7 +632,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryOrganTransplant
-  skill: NCSurgeryII
   name: internal organ transplant
   description: Attaches a physically staged compatible organ graft to its original anatomical parent.
   compatibleBodyProfiles: [ Human ]
@@ -693,7 +678,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryEyeTransplant
-  skill: NCSurgeryII
   name: biological eye transplant
   description: Attaches a staged compatible biological eye graft to the head organ graph.
   compatibleBodyProfiles: [ Human ]
@@ -739,7 +723,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryLimbAmputation
-  skill: NCSurgeryII
   name: controlled limb amputation
   description: Divides and removes one exact limb, hand or foot subtree after vascular control.
   compatibleBodyProfiles: [ Human ]
@@ -789,7 +772,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryLimbReattachment
-  skill: NCSurgeryII
   name: limb reattachment
   description: Attaches a staged biological or mechanical limb, hand or foot graft to its exact parent region.
   compatibleBodyProfiles: [ Human ]
@@ -848,7 +830,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryRegionalAutopsy
-  skill: NCSurgeryI
   name: regional forensic autopsy
   description: Documents bounded wound and structural findings for one selected external region of a dead patient.
   compatibleBodyProfiles: [ Human ]
@@ -888,7 +869,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryCyberwareInstallation
-  skill: NCCyberSurgery
   name: cyberware module installation
   description: Installs and calibrates a staged physical implant in a compatible live anatomical bay.
   compatibleBodyProfiles: [ Human ]
@@ -933,7 +913,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryCyberwareRemoval
-  skill: NCCyberSurgery
   name: cyberware module removal
   description: Safely disconnects and extracts one installed module selected from the live host organ.
   compatibleBodyProfiles: [ Human ]
@@ -977,7 +956,6 @@
 
 - type: ncSurgeryProcedure
   id: NCSurgeryBoneReplacement
-  skill: NCCyberSurgery
   name: bone replacement
   nameId: nc-skeleton-procedure-replacement
   description: Replaces one missing skeletal structure with a graft of the same anatomical category.

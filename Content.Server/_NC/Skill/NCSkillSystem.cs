@@ -83,8 +83,7 @@ public sealed partial class NCSkillSystem : EntitySystem
         SubscribeLocalEvent<NCRequiredSkillComponent, ActivatableUIOpenAttemptEvent>(OnWindowOpenAttempt);
 
         // A defibrillator needs first aid.
-        SubscribeLocalEvent<DefibrillatorComponent, AfterInteractEvent>(OnDefibrillatorInteract,
-            before: [typeof(SharedDefibrillatorSystem)]);
+        SubscribeLocalEvent<DefibrillatorComponent, NCDefibrillatorUseAttemptEvent>(OnDefibrillatorUse);
 
         // Skills only permit: a held blade or club needs melee, arming an explosive needs explosives.
         // Fists and throwing need nothing.
@@ -463,13 +462,10 @@ public sealed partial class NCSkillSystem : EntitySystem
             args.Cancel();
     }
 
-    private void OnDefibrillatorInteract(Entity<DefibrillatorComponent> ent, ref AfterInteractEvent args)
+    private void OnDefibrillatorUse(EntityUid uid, DefibrillatorComponent comp, NCDefibrillatorUseAttemptEvent args)
     {
-        if (args.Handled || args.Target == null)
-            return;
-
-        if (!TryUse(NCMedicalSkills.FirstAid, ent, args.User))
-            args.Handled = true;
+        if (!TryUse(NCMedicalSkills.FirstAid, uid, args.User))
+            args.Cancel();
     }
 
     // A machine with a window and NCRequiredSkill opens only for someone who has the skill.
