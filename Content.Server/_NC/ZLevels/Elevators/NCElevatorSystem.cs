@@ -57,7 +57,6 @@ public sealed partial class NCElevatorSystem : EntitySystem
     private readonly HashSet<EntityUid> _panels = [];
     private readonly List<EntityUid> _scratch = [];
     private readonly Stack<EntityUid> _descendants = [];
-    private List<Entity<MapGridComponent>> _gridScratch = [];
     private TimeSpan _nextSpawnCheck;
 
     public override void Initialize()
@@ -356,8 +355,7 @@ public sealed partial class NCElevatorSystem : EntitySystem
         var center = _transform.GetWorldPosition(marker);
         var rotation = _transform.GetWorldRotation(marker);
         var position = center - rotation.RotateVec(CabinCenter);
-        var landingGrid = GetLandingGrid(marker, startMap);
-        if (!HasClearShaft(null, startMap, position, rotation, checkBodies: false, landingGrid))
+        if (!HasClearShaft(null, startMap, position, rotation, checkBodies: false))
             return false;
 
         var grid = _maps.CreateGridEntity(startMap);
@@ -680,23 +678,10 @@ public sealed partial class NCElevatorSystem : EntitySystem
         }
     }
 
-    private EntityUid? GetLandingGrid(EntityUid? marker, EntityUid map)
-    {
-        if (!TryComp<TransformComponent>(marker, out var xform) || xform.MapUid != map)
-            return null;
-
-        if (xform.GridUid is { } parent && !HasComp<NCElevatorComponent>(parent))
-            return parent;
-
-        return _maps.TryFindGridAt(map, _transform.GetWorldPosition(xform), out var floor, out _) &&
-               !HasComp<NCElevatorComponent>(floor) ? floor : null;
-    }
-
     private bool HasClearShaft(Entity<NCElevatorComponent> cabin, EntityUid map)
     {
-        var landingGrid = GetLandingGrid(cabin.Comp.Controller, map);
         return HasClearShaft(cabin, map, _transform.GetWorldPosition(cabin), _transform.GetWorldRotation(cabin),
-            checkBodies: true, landingGrid);
+            checkBodies: true);
     }
 
     private bool HasClearShaft(
@@ -704,31 +689,11 @@ public sealed partial class NCElevatorSystem : EntitySystem
         EntityUid map,
         Vector2 position,
         Angle rotation,
-        bool checkBodies,
-        EntityUid? landingGrid)
+        bool checkBodies)
     {
+        // NC: floor tiles in the shaft never block. A stop is a floor like any other and the arriving cabin
+        // carries its own, so only walls, furniture, people and the like are in the way.
         var mapId = Transform(map).MapID;
-        var bounds = WorldBounds(position, rotation, CabinBounds);
-        _gridScratch.Clear();
-        _maps.FindGridsIntersecting(mapId, bounds, ref _gridScratch, includeMap: true);
-        foreach (var candidate in _gridScratch)
-        {
-            // The cabin can overlap the marker's landing floor. Walls and other bodies are checked below.
-            if (candidate.Owner == cabin || candidate.Owner == landingGrid ||
-                TerminatingOrDeleted(candidate) || EntityManager.IsQueuedForDeletion(candidate))
-                continue;
-            for (var x = -1; x <= 1; x++)
-            for (var y = -1; y <= 1; y++)
-            {
-                var world = position + rotation.RotateVec(new Vector2(x + 0.5f, y + 0.5f));
-                if (_maps.TryGetTileRef(candidate, candidate.Comp, world, out var tile) && !tile.Tile.IsEmpty)
-                {
-                    Log.Info($"Elevator shaft blocked by a floor tile of {ToPrettyString(candidate.Owner)} at {tile.GridIndices} on {ToPrettyString(map)}"); // NC
-                    return false;
-                }
-            }
-        }
-
         var bodyBounds = WorldBounds(position, rotation, CabinBounds.Enlarged(-BoundaryInset));
         foreach (var uid in _lookup.GetEntitiesIntersecting(mapId, bodyBounds,
                      LookupFlags.Dynamic | LookupFlags.Static))
@@ -744,7 +709,7 @@ public sealed partial class NCElevatorSystem : EntitySystem
             // Existing movers may board while a marker creates its initial floor.
             if (checkBodies || Transform(uid).Anchored || body.BodyType == BodyType.Static)
             {
-                Log.Info($"Elevator shaft blocked by {ToPrettyString(uid)} on {ToPrettyString(map)}"); // NC
+                Log.Debug($"Elevator shaft blocked by {ToPrettyString(uid)} on {ToPrettyString(map)}"); // NC
                 return false;
             }
         }
