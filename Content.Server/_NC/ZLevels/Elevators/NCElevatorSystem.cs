@@ -722,7 +722,10 @@ public sealed partial class NCElevatorSystem : EntitySystem
             {
                 var world = position + rotation.RotateVec(new Vector2(x + 0.5f, y + 0.5f));
                 if (_maps.TryGetTileRef(candidate, candidate.Comp, world, out var tile) && !tile.Tile.IsEmpty)
+                {
+                    Log.Info($"Elevator shaft blocked by a floor tile of {ToPrettyString(candidate.Owner)} at {tile.GridIndices} on {ToPrettyString(map)}"); // NC
                     return false;
+                }
             }
         }
 
@@ -740,7 +743,10 @@ public sealed partial class NCElevatorSystem : EntitySystem
 
             // Existing movers may board while a marker creates its initial floor.
             if (checkBodies || Transform(uid).Anchored || body.BodyType == BodyType.Static)
+            {
+                Log.Info($"Elevator shaft blocked by {ToPrettyString(uid)} on {ToPrettyString(map)}"); // NC
                 return false;
+            }
         }
 
         return true;
