@@ -37,7 +37,7 @@ public sealed partial class NCLoanTermsPrototype : IPrototype
 
     /// <summary>Active world time to pay the loan back. Interest is added every hour, so the rate is reached at the end.</summary>
     [DataField]
-    public TimeSpan Term = TimeSpan.FromHours(4);
+    public TimeSpan Term = TimeSpan.FromHours(1);
 
     /// <summary>Share of every salary taken towards a running loan.</summary>
     [DataField]
