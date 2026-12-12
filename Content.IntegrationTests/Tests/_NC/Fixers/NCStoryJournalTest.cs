@@ -199,7 +199,7 @@ public sealed class NCStoryJournalTest : GameTest
 
             var officerOffers = new NCFixerCollectStoryOffersEvent("NCFixerOlivia", officer);
             SEntMan.EventBus.RaiseEvent(EventSource.Local, officerOffers);
-            Assert.That(officerOffers.Offers.Any(offer => offer.Storyline.Id == "NCStoryNCPDTwoAm" && offer.Chapter == "call"),
+            Assert.That(officerOffers.Offers.Any(offer => offer.Storyline.Id == "NCStoryNCPDTwoAm" && offer.Chapter == "scene"),
                 Is.True, "an officer is offered the case");
 
             var civilianOffers = new NCFixerCollectStoryOffersEvent("NCFixerOlivia", civilian);
