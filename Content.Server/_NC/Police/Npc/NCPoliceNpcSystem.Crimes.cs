@@ -18,6 +18,14 @@ namespace Content.Server._NC.Police.Npc;
 /// <summary>What raises a wanted level: only what happens where the police watches, and only by player characters.</summary>
 public sealed partial class NCPoliceNpcSystem
 {
+    /// <summary>Kills within <see cref="RampageWindow"/> that make a rampage (wanted level 4).</summary>
+    private const int RampageKills = 3;
+
+    private static readonly TimeSpan RampageWindow = TimeSpan.FromMinutes(10);
+
+    /// <summary>When each character killed lately, by profile.</summary>
+    private readonly Dictionary<int, List<TimeSpan>> _kills = new();
+
     private void InitializeCrimes()
     {
         SubscribeLocalEvent<NCGunFiredEvent>(OnGunFired);
@@ -65,7 +73,7 @@ public sealed partial class NCPoliceNpcSystem
             return;
 
         if (IsPolice(target))
-            Raise(attacker, 4, "nc-police-crime-assault-police");
+            Raise(attacker, 2, "nc-police-crime-assault-police");
         else
             Raise(attacker, 1, "nc-police-crime-assault");
     }
@@ -83,12 +91,33 @@ public sealed partial class NCPoliceNpcSystem
         if (!CanBeBooked(attacker) || IsOwnMercenary(attacker, args.Target))
             return;
 
-        if (IsPolice(args.Target))
-            Raise(attacker, 4, "nc-police-crime-assault-police");
+        var police = IsPolice(args.Target);
+        if (args.NewMobState == MobState.Dead && CountKill(attacker) >= RampageKills)
+            Raise(attacker, 4, "nc-police-crime-rampage");
+        else if (police)
+            Raise(attacker, 3, "nc-police-crime-assault-police");
         else if (args.NewMobState == MobState.Dead)
             Raise(attacker, 3, "nc-police-crime-murder");
         else
             Raise(attacker, 2, "nc-police-crime-downed");
+    }
+
+    /// <summary>
+    /// Notes a kill and returns how many the character made within <see cref="RampageWindow"/>. Level 4 (MaxTac) is for
+    /// a cyberpsycho on a rampage, not for one dead officer.
+    /// </summary>
+    private int CountKill(EntityUid attacker)
+    {
+        if (!TryGetProfile(attacker, out var profile))
+            return 0;
+
+        var now = _timing.CurTime;
+        if (!_kills.TryGetValue(profile, out var kills))
+            _kills[profile] = kills = new List<TimeSpan>();
+
+        kills.RemoveAll(at => now - at > RampageWindow);
+        kills.Add(now);
+        return kills.Count;
     }
 
     /// <summary>An officer marked a character wanted at the terminal: level 3.</summary>

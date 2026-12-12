@@ -34,6 +34,9 @@ public sealed partial class NCPoliceNpcSystem
     /// <summary>A squad gets close enough to cuff from this far.</summary>
     private const float ArrestReach = 1.6f;
 
+    /// <summary>A wanted character this close to a squad at work is handled by it, not by a new squad.</summary>
+    private const float JoinRange = 24f;
+
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private AudioSystem _audio = default!;
@@ -51,6 +54,9 @@ public sealed partial class NCPoliceNpcSystem
     {
         public required int Level;
         public readonly List<EntityUid> Officers = new();
+
+        /// <summary>The wanted characters (by profile) this squad is after: one squad handles everyone close together.</summary>
+        public readonly HashSet<int> Members = new();
         public EntityUid? Dropship;
         public TimeSpan LastSpotted;
         public TimeSpan? WarnedAt;
@@ -68,10 +74,22 @@ public sealed partial class NCPoliceNpcSystem
         if (wanted.Squad is not { } squad)
         {
             // The police does not chase into the districts it leaves alone.
-            if (!covered || !ShouldDispatch(wanted, settings, level, now))
+            if (!covered)
+                return;
+
+            // A squad already at work nearby takes this one on as well: no second AV for two people standing together.
+            if (FindSquadNear(wanted) is { } nearby)
+            {
+                nearby.Members.Add(wanted.Profile);
+                wanted.Squad = nearby;
+                return;
+            }
+
+            if (!ShouldDispatch(wanted, settings, level, now))
                 return;
 
             wanted.Squad = Deploy(wanted, settings, level, now);
+            wanted.Squad.Members.Add(wanted.Profile);
             return;
         }
 
@@ -79,6 +97,7 @@ public sealed partial class NCPoliceNpcSystem
         if (!squad.Officers.Any(CanAct))
         {
             // The squad is down: the next one comes after the usual delay.
+            squad.Members.Remove(wanted.Profile);
             wanted.Squad = null;
             wanted.RaisedAt = now;
             return;
@@ -86,8 +105,14 @@ public sealed partial class NCPoliceNpcSystem
 
         if (!covered)
         {
-            SquadSay(squad, "nc-police-bark-perimeter");
-            Dismiss(squad);
+            // Only when nobody else is left for it to hunt.
+            squad.Members.Remove(wanted.Profile);
+            if (squad.Members.Count == 0)
+            {
+                SquadSay(squad, "nc-police-bark-perimeter");
+                Dismiss(squad);
+            }
+
             wanted.Squad = null;
             return;
         }
@@ -110,17 +135,20 @@ public sealed partial class NCPoliceNpcSystem
         }
         else if (now - squad.LastSpotted > settings.SearchTime)
         {
-            SquadSay(squad, "nc-police-bark-lost");
-            Dismiss(squad);
+            squad.Members.Remove(wanted.Profile);
+            if (squad.Members.Count == 0)
+            {
+                SquadSay(squad, "nc-police-bark-lost");
+                Dismiss(squad);
+            }
+
             wanted.Squad = null;
             return;
         }
 
-        foreach (var officer in squad.Officers)
-        {
-            if (CanAct(officer))
-                SetFollowTarget(officer, new EntityCoordinates(body, Vector2.Zero));
-        }
+        // The first of its targets steers the squad, so the members do not pull the officers every which way.
+        if (squad.Members.Min() == wanted.Profile)
+            FollowNearest(squad);
 
         // A suspect who is down or cuffed is taken in.
         if (_mobState.IsIncapacitated(body) || IsCuffed(body))
@@ -182,6 +210,63 @@ public sealed partial class NCPoliceNpcSystem
         }
 
         return now - wanted.RaisedAt >= level.Delay;
+    }
+
+    /// <summary>A squad at work with an officer on its feet close to the character.</summary>
+    private Squad? FindSquadNear(Wanted wanted)
+    {
+        var body = _transform.GetMapCoordinates(wanted.Body);
+        foreach (var other in _wanted.Values)
+        {
+            if (other == wanted || other.Squad is not { } squad)
+                continue;
+
+            foreach (var officer in squad.Officers)
+            {
+                if (!CanAct(officer))
+                    continue;
+
+                var at = _transform.GetMapCoordinates(officer);
+                if (at.MapId == body.MapId && (at.Position - body.Position).Length() <= JoinRange)
+                    return squad;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Each officer walks to the nearest of the squad's targets.</summary>
+    private void FollowNearest(Squad squad)
+    {
+        var targets = new List<EntityUid>();
+        foreach (var profile in squad.Members)
+        {
+            if (_wanted.TryGetValue(profile, out var target) && !TerminatingOrDeleted(target.Body))
+                targets.Add(target.Body);
+        }
+
+        foreach (var officer in squad.Officers)
+        {
+            if (!CanAct(officer))
+                continue;
+
+            var from = _transform.GetMapCoordinates(officer);
+            EntityUid? nearest = null;
+            var best = float.MaxValue;
+            foreach (var target in targets)
+            {
+                var at = _transform.GetMapCoordinates(target);
+                var distance = at.MapId == from.MapId ? (at.Position - from.Position).LengthSquared() : float.MaxValue - 1f;
+                if (distance < best)
+                {
+                    best = distance;
+                    nearest = target;
+                }
+            }
+
+            if (nearest is { } chosen)
+                SetFollowTarget(officer, new EntityCoordinates(chosen, Vector2.Zero));
+        }
     }
 
     private Squad Deploy(Wanted wanted, NCPoliceResponsePrototype settings, NCPoliceResponseLevel level, TimeSpan now)

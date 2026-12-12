@@ -97,6 +97,7 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
     {
         _wanted.Clear();
         _lastAttacker.Clear();
+        _kills.Clear();
         _detentions.Clear();
         _leaving.Clear();
     }
@@ -184,7 +185,13 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
         if (Settings is { } settings && !TerminatingOrDeleted(wanted.Body))
             _alerts.ClearAlert(wanted.Body, settings.Alert);
         if (wanted.Squad is { } squad)
-            Dismiss(squad);
+        {
+            // The squad stays while it has anyone else to hunt.
+            squad.Members.Remove(wanted.Profile);
+            if (squad.Members.Count == 0)
+                Dismiss(squad);
+        }
+
         wanted.Squad = null;
         if (wanted.Incident is { } incident && incident.Status != Content.Shared._NC.Dispatch.NCDispatchStatus.Closed)
             _dispatch.CloseIncident(incident, "nc-police-alert-closed");

@@ -33,14 +33,14 @@
     fine: 4000
     cellTime: 360
     article: nc-police-article-homicide
-  # 4: MaxTac.
+  # 4: MaxTac, for a rampage (three kills in ten minutes).
   - squad: [ NCMobHumanPoliceMaxTac, NCMobHumanPoliceMaxTac ]
     delay: 45
     dropship: NCPoliceMaxTacDropship
     lethal: true
     fine: 10000
     cellTime: 600
-    article: nc-police-article-officer
+    article: nc-police-article-rampage
 
 - type: alert
   id: NCWanted

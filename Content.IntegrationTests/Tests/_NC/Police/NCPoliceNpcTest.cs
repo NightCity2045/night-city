@@ -115,6 +115,44 @@ public sealed class NCPoliceNpcTest : GameTest
         }
     }
 
+    /// <summary>Two wanted characters standing together are handled by one squad, not one squad each.</summary>
+    [Test]
+    public async Task NeighbouringSuspectsShareOneSquad()
+    {
+        var police = Server.System<NCPoliceNpcSystem>();
+        var bank = Server.System<NCBankSystem>();
+        await PoolManager.WaitUntil(Server, () => bank.Ready);
+        var settings = SProtoMan.Index(NCPoliceResponsePrototype.DefaultId);
+        var level = settings.Levels[0];
+        var savedDelay = level.Delay;
+        var map = await CreateCityMap();
+
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                level.Delay = TimeSpan.Zero;
+                var first = SpawnCharacter(bank, map.GridCoords.Offset(new Vector2(2, 0)), 900511, out _);
+                var second = SpawnCharacter(bank, map.GridCoords.Offset(new Vector2(3, 1)), 900512, out _);
+                police.Raise(first, 1, "nc-police-crime-gunfire");
+                police.Raise(second, 1, "nc-police-crime-gunfire");
+            });
+
+            var rate = Server.ResolveDependency<IGameTiming>().TickRate;
+            await Server.WaitRunTicks(rate * 5);
+
+            await Server.WaitAssertion(() =>
+            {
+                var officers = SEntMan.EntityQuery<NCPoliceOfficerComponent>().Count();
+                Assert.That(officers, Is.EqualTo(level.Squad.Count), "One squad comes for both of them.");
+            });
+        }
+        finally
+        {
+            level.Delay = savedDelay;
+        }
+    }
+
     /// <summary>With the cvar off nobody becomes wanted, and turning it off drops the wanted levels.</summary>
     /// <summary>An NCPD player's stray blow on an NPC officer is friendly fire; anyone else's is fought back.</summary>
     [Test]
