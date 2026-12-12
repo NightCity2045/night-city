@@ -11,6 +11,8 @@ using Content.Shared.CombatMode;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared.NPC.Prototypes;
+using Robust.Shared.Prototypes;
 using Content.Shared.Database._NC.Police;
 
 namespace Content.Server._NC.Police.Npc;
@@ -18,6 +20,8 @@ namespace Content.Server._NC.Police.Npc;
 /// <summary>What raises a wanted level: only what happens where the police watches, and only by player characters.</summary>
 public sealed partial class NCPoliceNpcSystem
 {
+    private static readonly ProtoId<NpcFactionPrototype> CivilianFaction = "NCCivilian";
+
     /// <summary>Kills within <see cref="RampageWindow"/> that make a rampage (wanted level 4).</summary>
     private const int RampageKills = 3;
 
@@ -92,7 +96,8 @@ public sealed partial class NCPoliceNpcSystem
             return;
 
         var police = IsPolice(args.Target);
-        if (args.NewMobState == MobState.Dead && CountKill(attacker) >= RampageKills)
+        if (args.NewMobState == MobState.Dead && CountsTowardsRampage(args.Target, police) &&
+            CountKill(attacker) >= RampageKills)
             Raise(attacker, 4, "nc-police-crime-rampage");
         else if (police)
             Raise(attacker, 3, "nc-police-crime-assault-police");
@@ -100,6 +105,15 @@ public sealed partial class NCPoliceNpcSystem
             Raise(attacker, 3, "nc-police-crime-murder");
         else
             Raise(attacker, 2, "nc-police-crime-downed");
+    }
+
+    /// <summary>
+    /// Whether this death is the kind of killing that makes a rampage: police, other player characters and civilians.
+    /// Gangers, guards and bosses of a job are what the missions ask for, so they never do.
+    /// </summary>
+    private bool CountsTowardsRampage(EntityUid victim, bool police)
+    {
+        return police || TryGetProfile(victim, out _) || _factions.IsMember(victim, CivilianFaction);
     }
 
     /// <summary>
