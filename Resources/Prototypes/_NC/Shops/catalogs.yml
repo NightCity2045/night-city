@@ -2159,6 +2159,46 @@
     category: NCShopCatArmor
     price: 1500
     stock: 2
+  - item: NCGangBozosVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCGangPhilharmonicVampyresVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCGangTygerClawsVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCGangValentinosVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCSixthStreetLightVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCGangInquisitorsVest
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: NCGangMaelstromVest
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: NCGangScavengersVest
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: NCSixthStreetHeavyVest
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: NCSixthStreetCombatHelmet
+    category: NCShopCatArmor
+    price: 500
+    stock: 2
   # paperwork
   - item: AgentIDCard
     category: NCShopCatGear
