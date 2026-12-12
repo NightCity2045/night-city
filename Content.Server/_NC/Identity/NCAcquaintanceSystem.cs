@@ -244,8 +244,12 @@ public sealed partial class NCAcquaintanceSystem : EntitySystem
 
     private void AskName(ICommonSession session, EntityUid user, EntityUid? target)
     {
-        _dialogs.OpenDialog<string>(session, Loc.GetString("nc-identity-introduce-title"),
-            Loc.GetString("nc-identity-introduce-prompt", ("name", MetaData(user).EntityName)),
+        // A short prompt: the dialog puts the prompt and the field in one row, a long prompt leaves the field tiny.
+        var realName = MetaData(user).EntityName;
+        using var culture = _culture.Use(session);
+        _dialogs.OpenDialog<string>(session,
+            Loc.GetString("nc-identity-introduce-dialog-title", ("name", realName)),
+            Loc.GetString("nc-identity-introduce-prompt"),
             name =>
             {
                 if (target is { } single)
