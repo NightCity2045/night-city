@@ -47,7 +47,7 @@
     baseLimit: 5000
     limitPerLevel: 9000
     minimumLoan: 500
-    term: 10800 # 3 hours
+    term: 3600 # 60 minutes
     collectors:
     - NCMobHumanLoanCollectorTygerClaws
     - NCMobHumanLoanCollectorTygerClaws

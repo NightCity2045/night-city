@@ -259,7 +259,7 @@ public sealed partial class NCLoanSystem : EntitySystem
         return loan.Lender != null && _prototypes.TryIndex<EntityPrototype>(loan.Lender, out var prototype) &&
                prototype.TryGetComponent<NCLoanSharkComponent>(out var shark, EntityManager.ComponentFactory)
             ? shark.Term
-            : TimeSpan.FromHours(3);
+            : TimeSpan.FromHours(1);
     }
 
     private static void Score(LoanBook book, int change)

@@ -96,7 +96,7 @@ public sealed partial class NCLoanSharkComponent : Component
     public int MinimumLoan = 500;
 
     [DataField]
-    public TimeSpan Term = TimeSpan.FromHours(3);
+    public TimeSpan Term = TimeSpan.FromHours(1);
 
     /// <summary>The muscle sent after a debtor who is late.</summary>
     [DataField]
