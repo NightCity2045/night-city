@@ -2083,6 +2083,82 @@
     category: NCShopCatArmor
     price: 500
     stock: 2
+  - item: ClothingHeadHelmetMerc
+    category: NCShopCatArmor
+    price: 500
+    stock: 2
+  - item: ClothingHeadHelmetRiot
+    category: NCShopCatArmor
+    price: 500
+    stock: 2
+  - item: ClothingHeadHelmetSwat
+    category: NCShopCatArmor
+    price: 800
+    stock: 2
+  - item: ClothingHeadHelmetArasakaOperative
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCMilitechStandardHelmet
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCMilitechCommandHelmet
+    category: NCShopCatArmor
+    price: 800
+    stock: 2
+  - item: NCMilitechMedicalHelmet
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCMilitechTechHelmet
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: ClothingOuterArmorBasic
+    category: NCShopCatArmor
+    price: 700
+    stock: 3
+  - item: ClothingOuterArmorReflective
+    category: NCShopCatArmor
+    price: 800
+    stock: 2
+  - item: ClothingOuterVestDetective
+    category: NCShopCatArmor
+    price: 600
+    stock: 2
+  - item: ClothingOuterVestWebMerc
+    category: NCShopCatArmor
+    price: 900
+    stock: 2
+  - item: ClothingOuterVestWeb
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: ClothingOuterVestWebElite
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
+  - item: NCMilitechStandardVest
+    category: NCShopCatArmor
+    price: 900
+    stock: 2
+  - item: NCMilitechArmoredVest
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
+  - item: ClothingOuterArmorMilitechBulletproof
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
+  - item: ClothingOuterArmorBiotechBulletproof
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
+  - item: ClothingOuterArmorNWN
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
   # paperwork
   - item: AgentIDCard
     category: NCShopCatGear
