@@ -151,24 +151,7 @@
 
 # ---------- Missions ----------
 
-# 1. The call: shots fired somewhere in the Old Combat Zone. Find the scene inside the search area.
-- type: ncFixerMission
-  id: NCPDCaseCall
-  fixer: NCFixerOlivia
-  tier: NCMissionTierLow
-  kind: Recon
-  name: nc-case-mission-call
-  description: nc-case-mission-call-desc
-  weight: 0
-  owner: NCPDCaseScene
-  reconPoints: 1
-  searchRadius: 18
-  reward: 200
-  reputationGain: 1
-  reputationLoss: 1
-  timeLimit: 1200
-
-# 2. The scene: read every clue with the scanner and bag the casings and the wafer for the evidence locker.
+# 1. The call and the scene: dispatch only gives a search circle. Find the scene, then read every clue with the scanner and bag the casings and the wafer for the evidence locker.
 - type: ncFixerMission
   id: NCPDCaseScene
   fixer: NCFixerOlivia
@@ -178,6 +161,7 @@
   description: nc-case-mission-scene-desc
   weight: 0
   owner: NCPDCaseScene
+  searchRadius: 18
   dropFixer: NCFixerBrian
   props:
   - spawn: NCCaseBodyLu
@@ -359,26 +343,18 @@
   name: nc-story-case-name
   description: nc-story-case-desc
   chapters:
-  - id: call
-    title: nc-story-case-chapter-call
+  - id: scene
+    title: nc-story-case-chapter-scene
     options:
-    - mission: NCPDCaseCall
-      next: scene
-      retryDelay: 120
+    - mission: NCPDCaseScene
+      next: morgue
+      retryDelay: 300
       scene:
       - text: nc-case-scene-call-1
       - text: nc-case-scene-call-2
       - speaker: Player
         text: nc-case-scene-call-3
       - text: nc-case-scene-call-4
-  - id: scene
-    title: nc-story-case-chapter-scene
-    start: Call
-    options:
-    - mission: NCPDCaseScene
-      next: morgue
-      retryDelay: 300
-      scene:
       - text: nc-case-scene-scene-1
       - text: nc-case-scene-scene-2
       - speaker: Narrator

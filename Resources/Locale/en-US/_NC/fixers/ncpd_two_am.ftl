@@ -77,10 +77,8 @@ ent-NCMobCaseMateo = Mateo "El Santo" Reyes
     .desc = The Valentinos jefe, hollow-eyed, gold rosary in one hand and a pistol in the other.
 
 # Missions
-nc-case-mission-call = Shots fired, Old Combat Zone
-nc-case-mission-call-desc = Dispatch has a shooting somewhere in the circle on your map. Get there, find the scene and secure it: string holo tape round it and keep people out.
 nc-case-mission-scene = Work the scene
-nc-case-mission-scene-desc = Read every clue with the forensic scanner. Bag the casings and the wafer, one item per evidence bag, and put the sealed bags in the precinct evidence locker. A broken seal makes the evidence worthless.
+nc-case-mission-scene-desc = Shots fired in the Old Combat Zone. Dispatch only has a circle on your map: find the scene inside it, then read every clue with the forensic scanner. Bag the casings and the wafer, one item per evidence bag, and put the sealed bags in the precinct evidence locker. A broken seal makes the evidence worthless.
 nc-case-mission-morgue = The body
 nc-case-mission-morgue-desc = Go to the morgue and scan the body and the coroner's report. Find out how she really died.
 nc-case-mission-depot = Paper trail
@@ -103,7 +101,6 @@ nc-case-mission-mateo-desc = Tell Brian Mateo is dead, then make it true on pape
 # The story
 nc-story-case-name = A Call at Two
 nc-story-case-desc = Two in the morning, a shooting in the Old Combat Zone, and among the dead someone you knew. The file says gang war. The casings say otherwise.
-nc-story-case-chapter-call = The call
 nc-story-case-chapter-scene = The scene
 nc-story-case-chapter-morgue = The body
 nc-story-case-chapter-depot = Paper trail
