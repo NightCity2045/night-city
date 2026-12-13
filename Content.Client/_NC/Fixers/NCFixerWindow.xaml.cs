@@ -47,8 +47,9 @@ public sealed partial class NCFixerWindow : FancyWindow
         Title = Loc.GetString(fixer.Name);
         DescriptionLabel.Text = fixer.Description is { } description ? Loc.GetString(description) : string.Empty;
         DescriptionLabel.Visible = fixer.Description != null;
-        var greeting = fixer.Greetings.Count > 0
-            ? Loc.GetString(fixer.Greetings[Math.Clamp(state.Greeting, 0, fixer.Greetings.Count - 1)])
+        var lines = state.TrustedGreeting && fixer.TrustedGreetings.Count > 0 ? fixer.TrustedGreetings : fixer.Greetings;
+        var greeting = lines.Count > 0
+            ? Loc.GetString(lines[Math.Clamp(state.Greeting, 0, lines.Count - 1)])
             : string.Empty;
         GreetingLabel.SetMessage(FormattedMessage.FromUnformatted(greeting));
 

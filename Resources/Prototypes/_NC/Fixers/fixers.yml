@@ -11,6 +11,16 @@
   - nc-fixer-insider-greeting-1
   - nc-fixer-insider-greeting-2
   - nc-fixer-insider-greeting-3
+  - nc-fixer-insider-greeting-4
+  - nc-fixer-insider-greeting-5
+  - nc-fixer-insider-greeting-6
+  trustedGreetings:
+  - nc-fixer-insider-trusted-greeting-1
+  - nc-fixer-insider-trusted-greeting-2
+  - nc-fixer-insider-trusted-greeting-3
+  - nc-fixer-insider-trusted-greeting-4
+  - nc-fixer-insider-trusted-greeting-5
+  - nc-fixer-insider-trusted-greeting-6
 
 # Vladimir "Vlad" Grigoriev: an Eastern European ex-mobster running drugs and stolen goods out of the docks.
 - type: ncFixer
@@ -23,6 +33,25 @@
   - nc-fixer-vlad-greeting-1
   - nc-fixer-vlad-greeting-2
   - nc-fixer-vlad-greeting-3
+  - nc-fixer-vlad-greeting-4
+  - nc-fixer-vlad-greeting-5
+  - nc-fixer-vlad-greeting-6
+  - nc-fixer-vlad-greeting-7
+  - nc-fixer-vlad-greeting-8
+  - nc-fixer-vlad-greeting-9
+  - nc-fixer-vlad-greeting-10
+  - nc-fixer-vlad-greeting-11
+  - nc-fixer-vlad-greeting-12
+  - nc-fixer-vlad-greeting-13
+  - nc-fixer-vlad-greeting-14
+  - nc-fixer-vlad-greeting-15
+  trustedGreetings:
+  - nc-fixer-vlad-trusted-greeting-1
+  - nc-fixer-vlad-trusted-greeting-2
+  - nc-fixer-vlad-trusted-greeting-3
+  - nc-fixer-vlad-trusted-greeting-4
+  - nc-fixer-vlad-trusted-greeting-5
+  - nc-fixer-vlad-trusted-greeting-6
 
 # Tabitha "Jay" Jones: an ex-nomad who brokers truces between gangs and finds rare guns and goods.
 - type: ncFixer
@@ -35,6 +64,16 @@
   - nc-fixer-tabitha-greeting-1
   - nc-fixer-tabitha-greeting-2
   - nc-fixer-tabitha-greeting-3
+  - nc-fixer-tabitha-greeting-4
+  - nc-fixer-tabitha-greeting-5
+  - nc-fixer-tabitha-greeting-6
+  trustedGreetings:
+  - nc-fixer-tabitha-trusted-greeting-1
+  - nc-fixer-tabitha-trusted-greeting-2
+  - nc-fixer-tabitha-trusted-greeting-3
+  - nc-fixer-tabitha-trusted-greeting-4
+  - nc-fixer-tabitha-trusted-greeting-5
+  - nc-fixer-tabitha-trusted-greeting-6
 
 # Josie Feng: runs night clubs, bars and night markets for clients who want a thrill.
 - type: ncFixer
@@ -47,6 +86,16 @@
   - nc-fixer-feng-greeting-1
   - nc-fixer-feng-greeting-2
   - nc-fixer-feng-greeting-3
+  - nc-fixer-feng-greeting-4
+  - nc-fixer-feng-greeting-5
+  - nc-fixer-feng-greeting-6
+  trustedGreetings:
+  - nc-fixer-feng-trusted-greeting-1
+  - nc-fixer-feng-trusted-greeting-2
+  - nc-fixer-feng-trusted-greeting-3
+  - nc-fixer-feng-trusted-greeting-4
+  - nc-fixer-feng-trusted-greeting-5
+  - nc-fixer-feng-trusted-greeting-6
 
 # Declan Vance: a neutral freelance auditor who launders money and hides dirty businesses behind clean books.
 - type: ncFixer
@@ -59,6 +108,16 @@
   - nc-fixer-vance-greeting-1
   - nc-fixer-vance-greeting-2
   - nc-fixer-vance-greeting-3
+  - nc-fixer-vance-greeting-4
+  - nc-fixer-vance-greeting-5
+  - nc-fixer-vance-greeting-6
+  trustedGreetings:
+  - nc-fixer-vance-trusted-greeting-1
+  - nc-fixer-vance-trusted-greeting-2
+  - nc-fixer-vance-trusted-greeting-3
+  - nc-fixer-vance-trusted-greeting-4
+  - nc-fixer-vance-trusted-greeting-5
+  - nc-fixer-vance-trusted-greeting-6
 
 # Pieter Botha: a South African veteran who leads expeditions into the Hot Zone ruins.
 - type: ncFixer
@@ -71,6 +130,16 @@
   - nc-fixer-botha-greeting-1
   - nc-fixer-botha-greeting-2
   - nc-fixer-botha-greeting-3
+  - nc-fixer-botha-greeting-4
+  - nc-fixer-botha-greeting-5
+  - nc-fixer-botha-greeting-6
+  trustedGreetings:
+  - nc-fixer-botha-trusted-greeting-1
+  - nc-fixer-botha-trusted-greeting-2
+  - nc-fixer-botha-trusted-greeting-3
+  - nc-fixer-botha-trusted-greeting-4
+  - nc-fixer-botha-trusted-greeting-5
+  - nc-fixer-botha-trusted-greeting-6
 
 # Militech field operations console: internal operations for Militech staff. Rewards fund the field office and HQ.
 - type: ncFixer

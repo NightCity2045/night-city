@@ -81,7 +81,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     private readonly Dictionary<(ProtoId<NCFixerPrototype> Fixer, int Profile), OfferList> _offers = new();
     private readonly Dictionary<int, ActiveMission> _active = new();
-    private readonly Dictionary<EntityUid, int> _greetings = new();
+    private readonly Dictionary<(EntityUid Fixer, EntityUid Viewer), (int Index, bool Trusted)> _greetings = new();
     private readonly List<EntityUid> _cleanup = new();
     private int _nextMissionId = 1;
     private TimeSpan _nextCheck;
@@ -1196,8 +1196,13 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
 
     private void OnUiOpened(Entity<NCFixerComponent> ent, ref BoundUIOpenedEvent args)
     {
-        var greetings = _prototypes.Index(ent.Comp.Fixer).Greetings.Count;
-        _greetings[ent.Owner] = greetings > 0 ? _random.Next(greetings) : 0;
+        // Each viewer is greeted by their own standing: a trusted runner hears the lines for someone the fixer knows.
+        var fixer = _prototypes.Index(ent.Comp.Fixer);
+        _reputation.TryGetProfile(args.Actor, out var profile);
+        var trusted = fixer.TrustedGreetings.Count > 0 &&
+                      _reputation.GetLevel(_reputation.GetReputation(profile)) >= NCFixerPrototype.TrustedGreetingLevel;
+        var greetings = trusted ? fixer.TrustedGreetings.Count : fixer.Greetings.Count;
+        _greetings[(ent.Owner, args.Actor)] = (greetings > 0 ? _random.Next(greetings) : 0, trusted);
         UpdateUi(ent);
         RaiseLocalEvent(new NCFixerOpenedEvent(ent, args.Actor));
     }
@@ -1260,7 +1265,8 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             // The pool, reputation and crew are personal, so each viewer gets its own window.
             _ui.ServerSendUiMessage(ent.Owner, NCFixerUiKey.Key, new NCFixerUiState(
                 ent.Comp.Fixer,
-                _greetings.GetValueOrDefault(ent.Owner),
+                _greetings.GetValueOrDefault((ent.Owner, actor)).Index,
+                _greetings.GetValueOrDefault((ent.Owner, actor)).Trusted,
                 reputation,
                 _reputation.GetLevel(reputation),
                 lines,
