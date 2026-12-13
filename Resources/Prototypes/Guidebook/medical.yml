@@ -3,9 +3,7 @@
   name: guide-entry-medical
   text: "/ServerInfo/Guidebook/Medical/Medical.xml"
   children:
-  # NC start - Replace the obsolete HP-based doctor guide with the authoritative NC medical manual.
-  - NCDoctor
-  # NC end
+  # NC: the NC medical manual (NCDoctor) is a guidebook root of its own; listing it here hid it with this vanilla tree.
   - Chemist
   - Cloning
   - Cryogenics
@@ -14,6 +12,7 @@
   id: MedicalDoctor
   name: guide-entry-medicaldoctor
   text: "/ServerInfo/Guidebook/Medical/MedicalDoctor.xml"
+  hidden: true # NC: the obsolete HP-based doctor guide; the NC medical manual is NCDoctor
 
 - type: guideEntry
   id: Cloning
