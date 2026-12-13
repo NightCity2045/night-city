@@ -110,7 +110,7 @@ nc-guide-combat-explosives-use = [head=2]Throwing a grenade[/head]
 nc-guide-combat-explosives-kinds = [head=2]What there is[/head]
     The black market vendomat sells hand grenades (fragmentation, shrapnel, incendiary, flashbang, smoke, tear gas and EMP), as well as home-made pipe bombs and C4 charges. Grenade launchers take 40mm grenades; firing a launcher needs the Heavy weapons skill.
 nc-guide-combat-explosives-license = [head=2]The demolitions licence[/head]
-    40mm grenades for grenade launchers need a [color=#58e6d9]demolitions licence[/color]: 1000 €$ for 6 hours of active world time at the City Hall licence terminal, against your own genuine SIN or CIN card. Nothing is blocked without one, but if the NPC police arrest you, such grenades are seized and you are fined 2000 €$. The launcher itself needs the weapons licence.
+    Hand grenades, 40mm launcher grenades and charges need a [color=#58e6d9]demolitions licence[/color]: 1000 €$ for 6 hours of active world time at the City Hall licence terminal, against your own genuine SIN or CIN card. Nothing is blocked without one, but if the NPC police arrest you, they are seized and you are fined 2000 €$. The launcher itself needs the weapons licence.
 
 ## Hot Zone
 

@@ -166,3 +166,18 @@
     guides:
     - NCGuideJobsFinance
     - NCGuideMoneyBank
+
+- type: entity
+  parent: NCBankTerminalBase
+  id: NCBankTerminalNews54
+  suffix: News54
+  components:
+  - type: NCBankTerminal
+    department: News54
+  - type: NCMapPlace
+    kind: NCMapPlaceOffice
+    label: nc-map-place-office-news54
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsFinance
+    - NCGuideMoneyBank

@@ -19,12 +19,14 @@ using Content.Shared._NC.Licenses;
 using Content.Shared._NC.Vehicle.AV.Components;
 using Content.Shared._NC.Vehicle.Components;
 using Content.Shared.Access.Systems;
+using Content.Shared.Explosion.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Tag;
+using Content.Shared.Trigger.Components.Triggers;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Asynchronous;
@@ -57,6 +59,7 @@ public sealed partial class NCLicenseSystem : EntitySystem
     private const int FormatVersion = 1;
     private const string Issuer = "City Hall";
     private static readonly ProtoId<TagPrototype> GrenadeTag = "Grenade";
+    private static readonly ProtoId<TagPrototype> HandGrenadeTag = "HandGrenade";
     private static readonly TimeSpan FineDue = TimeSpan.FromDays(1);
     private static readonly TimeSpan TrafficCheck = TimeSpan.FromSeconds(2);
 
@@ -201,8 +204,14 @@ public sealed partial class NCLicenseSystem : EntitySystem
             return licensed.License;
         if (TryComp<GunComponent>(item, out var gun) && (gun.AvailableModes & SelectiveFire.FullAuto) != 0)
             return Weapons;
-        if (_tags.HasTag(item, GrenadeTag))
+        // Hand and launcher grenades, and charges that are armed by hand, activation or sticking.
+        if (_tags.HasAnyTag(item, GrenadeTag, HandGrenadeTag) ||
+            HasComp<ExplosiveComponent>(item) &&
+            (HasComp<TriggerOnUseComponent>(item) || HasComp<TriggerOnActivateComponent>(item) ||
+             HasComp<TriggerOnStuckComponent>(item)))
+        {
             return Explosives;
+        }
         return null;
     }
 

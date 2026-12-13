@@ -165,3 +165,7 @@ nc-medical-freeform-surgery-extracted-organ-placed = Нет свободной �
 nc-medical-freeform-surgery-extracted-foreign-body-placed = Нет свободной руки; извлечённое инородное тело оставлено рядом с пациентом.
 
 nc-surgery-structure-menu-header = Выбрать структуру:
+
+nc-medical-tourniquet-remove-verb = Снять жгут: {$zone}
+nc-medical-tourniquet-removed = Жгут снят медленно, кровь возвращается в конечность. Следите за кровотечением.
+nc-medical-tourniquet-remove-failed = Снять жгут не вышло.

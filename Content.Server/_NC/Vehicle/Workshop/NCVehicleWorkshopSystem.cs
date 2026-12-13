@@ -59,6 +59,13 @@ public sealed partial class NCVehicleWorkshopSystem : EntitySystem
         SubscribeLocalEvent<NCVehicleWorkshopSessionComponent, PlayerDetachedEvent>(OnPlayerDetached);
     }
 
+    private bool IsRefuel(EntityUid uid, NCVehicleWorkshopRequest request)
+    {
+        return request.Action == NCVehicleWorkshopAction.Fill && !string.IsNullOrEmpty(request.Node) &&
+               TryProfile(uid, out _, out var profile) &&
+               profile.Nodes.TryGetValue(request.Node, out var node) && node.Fluid == NCVehicleFluidCircuit.Fuel;
+    }
+
     private bool TryProfile(EntityUid uid, out NCVehicleChassisPrototype chassis, out NCVehicleWorkshopPrototype profile)
     {
         chassis = default!;
@@ -200,8 +207,8 @@ public sealed partial class NCVehicleWorkshopSystem : EntitySystem
             !_ui.IsUiOpen(uid, NCVehicleUiKey.Service, user) || !NCVehicleControlSystem.Newer(request.Sequence, session.Sequence) || session.Pending)
             return false;
         session.Sequence = request.Sequence;
-        // NC: working at the lift or hoist needs vehicle repair.
-        if (!_skills.TryUse(NCTechSkills.VehicleRepair, uid, user))
+        // NC: working at the lift or hoist needs vehicle repair; pouring fuel into the tank is open to every driver.
+        if (!IsRefuel(uid, request) && !_skills.TryUse(NCTechSkills.VehicleRepair, uid, user))
         {
             SendSnapshot(uid, user);
             return false;

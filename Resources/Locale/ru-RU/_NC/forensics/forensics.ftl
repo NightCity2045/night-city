@@ -59,6 +59,7 @@ nc-gps-receiver-street = улица
 nc-gps-receiver-no-signal = нет сигнала
 
 # Детектор жучков
+nc-bug-sweeper-user-start = Вы проводите детектором жучков.
 nc-bug-sweeper-start = Кто-то проводит по вам детектором жучков.
 nc-bug-sweeper-clean = Ничего не найдено.
 nc-bug-sweeper-found = Найдено и извлечено: {$count}.

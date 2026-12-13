@@ -168,7 +168,7 @@ nc-guide-money-property-expiry = [head=2]When the term runs out[/head]
 # Cars
 
 nc-guide-money-cars-h = [head=1]Buying and Selling Cars[/head]
-nc-guide-money-cars-intro = Cars are sold at the [color=#58e6d9]car dealer terminal[/color]; next to it is the car delivery pallet. The models are sorted into classes: economy, utility, luxury and sport. Prices are in the terminal.
+nc-guide-money-cars-intro = Cars are sold at the [color=#58e6d9]car dealer terminal[/color]; next to it is the car delivery pallet. The models are sorted into classes: economy, utility, luxury and sport. Prices are in the terminal. It also sells parts, fluids, fuel, tools and cables for the workshop.
 nc-guide-money-cars-buy = [head=2]How to buy[/head]
     1. Clear the delivery pallet: no cars, people or things may stand on it.
     2. Pick a car and pay from your account. Cars are not sold for cash.

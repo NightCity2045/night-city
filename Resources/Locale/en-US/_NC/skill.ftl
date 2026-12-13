@@ -9,11 +9,11 @@ nc-skill-shotguns-description = Use shotguns, tube and magazine-fed.
 nc-skill-heavy-weapons = Heavy weapons
 nc-skill-heavy-weapons-description = Use grenade launchers and flamethrowers.
 nc-skill-explosives = Explosives
-nc-skill-explosives-description = Throw grenades and plant charges.
+nc-skill-explosives-description = Arm grenades and set charges. Throwing an armed grenade needs nothing.
 nc-skill-melee = Melee
 nc-skill-melee-description = Fight with blades, clubs and tools used as weapons.
 # This line is fixed dialogue across locales.
-nc-skill-denied = Ты не умеешь этим пользоваться, чумба
+nc-skill-denied = You don't know how to use this, choom
 nc-skill-level = Level {$level} · XP {$xp} / {$next} · Skill points {$points}
 nc-skill-max-level = Level {$level} · XP {$xp} · Skill points {$points}
 nc-skill-learn = Learn for 1 point

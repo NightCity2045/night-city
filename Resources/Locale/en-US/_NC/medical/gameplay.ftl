@@ -165,3 +165,7 @@ nc-medical-freeform-surgery-extracted-organ-placed = No hand is free; the extrac
 nc-medical-freeform-surgery-extracted-foreign-body-placed = No hand is free; the extracted foreign body was placed beside the patient.
 
 nc-surgery-structure-menu-header = Target structure:
+
+nc-medical-tourniquet-remove-verb = Remove tourniquet: {$zone}
+nc-medical-tourniquet-removed = The tourniquet is eased off and blood returns to the limb. Watch for bleeding.
+nc-medical-tourniquet-remove-failed = The tourniquet would not come off.
