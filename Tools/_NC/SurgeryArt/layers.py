@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: CC0-1.0
-"""Full-body layers of the surgery field: skin, skeleton, tissue, cavity, radiograph."""
+"""Full-body tissue and cavity layers of the surgery field, painted on the body geometry fitted to the original silhouette."""
 from __future__ import annotations
 
 import numpy as np
 
 import body as B
-from paint import (blur, palette as _p, bezier, colorize, crease, dilate, edge, ellipsoid, capsule, lambert, line_mask, noise,
-                   over, palette, put, quantize, shift, erode, hexrgb)
+from paint import (blur, bezier, colorize, dilate, edge, ellipsoid, capsule, lambert, line_mask, noise, palette, put,
+                   quantize, erode)
 
 W, H = B.W, B.H
 
@@ -26,7 +26,6 @@ def shade(height: np.ndarray, strength: float = 1.0, ambient: float = 0.22) -> n
 
 def detail_lines() -> list:
     """Anatomical contour strokes in canvas units, viewer-left side; mirrored for the other."""
-    j = B.RIGHT_UNITS
     q = lambda pts: [B.s(p) for p in pts]
     strokes = [
         bezier((50.5, 47.5), (56.5, 52.0), (63.2, 50.5), 18),     # lower edge of the pectoral
@@ -56,54 +55,6 @@ CENTRE = [
     [(58.4, 12.2), (61.8, 12.6)], [(66.2, 12.6), (69.6, 12.2)],   # closed eyes
     [(62.0, 20.4), (66.0, 20.4)],                                   # mouth
 ]
-
-
-HOLO = palette('#06264a', '#0a3a6e', '#0f5196', '#176bbd', '#2387dc', '#3aa3ef', '#62c1fa')
-HOLO_EDGE = '#9fe6ff'
-HOLO_LINE = '#063056'
-
-
-def skin() -> tuple[np.ndarray, B.Body]:
-    """The patient's surface as the blue scanner hologram. Only opened sites show real tissue."""
-    body = B.build()
-    light = shade(body.height, 1.15)
-    index = quantize(light, HOLO, dither=0.35)
-    ys, xs = np.mgrid[0:H, 0:W]
-    # Scanlines: every fourth row a touch brighter, plus a faint body-locked grid.
-    lift = ((ys % 4) == 0) | (((xs - int(B.CX)) % 32 == 0) & (ys % 2 == 0))
-    index = np.where(lift & body.mask, np.clip(index + 1, 0, len(HOLO) - 1), index)
-
-    contour = edge(body.mask)
-    seams = np.zeros_like(contour)
-    for name, part in body.parts.items():
-        if name in ('head', 'neck', 'torso'):
-            continue
-        seams |= edge(part > 0.5) & body.mask & (part >= body.base - 0.6)
-    seams &= ~contour
-
-    # Strokes and seams one or two shades darker than the hologram under them.
-    marks = seams.copy()
-    strokes = detail_lines()
-    mirrored = [[B.mirror(p) for p in st] for st in strokes]
-    for stroke in strokes + mirrored:
-        marks |= line_mask(W, H, stroke, 1)
-    centre = np.zeros_like(contour)
-    for stroke in CENTRE:
-        centre |= line_mask(W, H, [B.s(p) for p in stroke], 1)
-    centre |= line_mask(W, H, [B.s((64, 80.2)), B.s((64, 81.4))], 2)   # navel
-    index = np.where(marks & body.mask, np.clip(index - 2, 0, len(HOLO) - 1), index)
-    index = np.where(centre & body.mask, np.clip(index - 2, 0, len(HOLO) - 1), index)
-
-    img = colorize(index, HOLO, body.mask)
-    img[..., 3] = np.where(body.mask, 228, 0).astype(np.uint8)
-    # Bright scanner rim with a softer inner glow.
-    put(img, contour, HOLO_EDGE)
-    inner = edge(erode(body.mask, 1)) & ~contour
-    glow = img[inner].astype(np.int32)
-    glow[:, :3] = np.minimum(255, glow[:, :3] + np.array([30, 60, 70]))
-    glow[:, 3] = 240
-    img[inner] = glow.astype(np.uint8)
-    return img, body
 
 
 MUSCLE = palette('#2a0606', '#4a0b0d', '#6e1416', '#922124', '#b23435', '#cc4f4c', '#e27a6f', '#f2a594')
@@ -312,22 +263,3 @@ def cavity(body: B.Body) -> np.ndarray:
     img[dura] = d_img[dura]
     put(img, edge(body.mask), '#0a0102')
     return img
-
-
-def radiograph(body: B.Body, bones: np.ndarray) -> np.ndarray:
-    """Greyscale scanner projection: soft tissue faint, lungs dark, bones bright. Tinted blue by the client."""
-    u = lambda v: v * B.SCALE
-    ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
-    value = np.where(body.mask, 0.28 + blur(body.base, 3, 2) / (body.base.max() + 1e-3) * 0.12, 0.0)
-    for side in (1, -1):
-        lung = ellipsoid(W, H, B.s((64 + side * 8.6, 44.5)), u(7.2), u(10.5), 1.0) > 0
-        value = np.where(lung & body.mask, 0.12, value)
-    heart = ellipsoid(W, H, B.s((66.0, 49.0)), u(5.2), u(5.6), 1.0) > 0
-    value = np.where(heart, 0.42, value)
-    lum = bones[..., :3].mean(axis=2) / 255.0
-    value = np.where(bones[..., 3] > 0, 0.55 + lum * 0.45, value)
-    v = (np.clip(value, 0, 1) * 255).astype(np.uint8)
-    out = np.zeros((H, W, 4), dtype=np.uint8)
-    out[..., 0] = out[..., 1] = out[..., 2] = v
-    out[..., 3] = np.where(body.mask | (bones[..., 3] > 0), 255, 0)
-    return out

@@ -86,17 +86,17 @@
     Spine: { position: "0.5, 0.5", size: "0.2, 0.94", minimumDepth: 0.8, visual: Nerve, zones: [ NCZoneChest ] }
     VertebralColumn: { position: "0.5, 0.5", size: "0.18, 0.76", minimumDepth: 0.74, visual: LongBone, zones: [ NCZoneChest ], detachableBySeparation: true }
     Skull: { position: "0.5, 0.5", size: "0.8, 0.8", minimumDepth: 0.42, visual: Skull, zones: [ NCZoneHead ], blocksDeeperStructures: true, detachableBySeparation: true }
-    Brain: { position: "0.500, 0.375", size: "0.646, 0.438", minimumDepth: 0.74, visual: Brain, zones: [ NCZoneHead ], detachableBySeparation: true }
+    Brain: { position: "0.500, 0.396", size: "0.625, 0.625", minimumDepth: 0.74, visual: Brain, zones: [ NCZoneHead ], detachableBySeparation: true }
     Eyes: { position: "0.5, 0.45", size: "0.802, 0.19", minimumDepth: 0.42, visual: Eyes, zones: [ NCZoneHead, NCZoneEyes ], detachableBySeparation: true, layer: Front }
-    Tongue: { position: "0.500, 0.467", size: "0.536, 0.875", minimumDepth: 0.38, visual: Tongue, zones: [ NCZoneMouth ], detachableBySeparation: true }
+    Tongue: { position: "0.500, 0.500", size: "0.536, 0.833", minimumDepth: 0.38, visual: Tongue, zones: [ NCZoneMouth ], detachableBySeparation: true }
     Ears: { position: "0.5, 0.5", size: "1.264, 0.23", minimumDepth: 0.42, visual: Ears, zones: [ NCZoneHead ], detachableBySeparation: true, layer: Behind }
     RibCage: { position: "0.5, 0.5", size: "0.82, 0.78", minimumDepth: 0.46, visual: RibCage, zones: [ NCZoneChest ], blocksDeeperStructures: true, detachableBySeparation: true }
-    Lungs: { position: "0.500, 0.547", size: "0.764, 1.094", minimumDepth: 0.7, visual: Lungs, zones: [ NCZoneChest ], detachableBySeparation: true }
-    Heart: { position: "0.569, 0.531", size: "0.403, 0.703", minimumDepth: 0.76, visual: Heart, zones: [ NCZoneChest ], detachableBySeparation: true }
-    Liver: { position: "0.375, 0.271", size: "0.750, 0.542", minimumDepth: 0.7, visual: Liver, zones: [ NCZoneAbdomen ], detachableBySeparation: true }
-    Stomach: { position: "0.725, 0.375", size: "0.483, 0.896", minimumDepth: 0.7, visual: Stomach, zones: [ NCZoneAbdomen ], detachableBySeparation: true }
-    Kidneys: { position: "0.500, 0.500", size: "0.850, 0.771", minimumDepth: 0.76, visual: Kidneys, zones: [ NCZoneAbdomen ], detachableBySeparation: true }
-    Appendix: { position: "0.183, 0.833", size: "0.300, 0.438", minimumDepth: 0.76, visual: Appendix, zones: [ NCZoneAbdomen ], detachableBySeparation: true }
+    Lungs: { position: "0.500, 0.500", size: "0.819, 0.969", minimumDepth: 0.7, visual: Lungs, zones: [ NCZoneChest ], detachableBySeparation: true }
+    Heart: { position: "0.556, 0.562", size: "0.375, 0.578", minimumDepth: 0.76, visual: Heart, zones: [ NCZoneChest ], detachableBySeparation: true }
+    Liver: { position: "0.350, 0.312", size: "0.717, 0.708", minimumDepth: 0.7, visual: Liver, zones: [ NCZoneAbdomen ], detachableBySeparation: true }
+    Stomach: { position: "0.783, 0.333", size: "0.383, 0.583", minimumDepth: 0.7, visual: Stomach, zones: [ NCZoneAbdomen ], detachableBySeparation: true }
+    Kidneys: { position: "0.500, 0.542", size: "0.800, 0.917", minimumDepth: 0.76, visual: Kidneys, zones: [ NCZoneAbdomen ], detachableBySeparation: true }
+    Appendix: { position: "0.200, 0.833", size: "0.183, 0.312", minimumDepth: 0.76, visual: Appendix, zones: [ NCZoneAbdomen ], detachableBySeparation: true }
     PelvisBone: { position: "0.5, 0.55", size: "0.78, 0.56", minimumDepth: 0.48, visual: Pelvis, zones: [ NCZoneGroin ], blocksDeeperStructures: true, detachableBySeparation: true }
     ArmBoneLeft: { position: "0.5, 0.5", size: "0.3, 0.82", minimumDepth: 0.5, visual: LongBone, zones: [ NCZoneArmLeft, NCZoneHandLeft ], detachableBySeparation: true }
     ArmBoneRight: { position: "0.5, 0.5", size: "0.3, 0.82", minimumDepth: 0.5, visual: LongBone, zones: [ NCZoneArmRight, NCZoneHandRight ], detachableBySeparation: true }

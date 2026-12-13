@@ -1,75 +1,26 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Drawn for Night City 2045 by the procedural painter in Tools/_NC/SurgeryArt",
+    "copyright": "Night City 2045 surgery art; organs, body, skeleton and x-ray from the original surgery atlases, resampled by Tools/_NC/SurgeryArt",
     "size": {
         "x": 160,
         "y": 160
     },
     "states": [
         {
-            "name": "lungs",
-            "delays": [
-                [
-                    0.7,
-                    0.6,
-                    0.7,
-                    0.6
-                ]
-            ]
-        },
-        {
-            "name": "heart",
-            "delays": [
-                [
-                    0.12,
-                    0.1,
-                    0.14,
-                    0.5
-                ]
-            ]
-        },
-        {
-            "name": "liver"
-        },
-        {
-            "name": "stomach"
-        },
-        {
-            "name": "kidneys"
-        },
-        {
-            "name": "appendix"
-        },
-        {
-            "name": "brain"
-        },
-        {
-            "name": "eyes"
-        },
-        {
-            "name": "ears"
-        },
-        {
-            "name": "tongue"
-        },
-        {
-            "name": "tendon"
-        },
-        {
-            "name": "nerve"
-        },
-        {
-            "name": "cyberware"
-        },
-        {
-            "name": "organ"
-        },
-        {
             "name": "clamp"
         },
         {
             "name": "retractor"
+        },
+        {
+            "name": "retractor-down"
+        },
+        {
+            "name": "retractor-left"
+        },
+        {
+            "name": "retractor-right"
         },
         {
             "name": "drip",
@@ -85,16 +36,48 @@
             ]
         },
         {
-            "name": "retractor-down"
+            "name": "brain"
         },
         {
-            "name": "retractor-left"
+            "name": "tongue"
         },
         {
-            "name": "retractor-right"
+            "name": "liver"
         },
         {
-            "name": "lungs-outline",
+            "name": "stomach"
+        },
+        {
+            "name": "kidneys"
+        },
+        {
+            "name": "appendix"
+        },
+        {
+            "name": "nerve"
+        },
+        {
+            "name": "cyberware"
+        },
+        {
+            "name": "organ"
+        },
+        {
+            "name": "tendon"
+        },
+        {
+            "name": "heart",
+            "delays": [
+                [
+                    0.12,
+                    0.1,
+                    0.14,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "lungs",
             "delays": [
                 [
                     0.7,
@@ -105,15 +88,16 @@
             ]
         },
         {
-            "name": "heart-outline",
-            "delays": [
-                [
-                    0.12,
-                    0.1,
-                    0.14,
-                    0.5
-                ]
-            ]
+            "name": "eyes"
+        },
+        {
+            "name": "ears"
+        },
+        {
+            "name": "brain-outline"
+        },
+        {
+            "name": "tongue-outline"
         },
         {
             "name": "liver-outline"
@@ -128,21 +112,6 @@
             "name": "appendix-outline"
         },
         {
-            "name": "brain-outline"
-        },
-        {
-            "name": "eyes-outline"
-        },
-        {
-            "name": "ears-outline"
-        },
-        {
-            "name": "tongue-outline"
-        },
-        {
-            "name": "tendon-outline"
-        },
-        {
             "name": "nerve-outline"
         },
         {
@@ -150,6 +119,37 @@
         },
         {
             "name": "organ-outline"
+        },
+        {
+            "name": "tendon-outline"
+        },
+        {
+            "name": "heart-outline",
+            "delays": [
+                [
+                    0.12,
+                    0.1,
+                    0.14,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "lungs-outline",
+            "delays": [
+                [
+                    0.7,
+                    0.6,
+                    0.7,
+                    0.6
+                ]
+            ]
+        },
+        {
+            "name": "eyes-outline"
+        },
+        {
+            "name": "ears-outline"
         }
     ]
 }
