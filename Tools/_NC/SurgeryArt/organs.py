@@ -123,6 +123,21 @@ def outline(frames: list[np.ndarray], width: int = 2) -> list[np.ndarray]:
     return out
 
 
+def tendon() -> np.ndarray:
+    """A tendon: three pale fibre bundles running along the limb, frayed into red muscle at both ends."""
+    h = np.zeros((F, F), dtype=np.float32)
+    for dx in (-2.2, 0.0, 2.2):
+        h = np.maximum(h, capsule(F, F, (80 + dx, 46), 2.2, (80 + dx * 0.6, 114), 1.9))
+    img, mask = paint(h, palette('#5c5650', '#8a837a', '#b4aea4', '#d6d1c7', '#f0ede5'), '#2a2722', 1.1, 0.35, 0.2)
+    ys, xs = np.mgrid[0:F, 0:F]
+    put(img, mask & ((ys + xs) % 7 == 0), '#8a837a')
+    for y in (46, 114):
+        m = ellipsoid(F, F, (80, y), 6.0, 3.6, 3.6)
+        m_img, _ = paint(m, palette('#4a0b0d', '#6e1416', '#922124', '#b23435', '#cc4f4c'), '#1e0405', 1.1, 0.3, 0.2)
+        img = overlay(m_img, img) if y == 114 else overlay(img, m_img)
+    return img
+
+
 def states() -> dict[str, tuple[list[np.ndarray], list[float] | None]]:
     """Surgical hardware and blood: state name -> (frames, delays or None)."""
     blade = retractor()
@@ -133,4 +148,6 @@ def states() -> dict[str, tuple[list[np.ndarray], list[float] | None]]:
         'retractor-left': ([np.ascontiguousarray(np.rot90(blade, 1))], None),
         'retractor-right': ([np.ascontiguousarray(np.rot90(blade, -1))], None),
         'drip': (drip_frames(), [0.25, 0.2, 0.2, 0.2, 0.25, 0.6]),
+        'tendon': ([tendon()], None),
+        'tendon-outline': (outline([tendon()]), None),
     }

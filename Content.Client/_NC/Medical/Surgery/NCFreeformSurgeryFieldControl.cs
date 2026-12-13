@@ -773,9 +773,10 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             DrawBodyLayerRegion(handle, _visuals.Profile.BodyCavitySprite, aperture, Color.White);
             DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true,
                 NCFreeformSurgeryStructureLayer.Behind);
-            DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true);
+            // NC: The opened casing (skull halves, spread ribs) lies behind the organs it protected.
             if (incision.BoneCasingOpen)
                 DrawOpenedBoneLayerRegion(handle, aperture);
+            DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true);
             DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true,
                 NCFreeformSurgeryStructureLayer.Front);
         }
@@ -1047,18 +1048,16 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         {
             if (_visuals == null)
                 return;
+            // NC: Each half slides outwards by the gap and is clipped at the aperture edge, so the spread casing
+            // stays inside the opening instead of spilling over the wound edge.
             var gap = aperture.Width * OpenedBoneGap;
-            var halfWidth = aperture.Width * 0.5f;
-            var leftSource = UIBox2.FromDimensions(aperture.TopLeft, new Vector2(halfWidth, aperture.Height));
-            var rightSource = UIBox2.FromDimensions(
-                new Vector2(aperture.Left + halfWidth, aperture.Top),
-                new Vector2(halfWidth, aperture.Height));
+            var middle = aperture.Left + aperture.Width * 0.5f;
             DrawBodyLayerRegion(handle, _visuals.Profile.BodySkeletonSprite,
-                new UIBox2(leftSource.Left - gap, leftSource.Top, leftSource.Right - gap, leftSource.Bottom),
-                Color.White, leftSource);
+                new UIBox2(aperture.Left, aperture.Top, middle - gap, aperture.Bottom),
+                Color.White, new UIBox2(aperture.Left + gap, aperture.Top, middle, aperture.Bottom));
             DrawBodyLayerRegion(handle, _visuals.Profile.BodySkeletonSprite,
-                new UIBox2(rightSource.Left + gap, rightSource.Top, rightSource.Right + gap, rightSource.Bottom),
-                Color.White, rightSource);
+                new UIBox2(middle + gap, aperture.Top, aperture.Right, aperture.Bottom),
+                Color.White, new UIBox2(middle, aperture.Top, aperture.Right - gap, aperture.Bottom));
         }
 
         private void DrawBodyLayerRegion(

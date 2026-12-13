@@ -144,17 +144,6 @@ def states() -> dict:
     result = {}
     for name, (cell, width) in ORGANS.items():
         result[name] = ([place(pixelate(source_cell(*cell), width=width))], None)
-    # Tendons stand upright along the limb: the source lies diagonally, so it is rotated first.
-    raw = source_cell(1, 3)
-    best = None
-    for angle in range(-80, 81, 4):
-        turned = raw.rotate(angle, resample=Image.BICUBIC, expand=True)
-        ys, xs = np.nonzero(np.array(turned)[..., 3] > 60)
-        ratio = (xs.max() - xs.min()) / max(1, ys.max() - ys.min())
-        if best is None or ratio < best[0]:
-            best = (ratio, turned, (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
-    tendon = best[1].crop(best[2])
-    result['tendon'] = ([place(pixelate(tendon, height=80))], None)
     # The heart beats: each frame is resampled from the source at its own size.
     heart_src = source_cell(2, 2)
     result['heart'] = ([place(pixelate(heart_src, width=round(54 * k))) for k in (1.0, 0.93, 0.97, 1.0)],
@@ -170,3 +159,16 @@ def states() -> dict:
         frames, delays = result[name]
         result[name + '-outline'] = (outline(frames), delays)
     return result
+
+
+def wound_atlas(cell: int = 32) -> np.ndarray:
+    """The original 4x3 wound atlas, each mark resampled to a crisp 32x32 cell (same cell layout)."""
+    src = Image.open(ART / 'wounds_source.png').convert('RGBA')
+    cw, ch = src.width / 4, src.height / 3
+    out = np.zeros((3 * cell, 4 * cell, 4), dtype=np.uint8)
+    for r in range(3):
+        for c in range(4):
+            piece = src.crop((round(c * cw), round(r * ch), round((c + 1) * cw), round((r + 1) * ch)))
+            small = pixelate(piece, width=cell, height=cell, colors=16)
+            out[r * cell:(r + 1) * cell, c * cell:(c + 1) * cell] = small
+    return out

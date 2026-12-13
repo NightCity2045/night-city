@@ -27,7 +27,6 @@ import body as B  # noqa: E402
 import layers  # noqa: E402
 import legacy  # noqa: E402
 import organs  # noqa: E402
-import wounds  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'Resources' / 'Textures' / '_NC' / 'Interface' / 'Surgery'
@@ -39,7 +38,7 @@ APERTURES = {
     'NCZoneChest': (46.0, 31.0, 36.0, 32.0),
     'NCZoneAbdomen': (49.0, 63.0, 30.0, 24.0),
     'NCZoneHead': (52.0, 1.5, 24.0, 24.0),
-    'NCZoneMouth': (57.0, 14.4, 14.0, 12.0),
+    'NCZoneMouth': (56.5, 20.5, 14.0, 12.0),
 }
 
 # Organ frame centres in canvas units, per structure prototype key in freeform.yml.
@@ -50,8 +49,8 @@ PLACEMENT = {
     'Stomach': ('stomach', 'NCZoneAbdomen', (72.5, 71.0)),
     'Kidneys': ('kidneys', 'NCZoneAbdomen', (64.0, 76.0)),
     'Appendix': ('appendix', 'NCZoneAbdomen', (55.0, 83.0)),
-    'Brain': ('brain', 'NCZoneHead', (64.0, 11.0)),
-    'Tongue': ('tongue', 'NCZoneMouth', (64.0, 20.4)),
+    'Brain': ('brain', 'NCZoneHead', (63.0, 10.5)),
+    'Tongue': ('tongue', 'NCZoneMouth', (63.5, 26.5)),
 }
 
 
@@ -127,7 +126,7 @@ def main() -> None:
     tissue = layers.tissue(body)
     cavity = layers.cavity(body)
     states = {k: v for k, v in organs.states().items()
-              if k in ('clamp', 'drip') or k.startswith('retractor')}
+              if k in ('clamp', 'drip') or k.startswith('retractor') or k.startswith('tendon')}
     states.update(legacy.states())
 
     atlas = np.zeros((B.H * 2, B.W * 3, 4), dtype=np.uint8)
@@ -139,7 +138,7 @@ def main() -> None:
     silhouette = np.zeros((B.H, B.W, 4), dtype=np.uint8)
     silhouette[skin[..., 3] > 0] = (255, 255, 255, 255)
     Image.fromarray(silhouette, 'RGBA').save(OUT / 'surgical_body_silhouette.png')
-    Image.fromarray(wounds.atlas(), 'RGBA').save(OUT / 'surgical_wound_atlas.png')
+    Image.fromarray(legacy.wound_atlas(), 'RGBA').save(OUT / 'surgical_wound_atlas.png')
     write_rsi(states)
     print('\n'.join(layout(states)))
 

@@ -38,19 +38,19 @@
   bodyCanvasSize: "128, 192"
   bodyZones:
     NCZoneHead: { position: "50, 0", size: "28, 30", openingSize: "24, 24", interactionAnchor: "0.5, 0.45", incisionDirection: "0, 1", incisionLength: 0.3 }
-    NCZoneEyes: { position: "55, 10", size: "18, 6", openingSize: "24, 8", interactionAnchor: "0.5, 0.383", incisionDirection: "1, 0", incisionLength: 0.22 }
-    NCZoneMouth: { position: "57, 18", size: "14, 7", openingSize: "14, 12", interactionAnchor: "0.5, 0.343", incisionDirection: "1, 0", incisionLength: 0.22 }
+    NCZoneEyes: { position: "55, 14.5", size: "18, 6", openingSize: "24, 8", interactionAnchor: "0.5, 0.533", incisionDirection: "1, 0", incisionLength: 0.22 }
+    NCZoneMouth: { position: "57, 23", size: "14, 7", openingSize: "14, 12", interactionAnchor: "0.464, 0.5", incisionDirection: "1, 0", incisionLength: 0.22 }
     NCZoneChest: { position: "42, 29", size: "44, 35", openingSize: "36, 32", interactionAnchor: "0.5, 0.514", incisionDirection: "0, 1", incisionLength: 0.42 }
     NCZoneAbdomen: { position: "47, 62", size: "34, 28", openingSize: "30, 24", interactionAnchor: "0.5, 0.464", incisionDirection: "0, 1", incisionLength: 0.38 }
     NCZoneGroin: { position: "45, 88", size: "38, 23", openingSize: "26, 14", interactionAnchor: "0.5, 0.435", incisionDirection: "1, 0", incisionLength: 0.32 }
-    NCZoneArmRight: { position: "24, 31", size: "24, 59", openingSize: "12, 26", interactionAnchor: "0.8125, 0.305", incisionDirection: "0, 1", incisionLength: 0.34 }
-    NCZoneHandRight: { position: "14, 84", size: "23, 27", openingSize: "10, 12", interactionAnchor: "0.652, 0.296", incisionDirection: "0, 1", incisionLength: 0.3 }
-    NCZoneArmLeft: { position: "80, 31", size: "24, 59", openingSize: "12, 26", interactionAnchor: "0.1875, 0.305", incisionDirection: "0, 1", incisionLength: 0.34 }
-    NCZoneHandLeft: { position: "91, 84", size: "23, 27", openingSize: "10, 12", interactionAnchor: "0.348, 0.296", incisionDirection: "0, 1", incisionLength: 0.3 }
-    NCZoneLegRight: { position: "39, 103", size: "25, 62", openingSize: "14, 28", interactionAnchor: "0.608, 0.266", incisionDirection: "0, 1", incisionLength: 0.36 }
-    NCZoneFootRight: { position: "29, 159", size: "34, 32", openingSize: "10, 12", interactionAnchor: "0.647, 0.344", incisionDirection: "1, 0", incisionLength: 0.32 }
-    NCZoneLegLeft: { position: "64, 103", size: "25, 62", openingSize: "14, 28", interactionAnchor: "0.392, 0.266", incisionDirection: "0, 1", incisionLength: 0.36 }
-    NCZoneFootLeft: { position: "65, 159", size: "34, 32", openingSize: "10, 12", interactionAnchor: "0.353, 0.344", incisionDirection: "1, 0", incisionLength: 0.32 }
+    NCZoneArmRight: { position: "24, 31", size: "24, 59", openingSize: "10, 24", interactionAnchor: "0.667, 0.441", incisionDirection: "0, 1", incisionLength: 0.34 }
+    NCZoneHandRight: { position: "14, 84", size: "23, 27", openingSize: "10, 12", interactionAnchor: "0.435, 0.593", incisionDirection: "0, 1", incisionLength: 0.3 }
+    NCZoneArmLeft: { position: "80, 31", size: "24, 59", openingSize: "10, 24", interactionAnchor: "0.333, 0.441", incisionDirection: "0, 1", incisionLength: 0.34 }
+    NCZoneHandLeft: { position: "91, 84", size: "23, 27", openingSize: "10, 12", interactionAnchor: "0.565, 0.593", incisionDirection: "0, 1", incisionLength: 0.3 }
+    NCZoneLegRight: { position: "39, 103", size: "25, 62", openingSize: "12, 26", interactionAnchor: "0.5, 0.306", incisionDirection: "0, 1", incisionLength: 0.36 }
+    NCZoneFootRight: { position: "29, 159", size: "34, 32", openingSize: "10, 12", interactionAnchor: "0.426, 0.4375", incisionDirection: "1, 0", incisionLength: 0.32 }
+    NCZoneLegLeft: { position: "64, 103", size: "25, 62", openingSize: "12, 26", interactionAnchor: "0.5, 0.306", incisionDirection: "0, 1", incisionLength: 0.36 }
+    NCZoneFootLeft: { position: "65, 159", size: "34, 32", openingSize: "10, 12", interactionAnchor: "0.574, 0.4375", incisionDirection: "1, 0", incisionLength: 0.32 }
   incisionSprite: "1, 1"
   sutureSprite: "3, 1"
   scarSprite: "3, 2"
@@ -86,10 +86,10 @@
     Spine: { position: "0.5, 0.5", size: "0.2, 0.94", minimumDepth: 0.8, visual: Nerve, zones: [ NCZoneChest ] }
     VertebralColumn: { position: "0.5, 0.5", size: "0.18, 0.76", minimumDepth: 0.74, visual: LongBone, zones: [ NCZoneChest ], detachableBySeparation: true }
     Skull: { position: "0.5, 0.5", size: "0.8, 0.8", minimumDepth: 0.42, visual: Skull, zones: [ NCZoneHead ], blocksDeeperStructures: true, detachableBySeparation: true }
-    Brain: { position: "0.500, 0.396", size: "0.625, 0.625", minimumDepth: 0.74, visual: Brain, zones: [ NCZoneHead ], detachableBySeparation: true }
-    Eyes: { position: "0.5, 0.45", size: "0.802, 0.19", minimumDepth: 0.42, visual: Eyes, zones: [ NCZoneHead, NCZoneEyes ], detachableBySeparation: true, layer: Front }
+    Brain: { position: "0.458, 0.375", size: "0.625, 0.625", minimumDepth: 0.74, visual: Brain, zones: [ NCZoneHead ], detachableBySeparation: true }
+    Eyes: { position: "0.465, 0.675", size: "0.814, 0.19", minimumDepth: 0.42, visual: Eyes, zones: [ NCZoneHead, NCZoneEyes ], detachableBySeparation: true, layer: Front }
     Tongue: { position: "0.500, 0.500", size: "0.536, 0.833", minimumDepth: 0.38, visual: Tongue, zones: [ NCZoneMouth ], detachableBySeparation: true }
-    Ears: { position: "0.5, 0.5", size: "1.264, 0.23", minimumDepth: 0.42, visual: Ears, zones: [ NCZoneHead ], detachableBySeparation: true, layer: Behind }
+    Ears: { position: "0.458, 0.69", size: "1.32, 0.25", minimumDepth: 0.42, visual: Ears, zones: [ NCZoneHead ], detachableBySeparation: true, layer: Behind }
     RibCage: { position: "0.5, 0.5", size: "0.82, 0.78", minimumDepth: 0.46, visual: RibCage, zones: [ NCZoneChest ], blocksDeeperStructures: true, detachableBySeparation: true }
     Lungs: { position: "0.500, 0.500", size: "0.819, 0.969", minimumDepth: 0.7, visual: Lungs, zones: [ NCZoneChest ], detachableBySeparation: true }
     Heart: { position: "0.556, 0.562", size: "0.375, 0.578", minimumDepth: 0.76, visual: Heart, zones: [ NCZoneChest ], detachableBySeparation: true }
@@ -102,10 +102,10 @@
     ArmBoneRight: { position: "0.5, 0.5", size: "0.3, 0.82", minimumDepth: 0.5, visual: LongBone, zones: [ NCZoneArmRight, NCZoneHandRight ], detachableBySeparation: true }
     LegBoneLeft: { position: "0.5, 0.5", size: "0.3, 0.84", minimumDepth: 0.5, visual: LongBone, zones: [ NCZoneLegLeft, NCZoneFootLeft ], detachableBySeparation: true }
     LegBoneRight: { position: "0.5, 0.5", size: "0.3, 0.84", minimumDepth: 0.5, visual: LongBone, zones: [ NCZoneLegRight, NCZoneFootRight ], detachableBySeparation: true }
-    TendonSetLeftArm: { position: "0.7, 0.5", size: "0.25, 0.92", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneArmLeft, NCZoneHandLeft ] }
-    TendonSetRightArm: { position: "0.3, 0.5", size: "0.25, 0.92", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneArmRight, NCZoneHandRight ] }
-    TendonSetLeftLeg: { position: "0.7, 0.5", size: "0.21, 0.86", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneLegLeft, NCZoneFootLeft ] }
-    TendonSetRightLeg: { position: "0.3, 0.5", size: "0.21, 0.86", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneLegRight, NCZoneFootRight ] }
+    TendonSetLeftArm: { position: "0.5, 0.5", size: "0.3, 0.8", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneArmLeft, NCZoneHandLeft ] }
+    TendonSetRightArm: { position: "0.5, 0.5", size: "0.3, 0.8", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneArmRight, NCZoneHandRight ] }
+    TendonSetLeftLeg: { position: "0.5, 0.5", size: "0.25, 0.73", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneLegLeft, NCZoneFootLeft ] }
+    TendonSetRightLeg: { position: "0.5, 0.5", size: "0.25, 0.73", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneLegRight, NCZoneFootRight ] }
   cyberwareSlots:
     NCSlotChipSocket: { position: "0.84, 0.3", size: "0.208, 0.2", minimumDepth: 0.5, visual: Cyberware, zones: [ NCZoneHead ] }
     NCSlotMuscleBoneLacePrimary: { position: "0.12, 0.4", size: "0.18, 0.26", minimumDepth: 0.68, visual: Cyberware, zones: [ NCZoneChest ] }
