@@ -107,3 +107,9 @@ nc-skill-editor-button = Навыки
 nc-skill-editor-button-tooltip = Изучить навыки сохранённого персонажа. Для большинства ролей они нужны.
 nc-skill-job-locked = Нужны навыки: { $skills }. Изучите их кнопкой «Навыки» в редакторе персонажа.
 nc-skill-job-missing = Для роли «{ $job }» нужны навыки: { $skills }. Изучите их кнопкой «Навыки» в редакторе персонажа.
+nc-skill-command-help = Использование: ncskills — открыть свои навыки; ncskills enforced [true|false] — показать или переключить обязательность навыков (админы с флагом Server).
+nc-skill-command-no-permission = Чтобы переключать обязательность навыков, нужен админский флаг Server.
+nc-skill-command-enforced = Требования навыков { $enforced ->
+    [true] включены
+   *[false] выключены
+}.

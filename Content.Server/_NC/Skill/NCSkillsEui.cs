@@ -70,18 +70,72 @@ public sealed class NCLobbySkillsEui(NCSkillSystem skills, Content.Shared._NC.Id
     }
 }
 
+/// <summary>
+/// <c>ncskills</c> opens the player's skills. <c>ncskills enforced [true|false]</c> shows or switches the
+/// <c>nc.skills.enforced</c> cvar for admins with the Server flag, from their own console without <c>&gt;</c>.
+/// </summary>
 [AnyCommand]
 public sealed partial class NCSkillsCommand : IConsoleCommand
 {
+    private const string EnforcedArgument = "enforced";
+
     [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _config = default!;
+    [Dependency] private Content.Server.Administration.Managers.IAdminManager _admins = default!;
+    [Dependency] private Content.Server.Administration.Logs.IAdminLogManager _adminLog = default!;
 
     public string Command => "ncskills";
     public string Description => Loc.GetString("nc-skill-open-command");
-    public string Help => Command;
+    public string Help => Loc.GetString("nc-skill-command-help");
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        if (shell.Player is { } player)
-            _entities.System<NCSkillSystem>().OpenWindow(player);
+        if (args.Length == 0)
+        {
+            if (shell.Player is { } player)
+                _entities.System<NCSkillSystem>().OpenWindow(player);
+            return;
+        }
+
+        if (args[0] != EnforcedArgument || args.Length > 2)
+        {
+            shell.WriteError(Help);
+            return;
+        }
+
+        // The host console may always; a player needs the Server admin flag.
+        if (shell.Player is { } admin && !_admins.HasAdminFlag(admin, AdminFlags.Server))
+        {
+            shell.WriteError(Loc.GetString("nc-skill-command-no-permission"));
+            return;
+        }
+
+        if (args.Length == 1)
+        {
+            shell.WriteLine(Loc.GetString("nc-skill-command-enforced",
+                ("enforced", _config.GetCVar(Content.Shared.CCVar.CCVars.NCSkillsEnforced))));
+            return;
+        }
+
+        if (!bool.TryParse(args[1], out var enforced))
+        {
+            shell.WriteError(Help);
+            return;
+        }
+
+        _config.SetCVar(Content.Shared.CCVar.CCVars.NCSkillsEnforced, enforced);
+        _adminLog.Add(Content.Shared.Database.LogType.AdminCommands, Content.Shared.Database.LogImpact.High,
+            $"{shell.Player?.Name ?? "Server"} set nc.skills.enforced to {enforced}");
+        shell.WriteLine(Loc.GetString("nc-skill-command-enforced", ("enforced", enforced)));
+    }
+
+    public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
+    {
+        return args.Length switch
+        {
+            1 => CompletionResult.FromOptions([EnforcedArgument]),
+            2 when args[0] == EnforcedArgument => CompletionResult.FromOptions(["true", "false"]),
+            _ => CompletionResult.Empty,
+        };
     }
 }

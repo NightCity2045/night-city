@@ -108,3 +108,9 @@ nc-skill-editor-button = Skills
 nc-skill-editor-button-tooltip = Learn the saved character's skills. Most jobs need some of them.
 nc-skill-job-locked = Needs the skills: { $skills }. Learn them under Skills in the character editor.
 nc-skill-job-missing = The job { $job } needs the skills: { $skills }. Learn them under Skills in the character editor.
+nc-skill-command-help = Usage: ncskills — opens your skills; ncskills enforced [true|false] — shows or switches whether skills are required (admins with the Server flag).
+nc-skill-command-no-permission = You need the Server admin flag to switch skill requirements.
+nc-skill-command-enforced = Skill requirements are { $enforced ->
+    [true] on
+   *[false] off
+}.
