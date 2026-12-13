@@ -6,7 +6,7 @@ from __future__ import annotations
 import numpy as np
 
 import body as B
-from paint import (blur, bezier, colorize, dilate, edge, ellipsoid, capsule, lambert, line_mask, noise, palette, put,
+from paint import (blur, bezier, colorize, edge, ellipsoid, capsule, lambert, line_mask, noise, palette, put,
                    quantize, erode)
 
 W, H = B.W, B.H

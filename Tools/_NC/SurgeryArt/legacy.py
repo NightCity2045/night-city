@@ -128,8 +128,7 @@ def pair(col: int, row: int, height: int) -> np.ndarray:
 
 # (atlas cell, target width in art pixels) of every organ. Four art pixels make one canvas unit.
 ORGANS = {
-    'brain': ((0, 2), 60),
-    'tongue': ((1, 4), 24),
+    'tongue': ((1, 4), 16),
     'liver': ((3, 2), 86),
     'stomach': ((4, 2), 46),
     'kidneys': ((0, 3), 96),
@@ -157,8 +156,10 @@ def states() -> dict:
     result['lungs'] = ([place(pixelate(lung_src, width=round(118 * kx), height=round(124 * ky)))
                         for kx, ky in ((1.0, 1.0), (1.01, 1.02), (1.02, 1.04), (1.01, 1.02))],
                        [0.7, 0.6, 0.7, 0.6])
-    result['eyes'] = ([pair(0, 4, 18)], None)
-    result['ears'] = ([pair(2, 4, 24)], None)
+    # Head organs are sized to the craniotomy and the skull's orbits (see head.py).
+    result['brain'] = ([place(pixelate(source_cell(0, 2), height=28))], None)
+    result['eyes'] = ([pair(0, 4, 12)], None)
+    result['ears'] = ([pair(2, 4, 16)], None)
     for name in list(result):
         frames, delays = result[name]
         result[name + '-outline'] = (outline(frames), delays)

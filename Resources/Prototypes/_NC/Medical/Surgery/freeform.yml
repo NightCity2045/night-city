@@ -40,8 +40,8 @@
   bodyCanvasSize: "128, 192"
   bodyZones:
     NCZoneHead: { position: "50, 0", size: "28, 30", openingSize: "24, 24", interactionAnchor: "0.5, 0.45", incisionDirection: "0, 1", incisionLength: 0.3, openingTile: 0 }
-    NCZoneEyes: { position: "55, 14.5", size: "18, 6", openingSize: "22, 6", interactionAnchor: "0.508, 0.533", incisionDirection: "1, 0", incisionLength: 0.22, openingTile: 1 }
-    NCZoneMouth: { position: "57, 23", size: "14, 7", openingSize: "12, 8", interactionAnchor: "0.464, 0.571", incisionDirection: "1, 0", incisionLength: 0.22, openingTile: 2 }
+    NCZoneEyes: { position: "55, 10", size: "18, 6", openingSize: "22, 6", interactionAnchor: "0.5, 0.483", incisionDirection: "1, 0", incisionLength: 0.22, openingTile: 1 }
+    NCZoneMouth: { position: "57, 18", size: "14, 7", openingSize: "12, 6", interactionAnchor: "0.464, 0.43", incisionDirection: "1, 0", incisionLength: 0.22, openingTile: 2 }
     NCZoneChest: { position: "42, 29", size: "44, 35", openingSize: "36, 32", interactionAnchor: "0.5, 0.514", incisionDirection: "0, 1", incisionLength: 0.42, openingTile: 3 }
     NCZoneAbdomen: { position: "47, 62", size: "34, 28", openingSize: "30, 24", interactionAnchor: "0.5, 0.464", incisionDirection: "0, 1", incisionLength: 0.38, openingTile: 4 }
     NCZoneGroin: { position: "45, 88", size: "38, 23", openingSize: "26, 14", interactionAnchor: "0.5, 0.435", incisionDirection: "1, 0", incisionLength: 0.32, openingTile: 5 }
@@ -88,10 +88,10 @@
     Spine: { position: "0.5, 0.5", size: "0.2, 0.94", minimumDepth: 0.8, visual: Nerve, zones: [ NCZoneChest ] }
     VertebralColumn: { position: "0.5, 0.5", size: "0.18, 0.76", minimumDepth: 0.74, visual: LongBone, zones: [ NCZoneChest ], detachableBySeparation: true }
     Skull: { position: "0.5, 0.5", size: "0.8, 0.8", minimumDepth: 0.42, visual: Skull, zones: [ NCZoneHead ], blocksDeeperStructures: true, detachableBySeparation: true }
-    Brain: { position: "0.458, 0.375", size: "0.625, 0.625", minimumDepth: 0.74, visual: Brain, zones: [ NCZoneHead ], detachableBySeparation: true }
-    Eyes: { position: "0.465, 0.675", size: "0.814, 0.19", minimumDepth: 0.42, visual: Eyes, zones: [ NCZoneHead, NCZoneEyes ], detachableBySeparation: true, layer: Front }
-    Tongue: { position: "0.500, 0.500", size: "0.500, 1.000", minimumDepth: 0.38, visual: Tongue, zones: [ NCZoneMouth ], detachableBySeparation: true }
-    Ears: { position: "0.458, 0.69", size: "1.32, 0.25", minimumDepth: 0.42, visual: Ears, zones: [ NCZoneHead ], detachableBySeparation: true, layer: Behind }
+    Brain: { position: "0.479, 0.249", size: "0.292, 0.292", minimumDepth: 0.74, visual: Brain, zones: [ NCZoneHead ], detachableBySeparation: true }
+    Eyes: { position: "0.474, 0.474", size: "0.679, 0.125", minimumDepth: 0.42, visual: Eyes, zones: [ NCZoneHead, NCZoneEyes ], detachableBySeparation: true, layer: Front }
+    Tongue: { position: "0.500, 0.500", size: "0.333, 0.917", minimumDepth: 0.38, visual: Tongue, zones: [ NCZoneMouth ], detachableBySeparation: true }
+    Ears: { position: "0.474, 0.565", size: "1.079, 0.167", minimumDepth: 0.42, visual: Ears, zones: [ NCZoneHead ], detachableBySeparation: true, layer: Behind }
     RibCage: { position: "0.5, 0.5", size: "0.82, 0.78", minimumDepth: 0.46, visual: RibCage, zones: [ NCZoneChest ], blocksDeeperStructures: true, detachableBySeparation: true }
     Lungs: { position: "0.500, 0.500", size: "0.819, 0.969", minimumDepth: 0.7, visual: Lungs, zones: [ NCZoneChest ], detachableBySeparation: true }
     Heart: { position: "0.556, 0.562", size: "0.375, 0.578", minimumDepth: 0.76, visual: Heart, zones: [ NCZoneChest ], detachableBySeparation: true }

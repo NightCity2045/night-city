@@ -28,6 +28,7 @@ import body as B  # noqa: E402
 import layers  # noqa: E402
 import legacy  # noqa: E402
 import organs  # noqa: E402
+import head  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'Resources' / 'Textures' / '_NC' / 'Interface' / 'Surgery'
@@ -39,7 +40,7 @@ APERTURES = {
     'NCZoneChest': (46.0, 31.0, 36.0, 32.0),
     'NCZoneAbdomen': (49.0, 63.0, 30.0, 24.0),
     'NCZoneHead': (52.0, 1.5, 24.0, 24.0),
-    'NCZoneMouth': (57.5, 23.0, 12.0, 8.0),
+    'NCZoneMouth': (57.5, 18.0, 12.0, 6.0),
 }
 
 # Organ frame centres in canvas units, per structure prototype key in freeform.yml.
@@ -50,8 +51,7 @@ PLACEMENT = {
     'Stomach': ('stomach', 'NCZoneAbdomen', (72.5, 71.0)),
     'Kidneys': ('kidneys', 'NCZoneAbdomen', (64.0, 74.5)),
     'Appendix': ('appendix', 'NCZoneAbdomen', (55.0, 83.0)),
-    'Brain': ('brain', 'NCZoneHead', (63.0, 10.5)),
-    'Tongue': ('tongue', 'NCZoneMouth', (63.5, 27.0)),
+    'Tongue': ('tongue', 'NCZoneMouth', (63.5, 21.0)),
 }
 
 
@@ -75,19 +75,32 @@ def layout(states) -> list[str]:
     return lines
 
 
-def organs_overview(cavity: np.ndarray, states) -> np.ndarray:
-    out = cavity.copy()
-    order = ['kidneys', 'appendix', 'liver', 'stomach', 'heart', 'lungs', 'brain', 'tongue']
-    by_state = {v[0]: v for v in PLACEMENT.values()}
-    for state in order:
-        _, _, centre = by_state[state]
-        frame = states[state][0][0]
-        x0 = int(round(centre[0] * B.SCALE - organs.C))
-        y0 = int(round(centre[1] * B.SCALE - organs.C))
-        img = Image.fromarray(out, 'RGBA')
-        img.alpha_composite(Image.fromarray(frame, 'RGBA'), (x0, y0))
-        out = np.array(img)
-    return out
+def head_lines(states, lay) -> list[str]:
+    """Brain in the craniotomy, eyes in the orbits and ears at the temples, relative to the head opening."""
+    left, top, w, h = APERTURES['NCZoneHead']
+    lines = []
+    bx, by = lay['brain']
+    hx, hy = bbox_half(states['brain'][0][0])
+    lines.append(f'Brain: position "{(bx - left) / w:.3f}, {(by - top) / h:.3f}", size "{2 * hx / w:.3f}, {2 * hy / h:.3f}"')
+    # Split pairs: each sprite sits against the outer edge of its half frame, centred 1 px + half its width in.
+    for key, centres, height in (('Eyes', lay['eyes'], 12), ('Ears', None, 16)):
+        frame = states[key.lower()][0][0]
+        alpha = frame[..., 3] > 0
+        ys, xs = np.nonzero(alpha[:, :organs.F // 2])
+        sprite_w = xs.max() - xs.min() + 1
+        inset = (xs.min() + sprite_w / 2) / B.SCALE
+        if centres is None:
+            cx = (lay['eyes'][0][0] + lay['eyes'][1][0]) / 2
+            spread = lay['skull_half_width'] + 1.2
+            cy = lay['eyes'][0][1] + 2.2
+        else:
+            cx = (centres[0][0] + centres[1][0]) / 2
+            spread = (centres[1][0] - centres[0][0]) / 2
+            cy = (centres[0][1] + centres[1][1]) / 2
+        box = 2 * (spread + inset)
+        lines.append(f'{key}: position "{(cx - left) / w:.3f}, {(cy - top) / h:.3f}", '
+                     f'size "{box / w + 0.26:.3f}, {max(0.12, height / B.SCALE / h):.3f}"')
+    return lines
 
 
 def write_rsi(states) -> None:
@@ -225,7 +238,7 @@ def tile(layer: np.ndarray, site, mask=None, backing=None) -> np.ndarray:
     return out
 
 
-def openings_atlas(skin, tissue, bones, cavity) -> np.ndarray:
+def openings_atlas(skin, tissue, bones, cavity, head_casing) -> np.ndarray:
     from paint import dilate, edge
     from paint import erode as _erode
     rects = zone_rects()
@@ -249,7 +262,11 @@ def openings_atlas(skin, tissue, bones, cavity) -> np.ndarray:
         tiles = [tile(rim, site), tile(tissue, site, lens, BACKING), tile(bones, site, lens),
                  tile(cavity, site, lens, BACKING)]
         casing = np.zeros((B.H, B.W, 4), dtype=np.uint8)
-        if zone in CASINGS:
+        if zone == 'NCZoneHead':
+            # A craniotomy, not split halves: only the vault comes off (head.py).
+            casing = head_casing.copy()
+            casing[~lens] = 0
+        elif zone in CASINGS:
             gap = int(round(w * CASING_GAP))
             mid = int(round(left + w / 2))
             l0, r1 = int(round(left)), int(round(left + w))
@@ -270,7 +287,7 @@ def main() -> None:
     # body geometry fitted to that silhouette.
     body = B.build()
     skin = legacy.body_cell(0, 0)
-    bones = legacy.body_cell(1, 0)
+    bones, head_casing, head_layout = head.build(legacy.body_cell(1, 0))
     overview = legacy.body_cell(0, 1)
     xray = legacy.body_cell(1, 1)
     tissue = layers.tissue(body)
@@ -284,14 +301,14 @@ def main() -> None:
                             (0, 1): overview, (1, 1): xray, (2, 1): cavity}.items():
         atlas[row * B.H:(row + 1) * B.H, col * B.W:(col + 1) * B.W] = img
     Image.fromarray(atlas, 'RGBA').save(OUT / 'surgical_body_layers.png')
-    Image.fromarray(openings_atlas(skin, tissue, bones, cavity), 'RGBA').save(OUT / 'surgical_openings.png')
+    Image.fromarray(openings_atlas(skin, tissue, bones, cavity, head_casing), 'RGBA').save(OUT / 'surgical_openings.png')
 
     silhouette = np.zeros((B.H, B.W, 4), dtype=np.uint8)
     silhouette[skin[..., 3] > 0] = (255, 255, 255, 255)
     Image.fromarray(silhouette, 'RGBA').save(OUT / 'surgical_body_silhouette.png')
     Image.fromarray(legacy.wound_atlas(), 'RGBA').save(OUT / 'surgical_wound_atlas.png')
     write_rsi(states)
-    print('\n'.join(layout(states)))
+    print('\n'.join(layout(states) + head_lines(states, head_layout)))
 
 
 if __name__ == '__main__':

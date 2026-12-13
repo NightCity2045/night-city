@@ -42,9 +42,6 @@
             "name": "tendon-outline"
         },
         {
-            "name": "brain"
-        },
-        {
             "name": "tongue"
         },
         {
@@ -91,13 +88,13 @@
             ]
         },
         {
+            "name": "brain"
+        },
+        {
             "name": "eyes"
         },
         {
             "name": "ears"
-        },
-        {
-            "name": "brain-outline"
         },
         {
             "name": "tongue-outline"
@@ -144,6 +141,9 @@
                     0.6
                 ]
             ]
+        },
+        {
+            "name": "brain-outline"
         },
         {
             "name": "eyes-outline"

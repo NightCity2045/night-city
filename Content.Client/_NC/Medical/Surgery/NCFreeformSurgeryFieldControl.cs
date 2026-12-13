@@ -1008,7 +1008,7 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
                         DrawStructureDamage(handle, structure, aperture);
                     continue;
                 }
-                if (!TryArtPlacements(structure, aperture, incision.BoneCasingOpen, string.Empty, _placements, out _))
+                if (!TryArtPlacements(structure, aperture, SpreadsCasing(incision), string.Empty, _placements, out _))
                     continue;
                 var tint = ResolveStructureTint(structure.DamageVisual);
                 foreach (var placement in _placements)
@@ -1025,13 +1025,13 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
                 if (hovered.Handle != _hoverHandle || !hovered.Exposed ||
                     hovered.Layer != (overlay ?? NCFreeformSurgeryStructureLayer.Inside))
                     continue;
-                if (TryArtPlacements(hovered, aperture, incision.BoneCasingOpen, "-outline", _placements, out _))
+                if (TryArtPlacements(hovered, aperture, SpreadsCasing(incision), "-outline", _placements, out _))
                 {
                     foreach (var placement in _placements)
                         handle.DrawTextureRectRegion(placement.Texture, placement.Destination, placement.Source, HoverOutline);
                     continue;
                 }
-                var size = EffectiveStructureSize(hovered, incision.BoneCasingOpen) * aperture.Size;
+                var size = EffectiveStructureSize(hovered, SpreadsCasing(incision)) * aperture.Size;
                 var center = aperture.TopLeft + Vector2.Clamp(hovered.Position, Vector2.Zero, Vector2.One) *
                     aperture.Size;
                 var box = UIBox2.FromDimensions(center - size * 0.5f, size);
@@ -1404,7 +1404,7 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
 
             var raw = (screenPoint - aperture.TopLeft) / aperture.Size;
             local = Vector2.Clamp(raw, Vector2.Zero, Vector2.One);
-            var casingOpen = incision.BoneCasingOpen;
+            var casingOpen = SpreadsCasing(incision);
             candidates = _state.Structures
                 .Where(value => value.Exposed && value.Kind != NCFreeformSurgeryStructureKind.Region &&
                                 HitsStructure(value, aperture, casingOpen, screenPoint, raw))
@@ -1629,6 +1629,15 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         private const int OpeningTileSkeleton = 2;
         private const int OpeningTileCavity = 3;
         private const int OpeningTileCasing = 4;
+
+        /// <summary>
+        /// NC: Whether the open casing's halves are pushed apart, moving paired sprites (eyes, ears) with them. A
+        /// shaped site's casing tile (a craniotomy) leaves the face where it is.
+        /// </summary>
+        private bool SpreadsCasing(NCFreeformSurgeryIncisionSummary incision)
+        {
+            return incision.BoneCasingOpen && !IsShaped(incision);
+        }
 
         private bool IsShaped(NCFreeformSurgeryIncisionSummary incision)
         {
