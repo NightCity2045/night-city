@@ -250,9 +250,9 @@ nc-guide-cyberware-arms-what = [head=2]What they are[/head]
     {""}[color=#58e6d9]Civilian[/color] and [color=#58e6d9]armored[/color] cyberarms, left and right. A new arm already has a mechanical hand. It needs the body power bus with a charged battery and calibration; no neural link. The cyberware store sells civilian arms, armored ones are printed.
     A printed arm frame is assembled on the bench from an actuator, a controller, a sensor interface, a mounting cuff and a casing. For the rocket module an armored arm gets a reinforced cyberarm drive instead of the actuator.
 nc-guide-cyberware-arms-install = [head=2]Arm transplant[/head]
-    1. Amputate the natural arm (Surgery II, the "Amputation" page of the Surgery section).
+    1. Amputate the natural arm (Surgery II, the [textlink="Amputation" link="NCSurgeryAmputationGuide"] page).
     2. On the "Targeting" doll pick the missing arm and click the patient with the cyberarm. The side must match.
-    3. Attach it by transplant like any limb (the page on reattaching limbs, transplants and prostheses).
+    3. Attach it by transplant like any limb (the [textlink="Transplants and Prostheses" link="NCSurgeryTransplantGuide"] page).
     4. Take a service probe, right-click the patient → "Open … panel" (2 s), then "Calibrate …" with the arm's name (4 s), then "Close … panel" (2 s).
 nc-guide-cyberware-arms-room = [head=2]Modules and room[/head]
     An arm has a hand mount, a wrist socket and forearm bays, with a total module volume of 4. Each kind of module fits only once per arm.

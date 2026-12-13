@@ -56,6 +56,9 @@
     profile: NCBiomonitorAbility
   - type: NCMedicalImplant
     requiredFirmware: NCMedicalFirmwareBiomonitor
+  - type: GuideHelp
+    guides:
+    - NCInternalMedicalGuide
 
 - type: entity
   parent: BaseAction
@@ -126,6 +129,9 @@
     profile: NCSandevistanAbility
   - type: NCNeuralHardware
     kind: Sandevistan
+  - type: GuideHelp
+    guides:
+    - NCGuideCyberwareNeural
 
 - type: entity
   parent: BaseAction
@@ -156,6 +162,9 @@
     profile: NCKerenzikovAbility
   - type: NCNeuralHardware
     kind: Kerenzikov
+  - type: GuideHelp
+    guides:
+    - NCGuideCyberwareNeural
 
 - type: entity
   parent: BaseAction

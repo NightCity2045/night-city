@@ -27,4 +27,3 @@ guide-entry-nc-surgery-removal = Удаление органа
 guide-entry-nc-surgery-amputation = Ампутация
 guide-entry-nc-surgery-transplant = Пересадка и протезы
 guide-entry-nc-surgery-autopsy = Вскрытие тела
-guide-entry-nc-cyberware-medicine = Медицина киберимплантов

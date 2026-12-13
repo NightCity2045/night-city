@@ -198,7 +198,7 @@ nc-guide-jobs-medcenter-autodoc = [head=2]Автодок и бюджет[/head]
     Автодок не трогает киберимпланты, не возвращает потерянные конечности и не лечит от наркотиков — это работа врачей.
 nc-guide-jobs-medcenter-radio = [head=2]Связь[/head]
     Гарнитура MedCenter: [bold]:m[/bold] — частота MedCenter, [bold]:e[/bold] — 911, общий канал с NCPD и Trauma Team.
-    Как лечить, читайте в разделе [textlink="Врач Найт-Сити" link="NCDoctor"].
+    Как лечить, читайте в разделе [textlink="Медицина" link="NCDoctor"].
 
 ## Trauma Team
 

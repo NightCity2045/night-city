@@ -11,6 +11,9 @@
   - type: NCSurgeryTool
     capabilities:
       NCSurgeryToolSkeletalAnchoring: 1
+  - type: GuideHelp
+    guides:
+    - NCGuideCyberwareSkeletal
 
 - type: ncSurgeryToolCapability
   id: NCSurgeryToolSkeletalAnchoring

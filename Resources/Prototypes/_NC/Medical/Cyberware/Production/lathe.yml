@@ -35,6 +35,9 @@
   - type: Machine
     board: NCImplantFabricatorMachineCircuitboard
   - type: OreSiloClient
+  - type: GuideHelp
+    guides:
+    - NCCyberwareProductionGuide
 
 - type: entity
   parent: BaseMachineCircuitboard

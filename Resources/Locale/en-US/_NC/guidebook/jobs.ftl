@@ -198,7 +198,7 @@ nc-guide-jobs-medcenter-autodoc = [head=2]Autodoc and budget[/head]
     The autodoc does not touch cyberware, does not give back lost limbs and does not treat drug dependence — that is the doctors' work.
 nc-guide-jobs-medcenter-radio = [head=2]Comms[/head]
     MedCenter headset: [bold]:m[/bold] — the MedCenter band, [bold]:e[/bold] — 911, shared with NCPD and Trauma Team.
-    How to treat patients is covered in [textlink="Night City Doctor" link="NCDoctor"].
+    How to treat patients is covered in [textlink="Medicine" link="NCDoctor"].
 
 ## Trauma Team
 

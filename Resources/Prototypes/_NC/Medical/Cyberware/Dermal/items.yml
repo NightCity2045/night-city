@@ -17,6 +17,9 @@
     factoryPrepared: true
   - type: NCArmor
     profile: NCSkinweaveTorsoArmor
+  - type: GuideHelp
+    guides:
+    - NCDermalArmorGuide
 
 - type: entity
   parent: NCImplantSkinweaveTorso
@@ -41,6 +44,9 @@
     factoryPrepared: true
   - type: NCArmor
     profile: NCSubdermalArmorTorsoArmor
+  - type: GuideHelp
+    guides:
+    - NCDermalArmorGuide
 
 - type: entity
   parent: NCImplantSubdermalArmorTorso

@@ -27,4 +27,3 @@ guide-entry-nc-surgery-removal = Organ Removal
 guide-entry-nc-surgery-amputation = Amputation
 guide-entry-nc-surgery-transplant = Transplants and Prostheses
 guide-entry-nc-surgery-autopsy = Autopsy
-guide-entry-nc-cyberware-medicine = Cyberware Medicine

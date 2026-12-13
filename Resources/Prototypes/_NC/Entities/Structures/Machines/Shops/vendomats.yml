@@ -180,6 +180,7 @@
     kind: NCMapPlaceShopImplants
   - type: GuideHelp
     guides:
+    - NCGuideCyberware
     - NCGuideMoneyShops
 
 - type: entity

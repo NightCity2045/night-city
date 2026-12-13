@@ -33,6 +33,9 @@
   - type: NCCyberware
     factoryPrepared: true
     profile: NCImplantedLinearFrameSigma
+  - type: GuideHelp
+    guides:
+    - NCGuideCyberwareSkeletal
 
 - type: entity
   parent: NCCyberwareImplantBase
@@ -49,3 +52,6 @@
   - type: NCCyberware
     factoryPrepared: true
     profile: NCImplantedLinearFrameBeta
+  - type: GuideHelp
+    guides:
+    - NCGuideCyberwareSkeletal
