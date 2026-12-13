@@ -23,6 +23,7 @@ public static class NCSkillProgression
 
     public static int Points(int experience, int purchases) => Math.Max(0, 5 + (Level(experience) - 1) * 5 - purchases);
     public static int LevelThreshold(int level) => LevelThresholds[level - 1];
+    public static int MaxLevel => LevelThresholds.Length;
     public static int? NextThreshold(int level) => level < LevelThresholds.Length ? LevelThresholds[level] : null;
 }
 

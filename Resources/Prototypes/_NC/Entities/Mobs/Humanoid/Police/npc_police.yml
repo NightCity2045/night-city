@@ -1,6 +1,18 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 # NPC officers the city sends after wanted characters (NCPoliceNpcSystem). Spawned by the police, not by mappers.
+# Level 1: a beat cop with a truncheon and no armor.
+- type: startingGear
+  id: NCPoliceBeatGear
+  equipment:
+    jumpsuit: ClothingUniformNCPDPatrol
+    shoes: ClothingShoesBootsJack
+    eyes: ClothingEyesGlassesSecurity
+    neck: NCPDBadgeSilver
+  inhand:
+  - Truncheon
+
+# Levels 2 and 3: an armored officer with a pistol.
 - type: startingGear
   id: NCPolicePatrolGear
   equipment:
@@ -83,6 +95,15 @@
     retreatStress: 6
     breakStress: 12
     surrenders: false
+
+- type: entity
+  parent: NCMobHumanPoliceBase
+  id: NCMobHumanPoliceBeat
+  name: NCPD beat cop
+  components:
+  - type: Loadout
+    prototypes:
+    - NCPoliceBeatGear
 
 - type: entity
   parent: NCMobHumanPoliceBase

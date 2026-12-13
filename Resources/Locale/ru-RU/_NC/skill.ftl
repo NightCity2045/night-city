@@ -107,9 +107,21 @@ nc-skill-editor-button = Навыки
 nc-skill-editor-button-tooltip = Изучить навыки сохранённого персонажа. Для большинства ролей они нужны.
 nc-skill-job-locked = Нужны навыки: { $skills }. Изучите их кнопкой «Навыки» в редакторе персонажа.
 nc-skill-job-missing = Для роли «{ $job }» нужны навыки: { $skills }. Изучите их кнопкой «Навыки» в редакторе персонажа.
-nc-skill-command-help = Использование: ncskills — открыть свои навыки; ncskills enforced [true|false] — показать или переключить обязательность навыков (админы с флагом Server).
+nc-skill-command-help = Использование: ncskills — открыть свои навыки. Админы с флагом Server: ncskills enforced [true|false]; ncskills level <игрок> <1-10>; ncskills give|take <игрок> <навык|all>.
 nc-skill-command-no-permission = Чтобы переключать обязательность навыков, нужен админский флаг Server.
 nc-skill-command-enforced = Требования навыков { $enforced ->
     [true] включены
    *[false] выключены
+}.
+nc-skill-command-no-player = Игрока { $player } нет на сервере.
+nc-skill-command-player-hint = <игрок>
+nc-skill-command-failed = Ничего не изменилось: навыки персонажа не загружены, персонаж мёртв, либо навык неизвестен или уже такой.
+nc-skill-command-level-done = У { $player } теперь { $level }-й уровень навыков.
+nc-skill-command-give-done = { $player } получает навыков: { $count }.
+nc-skill-command-take-done = У { $player } забрано навыков: { $count }.
+nc-npc-command-desc = Показывает или переключает NPC-полицию и уличную жизнь.
+nc-npc-command-help = Использование: ncnpc police|streetlife [true|false]
+nc-npc-command-state = { $what }: { $enabled ->
+    [true] включено
+   *[false] выключено
 }.

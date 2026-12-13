@@ -13,20 +13,20 @@
   warningTime: 4
   releaseGrace: 30
   levels:
-  # 1: a patrol orders an armed suspect to drop the weapon and cuffs an unarmed one.
-  - squad: [ NCMobHumanPolicePatrol, NCMobHumanPolicePatrol ]
+  # 1: two beat cops with truncheons and no armor; they order an armed suspect to drop the weapon and cuff an unarmed one.
+  - squad: [ NCMobHumanPoliceBeat, NCMobHumanPoliceBeat ]
     delay: 30
     fine: 500
     cellTime: 120
     article: nc-police-article-disorder
-  # 2: a stronger patrol, the same rules of engagement.
-  - squad: [ NCMobHumanPoliceResponder, NCMobHumanPoliceResponder, NCMobHumanPoliceBreacher ]
+  # 2: two armored officers with pistols, the same rules of engagement.
+  - squad: [ NCMobHumanPolicePatrol, NCMobHumanPolicePatrol ]
     delay: 30
     fine: 1500
     cellTime: 240
     article: nc-police-article-assault
-  # 3: an assault team comes down in an AV and opens fire on sight.
-  - squad: [ NCMobHumanPoliceAssault, NCMobHumanPoliceAssault, NCMobHumanPoliceAssault, NCMobHumanPoliceBreacher ]
+  # 3: four armored officers with pistols come down in an AV and open fire on sight.
+  - squad: [ NCMobHumanPolicePatrol, NCMobHumanPolicePatrol, NCMobHumanPolicePatrol, NCMobHumanPolicePatrol ]
     delay: 45
     dropship: NCPoliceDropship
     lethal: true
