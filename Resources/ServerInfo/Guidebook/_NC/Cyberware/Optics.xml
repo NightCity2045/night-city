@@ -1,0 +1,13 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-optics-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-optics-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCCyberEyesStandard" Caption=""/>
+<GuideEntityEmbed Entity="NCOpticLowLightStandard" Caption=""/>
+<GuideEntityEmbed Entity="NCOpticRadarImplantStandard" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-optics-modules"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-optics-swap"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-optics-modes"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-optics-radar"/>
+</Document>

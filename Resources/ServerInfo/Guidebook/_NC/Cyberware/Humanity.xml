@@ -1,0 +1,13 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-humanity-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-humanity-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCSyringeNeuralStabilizer" Caption=""/>
+<GuideEntityEmbed Entity="NCSyringeNeuralRestorative" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-humanity-stress"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-humanity-stages"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-humanity-self"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-humanity-help"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-humanity-treat"/>
+</Document>

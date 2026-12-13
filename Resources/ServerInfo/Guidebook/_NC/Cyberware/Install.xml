@@ -1,0 +1,15 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-install-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-install-tools"/>
+<Box>
+<GuideEntityEmbed Entity="Multitool" Caption=""/>
+<GuideEntityEmbed Entity="NCCyberwareServiceTool" Caption=""/>
+<GuideEntityEmbed Entity="NCSkeletalMountingTool" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-install-deps"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-install-where"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-install-steps"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-install-after"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-install-calibrate"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-install-remove"/>
+</Document>

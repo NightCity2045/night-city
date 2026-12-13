@@ -1,0 +1,14 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-internal-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-internal-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCBiomonitorImplant" Caption=""/>
+<GuideEntityEmbed Entity="NCAutoInjectorImplant" Caption=""/>
+<GuideEntityEmbed Entity="NCMedicalInjectorCartridge" Caption=""/>
+<GuideEntityEmbed Entity="NCImplantCirculatoryAssistMk1" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-internal-build"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-internal-steps"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-internal-monitor"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-internal-injector"/>
+</Document>

@@ -1,0 +1,14 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-prod-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-prod-gear"/>
+<Box>
+<GuideEntityEmbed Entity="NCImplantFabricator" Caption=""/>
+<GuideEntityEmbed Entity="NCCyberwareWorkbench" Caption=""/>
+<GuideEntityEmbed Entity="NCCyberwareStandardFirmwareCard" Caption=""/>
+<GuideEntityEmbed Entity="NCCyberwareSterileWrap" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-prod-assemble"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-prod-simple"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-prod-test"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-prod-arms"/>
+</Document>

@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-neural-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-neural-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCImplantNeuralLinkMk1" Caption=""/>
+<GuideEntityEmbed Entity="NCKerenzikovImplant" Caption=""/>
+<GuideEntityEmbed Entity="NCSandevistanImplant" Caption=""/>
+<GuideEntityEmbed Entity="NCNeuralChipSocketImplant" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-neural-steps"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-neural-use"/>
+</Document>

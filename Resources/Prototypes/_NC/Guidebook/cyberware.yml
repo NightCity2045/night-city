@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+- type: guideEntry
+  id: NCGuideCyberware
+  name: guide-entry-nc-cyberware
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Root.xml"
+  priority: 8
+  children:
+  - NCCyberwareMedicine
+  - NCGuideCyberwareService
+  - NCCyberwareProductionGuide
+  - NCGuideCyberwareSkeletal
+  - NCDermalArmorGuide
+  - NCInternalMedicalGuide
+  - NCCyberarmsGuide
+  - NCGuideCyberwareNeural
+  - NCGuideCyberwareOptics
+  - NCCyberpsychosisGuide
+  - NCGuideCyberwareAutoImplanter
+
+- type: guideEntry
+  id: NCCyberwareMedicine
+  name: guide-entry-nc-cyberware-install
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Install.xml"
+
+- type: guideEntry
+  id: NCGuideCyberwareService
+  name: guide-entry-nc-cyberware-service
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Service.xml"
+
+- type: guideEntry
+  id: NCCyberwareProductionGuide
+  name: guide-entry-nc-cyberware-fabrication
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Production.xml"
+
+- type: guideEntry
+  id: NCGuideCyberwareSkeletal
+  name: guide-entry-nc-cyberware-skeletal
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Skeletal.xml"
+
+- type: guideEntry
+  id: NCDermalArmorGuide
+  name: guide-entry-nc-cyberware-dermal
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Dermal.xml"
+
+- type: guideEntry
+  id: NCInternalMedicalGuide
+  name: guide-entry-nc-cyberware-internal
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Internal.xml"
+
+- type: guideEntry
+  id: NCCyberarmsGuide
+  name: guide-entry-nc-cyberware-arms
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Arms.xml"
+
+- type: guideEntry
+  id: NCGuideCyberwareNeural
+  name: guide-entry-nc-cyberware-neural
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Neural.xml"
+
+- type: guideEntry
+  id: NCGuideCyberwareOptics
+  name: guide-entry-nc-cyberware-optics
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Optics.xml"
+
+- type: guideEntry
+  id: NCCyberpsychosisGuide
+  name: guide-entry-nc-cyberware-humanity
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/Humanity.xml"
+
+- type: guideEntry
+  id: NCGuideCyberwareAutoImplanter
+  name: guide-entry-nc-cyberware-autoimplanter
+  text: "/ServerInfo/Guidebook/_NC/Cyberware/AutoImplanter.xml"

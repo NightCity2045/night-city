@@ -1,0 +1,14 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-arms-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-arms-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCOrganHumanCivilianCyberArmLeft" Caption=""/>
+<GuideEntityEmbed Entity="NCOrganHumanArmoredCyberArmRight" Caption=""/>
+<GuideEntityEmbed Entity="NCArmQuickSocketImplant" Caption=""/>
+<GuideEntityEmbed Entity="NCArmPowerDriveStandard" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-arms-install"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-arms-room"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-arms-modules"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-arms-use"/>
+</Document>
