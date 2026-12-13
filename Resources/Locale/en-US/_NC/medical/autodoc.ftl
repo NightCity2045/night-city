@@ -30,6 +30,7 @@ nc-autodoc-line-organ = Damaged organs: {$count}
 nc-autodoc-line-blood = Blood replacement
 nc-autodoc-line-systemic = Toxins, hypoxia and sepsis: {$count}
 nc-autodoc-line-revival = Resuscitation
+nc-autodoc-line-cap = Capped at the maximum fee
 nc-autodoc-locked = The pod is locked until the treatment ends.
 nc-autodoc-busy = The pod is already treating someone.
 nc-autodoc-no-patient = Nobody lies in the pod.

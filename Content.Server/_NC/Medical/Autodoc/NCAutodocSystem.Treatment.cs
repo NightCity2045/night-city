@@ -166,6 +166,12 @@ public sealed partial class NCAutodocSystem
 
         plan.Lines.Insert(0, new NCAutodocLine(NCAutodocLineKind.Base, 1, prices.BaseFee));
         plan.Total += prices.BaseFee;
+        // However many wounds a fight left, a treatment never costs more than the maximum fee.
+        if (prices.MaximumFee > 0 && plan.Total > prices.MaximumFee)
+        {
+            plan.Lines.Add(new NCAutodocLine(NCAutodocLineKind.Cap, 1, prices.MaximumFee - plan.Total));
+            plan.Total = prices.MaximumFee;
+        }
         plan.Status = NCAutodocPatientStatus.Treatable;
         var duration = prices.BaseDuration + prices.ItemDuration * items;
         plan.Duration = duration > prices.MaximumDuration ? prices.MaximumDuration : duration;

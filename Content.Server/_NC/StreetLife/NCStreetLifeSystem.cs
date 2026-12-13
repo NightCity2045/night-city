@@ -369,15 +369,27 @@ public sealed partial class NCStreetLifeSystem : EntitySystem
     private MapCoordinates? FindEntrance(NCCityBuildingIndex index, MapCoordinates center, float min, float max,
         float clearance)
     {
-        var candidates = new List<Vector2i>();
+        // Doors are grouped by the building behind them and a building is picked first, so a big building with
+        // many doors draws no more passers-by than a small one.
+        var byBuilding = new Dictionary<int, List<Vector2i>>();
         foreach (var tile in index.Entrances)
         {
             var distance = (new Vector2(tile.X + 0.5f, tile.Y + 0.5f) - center.Position).Length();
-            if (distance >= min && distance <= max)
-                candidates.Add(tile);
+            if (distance < min || distance > max)
+                continue;
+
+            var building = BuildingBehind(index, tile);
+            if (!byBuilding.TryGetValue(building, out var doors))
+                byBuilding[building] = doors = new List<Vector2i>();
+            doors.Add(tile);
         }
 
-        _random.Shuffle(candidates);
+        var candidates = new List<Vector2i>();
+        var buildings = byBuilding.Values.ToList();
+        _random.Shuffle(buildings);
+        foreach (var doors in buildings)
+            candidates.Add(_random.Pick(doors));
+
         foreach (var tile in candidates.Take(PlacementTries))
         {
             var spot = new MapCoordinates(new Vector2(tile.X + 0.5f, tile.Y + 0.5f), center.MapId);
@@ -386,6 +398,21 @@ public sealed partial class NCStreetLifeSystem : EntitySystem
         }
 
         return null;
+    }
+
+    /// <summary>The building whose door the street tile stands at; -1 when none is found beside it.</summary>
+    private static int BuildingBehind(NCCityBuildingIndex index, Vector2i tile)
+    {
+        for (var radius = 1; radius <= 2; radius++)
+        {
+            foreach (var offset in new[] { new Vector2i(radius, 0), new Vector2i(-radius, 0), new Vector2i(0, radius), new Vector2i(0, -radius) })
+            {
+                if (index.TileToBuilding.TryGetValue(tile + offset, out var building))
+                    return building;
+            }
+        }
+
+        return -1;
     }
 
     /// <summary>A street tile against a building, where a vendor sets up out of the way.</summary>

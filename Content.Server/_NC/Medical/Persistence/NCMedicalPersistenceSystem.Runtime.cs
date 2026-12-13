@@ -114,8 +114,13 @@ public sealed partial class NCMedicalPersistenceSystem
                 : await _database.GetLatestNCRoundSnapshotSectionsAsync(
                     RoundSnapshotSectionType, RoundSnapshotOwnerType, ownerId);
             var section = sections is [{ ChunkIndex: 0 }] ? sections[0] : null;
+            // Once round snapshots are in use, a character with no section of its own is new or was wiped: it
+            // starts with a fresh body. The old per-character table is read only before the first snapshot,
+            // since nothing writes it any more and it can hold a body long out of date.
             stored = section == null
-                ? _persistenceMode.Enabled ? await _database.GetNCMedicalSnapshotAsync(characterId) : null
+                ? _persistenceMode.Enabled && _restoreContext.Manifest == null
+                    ? await _database.GetNCMedicalSnapshotAsync(characterId)
+                    : null
                 : new NCMedicalStoredSnapshotData(
                     characterId,
                     (ushort) section.FormatVersion,

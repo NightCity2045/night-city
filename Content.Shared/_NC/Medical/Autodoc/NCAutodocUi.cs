@@ -30,6 +30,8 @@ public enum NCAutodocLineKind : byte
     Blood,
     Systemic,
     Revival,
+    /// <summary>Takes the total down to the autodoc's maximum fee.</summary>
+    Cap,
 }
 
 [Serializable, NetSerializable]
