@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Market stands and counters.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorWoodStandStandWood
+  name: wooden stand
+  suffix: stand wood
+  description: "A wooden market stand."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x96_furniture.rsi
+    offset: "0.5,1"
+    layers:
+    - state: stand_wood
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorWoodStandStandWoodSmall
+  name: wooden stand
+  suffix: stand wood small
+  description: "A wooden market stand."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x96_furniture.rsi
+    offset: "0.5,1"
+    layers:
+    - state: stand_wood_small
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorDeliStand
+  name: deli counter
+  description: "A counter of cured meat and cheese."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Store_Furniture/delistand.rsi
+    offset: "0,0.25"
+    layers:
+    - state: deli_stand
+    - state: food-5
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorFruitStand
+  name: fruit stand
+  description: "A stand of fruit, mostly real."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Store_Furniture/fruitstand.rsi
+    layers:
+    - state: fruitstand-3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorFruitStandEmpty
+  name: fruit stand
+  suffix: empty
+  description: "An empty fruit stand."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Store_Furniture/fruitstand.rsi
+    layers:
+    - state: fruitstand_empty

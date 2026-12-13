@@ -1,0 +1,116 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Stoves, potbelly stoves, barrel grills, campfires and a fridge.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorStove
+  name: stove
+  description: "An old kitchen stove."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    offset: "0,0.25"
+    layers:
+    - state: stove_cooking
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPotbellyStove
+  name: potbelly stove
+  description: "A cast-iron potbelly stove."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    offset: "0,0.25"
+    layers:
+    - state: potbelly
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPotbellyStoveLit
+  name: potbelly stove
+  suffix: lit
+  description: "A cast-iron potbelly stove, burning."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    offset: "0,0.25"
+    layers:
+    - state: potbelly_fire1
+      shader: unshaded
+  - type: PointLight
+    color: "#ff8a3d"
+    radius: 2.5
+    energy: 1.2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelGrillBarrelGrill
+  name: barrel grill
+  suffix: barrel grill
+  description: "A barrel cut in half and made into a grill."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    offset: "0,0.25"
+    layers:
+    - state: barrel_grill
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelGrillBarrelgrill
+  name: barrel grill
+  suffix: barrelgrill
+  description: "A barrel cut in half and made into a grill."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    offset: "0,0.25"
+    layers:
+    - state: barrelgrill
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorCampfire
+  name: campfire
+  suffix: out
+  description: "A ring of stones and ash."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    offset: "0,0.25"
+    layers:
+    - state: campfire
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorCampfireLit
+  name: campfire
+  suffix: lit
+  description: "A small fire in a ring of stones."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    offset: "0,0.25"
+    layers:
+    - state: campfire_fire
+      shader: unshaded
+  - type: PointLight
+    color: "#ff8a3d"
+    radius: 2.5
+    energy: 1.2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorFridge
+  name: fridge
+  description: "A humming fridge."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/storage.rsi
+    layers:
+    - state: fridge

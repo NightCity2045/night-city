@@ -1,0 +1,376 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Walk-over litter: papers, rubble, cardboard, pallets, food waste, trash bags and bottles.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorSkeleton
+  name: skeleton
+  description: "Old bones nobody came for."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: skeleton
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPapersScatteredPapers
+  name: scattered papers
+  suffix: scattered papers
+  description: "Soggy paper, flyers and receipts."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: scattered_papers
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPapersPapers1
+  name: scattered papers
+  suffix: papers 1
+  description: "Soggy paper, flyers and receipts."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: papers_1
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPapersPapers2
+  name: scattered papers
+  suffix: papers 2
+  description: "Soggy paper, flyers and receipts."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: papers_2
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPapersPapers3
+  name: scattered papers
+  suffix: papers 3
+  description: "Soggy paper, flyers and receipts."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: papers_3
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorWoodScrap
+  name: wood scraps
+  description: "Broken planks and splinters."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: woodscrap
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBrickRubble
+  name: brick rubble
+  description: "Broken bricks and mortar."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: brickrubble
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorCardboard
+  name: cardboard
+  description: "Flattened cardboard boxes. Someone's bed, maybe."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: cardboard
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPallet
+  name: pallet
+  description: "A wooden shipping pallet."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: pallet
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPalletStack
+  name: pallet stack
+  description: "A stack of wooden pallets."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: pallet_stack
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBrickPile
+  name: pile of bricks
+  description: "A pile of loose bricks."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: brickpile
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorFoodWasteFoodstuff1
+  name: food waste
+  suffix: foodstuff 1
+  description: "Takeout boxes and leftovers."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: foodstuff_1
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorFoodWasteFoodstuff2
+  name: food waste
+  suffix: foodstuff 2
+  description: "Takeout boxes and leftovers."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: foodstuff_2
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorFoodWasteFoodstuff3
+  name: food waste
+  suffix: foodstuff 3
+  description: "Takeout boxes and leftovers."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: foodstuff_3
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorFoodWasteFoodstuff4
+  name: food waste
+  suffix: foodstuff 4
+  description: "Takeout boxes and leftovers."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: foodstuff_4
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorFoodWasteFoodstuff5
+  name: food waste
+  suffix: foodstuff 5
+  description: "Takeout boxes and leftovers."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: foodstuff_5
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorFoodWasteFoodstuff6
+  name: food waste
+  suffix: foodstuff 6
+  description: "Takeout boxes and leftovers."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: foodstuff_6
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTrashBagsTrashbags1
+  name: trash bags
+  suffix: trashbags 1
+  description: "Bulging black trash bags."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbags_1
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTrashBagsTrashbags2
+  name: trash bags
+  suffix: trashbags 2
+  description: "Bulging black trash bags."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbags_2
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTrashBagsTrashbags3
+  name: trash bags
+  suffix: trashbags 3
+  description: "Bulging black trash bags."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbags_3
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTrashBagsTrashbags4
+  name: trash bags
+  suffix: trashbags 4
+  description: "Bulging black trash bags."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbags_4
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTrashBagsTrashbags5
+  name: trash bags
+  suffix: trashbags 5
+  description: "Bulging black trash bags."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbags_5
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTrashBagsTrashbags6
+  name: trash bags
+  suffix: trashbags 6
+  description: "Bulging black trash bags."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbags_6
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBottlesGlass1
+  name: empty bottles
+  suffix: glass 1
+  description: "Empty bottles left after a long night."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: glass_1
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBottlesGlass2
+  name: empty bottles
+  suffix: glass 2
+  description: "Empty bottles left after a long night."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: glass_2
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBottlesGlass3
+  name: empty bottles
+  suffix: glass 3
+  description: "Empty bottles left after a long night."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: glass_3
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBottlesGlass4
+  name: empty bottles
+  suffix: glass 4
+  description: "Empty bottles left after a long night."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: glass_4
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBottlesGlass5
+  name: empty bottles
+  suffix: glass 5
+  description: "Empty bottles left after a long night."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: glass_5
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBottlesGlass6
+  name: empty bottles
+  suffix: glass 6
+  description: "Empty bottles left after a long night."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: glass_6

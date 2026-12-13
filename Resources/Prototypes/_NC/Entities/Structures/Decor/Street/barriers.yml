@@ -1,0 +1,293 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Concrete blocks, road barriers, sandbags, barbed wire and barricades.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorConcreteBarrierConcreteBarrier
+  name: concrete barrier
+  suffix: concrete barrier
+  description: "A heavy concrete block, cracked and tagged."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barriers.rsi
+    layers:
+    - state: concrete_barrier
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorConcreteBarrierConcreteBarrier1
+  name: concrete barrier
+  suffix: concrete barrier 1
+  description: "A heavy concrete block, cracked and tagged."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barriers.rsi
+    layers:
+    - state: concrete_barrier_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorConcreteBarrierConcreteBarrier2
+  name: concrete barrier
+  suffix: concrete barrier 2
+  description: "A heavy concrete block, cracked and tagged."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barriers.rsi
+    layers:
+    - state: concrete_barrier_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorConcreteBarrierConcreteBarrier3
+  name: concrete barrier
+  suffix: concrete barrier 3
+  description: "A heavy concrete block, cracked and tagged."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barriers.rsi
+    layers:
+    - state: concrete_barrier_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorConcreteBarrierConcreteBarrier4
+  name: concrete barrier
+  suffix: concrete barrier 4
+  description: "A heavy concrete block, cracked and tagged."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barriers.rsi
+    layers:
+    - state: concrete_barrier_4
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorConcreteBarrierConcreteBarrier5
+  name: concrete barrier
+  suffix: concrete barrier 5
+  description: "A heavy concrete block, cracked and tagged."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barriers.rsi
+    layers:
+    - state: concrete_barrier_5
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorConcreteBarrierConcreteBarrierAlt
+  name: concrete barrier
+  suffix: concrete barrier alt
+  description: "A heavy concrete block, cracked and tagged."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barriers.rsi
+    layers:
+    - state: concrete_barrier_alt
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorConcreteBarrierConcreteBarrierAlt1
+  name: concrete barrier
+  suffix: concrete barrier alt 1
+  description: "A heavy concrete block, cracked and tagged."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barriers.rsi
+    layers:
+    - state: concrete_barrier_alt_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorRoadBarrier
+  name: road barrier
+  description: "A striped road barrier."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barriers.rsi
+    layers:
+    - state: road_barrier
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorSandbagsSandbagSingle
+  name: sandbags
+  suffix: sandbag single
+  description: "Stacked sandbags."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: sandbag_single
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorSandbagsSandbagHorizontal
+  name: sandbags
+  suffix: sandbag horizontal
+  description: "Stacked sandbags."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: sandbag_horizontal
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarbedWireBarbedwireSingle
+  name: barbed wire
+  suffix: barbedwire single
+  description: "Coils of barbed wire."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: barbedwire_single
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarbedWireBarbedwireHorizontal
+  name: barbed wire
+  suffix: barbedwire horizontal
+  description: "Coils of barbed wire."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: barbedwire_horizontal
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorIronBarricadeIronBarricade
+  name: iron barricade
+  suffix: iron barricade
+  description: "Welded scrap iron."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: iron_barricade
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorIronBarricadeIronBarricadeA
+  name: iron barricade
+  suffix: iron barricadeA
+  description: "Welded scrap iron."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: iron_barricadeA
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorIronBarricadeIronBarricade2
+  name: iron barricade
+  suffix: iron barricade2
+  description: "Welded scrap iron."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: iron_barricade2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorIronBarricadeIronBarricade2A
+  name: iron barricade
+  suffix: iron barricade2A
+  description: "Welded scrap iron."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: iron_barricade2A
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorIronBarricadeBars
+  name: iron barricade
+  suffix: bars
+  description: "Welded scrap iron."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: bars
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorWoodenBarricadeWoodenbarricade
+  name: wooden barricade
+  suffix: woodenbarricade
+  description: "Planks nailed together."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: woodenbarricade
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorWoodenBarricadeWoodenbarricadeOld
+  name: wooden barricade
+  suffix: woodenbarricade-old
+  description: "Planks nailed together."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: woodenbarricade-old
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorWoodenBarricadeBoarded
+  name: wooden barricade
+  suffix: boarded
+  description: "Planks nailed together."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: boarded
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorWoodenBarricadeLocked
+  name: wooden barricade
+  suffix: locked
+  description: "Planks nailed together."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    layers:
+    - state: locked
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarricadeBlack
+  name: barricade
+  suffix: black
+  description: "A barricade of scrap."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/ms13_barricades.rsi
+    layers:
+    - state: black
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarricadeGreen
+  name: barricade
+  suffix: green
+  description: "A barricade of scrap."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/ms13_barricades.rsi
+    layers:
+    - state: green

@@ -1,0 +1,154 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Wall fixtures: fire hose cabinets, fuse boxes, caged lamps, safes, vents and cabinets.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorHydrantClosed
+  name: fire hose cabinet
+  suffix: closed
+  description: "A wall cabinet with a fire hose."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/hydrant.rsi
+    layers:
+    - state: closed
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorHydrantOldClosed
+  name: old fire hose cabinet
+  suffix: closed
+  description: "A rusty wall cabinet with a fire hose."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/hydrantold.rsi
+    layers:
+    - state: closed
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorFuseBoxFuseboxRed
+  name: fuse box
+  suffix: fusebox red
+  description: "A wall-mounted fuse box."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/fuseboxes.rsi
+    offset: "0,0.25"
+    layers:
+    - state: fusebox_red
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorFuseBoxFuseboxMetal
+  name: fuse box
+  suffix: fusebox metal
+  description: "A wall-mounted fuse box."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/fuseboxes.rsi
+    offset: "0,0.25"
+    layers:
+    - state: fusebox_metal
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorFuseBoxFirehouse
+  name: fuse box
+  suffix: firehouse
+  description: "A wall-mounted fuse box."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/fuseboxes.rsi
+    offset: "0,0.25"
+    layers:
+    - state: firehouse
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorCagedLamp
+  name: caged lamp
+  description: "A bulb in a wire cage."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/lightbulbcaged.rsi
+    layers:
+    - state: base
+    - state: glow
+      shader: unshaded
+  - type: PointLight
+    color: "#ffd28a"
+    radius: 3.5
+    energy: 1.0
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorCagedLampBroken
+  name: caged lamp
+  suffix: broken
+  description: "A bulb in a wire cage."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/lightbulbcaged.rsi
+    layers:
+    - state: broken
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorWallSafe
+  name: wall safe
+  description: "A small safe set into the wall."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/storage.rsi
+    layers:
+    - state: safe_wall
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorVent
+  name: vent grille
+  description: "A dusty vent grille."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/storage.rsi
+    layers:
+    - state: vent
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorVentDamaged
+  name: vent grille
+  suffix: damaged
+  description: "A dusty vent grille."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/storage.rsi
+    layers:
+    - state: vent-damaged
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorFirstAidCabinet
+  name: first aid cabinet
+  description: "A wall cabinet with a red cross."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/storage.rsi
+    layers:
+    - state: firstaid
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorBarberPole
+  name: barber pole
+  description: "A spinning barber pole."
+  components:
+  - type: Sprite
+    sprite: Structures/Specific/barbershop.rsi
+    layers:
+    - state: pole

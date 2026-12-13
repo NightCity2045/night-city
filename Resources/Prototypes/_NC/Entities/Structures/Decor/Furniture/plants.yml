@@ -1,0 +1,114 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Plant pots.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPlantPotPot1
+  name: plant pot
+  suffix: pot-1
+  description: "An empty plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPlantPotPot2
+  name: plant pot
+  suffix: pot-2
+  description: "An empty plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPlantPotPot3
+  name: plant pot
+  suffix: pot-3
+  description: "An empty plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPlantPotPot4
+  name: plant pot
+  suffix: pot-4
+  description: "An empty plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-4
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPlantPotPot5
+  name: plant pot
+  suffix: pot-5
+  description: "An empty plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-5
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPlantPotPot1Dirty
+  name: plant pot
+  suffix: pot-1-dirty
+  description: "An empty plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-1-dirty
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPlantPotPot2Dirty
+  name: plant pot
+  suffix: pot-2-dirty
+  description: "An empty plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-2-dirty
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPlantPotPot3Dirty
+  name: plant pot
+  suffix: pot-3-dirty
+  description: "An empty plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-3-dirty
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPlantPotPot4Dirty
+  name: plant pot
+  suffix: pot-4-dirty
+  description: "An empty plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-4-dirty

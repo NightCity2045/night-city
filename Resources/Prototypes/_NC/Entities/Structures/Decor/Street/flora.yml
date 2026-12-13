@@ -1,0 +1,425 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Trees, cacti, logs, branches and weeds.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorDeadTreeTree1
+  name: dead tree
+  suffix: tree 1
+  description: "A dead tree, grey and bare."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-dead.rsi
+    offset: "0,1.5"
+    layers:
+    - state: tree_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorDeadTreeTree2
+  name: dead tree
+  suffix: tree 2
+  description: "A dead tree, grey and bare."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-dead.rsi
+    offset: "0,1.5"
+    layers:
+    - state: tree_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorDeadTreeTree3
+  name: dead tree
+  suffix: tree 3
+  description: "A dead tree, grey and bare."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-dead.rsi
+    offset: "0,1.5"
+    layers:
+    - state: tree_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTreeStump
+  name: tree stump
+  description: "What is left of a tree."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-dead.rsi
+    offset: "0,1.5"
+    layers:
+    - state: tree_stump
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPinePine1
+  name: pine
+  suffix: pine 1
+  description: "A tall pine."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-ms.rsi
+    offset: "0,1.5"
+    layers:
+    - state: pine_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPinePine1Alt
+  name: pine
+  suffix: pine 1 alt
+  description: "A tall pine."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-ms.rsi
+    offset: "0,1.5"
+    layers:
+    - state: pine_1_alt
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBareTreeBald
+  name: bare tree
+  suffix: bald
+  description: "A tree with no leaves left."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-ms.rsi
+    offset: "0,1.5"
+    layers:
+    - state: bald
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBareTreeDeadTree1
+  name: bare tree
+  suffix: dead tree1
+  description: "A tree with no leaves left."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-ms.rsi
+    offset: "0,1.5"
+    layers:
+    - state: dead_tree1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBareTreeDeadTree2
+  name: bare tree
+  suffix: dead tree2
+  description: "A tree with no leaves left."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-ms.rsi
+    offset: "0,1.5"
+    layers:
+    - state: dead_tree2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBareTreeDeadTree3
+  name: bare tree
+  suffix: dead tree3
+  description: "A tree with no leaves left."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/trees-ms.rsi
+    offset: "0,1.5"
+    layers:
+    - state: dead_tree3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJoshuaTreeJoshua1
+  name: yucca tree
+  suffix: joshua 1
+  description: "A spiky yucca tree."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/floradesert.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: joshua_1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJoshuaTreeJoshua2
+  name: yucca tree
+  suffix: joshua 2
+  description: "A spiky yucca tree."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/floradesert.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: joshua_2
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJoshuaTreeJoshua3
+  name: yucca tree
+  suffix: joshua 3
+  description: "A spiky yucca tree."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/floradesert.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: joshua_3
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJoshuaTreeJoshua4
+  name: yucca tree
+  suffix: joshua 4
+  description: "A spiky yucca tree."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/floradesert.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: joshua_4
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorCactus
+  name: cactus
+  description: "A big cactus. Do not hug."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/floradesert.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: cactus
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorLog
+  name: log
+  description: "A fallen log."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tree_log
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTimber
+  name: timber
+  description: "Cut timber."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tree_timber
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBranchBranch
+  name: branch
+  suffix: branch
+  description: "A fallen branch."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: branch
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBranchBranchBroken
+  name: branch
+  suffix: branch broken
+  description: "A fallen branch."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: branch_broken
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBrushwoodBrushwood
+  name: brushwood
+  suffix: brushwood
+  description: "Dry brushwood."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: brushwood
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorBrushwoodBrushwoodAlt
+  name: brushwood
+  suffix: brushwood alt
+  description: "Dry brushwood."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: brushwood_alt
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTallGrassTallGrass1
+  name: tall grass
+  suffix: tall grass 1
+  description: "Weeds pushing up through the concrete."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tall_grass_1
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTallGrassTallGrass2
+  name: tall grass
+  suffix: tall grass 2
+  description: "Weeds pushing up through the concrete."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tall_grass_2
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTallGrassTallGrass3
+  name: tall grass
+  suffix: tall grass 3
+  description: "Weeds pushing up through the concrete."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tall_grass_3
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTallGrassTallGrass4
+  name: tall grass
+  suffix: tall grass 4
+  description: "Weeds pushing up through the concrete."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tall_grass_4
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTallGrassTallGrass5
+  name: tall grass
+  suffix: tall grass 5
+  description: "Weeds pushing up through the concrete."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tall_grass_5
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTallGrassTallGrass6
+  name: tall grass
+  suffix: tall grass 6
+  description: "Weeds pushing up through the concrete."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tall_grass_6
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTallGrassTallGrass7
+  name: tall grass
+  suffix: tall grass 7
+  description: "Weeds pushing up through the concrete."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tall_grass_7
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorTallGrassTallGrass8
+  name: tall grass
+  suffix: tall grass 8
+  description: "Weeds pushing up through the concrete."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/flora.rsi
+    layers:
+    - state: tall_grass_8
