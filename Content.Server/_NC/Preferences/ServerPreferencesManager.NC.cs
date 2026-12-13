@@ -48,6 +48,18 @@ public sealed partial class ServerPreferencesManager
                characterId.IsValid;
     }
 
+    public bool TryGetNCCharacterId(NetUserId userId, int slot, out NCCharacterId characterId)
+    {
+        characterId = default;
+        return _ncCharacterIds.TryGetValue(userId, out var characters) &&
+               characters.TryGetValue(slot, out characterId) && characterId.IsValid;
+    }
+
+    public IReadOnlyDictionary<int, NCCharacterId> GetNCCharacterIds(NetUserId userId) =>
+        _ncCharacterIds.TryGetValue(userId, out var characters)
+            ? new Dictionary<int, NCCharacterId>(characters)
+            : new Dictionary<int, NCCharacterId>();
+
     /// <summary>
     /// Reloads the profile cache after the round snapshot transaction deletes a dead character.
     /// If the account lost its final profile, the normal creation path assigns a fresh one.

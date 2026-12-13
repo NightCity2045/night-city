@@ -8,6 +8,7 @@ using Content.Shared._NC.City.Map;
 using Content.Shared._NC.Coordinates;
 using Content.Shared._NC.Coordinates.Systems;
 using Content.Shared._NC.Forensics;
+using Content.Shared._NC.Skill; // NC
 using Content.Shared._NC.Vehicle.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
@@ -34,6 +35,7 @@ public sealed partial class NCGpsTrackerSystem : EntitySystem
     public const string HostContainer = "nc-gps-trackers";
 
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private Content.Server._NC.Skill.NCSkillSystem _skills = default!; // NC
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -79,6 +81,10 @@ public sealed partial class NCGpsTrackerSystem : EntitySystem
             return;
 
         args.Handled = true;
+        // NC: planting a tracker is surveillance work.
+        if (!_skills.TryUse(NCLawSkills.Surveillance, ent, args.User))
+            return;
+
         // Quiet: nobody but the one planting it is told.
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, ent.Comp.PlantTime,
             new NCGpsTrackerPlantDoAfterEvent(), ent, target, ent)
@@ -237,6 +243,10 @@ public sealed partial class NCGpsTrackerSystem : EntitySystem
 
     private void StartSweep(Entity<NCBugSweeperComponent> sweeper, EntityUid user, EntityUid target)
     {
+        // NC: sweeping for bugs is surveillance work.
+        if (!_skills.TryUse(NCLawSkills.Surveillance, sweeper, user))
+            return;
+
         _popup.PopupEntity(() => Loc.GetString("nc-bug-sweeper-start"), target, user);
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, sweeper.Comp.SweepTime,
             new NCBugSweepDoAfterEvent(), sweeper, target, sweeper)

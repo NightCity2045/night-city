@@ -45,7 +45,7 @@ public sealed partial class NCStreetLifeSystem : EntitySystem
     private const float ArrivalRange = 1.2f;
 
     /// <summary>A passer-by does not vanish through a door while a player stands this close.</summary>
-    private const float GoInsideClearance = 6f;
+    private const float GoInsideClearance = 2f;
 
     private const int PlacementTries = 40;
 
@@ -54,6 +54,7 @@ public sealed partial class NCStreetLifeSystem : EntitySystem
     private const string FollowRangeKey = "FollowRange";
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -173,6 +174,11 @@ public sealed partial class NCStreetLifeSystem : EntitySystem
                 return;
 
             if (!_mapCoordinates.TryGetCoordinates(player, out var cityAt) || !settings.Levels.Contains(cityAt.Z))
+                continue;
+
+            // Someone indoors brings no passers-by: they would be spawned around a hospital or an office full
+            // of staff and walk in to stand about there.
+            if (!IsOnStreet(at))
                 continue;
 
             var district = GetDistrict(settings, cityAt);
@@ -328,6 +334,35 @@ public sealed partial class NCStreetLifeSystem : EntitySystem
         }
 
         return null;
+    }
+
+    /// <summary>Whether the spot is out on the street rather than inside a building.</summary>
+    private bool IsOnStreet(MapCoordinates at)
+    {
+        var mapUid = _map.GetMapOrInvalid(at.MapId);
+        if (!mapUid.IsValid())
+            return false;
+
+        var tile = new Vector2i((int) MathF.Floor(at.Position.X), (int) MathF.Floor(at.Position.Y));
+        return !_atlas.GetBuildings(mapUid).TileToBuilding.ContainsKey(tile);
+    }
+
+    /// <summary>The door nearest to the spot, from the street side.</summary>
+    private MapCoordinates? FindNearestEntrance(NCCityBuildingIndex index, MapCoordinates at)
+    {
+        Vector2i? best = null;
+        var bestDistance = float.MaxValue;
+        foreach (var tile in index.Entrances)
+        {
+            var distance = (new Vector2(tile.X + 0.5f, tile.Y + 0.5f) - at.Position).LengthSquared();
+            if (distance >= bestDistance)
+                continue;
+
+            bestDistance = distance;
+            best = tile;
+        }
+
+        return best is { } door ? new MapCoordinates(new Vector2(door.X + 0.5f, door.Y + 0.5f), at.MapId) : null;
     }
 
     /// <summary>A street tile at a building's door, as a passer-by would step out of or into it.</summary>

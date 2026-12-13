@@ -8,6 +8,8 @@
   name: supply terminal
   description: Orders materials and supplies for the field office. The delivery comes by cargo AV.
   components:
+  - type: NCHintOnOpen
+    hint: NCHintCorpSupply
   - type: ActivatableUI
     key: enum.NCCorpSupplyUiKey.Key
   - type: ActivatableUIRequiresAccess

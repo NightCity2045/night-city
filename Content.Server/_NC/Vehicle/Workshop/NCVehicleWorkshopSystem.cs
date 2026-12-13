@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Server._NC.Skill; // NC
+using Content.Shared._NC.Skill; // NC
 using System.Numerics;
 using Content.Shared._NC.Vehicle;
 using Content.Shared._NC.Vehicle.Assembly;
@@ -27,6 +29,7 @@ namespace Content.Server._NC.Vehicle.Workshop;
 public sealed partial class NCVehicleWorkshopSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -197,6 +200,12 @@ public sealed partial class NCVehicleWorkshopSystem : EntitySystem
             !_ui.IsUiOpen(uid, NCVehicleUiKey.Service, user) || !NCVehicleControlSystem.Newer(request.Sequence, session.Sequence) || session.Pending)
             return false;
         session.Sequence = request.Sequence;
+        // NC: working at the lift or hoist needs vehicle repair.
+        if (!_skills.TryUse(NCTechSkills.VehicleRepair, uid, user))
+        {
+            SendSnapshot(uid, user);
+            return false;
+        }
         if (!CanOperate(uid, user, request, out var failure) || !TryProfile(uid, out var chassis, out var profile))
         {
             session.Feedback = failure;

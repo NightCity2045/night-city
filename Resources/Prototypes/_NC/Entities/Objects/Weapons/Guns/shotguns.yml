@@ -8,6 +8,8 @@
   name: Militech Crusher
   description: A compact magazine-fed 12 gauge shotgun with punishing close-range firepower.
   components:
+  - type: NCRequiredSkill
+    skill: NCShotguns
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Shotguns/Militech_Crusher/big.rsi
     scale: "0.7, 0.7"
@@ -48,6 +50,8 @@
   name: Budget Arms Carnage
   description: A pump-action 12 gauge with a short tube and a kick that rearranges shoulders. Cheap, crude and devastating up close.
   components:
+  - type: NCRequiredSkill
+    skill: NCShotguns
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Shotguns/Budget_Arms_Carnage/big.rsi
     scale: "0.7, 0.7"

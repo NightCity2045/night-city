@@ -6,8 +6,13 @@ using Content.Server._NC.Combat.Damage;
 using Content.Server._NC.Dispatch;
 using Content.Server._NC.Fixers;
 using Content.Server._NC.Combat.Guns;
+using Content.Server.NPC.Systems;
+using Content.Shared.CombatMode;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared.NPC.Prototypes;
+using Robust.Shared.Prototypes;
 using Content.Shared.Database._NC.Police;
 
 namespace Content.Server._NC.Police.Npc;
@@ -15,12 +20,44 @@ namespace Content.Server._NC.Police.Npc;
 /// <summary>What raises a wanted level: only what happens where the police watches, and only by player characters.</summary>
 public sealed partial class NCPoliceNpcSystem
 {
+    private static readonly ProtoId<NpcFactionPrototype> CivilianFaction = "NCCivilian";
+
+    /// <summary>Kills within <see cref="RampageWindow"/> that make a rampage (wanted level 4).</summary>
+    private const int RampageKills = 3;
+
+    private static readonly TimeSpan RampageWindow = TimeSpan.FromMinutes(10);
+
+    /// <summary>When each character killed lately, by profile.</summary>
+    private readonly Dictionary<int, List<TimeSpan>> _kills = new();
+
     private void InitializeCrimes()
     {
         SubscribeLocalEvent<NCGunFiredEvent>(OnGunFired);
         SubscribeLocalEvent<MobStateComponent, NCCombatImpactConfirmedEvent>(OnImpact);
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<NCPoliceStatusCommittedEvent>(OnStatusCommitted);
+        SubscribeLocalEvent<NCPoliceOfficerComponent, DamageChangedEvent>(OnOfficerDamaged,
+            after: [typeof(NPCRetaliationSystem)]);
+        SubscribeLocalEvent<NCPoliceOfficerComponent, DisarmedEvent>(OnOfficerDisarmed,
+            after: [typeof(NPCRetaliationSystem)]);
+    }
+
+    /// <summary>A stray hit from an NCPD officer on duty is friendly fire: the NPC officer does not turn on them.</summary>
+    private void OnOfficerDamaged(Entity<NCPoliceOfficerComponent> officer, ref DamageChangedEvent args)
+    {
+        if (args.DamageIncreased && args.Origin is { } origin)
+            ForgiveColleague(officer, origin);
+    }
+
+    private void OnOfficerDisarmed(Entity<NCPoliceOfficerComponent> officer, ref DisarmedEvent args)
+    {
+        ForgiveColleague(officer, args.Source);
+    }
+
+    private void ForgiveColleague(EntityUid officer, EntityUid attacker)
+    {
+        if (_dispatch.IsMember(attacker, NCDispatchSystem.PoliceService))
+            _factions.DeAggroEntity(officer, attacker);
     }
 
     private void OnGunFired(NCGunFiredEvent args)
@@ -40,7 +77,7 @@ public sealed partial class NCPoliceNpcSystem
             return;
 
         if (IsPolice(target))
-            Raise(attacker, 4, "nc-police-crime-assault-police");
+            Raise(attacker, 2, "nc-police-crime-assault-police");
         else
             Raise(attacker, 1, "nc-police-crime-assault");
     }
@@ -58,12 +95,43 @@ public sealed partial class NCPoliceNpcSystem
         if (!CanBeBooked(attacker) || IsOwnMercenary(attacker, args.Target))
             return;
 
-        if (IsPolice(args.Target))
-            Raise(attacker, 4, "nc-police-crime-assault-police");
+        var police = IsPolice(args.Target);
+        if (args.NewMobState == MobState.Dead && CountsTowardsRampage(args.Target, police) &&
+            CountKill(attacker) >= RampageKills)
+            Raise(attacker, 4, "nc-police-crime-rampage");
+        else if (police)
+            Raise(attacker, 3, "nc-police-crime-assault-police");
         else if (args.NewMobState == MobState.Dead)
             Raise(attacker, 3, "nc-police-crime-murder");
         else
             Raise(attacker, 2, "nc-police-crime-downed");
+    }
+
+    /// <summary>
+    /// Whether this death is the kind of killing that makes a rampage: police, other player characters and civilians.
+    /// Gangers, guards and bosses of a job are what the missions ask for, so they never do.
+    /// </summary>
+    private bool CountsTowardsRampage(EntityUid victim, bool police)
+    {
+        return police || TryGetProfile(victim, out _) || _factions.IsMember(victim, CivilianFaction);
+    }
+
+    /// <summary>
+    /// Notes a kill and returns how many the character made within <see cref="RampageWindow"/>. Level 4 (MaxTac) is for
+    /// a cyberpsycho on a rampage, not for one dead officer.
+    /// </summary>
+    private int CountKill(EntityUid attacker)
+    {
+        if (!TryGetProfile(attacker, out var profile))
+            return 0;
+
+        var now = _timing.CurTime;
+        if (!_kills.TryGetValue(profile, out var kills))
+            _kills[profile] = kills = new List<TimeSpan>();
+
+        kills.RemoveAll(at => now - at > RampageWindow);
+        kills.Add(now);
+        return kills.Count;
     }
 
     /// <summary>An officer marked a character wanted at the terminal: level 3.</summary>

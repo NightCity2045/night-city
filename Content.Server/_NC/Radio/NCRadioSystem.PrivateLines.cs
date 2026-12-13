@@ -104,6 +104,8 @@ public sealed partial class NCRadioSystem
         if (args is not NCPrivateLineSetMessage set)
             return;
 
+        _hints.TryShow(args.Actor, "NCHintPrivateLine");
+
         var pda = GetEntity(args.LoaderUid);
         TrySetLine(pda, set.Code);
         UpdateProgram(pda);

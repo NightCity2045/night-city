@@ -85,6 +85,7 @@ public sealed partial class NCPropertySystem : EntitySystem
 
     [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private NCPersistenceModeSystem _persistence = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _players = default!;
@@ -384,6 +385,7 @@ public sealed partial class NCPropertySystem : EntitySystem
         lease.Warned = false;
         Save(lease);
         IssueCards(user, property, lease);
+        _hints.TryShow(user, "NCHintHome"); // NC
         return true;
     }
 

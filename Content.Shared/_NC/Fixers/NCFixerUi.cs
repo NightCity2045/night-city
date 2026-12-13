@@ -61,6 +61,7 @@ public sealed record NCFixerCrewInvite(int Leader, string LeaderName, ProtoId<NC
 public sealed class NCFixerUiState(
     ProtoId<NCFixerPrototype> fixer,
     int greeting,
+    bool trustedGreeting,
     int reputation,
     int level,
     List<NCFixerOffer> offers,
@@ -75,6 +76,9 @@ public sealed class NCFixerUiState(
 {
     public readonly ProtoId<NCFixerPrototype> Fixer = fixer;
     public readonly int Greeting = greeting;
+
+    /// <summary>The greeting is taken from the fixer's lines for a runner it already trusts.</summary>
+    public readonly bool TrustedGreeting = trustedGreeting;
     public readonly int Reputation = reputation;
     public readonly int Level = level;
     public readonly List<NCFixerOffer> Offers = offers;

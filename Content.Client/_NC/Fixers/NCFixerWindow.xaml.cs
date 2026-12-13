@@ -45,10 +45,13 @@ public sealed partial class NCFixerWindow : FancyWindow
             return;
 
         Title = Loc.GetString(fixer.Name);
-        DescriptionLabel.Text = fixer.Description is { } description ? Loc.GetString(description) : string.Empty;
+        // A long description wraps instead of pushing the window off the screen.
+        DescriptionLabel.SetMessage(FormattedMessage.FromUnformatted(
+            fixer.Description is { } description ? Loc.GetString(description) : string.Empty), defaultColor: Color.FromHex("#AAAAAA"));
         DescriptionLabel.Visible = fixer.Description != null;
-        var greeting = fixer.Greetings.Count > 0
-            ? Loc.GetString(fixer.Greetings[Math.Clamp(state.Greeting, 0, fixer.Greetings.Count - 1)])
+        var lines = state.TrustedGreeting && fixer.TrustedGreetings.Count > 0 ? fixer.TrustedGreetings : fixer.Greetings;
+        var greeting = lines.Count > 0
+            ? Loc.GetString(lines[Math.Clamp(state.Greeting, 0, lines.Count - 1)])
             : string.Empty;
         GreetingLabel.SetMessage(FormattedMessage.FromUnformatted(greeting));
 
@@ -266,6 +269,8 @@ public sealed partial class NCFixerWindow : FancyWindow
         box.AddChild(new Label { Text = Loc.GetString(NCMissionText.KindName(mission.Kind)), FontColorOverride = Color.FromHex("#FF2A8A") });
         if (NCMissionText.TryTier(_prototypes, mission, out var tierText, out var tierColor))
             box.AddChild(new Label { Text = tierText, FontColorOverride = tierColor });
+        if (NCMissionText.TrySkills(_prototypes, mission, out var skillsText))
+            box.AddChild(new Label { Text = skillsText, FontColorOverride = Color.FromHex("#E0B34A") });
         if (mission.Description is { } description)
             box.AddChild(new Label { Text = Loc.GetString(description), FontColorOverride = Color.FromHex("#AAAAAA") });
         if (mission.Owner is { } ownerId && _prototypes.TryIndex(ownerId, out var owner))

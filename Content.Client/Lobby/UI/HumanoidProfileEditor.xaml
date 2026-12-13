@@ -53,6 +53,10 @@
                         <BoxContainer Orientation="Vertical">
                             <Button Name="SaveButton" Text="{Loc 'humanoid-profile-editor-save-button'}"/>
                             <Button Name="ResetButton" Disabled="True" Text="{Loc 'humanoid-profile-editor-reset-button'}"/>
+                            <!-- NC start - the character's skills, learned before the first round. -->
+                            <Button Name="SkillsButton" Text="{Loc 'nc-skill-editor-button'}"
+                                    ToolTip="{Loc 'nc-skill-editor-button-tooltip'}"/>
+                            <!-- NC end -->
                             <Button Name="ImportButton" Text="{Loc 'humanoid-profile-editor-import-button'}"/>
                             <Button Name="ExportButton" Text="{Loc 'humanoid-profile-editor-export-button'}"/>
                             <Button Name="ExportImageButton" Text="{Loc 'humanoid-profile-editor-export-image-button'}"/>

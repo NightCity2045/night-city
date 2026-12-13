@@ -4,9 +4,11 @@
 
 using System.Linq;
 using Content.Server._NC.Combat.Targeting;
+using Content.Server._NC.Skill; // NC
 using Content.Shared._NC.ActionResolution;
 using Content.Shared._NC.Combat.Targeting;
 using Content.Shared._NC.Medical.Anatomy;
+using Content.Shared._NC.Medical;
 using Content.Shared._NC.Medical.Bleeding;
 using Content.Shared._NC.Medical.Treatment;
 using Content.Shared._NC.Medical.Wounds;
@@ -32,6 +34,7 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
         "NCManualPressureCapability";
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -123,12 +126,23 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
             args.User);
     }
 
+    // NC: items that need the first aid skill; pressure and a plain bandage are open to everyone.
+    private bool NeedsFirstAid(NCTreatmentItemComponent item)
+    {
+        return _prototypes.TryIndex(item.Capability, out NCTreatmentCapabilityPrototype? capability) &&
+               capability.Kind is NCTreatmentKind.Hemostatic or NCTreatmentKind.Tourniquet or NCTreatmentKind.Splint;
+    }
+
     private void OnAfterInteract(Entity<NCTreatmentItemComponent> item, ref AfterInteractEvent args)
     {
         if (args.Handled || args.Target is not { } patient || !HasComp<NCMedicalBodyComponent>(patient))
             return;
 
         args.Handled = true;
+        // NC: a tourniquet, hemostatic gauze or splint needs first aid; pressure and a plain bandage stay open.
+        if (NeedsFirstAid(item.Comp) && !_skills.TryUse(NCMedicalSkills.FirstAid, item, args.User))
+            return;
+
         if (!TryStartItemTreatment(
                 args.User,
                 item.Owner,
@@ -185,7 +199,8 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
         duration = TimeSpan.Zero;
         if (!TryComp<NCTreatmentItemComponent>(item, out var itemComponent) ||
             !TryValidate((item, itemComponent), user, patient, itemComponent.Capability, out var capability, true, true) ||
-            !TrySelectWound(user, patient, capability.Kind, out woundId, capability))
+            !TrySelectWound(user, patient, capability.Kind, out woundId, capability) ||
+            (NeedsFirstAid(itemComponent) && !_skills.Permits(NCMedicalSkills.FirstAid, user))) // NC
         {
             return false;
         }

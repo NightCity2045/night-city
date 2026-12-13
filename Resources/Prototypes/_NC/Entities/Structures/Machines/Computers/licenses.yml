@@ -10,6 +10,8 @@
   name: City Hall licence terminal
   description: Weapons, demolitions, driving and pilot's licences. Bring your own SIN or CIN.
   components:
+  - type: NCHintOnOpen
+    hint: NCHintLicense
   - type: NCLicenseTerminal
   - type: Sprite
     layers:
@@ -31,3 +33,5 @@
     interfaces:
       enum.NCLicenseTerminalUiKey.Key:
         type: NCLicenseTerminalBoundUserInterface
+  - type: NCMapPlace
+    kind: NCMapPlaceCityHall

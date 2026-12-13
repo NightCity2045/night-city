@@ -49,6 +49,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
     [Dependency] private StationRecordsSystem _stationRecords = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private Content.Server._NC.Forensics.NCForensicLookupSystem _forensicLookup = default!;
+    [Dependency] private Content.Server._NC.Skill.NCSkillSystem _skills = default!; // NC
 
     private readonly Dictionary<(EntityUid Console, EntityUid User), ConsoleView> _views = new();
     private readonly Dictionary<NCCharacterId, StationRecordKey> _liveRecords = new();
@@ -150,6 +151,10 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         // NC: a trace from a scene, a fingerprint, DNA or a gun's serial, leads to the person behind it.
         if (_forensicLookup.TryLookup(query, out var matchKind, out var matchName, out var matchDetail))
         {
+            // NC: tracing a fingerprint, DNA, serial or face through the records is records work.
+            if (!_skills.TryUse(Content.Shared._NC.Skill.NCLawSkills.Records, uid, user))
+                return;
+
             _popup.PopupEntity(() => Loc.GetString($"nc-forensic-lookup-{matchKind.ToString().ToLowerInvariant()}",
                 ("name", matchName), ("detail", matchDetail)), uid, user);
             if (matchKind == Content.Server._NC.Forensics.NCForensicMatchKind.WeaponUnregistered)

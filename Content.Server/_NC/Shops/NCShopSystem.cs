@@ -66,13 +66,28 @@ public sealed partial class NCShopSystem : EntitySystem
     private void OnBuy(Entity<NCShopComponent> ent, ref NCShopBuyMessage args)
     {
         var user = args.Actor;
-        if (!_bank.TryGetCharacterAccount(user, out var account))
+        string error;
+        bool bought;
+        if (args.Cash)
+        {
+            bought = TryBuyCash(ent, user, args.Index, out error);
+        }
+        else if (ent.Comp.CashOnly)
+        {
+            bought = false;
+            error = "nc-shop-error-cash-only";
+        }
+        else if (!_bank.TryGetCharacterAccount(user, out var account))
         {
             _popup.PopupEntity(() => Loc.GetString("nc-shop-error-no-account"), ent, user);
             return;
         }
+        else
+        {
+            bought = TryBuy(ent, user, account, args.Index, out error);
+        }
 
-        if (TryBuy(ent, user, account, args.Index, out var error))
+        if (bought)
             _popup.PopupEntity(() => Loc.GetString("nc-shop-bought"), ent, user);
         else
             _popup.PopupEntity(() => Loc.GetString(error), ent, user);
@@ -82,6 +97,22 @@ public sealed partial class NCShopSystem : EntitySystem
 
     /// <summary>Sells one of a catalog line to the user, paid from the given account.</summary>
     public bool TryBuy(Entity<NCShopComponent> shop, EntityUid user, NCBankAccountRecord account, int index, out string error)
+    {
+        if (shop.Comp.CashOnly)
+        {
+            error = "nc-shop-error-cash-only";
+            return false;
+        }
+
+        return TryBuyCore(shop, user, index, false, (price, item) => _bank.TryPayPurchase(account, price, item, user), out error);
+    }
+
+    /// <summary>Sells one of a catalog line to the user, paid in cash they carry. Cars are sold only through an account.</summary>
+    public bool TryBuyCash(Entity<NCShopComponent> shop, EntityUid user, int index, out string error) =>
+        TryBuyCore(shop, user, index, true, (price, _) => _bank.TryPayCash(user, price), out error);
+
+    private bool TryBuyCore(Entity<NCShopComponent> shop, EntityUid user, int index, bool cash,
+        Func<int, string, bool> pay, out string error)
     {
         error = string.Empty;
         var catalog = _prototypes.Index(shop.Comp.Catalog);
@@ -93,6 +124,12 @@ public sealed partial class NCShopSystem : EntitySystem
         }
 
         var entry = catalog.Entries[index];
+        if (cash && IsVehicle(entry.Item))
+        {
+            error = "nc-shop-error-cash-vehicle";
+            return false;
+        }
+
         if (stock[index] == 0)
         {
             error = "nc-shop-error-sold-out";
@@ -125,9 +162,9 @@ public sealed partial class NCShopSystem : EntitySystem
             return false;
         }
 
-        if (!_bank.TryPayPurchase(account, entry.Price, entry.Item, user))
+        if (!pay(entry.Price, entry.Item))
         {
-            error = "nc-shop-error-funds";
+            error = cash ? "nc-shop-error-funds-cash" : "nc-shop-error-funds";
             return false;
         }
 
@@ -263,14 +300,15 @@ public sealed partial class NCShopSystem : EntitySystem
         var catalog = _prototypes.Index(ent.Comp.Catalog);
         var stock = GetStock(ent);
         var lines = catalog.Entries
-            .Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, stock[index]))
+            .Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, stock[index], IsVehicle(entry.Item)))
             .ToList();
 
         foreach (var actor in _ui.GetActors(ent.Owner, NCShopUiKey.Key).ToList())
         {
             var hasAccount = _bank.TryGetCharacterAccount(actor, out var account);
             _ui.SetUiState(ent.Owner, NCShopUiKey.Key,
-                new NCShopUiState(catalog.ID, hasAccount, hasAccount ? account.Balance : 0, lines));
+                new NCShopUiState(catalog.ID, hasAccount, hasAccount ? account.Balance : 0, lines,
+                    _bank.CountCash(actor), ent.Comp.CashOnly));
         }
     }
 }

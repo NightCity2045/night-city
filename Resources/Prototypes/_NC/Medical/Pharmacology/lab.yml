@@ -580,6 +580,8 @@
   parent: NCLabMachineBase
   id: NCLabMachineWithUi
   components:
+  - type: NCRequiredSkill
+    skill: NCPharmacology
   - type: UserInterface
     interfaces:
       enum.NCLabMachineUiKey.Key:
@@ -1100,6 +1102,8 @@
   parent: NCLabMachineBase
   id: NCPharmaRdConsole
   components:
+  - type: NCRequiredSkill
+    skill: NCPharmacology
   - type: Sprite
     sprite: _NC/Structures/Machines/Pharma/rd_console.rsi
     snapCardinals: true

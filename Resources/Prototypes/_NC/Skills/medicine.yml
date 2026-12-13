@@ -1,0 +1,78 @@
+- type: ncSkillTree
+  id: NCMedicine
+  name: nc-skill-tree-medicine
+
+# Skills only permit. Manual pressure and a plain bandage need nothing; everything below is closed without its skill.
+- type: ncSkill
+  id: NCFirstAid
+  tree: NCMedicine
+  name: nc-skill-first-aid
+  description: nc-skill-first-aid-description
+  icon:
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: tourniquet
+  position: 0, 0
+
+- type: ncSkill
+  id: NCDiagnostics
+  tree: NCMedicine
+  name: nc-skill-diagnostics
+  description: nc-skill-diagnostics-description
+  icon:
+    sprite: Objects/Specific/Medical/healthanalyzer.rsi
+    state: icon
+  position: 2, 0
+
+- type: ncSkill
+  id: NCPharmacology
+  tree: NCMedicine
+  name: nc-skill-pharmacology
+  description: nc-skill-pharmacology-description
+  icon:
+    sprite: Objects/Specific/Medical/hypospray.rsi
+    state: hypo
+  position: 4, 0
+
+- type: ncSkill
+  id: NCSurgeryI
+  tree: NCMedicine
+  name: nc-skill-surgery-1
+  description: nc-skill-surgery-1-description
+  icon:
+    sprite: Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  position: 0, 2
+
+- type: ncSkill
+  id: NCSurgeryII
+  tree: NCMedicine
+  name: nc-skill-surgery-2
+  description: nc-skill-surgery-2-description
+  icon:
+    sprite: Objects/Specific/Medical/Surgery/saw.rsi
+    state: saw
+  prerequisites:
+  - NCSurgeryI
+  position: 2, 2
+
+- type: ncSkill
+  id: NCCyberSurgery
+  tree: NCMedicine
+  name: nc-skill-cyber-surgery
+  description: nc-skill-cyber-surgery-description
+  icon:
+    sprite: _NC/Objects/Cyberware/implants.rsi
+    state: cyberoptics
+  prerequisites:
+  - NCSurgeryII
+  position: 4, 2
+
+- type: ncSkill
+  id: NCCyberTech
+  tree: NCMedicine
+  name: nc-skill-cyber-tech
+  description: nc-skill-cyber-tech-description
+  icon:
+    sprite: _NC/Objects/Cyberware/production.rsi
+    state: anchors
+  position: 4, 4

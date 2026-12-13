@@ -12,7 +12,7 @@
   minimumLoan: 100
   bestRate: 5
   worstRate: 30
-  term: 14400 # 4 hours
+  term: 3600 # 60 minutes
   salaryShare: 0.25
   maximumOwedFactor: 3
   scoreRepaidOnTime: 10

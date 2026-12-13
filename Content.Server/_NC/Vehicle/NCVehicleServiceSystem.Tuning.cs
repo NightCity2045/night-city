@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Skill; // NC
 using Content.Shared._NC.Vehicle;
 using Content.Shared._NC.Vehicle.Assembly;
 using Content.Shared._NC.Vehicle.Components;
@@ -34,6 +35,9 @@ public sealed partial class NCVehicleServiceSystem
     public bool TryStartCalibration(EntityUid uid, EntityUid user, ProtoId<NCVehicleTuningPrototype> calibration)
     {
         if (!CanCalibrate(uid, user, calibration))
+            return false;
+        // NC: calibrating the running gear needs vehicle repair.
+        if (!_skills.TryUse(NCTechSkills.VehicleRepair, uid, user))
             return false;
         var assembly = Comp<NCVehicleAssemblyComponent>(uid);
         if (assembly.ReservedSlots.ContainsKey(string.Empty))

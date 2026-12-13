@@ -59,8 +59,6 @@ public sealed partial class NCLoanSystem
     [Dependency] private NPCSystem _npc = default!;
     [Dependency] private NpcFactionSystem _factions = default!;
     [Dependency] private ChatSystem _chatSystem = default!;
-    [Dependency] private InventorySystem _inventory = default!;
-    [Dependency] private SharedContainerSystem _containers = default!;
 
     private enum VisitState : byte
     {
@@ -215,41 +213,7 @@ public sealed partial class NCLoanSystem
     }
 
     /// <summary>Takes up to the amount in cash from everything the body carries. Returns what was taken.</summary>
-    private long TakeCash(EntityUid body, long amount)
-    {
-        var pending = new Stack<EntityUid>();
-        foreach (var held in _hands.EnumerateHeld(body))
-            pending.Push(held);
-        var slots = _inventory.GetSlotEnumerator(body);
-        while (slots.NextItem(out var item))
-            pending.Push(item);
-
-        long taken = 0;
-        var seen = new HashSet<EntityUid>();
-        while (taken < amount && pending.TryPop(out var item))
-        {
-            if (!seen.Add(item))
-                continue;
-
-            if (TryComp<StackComponent>(item, out var stack) &&
-                stack.StackTypeId == _bank.Configuration.CurrencyStack)
-            {
-                var take = (int) Math.Min(amount - taken, stack.Count);
-                if (take > 0 && _stacks.TryUse((item, stack), take))
-                    taken += take;
-            }
-
-            if (!TryComp<ContainerManagerComponent>(item, out var containers))
-                continue;
-            foreach (var container in _containers.GetAllContainers(item, containers))
-            {
-                foreach (var inner in container.ContainedEntities)
-                    pending.Push(inner);
-            }
-        }
-
-        return taken;
-    }
+    private long TakeCash(EntityUid body, long amount) => _bank.TakeCash(body, amount);
 
     private void Leave(Visit visit, List<EntityUid> standing, LocId? line, TimeSpan now)
     {

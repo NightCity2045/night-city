@@ -6,6 +6,8 @@
   parent: BaseWeaponRifle
   id: NCBaseWeaponCardSniper762
   components:
+  - type: NCRequiredSkill
+    skill: NCTacticalWeapons
   - type: NCLicensedItem
     license: NCLicenseWeapons
   - type: GunRequiresWield
@@ -40,6 +42,8 @@
   parent: BaseWeaponRevolver
   id: NCBaseWeaponCardRevolver12
   components:
+  - type: NCRequiredSkill
+    skill: NCPistols
   - type: Gun
     fireRate: 1.5
     cameraRecoilScalar: 2
@@ -58,6 +62,8 @@
   parent: [ BaseWeaponShotgun, BaseGunWieldable ]
   id: NCBaseWeaponCardShotgunTube
   components:
+  - type: NCRequiredSkill
+    skill: NCShotguns
   - type: GunRequiresWield
   - type: Gun
     cameraRecoilScalar: 3
@@ -75,6 +81,8 @@
   parent: WeaponShotgunBulldog
   id: NCBaseWeaponCardShotgunBox
   components:
+  - type: NCRequiredSkill
+    skill: NCShotguns
   - type: Gun
     fireRate: 1.5
     selectedMode: SemiAuto
@@ -99,6 +107,8 @@
   parent: BaseWeaponLauncher
   id: NCBaseWeaponCardGrenadeLauncher
   components:
+  - type: NCRequiredSkill
+    skill: NCHeavyWeapons
   - type: NCLicensedItem
     license: NCLicenseWeapons
   - type: Item
@@ -130,6 +140,8 @@
   parent: [ SolutionGun, BaseItem ]
   id: NCBaseWeaponCardFlamer
   components:
+  - type: NCRequiredSkill
+    skill: NCHeavyWeapons
   - type: NCLicensedItem
     license: NCLicenseWeapons
   - type: Item

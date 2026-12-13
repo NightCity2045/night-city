@@ -1,3 +1,4 @@
+using Content.Shared._NC.Skill; // NC
 using Content.Shared.Administration.Logs;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Construction;
@@ -126,6 +127,13 @@ public sealed partial class RCDSystem : EntitySystem
     {
         if (args.Handled || !args.CanReach)
             return;
+
+        // NC-Edit-Start
+        var attempt = new NCRcdUseAttemptEvent(args.User);
+        RaiseLocalEvent(uid, attempt);
+        if (attempt.Cancelled)
+            return;
+        // NC-Edit-End
 
         var user = args.User;
         var location = args.ClickLocation;

@@ -8,6 +8,8 @@ using Content.Server.Administration.Logs;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._NC.Medical.Anatomy;
 using Content.Shared._NC.Medical.Autodoc;
+using Content.Shared._NC.Medical.Physiology;
+using Content.Server._NC.Medical.Persistence;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Database;
 using Content.Shared.Popups;
@@ -43,6 +45,25 @@ public sealed partial class NCAutodocSystem : SharedNCAutodocSystem
         SubscribeLocalEvent<NCAutodocComponent, StrappedEvent>(OnStrapped);
         SubscribeLocalEvent<NCAutodocComponent, UnstrappedEvent>(OnUnstrapped);
         SubscribeLocalEvent<NCAutodocComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<NCMedicalBodyComponent, NCMedicalRestoreCompletedEvent>(OnMedicalRestored);
+    }
+
+    /// <summary>
+    /// A character carried over from the last round bleeding out or in clinical death comes back stabilised, as
+    /// if the city's medics had got them off the street in between. The wounds stay to be treated.
+    /// </summary>
+    private void OnMedicalRestored(Entity<NCMedicalBodyComponent> body, ref NCMedicalRestoreCompletedEvent args)
+    {
+        _mobState.UpdateMobState(body);
+        var dying = _mobState.IsIncapacitated(body) ||
+                    TryComp<NCPhysiologyComponent>(body, out var physiology) &&
+                    physiology.Condition is NCPhysiologicalCondition.Critical or NCPhysiologicalCondition.ClinicalArrest
+                        or NCPhysiologicalCondition.Dead;
+        if (!dying)
+            return;
+
+        Stabilise(body);
+        Log.Info($"Stabilised {ToPrettyString(body)}, who came back from the last round dying.");
     }
 
     private void OnUiOpened(Entity<NCAutodocComponent> ent, ref BoundUIOpenedEvent args)

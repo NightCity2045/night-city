@@ -1,3 +1,4 @@
+using Content.Shared._NC.Medical; // NC
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Components;
@@ -128,6 +129,13 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
 
         if (!CanZap(ent, target, user))
             return false;
+
+        // NC-Edit-Start
+        var attempt = new NCDefibrillatorUseAttemptEvent(user, target);
+        RaiseLocalEvent(ent.Owner, attempt);
+        if (attempt.Cancelled)
+            return false;
+        // NC-Edit-End
 
         _audio.PlayPredicted(ent.Comp.ChargeSound, ent.Owner, user);
         return _doAfter.TryStartDoAfter(

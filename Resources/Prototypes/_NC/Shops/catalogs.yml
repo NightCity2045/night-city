@@ -2083,6 +2083,122 @@
     category: NCShopCatArmor
     price: 500
     stock: 2
+  - item: ClothingHeadHelmetMerc
+    category: NCShopCatArmor
+    price: 500
+    stock: 2
+  - item: ClothingHeadHelmetRiot
+    category: NCShopCatArmor
+    price: 500
+    stock: 2
+  - item: ClothingHeadHelmetSwat
+    category: NCShopCatArmor
+    price: 800
+    stock: 2
+  - item: ClothingHeadHelmetArasakaOperative
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCMilitechStandardHelmet
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCMilitechCommandHelmet
+    category: NCShopCatArmor
+    price: 800
+    stock: 2
+  - item: NCMilitechMedicalHelmet
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCMilitechTechHelmet
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: ClothingOuterArmorBasic
+    category: NCShopCatArmor
+    price: 700
+    stock: 3
+  - item: ClothingOuterArmorReflective
+    category: NCShopCatArmor
+    price: 800
+    stock: 2
+  - item: ClothingOuterVestDetective
+    category: NCShopCatArmor
+    price: 600
+    stock: 2
+  - item: ClothingOuterVestWebMerc
+    category: NCShopCatArmor
+    price: 900
+    stock: 2
+  - item: ClothingOuterVestWeb
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: ClothingOuterVestWebElite
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
+  - item: NCMilitechStandardVest
+    category: NCShopCatArmor
+    price: 900
+    stock: 2
+  - item: NCMilitechArmoredVest
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
+  - item: ClothingOuterArmorMilitechBulletproof
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
+  - item: ClothingOuterArmorBiotechBulletproof
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
+  - item: ClothingOuterArmorNWN
+    category: NCShopCatArmor
+    price: 1500
+    stock: 2
+  - item: NCGangBozosVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCGangPhilharmonicVampyresVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCGangTygerClawsVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCGangValentinosVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCSixthStreetLightVest
+    category: NCShopCatArmor
+    price: 700
+    stock: 2
+  - item: NCGangInquisitorsVest
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: NCGangMaelstromVest
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: NCGangScavengersVest
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: NCSixthStreetHeavyVest
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: NCSixthStreetCombatHelmet
+    category: NCShopCatArmor
+    price: 500
+    stock: 2
   # paperwork
   - item: AgentIDCard
     category: NCShopCatGear
@@ -2457,6 +2573,42 @@
     category: NCShopCatAmmo
     price: 400
     stock: 4
+  - item: ExGrenade
+    category: NCShopCatExplosives
+    price: 800
+    stock: 4
+  - item: GrenadeShrapnel
+    category: NCShopCatExplosives
+    price: 1000
+    stock: 3
+  - item: GrenadeIncendiary
+    category: NCShopCatExplosives
+    price: 900
+    stock: 3
+  - item: GrenadeFlashBang
+    category: NCShopCatExplosives
+    price: 300
+    stock: 4
+  - item: SmokeGrenade
+    category: NCShopCatExplosives
+    price: 150
+    stock: 6
+  - item: TearGasGrenade
+    category: NCShopCatExplosives
+    price: 350
+    stock: 4
+  - item: EmpGrenade
+    category: NCShopCatExplosives
+    price: 1200
+    stock: 3
+  - item: PipeBomb
+    category: NCShopCatExplosives
+    price: 400
+    stock: 4
+  - item: C4
+    category: NCShopCatExplosives
+    price: 2500
+    stock: 3
 
 - type: ncShopCatalog
   id: NCShopCarDealer

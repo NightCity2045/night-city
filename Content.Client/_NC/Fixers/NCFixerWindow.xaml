@@ -17,7 +17,7 @@
                             HorizontalExpand="True" VerticalExpand="True" />
             </PanelContainer>
             <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
-                <Label Name="DescriptionLabel" FontColorOverride="#AAAAAA" />
+                <RichTextLabel Name="DescriptionLabel" HorizontalExpand="True" />
                 <PanelContainer VerticalExpand="True">
                     <PanelContainer.PanelOverride>
                         <gfx:StyleBoxFlat BackgroundColor="#0D1119E6" BorderColor="#3A2A40" BorderThickness="1" />

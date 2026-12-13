@@ -30,6 +30,8 @@
   storage:
     back:
     - NCIdScanner
+    - NCWeaponPistolBudgetC13
+    - NCMagazineBudgetC13
     - WantedListCartridge
     - NCDoorRam
     - NCEvidenceBag

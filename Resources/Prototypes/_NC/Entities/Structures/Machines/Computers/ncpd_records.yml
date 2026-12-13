@@ -8,6 +8,8 @@
   name: NCPD records terminal
   description: A secured terminal for persistent Night City police dossiers.
   components:
+  - type: NCHintOnOpen
+    hint: NCHintRecords
   - type: NCPoliceRecordsConsole
   - type: UserInterface
     interfaces:

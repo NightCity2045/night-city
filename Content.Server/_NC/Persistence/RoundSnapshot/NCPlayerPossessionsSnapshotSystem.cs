@@ -14,6 +14,8 @@ using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Mind;
+using Content.Shared.Access.Components;
+using Content.Shared.PDA;
 using Robust.Server.GameObjects;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.EntitySerialization;
@@ -175,7 +177,8 @@ public sealed partial class NCPlayerPossessionsSnapshotSystem : EntitySystem
         var slots = _inventory.GetSlotEnumerator(body);
         while (slots.NextItem(out var item, out var slot))
         {
-            if (slot == null || !seen.Add(item))
+            // The ID card and PDA belong to this round's job, so they are issued anew and never carried over.
+            if (slot == null || IsJobPapers(item) || !seen.Add(item))
                 continue;
             roots.Add(new Placement(PossessionPlacement.Slot, slot.Name, item));
         }
@@ -185,7 +188,8 @@ public sealed partial class NCPlayerPossessionsSnapshotSystem : EntitySystem
             foreach (var handId in _hands.EnumerateHands((body, hands)))
             {
                 if (_hands.TryGetHeldItem((body, hands), handId, out var item) &&
-                    !HasComp<Content.Server._NC.Medical.Cyberware.Abilities.NCIntegralCyberwareItemComponent>(item.Value) && seen.Add(item.Value)) // NC: owned integral tools are captured by medical hardware.
+                    !HasComp<Content.Server._NC.Medical.Cyberware.Abilities.NCIntegralCyberwareItemComponent>(item.Value) &&
+                    !IsJobPapers(item.Value) && seen.Add(item.Value)) // NC: owned integral tools are captured by medical hardware.
                     roots.Add(new Placement(PossessionPlacement.Hand, handId, item.Value));
             }
         }
@@ -275,7 +279,14 @@ public sealed partial class NCPlayerPossessionsSnapshotSystem : EntitySystem
                 error = $"entity graph for {entry.Kind} placement '{entry.Id}' is invalid";
                 return false;
             }
-            loaded.Add((entry, result.Orphans.Single()));
+            var restored = result.Orphans.Single();
+            // Snapshots taken before papers stopped carrying over may still hold last round's ID or PDA.
+            if (IsJobPapers(restored))
+            {
+                Del(restored);
+                continue;
+            }
+            loaded.Add((entry, restored));
         }
 
         DeleteCurrentPossessions(body);
@@ -311,17 +322,30 @@ public sealed partial class NCPlayerPossessionsSnapshotSystem : EntitySystem
         var roots = new HashSet<EntityUid>();
         var slots = _inventory.GetSlotEnumerator(body);
         while (slots.NextItem(out var item))
-            roots.Add(item);
+        {
+            // The ID card and PDA just issued for this round's job stay.
+            if (!IsJobPapers(item))
+                roots.Add(item);
+        }
         if (TryComp<HandsComponent>(body, out var hands))
         {
             foreach (var item in _hands.EnumerateHeld((body, hands)))
-                roots.Add(item);
+            {
+                if (!IsJobPapers(item))
+                    roots.Add(item);
+            }
         }
         foreach (var root in roots)
         {
             if (Exists(root))
                 Del(root);
         }
+    }
+
+    /// <summary>An ID card or a PDA: issued for the job of the round, so not part of what a character keeps.</summary>
+    private bool IsJobPapers(EntityUid item)
+    {
+        return HasComp<IdCardComponent>(item) || HasComp<PdaComponent>(item);
     }
 
     private void DeleteLoaded(IEnumerable<(PossessionEntry Entry, EntityUid Root)> loaded)

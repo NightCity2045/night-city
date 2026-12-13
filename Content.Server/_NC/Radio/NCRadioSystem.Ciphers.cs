@@ -56,6 +56,12 @@ public sealed partial class NCRadioSystem
     /// <summary>Organization of each corporate band, from the keys that open it.</summary>
     private readonly Dictionary<string, string> _bandOwners = new();
 
+    /// <summary>Whether an organization has a corporate band whose cipher a manager can change.</summary>
+    public bool HasBand(ProtoId<NCBankDepartmentPrototype> department)
+    {
+        return _bandOwners.ContainsValue(department.Id);
+    }
+
     private void InitializeCiphers()
     {
         SubscribeLocalEvent<NCActiveWorldSessionStartedEvent>(OnSessionStarted);

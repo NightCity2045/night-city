@@ -80,6 +80,9 @@ namespace Content.Server.GameTicking.Commands
             // NC-Edit-Start: a character without a description cannot join the round.
             if (!_entManager.System<Content.Server._NC.Preferences.NCCharacterDescriptionGate>().CanEnterRound(player))
                 return;
+            // Every job but the resident's needs its skills learned.
+            if (!_entManager.System<Content.Server._NC.Skill.NCSkillSystem>().CanTakeJob(player, jobPrototype.ID))
+                return;
             // NC-Edit-End
 
             if (_adminManager.IsAdmin(player) && _cfg.GetCVar(CCVars.AdminDeadminOnJoin))

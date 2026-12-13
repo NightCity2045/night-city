@@ -6,6 +6,8 @@
   parent: BaseStructure
   id: NCShopVendomatBase
   components:
+  - type: NCHintOnOpen
+    hint: NCHintShop
   - type: Sprite
     layers:
     - state: off
@@ -46,6 +48,8 @@
     color: "#FFB21F"
   - type: NCShop
     catalog: NCShopFurniture
+  - type: NCMapPlace
+    kind: NCMapPlaceShopFurniture
 
 - type: entity
   parent: NCShopVendomatBase
@@ -57,6 +61,8 @@
     color: "#FF2A8A"
   - type: NCShop
     catalog: NCShopClothing
+  - type: NCMapPlace
+    kind: NCMapPlaceShopClothing
 
 - type: entity
   parent: NCShopVendomatBase
@@ -68,6 +74,8 @@
     color: "#9FE35A"
   - type: NCShop
     catalog: NCShopGroceries
+  - type: NCMapPlace
+    kind: NCMapPlaceShopGroceries
 
 - type: entity
   parent: NCShopVendomatBase
@@ -79,6 +87,8 @@
     color: "#D46BFF"
   - type: NCShop
     catalog: NCShopBar
+  - type: NCMapPlace
+    kind: NCMapPlaceShopBar
 
 - type: entity
   parent: NCShopVendomatBase
@@ -90,6 +100,8 @@
     color: "#FFB21F"
   - type: NCShop
     catalog: NCShopTools
+  - type: NCMapPlace
+    kind: NCMapPlaceShopTools
 
 - type: entity
   parent: NCShopVendomatBase
@@ -101,6 +113,8 @@
     color: "#4FB3FF"
   - type: NCShop
     catalog: NCShopMaterials
+  - type: NCMapPlace
+    kind: NCMapPlaceShopMaterials
 
 - type: entity
   parent: NCShopVendomatBase
@@ -112,6 +126,8 @@
     color: "#3FF0FF"
   - type: NCShop
     catalog: NCShopPharmacy
+  - type: NCMapPlace
+    kind: NCMapPlaceShopPharmacy
 
 - type: entity
   parent: NCShopVendomatBase
@@ -123,6 +139,8 @@
     color: "#FF3A3A"
   - type: NCShop
     catalog: NCShopGuns
+  - type: NCMapPlace
+    kind: NCMapPlaceShopGuns
 
 - type: entity
   parent: NCShopVendomatBase
@@ -134,6 +152,8 @@
     color: "#3FF0FF"
   - type: NCShop
     catalog: NCShopImplants
+  - type: NCMapPlace
+    kind: NCMapPlaceShopImplants
 
 - type: entity
   parent: NCShopVendomatBase
@@ -145,3 +165,5 @@
     color: "#C43CFF"
   - type: NCShop
     catalog: NCShopBlackMarket
+  - type: NCMapPlace
+    kind: NCMapPlaceBlackMarket

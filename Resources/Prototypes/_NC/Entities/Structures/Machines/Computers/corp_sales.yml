@@ -5,6 +5,8 @@
   parent: BaseComputer
   id: NCCorpSalesConsoleBase
   components:
+  - type: NCHintOnOpen
+    hint: NCHintCorpSales
   - type: Sprite
     layers:
     - map: [ "computerLayerBody" ]

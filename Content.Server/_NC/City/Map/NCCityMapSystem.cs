@@ -168,7 +168,30 @@ public sealed partial class NCCityMapSystem : EntitySystem
             features,
             CollectMarkers(user),
             features.Count == 0 ? Loc.GetString("nc-city-map-grid-only") : string.Empty,
-            CanEdit(session));
+            CanEdit(session),
+            CollectPlaces(coordinates.NetworkId));
+    }
+
+    /// <summary>Every marked place of the city network, on every floor: the client dims those on other floors.</summary>
+    public List<NCCityMapPlace> CollectPlaces(NCZNetworkId networkId)
+    {
+        var places = new List<NCCityMapPlace>();
+        var query = EntityQueryEnumerator<NCMapPlaceComponent, MetaDataComponent>();
+        while (query.MoveNext(out var uid, out var place, out var meta))
+        {
+            if (!_mapCoordinates.TryGetCoordinates(uid, out var at) || at.NetworkId != networkId)
+                continue;
+
+            places.Add(new NCCityMapPlace(
+                place.Kind,
+                place.Label is { } label ? label.Id : string.Empty,
+                place.UseName ? meta.EntityName : string.Empty,
+                networkId.ToString(),
+                at.Z,
+                at.Position));
+        }
+
+        return places;
     }
 
     private List<NCCityMapMarker> CollectMarkers(EntityUid viewer)

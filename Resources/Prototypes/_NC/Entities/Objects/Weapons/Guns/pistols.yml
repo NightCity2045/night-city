@@ -7,6 +7,8 @@
   id: NCBaseWeaponPistol9x19
   parent: BaseWeaponPistol
   components:
+  - type: NCRequiredSkill
+    skill: NCPistols
   - type: Gun
     fireRate: 4
     selectedMode: SemiAuto
@@ -33,6 +35,8 @@
   id: NCBaseWeaponPistol11mm
   parent: BaseWeaponPistol
   components:
+  - type: NCRequiredSkill
+    skill: NCPistols
   - type: Gun
     fireRate: 3
     selectedMode: SemiAuto
@@ -60,6 +64,8 @@
   id: NCBaseWeaponPistol12mm
   parent: BaseWeaponPistol
   components:
+  - type: NCRequiredSkill
+    skill: NCPistols
   - type: Gun
     fireRate: 2
     selectedMode: SemiAuto
@@ -266,6 +272,8 @@
   name: Techtronika Burya
   description: A three-shot 14mm Tech revolver. Its armor-piercing discharge is slow, deafening and capable of breaking the shooter's hands.
   components:
+  - type: NCRequiredSkill
+    skill: NCPistols
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/BT_Burya.rsi
     layers:
@@ -315,6 +323,8 @@
   name: Federated Arms Super Chief
   description: A snub-nosed six-shot 12mm revolver. Old-school, reliable and loud enough to end an argument.
   components:
+  - type: NCRequiredSkill
+    skill: NCPistols
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/Fed_Arms_Super_Chief.rsi
     layers:

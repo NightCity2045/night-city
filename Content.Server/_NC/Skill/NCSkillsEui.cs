@@ -32,6 +32,44 @@ public sealed class NCSkillsEui(NCSkillSystem skills) : BaseEui
     }
 }
 
+/// <summary>The skill window opened from the character editor for one character, outside the round.</summary>
+public sealed class NCLobbySkillsEui(NCSkillSystem skills, Content.Shared._NC.Identity.NCCharacterId character) : BaseEui
+{
+    private bool _busy;
+
+    public Content.Shared._NC.Identity.NCCharacterId Character { get; } = character;
+
+    public override void Opened() => StateDirty();
+    public override void Closed() => skills.CloseLobbyWindow(Player);
+    public override EuiStateBase GetNewState() => skills.GetLobbyState(Character);
+
+    public override async void HandleMessage(EuiMessageBase msg)
+    {
+        base.HandleMessage(msg);
+        if (_busy)
+            return;
+
+        switch (msg)
+        {
+            case NCLearnSkillMessage learn:
+                _busy = true;
+                var success = await skills.LearnInLobby(Character, learn.Skill);
+                _busy = false;
+                if (!IsShutDown)
+                    SendMessage(new NCLearnSkillResult(success));
+                break;
+
+            case NCResetSkillsMessage:
+                _busy = true;
+                await skills.ResetInLobby(Character);
+                _busy = false;
+                if (!IsShutDown)
+                    StateDirty();
+                break;
+        }
+    }
+}
+
 [AnyCommand]
 public sealed partial class NCSkillsCommand : IConsoleCommand
 {

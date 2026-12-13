@@ -109,6 +109,14 @@ namespace Content.Client.Lobby.UI
 
             Markings.SetModel(_markingsModel);
 
+            // NC-Edit-Start: the skill window for the saved character in this slot.
+            SkillsButton.OnPressed += _ =>
+            {
+                if (CharacterSlot is { } slot)
+                    _entManager.System<Content.Client._NC.Skill.NCSkillClientSystem>().OpenLobbySkills(slot);
+            };
+            // NC-Edit-End
+
             ImportButton.OnPressed += args =>
             {
                 ImportProfile();

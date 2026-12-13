@@ -13,7 +13,7 @@ public sealed class NCShopBoundUserInterface(EntityUid owner, Enum uiKey) : Boun
     {
         base.Open();
         _window = this.CreateWindow<NCShopWindow>();
-        _window.OnBuy += index => SendMessage(new NCShopBuyMessage(index));
+        _window.OnBuy += (index, cash) => SendMessage(new NCShopBuyMessage(index, cash));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

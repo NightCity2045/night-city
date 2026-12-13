@@ -34,6 +34,34 @@ public sealed class NCSkillsEui : BaseEui
     }
 }
 
+/// <summary>The skill window for one character, opened from the character editor in the lobby.</summary>
+public sealed class NCLobbySkillsEui : BaseEui
+{
+    private readonly NCSkillWindow _window = new(false);
+
+    public NCLobbySkillsEui()
+    {
+        _window.OnClose += () => SendMessage(new CloseEuiMessage());
+        _window.Purchase += skill => SendMessage(new NCLearnSkillMessage(skill));
+        _window.Reset += () => SendMessage(new NCResetSkillsMessage());
+    }
+
+    public override void Opened() => _window.OpenCentered();
+    public override void Closed() => _window.Close();
+
+    public override void HandleState(EuiStateBase state)
+    {
+        if (state is NCSkillsState skills)
+            _window.SetProgress(skills);
+    }
+
+    public override void HandleMessage(EuiMessageBase msg)
+    {
+        if (msg is NCLearnSkillResult result)
+            _window.FinishPurchase(result.Success);
+    }
+}
+
 public sealed class NCSkillTreeEditorEui : BaseEui
 {
     private readonly NCSkillWindow _window = new(true);

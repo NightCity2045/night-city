@@ -9,11 +9,18 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._NC.Skill;
 
 [Serializable, NetSerializable]
-public sealed class NCSkillsState(int experience, string[] learned) : EuiStateBase
+public sealed class NCSkillsState(int experience, string[] learned, bool canReset = false) : EuiStateBase
 {
     public int Experience { get; } = experience;
     public string[] Learned { get; } = learned;
+
+    /// <summary>The character has never played a round, so its skills may still be taken back and chosen again.</summary>
+    public bool CanReset { get; } = canReset;
 }
+
+/// <summary>Takes back every skill of a character that has never played a round.</summary>
+[Serializable, NetSerializable]
+public sealed class NCResetSkillsMessage : EuiMessageBase;
 
 [Serializable, NetSerializable]
 public sealed class NCLearnSkillMessage(string skill) : EuiMessageBase

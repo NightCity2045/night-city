@@ -41,6 +41,8 @@ namespace Content.IntegrationTests.Tests._NC.Dispatch;
 [NonParallelizable]
 public sealed class NCTraumaResponseTest : GameTest
 {
+    private static readonly ProtoId<NCTraumaResponsePrototype> DefaultTraumaResponse = "Default";
+
     public override PoolSettings PoolSettings => new()
     {
         Connected = false,
@@ -57,7 +59,7 @@ public sealed class NCTraumaResponseTest : GameTest
     {
         var dispatch = Server.System<NCDispatchSystem>();
         var mobState = Server.System<MobStateSystem>();
-        var settings = SProtoMan.Index<NCTraumaResponsePrototype>("Default");
+        var settings = SProtoMan.Index<NCTraumaResponsePrototype>(DefaultTraumaResponse);
         var saved = (settings.FlightShare, settings.MinimumFlight, settings.WalkTimeout, settings.StabiliseTime,
             settings.DepartTime);
         var map = await CreateCityMap();
@@ -121,7 +123,7 @@ public sealed class NCTraumaResponseTest : GameTest
         var dispatch = Server.System<NCDispatchSystem>();
         var mobState = Server.System<MobStateSystem>();
         var transform = Server.System<SharedTransformSystem>();
-        var settings = SProtoMan.Index<NCTraumaResponsePrototype>("Default");
+        var settings = SProtoMan.Index<NCTraumaResponsePrototype>(DefaultTraumaResponse);
         var saved = (settings.FlightShare, settings.MinimumFlight, settings.WalkTimeout, settings.StabiliseTime,
             settings.DepartTime);
         var map = await CreateCityMap();
@@ -193,7 +195,7 @@ public sealed class NCTraumaResponseTest : GameTest
         var dispatch = Server.System<NCDispatchSystem>();
         var mobState = Server.System<MobStateSystem>();
         var transform = Server.System<SharedTransformSystem>();
-        var settings = SProtoMan.Index<NCTraumaResponsePrototype>("Default");
+        var settings = SProtoMan.Index<NCTraumaResponsePrototype>(DefaultTraumaResponse);
         var saved = (settings.FlightShare, settings.MinimumFlight, settings.WalkTimeout, settings.StabiliseTime);
         var map = await CreateCityMap();
         EntityUid patient = default;

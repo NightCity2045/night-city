@@ -1,0 +1,223 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# One-off props the mappers named and described: each its own prototype so the name is translated.
+
+- type: entity
+  parent: IncompleteBaseBallBat
+  id: NCUniquePoolCue
+  suffix: Unique
+
+- type: entity
+  parent: Memorial
+  id: NCUniqueMemorialEdgerunners
+  suffix: Unique
+
+- type: entity
+  parent: WelderIndustrialAdvanced
+  id: NCUniqueCutter
+  suffix: Unique
+
+- type: entity
+  parent: WelderMini
+  id: NCUniqueSolderingIronCrude
+  suffix: Unique
+
+- type: entity
+  parent: WelderMini
+  id: NCUniqueSolderingIron
+  suffix: Unique
+
+- type: entity
+  parent: ClothingEyesHudSyndicateAgent
+  id: NCUniqueNetrunnerVisorBlue
+  suffix: Unique
+
+- type: entity
+  parent: ClothingHeadHatBeretHoS
+  id: NCUniqueDeserterBeret
+  suffix: Unique
+
+- type: entity
+  parent: DrinkBottlePatron
+  id: NCUniqueCognacBottle
+  suffix: Unique
+
+- type: entity
+  parent: KitchenReagentGrinder
+  id: NCUniqueBlender
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinSexyBabe
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinRichSuit
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinDeserterChief
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinChupikIn
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinLongRoad
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinBillyJeans
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinPrestige
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinOldSense
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinSellCommunism
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinShopRiot
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinNeoChinao
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinInvisibleFront
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinSyndicalist
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinStatusQuo
+  suffix: Unique
+
+- type: entity
+  parent: Mannequin
+  id: NCUniqueMannequinStyleRunner
+  suffix: Unique
+
+- type: entity
+  parent: NCWeaponFlamerFlamethrower
+  id: NCUniqueFlamethrowerPierced
+  suffix: Unique
+
+- type: entity
+  parent: PaperBin
+  id: NCUniqueChopstickTray
+  suffix: Unique
+
+- type: entity
+  parent: PenCap
+  id: NCUniqueElegantPen
+  suffix: Unique
+
+- type: entity
+  parent: ScrapCamera
+  id: NCUniqueNotASurveillanceDevice
+  suffix: Unique
+
+- type: entity
+  parent: SyndicateBomb
+  id: NCUniqueSyndicalistBomb
+  suffix: Unique
+
+- type: entity
+  parent: TablePlasmaGlass
+  id: NCUniqueGlamourTable
+  suffix: Unique
+
+- type: entity
+  parent: DogBed
+  id: NCUniquePetBed
+  suffix: Unique
+
+- type: entity
+  parent: NCAVEmpBatterySpent
+  id: NCUniqueDamagedEmpBattery
+  suffix: Unique
+
+- type: entity
+  parent: NCRipperLaptop
+  id: NCUniqueLaptopDepartmentHead
+  suffix: Unique
+
+- type: entity
+  parent: NCRipperLaptop
+  id: NCUniqueLaptopMediaDirector
+  suffix: Unique
+
+- type: entity
+  parent: PaperBin
+  id: NCUniqueIronicPaperBin
+  suffix: Unique
+
+- type: entity
+  parent: MicrophoneInstrument
+  id: NCUniqueStandMicrophone
+  suffix: Unique
+
+- type: entity
+  parent: NCRipperLaptop
+  id: NCUniqueLaptopDivisionHead
+  suffix: Unique
+
+- type: entity
+  parent: NCVehicleTorqueWrench
+  id: NCUniqueTripodHandle
+  suffix: Unique
+
+- type: entity
+  parent: OreBox
+  id: NCUniqueStorageBox
+  suffix: Unique
+
+- type: entity
+  parent: PartRodMetal1
+  id: NCUniqueTripodSecondStage
+  suffix: Unique
+
+- type: entity
+  parent: SyndicateSponge
+  id: NCUniqueEvilGnomeCube
+  suffix: Unique
+
+- type: entity
+  parent: ChairWeb
+  id: NCUniquePouf
+  suffix: Unique
+
+- type: entity
+  parent: KitchenSpike
+  id: NCUniqueRopeHook
+  suffix: Unique
+
+- type: entity
+  parent: KitchenSpike
+  id: NCUniqueCableHook
+  suffix: Unique

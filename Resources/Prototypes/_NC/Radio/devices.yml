@@ -29,6 +29,8 @@
   name: police scanner
   description: A receiver locked on the NCPD band and 911. Every call, every unit, out loud.
   components:
+  - type: NCHintOnPickup
+    hint: NCHintScanner
   - type: Sprite
     sprite: Objects/Devices/communication.rsi
     layers:

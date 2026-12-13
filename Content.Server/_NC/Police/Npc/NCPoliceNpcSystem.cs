@@ -42,6 +42,7 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
     private static readonly TimeSpan AttackMemory = TimeSpan.FromSeconds(20);
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedMindSystem _minds = default!;
@@ -96,6 +97,7 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
     {
         _wanted.Clear();
         _lastAttacker.Clear();
+        _kills.Clear();
         _detentions.Clear();
         _leaving.Clear();
     }
@@ -153,6 +155,7 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
 
         wanted.Level = level;
         wanted.RaisedAt = now;
+        _hints.TryShow(body, "NCHintWanted"); // NC
         ShowLevel(wanted, settings);
         _dispatch.Notify(body, () => Loc.GetString("nc-police-wanted-header"),
             () => Loc.GetString("nc-police-wanted-raised", ("level", level), ("reason", Loc.GetString(reason))));
@@ -182,7 +185,13 @@ public sealed partial class NCPoliceNpcSystem : EntitySystem
         if (Settings is { } settings && !TerminatingOrDeleted(wanted.Body))
             _alerts.ClearAlert(wanted.Body, settings.Alert);
         if (wanted.Squad is { } squad)
-            Dismiss(squad);
+        {
+            // The squad stays while it has anyone else to hunt.
+            squad.Members.Remove(wanted.Profile);
+            if (squad.Members.Count == 0)
+                Dismiss(squad);
+        }
+
         wanted.Squad = null;
         if (wanted.Incident is { } incident && incident.Status != Content.Shared._NC.Dispatch.NCDispatchStatus.Closed)
             _dispatch.CloseIncident(incident, "nc-police-alert-closed");

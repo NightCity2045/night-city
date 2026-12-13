@@ -501,6 +501,8 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: NCRequiredSkill
+    skill: NCPharmacology
   - type: Sprite
     sprite: _NC/Structures/Machines/Pharma/qc_analyzer.rsi
     snapCardinals: true
@@ -676,6 +678,8 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: NCRequiredSkill
+    skill: NCPharmacology
   - type: Sprite
     sprite: _NC/Structures/Machines/Pharma/reactor.rsi
     snapCardinals: true

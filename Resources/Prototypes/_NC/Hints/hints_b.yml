@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# New-player hint cards, wave B: law, health, transport, housing and the street.
+
+- type: ncHint
+  id: NCHintArrest
+  title: nc-hint-arrest-title
+  text: nc-hint-arrest-text
+
+- type: ncHint
+  id: NCHintLicense
+  title: nc-hint-license-title
+  text: nc-hint-license-text
+
+- type: ncHint
+  id: NCHintRecords
+  title: nc-hint-records-title
+  text: nc-hint-records-text
+
+- type: ncHint
+  id: NCHintCritical
+  title: nc-hint-critical-title
+  text: nc-hint-critical-text
+
+- type: ncHint
+  id: NCHintAutodoc
+  title: nc-hint-autodoc-title
+  text: nc-hint-autodoc-text
+
+- type: ncHint
+  id: NCHintImplant
+  title: nc-hint-implant-title
+  text: nc-hint-implant-text
+
+- type: ncHint
+  id: NCHintDriving
+  title: nc-hint-driving-title
+  text: nc-hint-driving-text
+
+- type: ncHint
+  id: NCHintCarBought
+  title: nc-hint-car-bought-title
+  text: nc-hint-car-bought-text
+
+- type: ncHint
+  id: NCHintAvPilot
+  title: nc-hint-av-pilot-title
+  text: nc-hint-av-pilot-text
+
+- type: ncHint
+  id: NCHintRealEstate
+  title: nc-hint-real-estate-title
+  text: nc-hint-real-estate-text
+
+- type: ncHint
+  id: NCHintHome
+  title: nc-hint-home-title
+  text: nc-hint-home-text
+
+- type: ncHint
+  id: NCHintMugger
+  title: nc-hint-mugger-title
+  text: nc-hint-mugger-text
+
+- type: ncHint
+  id: NCHintHandsUp
+  title: nc-hint-hands-up-title
+  text: nc-hint-hands-up-text

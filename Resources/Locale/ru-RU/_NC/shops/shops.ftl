@@ -1,16 +1,23 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-nc-shop-hint = Оплата сразу с банковского счёта. Запас пополняется каждый раунд.
+nc-shop-hint = Оплата со счёта или наличными. Запас пополняется каждый раунд.
+nc-shop-hint-cash-only = Только наличные. Без сдачи и лишних вопросов.
 nc-shop-balance = Счёт: {$amount} €$
+nc-shop-balance-cash = Счёт: {$amount} €$ · Наличные: {$cash} €$
+nc-shop-cash = Наличные: {$amount} €$
 nc-shop-stock = В наличии: {$count}
 nc-shop-stock-unlimited = В продаже
 nc-shop-sold-out = Закончилось до следующего раунда
-nc-shop-buy = Купить · {$price} €$
+nc-shop-buy = Со счёта · {$price} €$
+nc-shop-buy-cash = Наличными · {$price} €$
 nc-shop-bought = Покупка оформлена.
 nc-shop-error-no-account = Для покупок нужен банковский счёт.
 nc-shop-error-unknown = Здесь такое не продают.
 nc-shop-error-sold-out = Закончилось.
 nc-shop-error-funds = На счёте недостаточно денег.
+nc-shop-error-funds-cash = При вас недостаточно наличных.
+nc-shop-error-cash-only = Этот продавец берёт только наличные.
+nc-shop-error-cash-vehicle = Машины продаются только через банковский счёт.
 nc-shop-error-no-bay = Рядом нет площадки выдачи.
 nc-shop-error-bay-occupied = Площадка выдачи занята. Сначала уберите с неё всё.
 ent-NCShopVendomatBase = торговый автомат
@@ -84,6 +91,7 @@ nc-shop-category-weapons = Оружие
 nc-shop-category-magazines = Магазины
 nc-shop-category-ammo = Патроны
 nc-shop-category-armor = Броня
+nc-shop-category-explosives = Взрывчатка
 nc-shop-category-gear = Снаряжение
 nc-shop-category-fabricators = Фабрикаторы
 nc-shop-category-neural = Нейро и оптика

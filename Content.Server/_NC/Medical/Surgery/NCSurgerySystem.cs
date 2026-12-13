@@ -2,9 +2,12 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Skill; // NC
+using Content.Shared._NC.Medical; // NC
 using System.Linq;
 using Content.Shared._NC.ActionResolution;
 using Content.Server._NC.Medical.Anatomy.Detachment;
+using Content.Server._NC.Skill; // NC
 using Content.Server._NC.Medical.Bleeding;
 using Content.Server._NC.Medical.Cyberware;
 using Content.Server._NC.Medical.Pharmacology;
@@ -32,6 +35,7 @@ public sealed partial class NCSurgerySystem : EntitySystem
     private static readonly EntProtoId LegacyExtractedForeignBody = "NCExtractedBullet";
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NCSkillSystem _skills = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private NCMedicalBodySystem _medicalBodies = default!;
     [Dependency] private NCOrganDetachmentSystem _detachment = default!;
@@ -1951,10 +1955,33 @@ public sealed partial class NCSurgerySystem : EntitySystem
         return true;
     }
 
+    /// <summary>
+    /// NC: the skill a player surgeon needs for a procedure, kept here (not in procedure data) because the surgery
+    /// catalogue must stay free of check-style fields. Surgery I is the open-and-close craft, surgery II reaches
+    /// organs, eyes, the brain and limbs, and cyber surgery handles implants and bone replacement.
+    /// </summary>
+    public static ProtoId<NCSkillPrototype> SkillFor(string procedureId)
+    {
+        return procedureId switch
+        {
+            "NCSurgeryExposeOrgan" or "NCSurgeryOrganRepair" or "NCSurgeryCranialDecompression" or
+                "NCSurgeryBrainRepair" or "NCSurgeryEyeRepair" or "NCSurgeryOrganRemoval" or
+                "NCSurgeryEyeRemoval" or "NCSurgeryOrganTransplant" or "NCSurgeryEyeTransplant" or
+                "NCSurgeryLimbAmputation" or "NCSurgeryLimbReattachment" => NCMedicalSkills.SurgeryII,
+            "NCSurgeryCyberwareInstallation" or "NCSurgeryCyberwareRemoval" or
+                "NCSurgeryBoneReplacement" => NCMedicalSkills.CyberSurgery,
+            _ => NCMedicalSkills.SurgeryI,
+        };
+    }
+
     private bool ValidateSurgeonAuthorization(
         EntityUid surgeonUid,
         NCSurgeryProcedurePrototype procedure)
     {
+        // NC: a player surgeon needs the procedure's skill; NPC clinicians are never held to skills.
+        if (!_skills.TryUse(SkillFor(procedure.ID), surgeonUid, surgeonUid))
+            return false;
+
         if (procedure.RequiredAuthorizations.Count == 0)
             return true;
 

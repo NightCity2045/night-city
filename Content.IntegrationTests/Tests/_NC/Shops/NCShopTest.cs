@@ -35,7 +35,7 @@ public sealed class NCShopTest : GameTest
                 {
                     Assert.That(SProtoMan.HasIndex<EntityPrototype>(entry.Item), $"{catalog.ID}: {entry.Item}");
                     Assert.That(entry.Price, Is.GreaterThan(0), $"{catalog.ID}: {entry.Item}");
-                    Assert.That(entry.Stock, Is.GreaterThan(0), $"{catalog.ID}: {entry.Item}");
+                    Assert.That(entry.Stock, Is.Not.Zero.And.GreaterThanOrEqualTo(-1), $"{catalog.ID}: {entry.Item}");
                     Assert.That(SProtoMan.HasIndex<NCShopCategoryPrototype>(entry.Category), $"{catalog.ID}: {entry.Item}");
                 }
             }
@@ -64,6 +64,30 @@ public sealed class NCShopTest : GameTest
                 materials.Entries.Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, entry.Stock)).ToList()));
             Assert.That(window.Tabs.ChildCount, Is.EqualTo(1));
             Assert.That(window.Tabs.TabsVisible, Is.False);
+            window.Close();
+        });
+    }
+
+    /// <summary>
+    /// A purchase updates the open window in place: the same tabs and rows stay, so the list does not scroll back
+    /// to the top; only the stock, the buy buttons and the balance change.
+    /// </summary>
+    [Test]
+    public async Task PurchaseUpdatesTheWindowInPlace()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var catalog = CProtoMan.Index<NCShopCatalogPrototype>(new ProtoId<NCShopCatalogPrototype>("NCShopClothing"));
+            var lines = catalog.Entries.Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, entry.Stock)).ToList();
+            var window = new Content.Client._NC.Shops.NCShopWindow();
+            window.UpdateState(new NCShopUiState(catalog.ID, true, 100000, lines));
+            var tab = window.Tabs.GetChild(0);
+
+            var bought = lines.ToList();
+            bought[0] = bought[0] with { Stock = bought[0].Stock - 1 };
+            window.UpdateState(new NCShopUiState(catalog.ID, true, 100000 - bought[0].Price, bought));
+
+            Assert.That(window.Tabs.GetChild(0), Is.SameAs(tab), "The tab and its scroll position are kept.");
             window.Close();
         });
     }
@@ -115,6 +139,82 @@ public sealed class NCShopTest : GameTest
             stock[bed] = 0;
             Assert.That(shops.TryBuy(furniture, buyer, account, bed, out var soldOut), Is.False);
             Assert.That(soldOut, Is.EqualTo("nc-shop-error-sold-out"));
+        });
+    }
+
+    /// <summary>
+    /// Cash pays exactly the price from what the buyer carries, with no account needed; too little cash refuses
+    /// the sale and takes nothing; cars are sold through an account only; a street vendor takes cash only.
+    /// </summary>
+    [Test]
+    public async Task CashPaysTheExactPriceWithoutAnAccount()
+    {
+        var shops = Server.System<NCShopSystem>();
+        var bank = Server.System<NCBankSystem>();
+        var map = await Pair.CreateTestMap();
+
+        await Server.WaitAssertion(() =>
+        {
+            var coords = map.GridCoords;
+            var groceryUid = SEntMan.SpawnEntity("NCShopGroceriesVendomat", coords);
+            var buyer = SEntMan.SpawnEntity("MobHuman", coords.Offset(new System.Numerics.Vector2(1, 0)));
+            var grocery = new Entity<NCShopComponent>(groceryUid, SEntMan.GetComponent<NCShopComponent>(groceryUid));
+            var catalog = SProtoMan.Index(grocery.Comp.Catalog);
+            var bread = catalog.Entries.FindIndex(entry => entry.Item == "FoodBreadPlain");
+            var price = catalog.Entries[bread].Price;
+            var startStock = shops.GetStock(grocery)[bread];
+
+            // No cash: refused, nothing taken, stock untouched.
+            Assert.That(bank.CountCash(buyer), Is.Zero);
+            Assert.That(shops.TryBuyCash(grocery, buyer, bread, out var broke), Is.False);
+            Assert.That(broke, Is.EqualTo("nc-shop-error-funds-cash"));
+            Assert.That(shops.GetStock(grocery)[bread], Is.EqualTo(startStock));
+
+            // A little less than the price is still refused and nothing is taken.
+            bank.GiveCashTo(buyer, price - 1);
+            Assert.That(shops.TryBuyCash(grocery, buyer, bread, out _), Is.False);
+            Assert.That(bank.CountCash(buyer), Is.EqualTo(price - 1));
+
+            // Enough cash: exactly the price leaves, the goods arrive, no account was involved.
+            bank.GiveCashTo(buyer, 100);
+            var before = bank.CountCash(buyer);
+            Assert.That(shops.TryBuyCash(grocery, buyer, bread, out _), Is.True);
+            Assert.That(bank.CountCash(buyer), Is.EqualTo(before - price));
+            Assert.That(shops.GetStock(grocery)[bread], Is.EqualTo(startStock - 1));
+        });
+    }
+
+    [Test]
+    public async Task CarsTakeNoCashAndStreetVendorsTakeNothingElse()
+    {
+        var shops = Server.System<NCShopSystem>();
+        var bank = Server.System<NCBankSystem>();
+        var map = await Pair.CreateTestMap();
+
+        await Server.WaitAssertion(() =>
+        {
+            var coords = map.GridCoords;
+            var buyer = SEntMan.SpawnEntity("MobHuman", coords.Offset(new System.Numerics.Vector2(1, 0)));
+            bank.GiveCashTo(buyer, 1_000_000);
+            var account = new NCBankAccountRecord(990012, "NC-990012", 4252, null, 1_000_000);
+
+            var dealerUid = SEntMan.SpawnEntity("NCShopCarDealerTerminal", coords.Offset(new System.Numerics.Vector2(4, 0)));
+            var dealer = new Entity<NCShopComponent>(dealerUid, SEntMan.GetComponent<NCShopComponent>(dealerUid));
+            var carCatalog = SProtoMan.Index(dealer.Comp.Catalog);
+            Assert.That(carCatalog.Entries, Is.Not.Empty);
+            var cashBefore = bank.CountCash(buyer);
+            Assert.That(shops.TryBuyCash(dealer, buyer, 0, out var cars), Is.False);
+            Assert.That(cars, Is.EqualTo("nc-shop-error-cash-vehicle"));
+            Assert.That(bank.CountCash(buyer), Is.EqualTo(cashBefore), "A refused car sale takes no cash.");
+
+            var vendorUid = SEntMan.SpawnEntity("NCMobHumanStreetVendorFood", coords.Offset(new System.Numerics.Vector2(2, 0)));
+            var vendor = new Entity<NCShopComponent>(vendorUid, SEntMan.GetComponent<NCShopComponent>(vendorUid));
+            Assert.That(vendor.Comp.CashOnly, Is.True);
+            Assert.That(shops.TryBuy(vendor, buyer, account, 0, out var viaAccount), Is.False);
+            Assert.That(viaAccount, Is.EqualTo("nc-shop-error-cash-only"));
+            Assert.That(account.Balance, Is.EqualTo(1_000_000));
+            Assert.That(shops.TryBuyCash(vendor, buyer, 0, out _), Is.True);
+            Assert.That(bank.CountCash(buyer), Is.LessThan(cashBefore));
         });
     }
 

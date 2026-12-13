@@ -33,6 +33,9 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
 
     public event Action? Updated;
 
+    /// <summary>NC: the skills of the player's characters changed, so job locks are drawn again.</summary>
+    public void NCRefresh() => Updated?.Invoke(); // NC
+
     public void Initialize()
     {
         _sawmill = Logger.GetSawmill("job_requirements");
@@ -151,6 +154,11 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         var reqs = _entManager.System<SharedRoleSystem>().GetRoleRequirements(job);
         if (!CheckRoleRequirements(reqs, profile, out reason))
             return false;
+
+        // NC-Edit-Start: every job but the resident's needs its skills learned.
+        if (!_entManager.System<Content.Client._NC.Skill.NCSkillClientSystem>().CheckJob(job, profile, out reason))
+            return false;
+        // NC-Edit-End
 
         return true;
     }

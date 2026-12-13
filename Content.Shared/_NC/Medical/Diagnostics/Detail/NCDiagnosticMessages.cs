@@ -35,6 +35,7 @@ public enum NCDiagnosticAccessFailure : byte
     OperatingTableEmpty,
     OperatingTablePatientChanged,
     RateLimited,
+    SkillMissing,
 }
 
 /// <summary>

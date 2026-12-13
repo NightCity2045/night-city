@@ -1,0 +1,35 @@
+- type: ncSkillTree
+  id: NCLaw
+  name: nc-skill-tree-law
+
+# Skills only permit. Sealing evidence bags and examining a body stay open; the skills close the forensic scanner, the
+# records trace search and surveillance (trackers, bug sweeps and the NCPD monitoring console).
+- type: ncSkill
+  id: NCForensics
+  tree: NCLaw
+  name: nc-skill-forensics
+  description: nc-skill-forensics-description
+  icon:
+    sprite: Objects/Devices/forensic_scanner.rsi
+    state: icon
+  position: 0, 0
+
+- type: ncSkill
+  id: NCRecords
+  tree: NCLaw
+  name: nc-skill-records
+  description: nc-skill-records-description
+  icon:
+    sprite: Objects/Devices/pda.rsi
+    state: pda
+  position: 2, 0
+
+- type: ncSkill
+  id: NCSurveillance
+  tree: NCLaw
+  name: nc-skill-surveillance
+  description: nc-skill-surveillance-description
+  icon:
+    sprite: Objects/Devices/gps.rsi
+    state: icon
+  position: 4, 0

@@ -58,6 +58,7 @@ public sealed partial class NCDispatchSystem : EntitySystem
 
     [Dependency] private Content.Server._NC.Localization.NCRecipientCultureSystem _culture = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!; // NC
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private IServerDbManager _db = default!;
@@ -232,8 +233,11 @@ public sealed partial class NCDispatchSystem : EntitySystem
         CollectMembers();
         foreach (var (uid, memberService, _) in _members)
         {
-            if (memberService == incident.Service)
-                Notify(uid, Header, Text);
+            if (memberService != incident.Service)
+                continue;
+
+            Notify(uid, Header, Text);
+            _hints.TryShow(uid, "NCHintDispatch"); // NC
         }
 
         _dirty = true;

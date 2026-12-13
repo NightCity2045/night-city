@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Kinds of places shown on the city map (NCMapPlace on an entity). Every layer can be switched off in the map
+# window; detail places show only zoomed in to buildings.
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceShopClothing
+  name: nc-map-place-shop-clothing
+  layer: Shops
+  glyph: "$"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceShopGroceries
+  name: nc-map-place-shop-groceries
+  layer: Shops
+  glyph: "$"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceShopBar
+  name: nc-map-place-shop-bar
+  layer: Shops
+  glyph: "$"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceShopTools
+  name: nc-map-place-shop-tools
+  layer: Shops
+  glyph: "$"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceShopMaterials
+  name: nc-map-place-shop-materials
+  layer: Shops
+  glyph: "$"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceShopPharmacy
+  name: nc-map-place-shop-pharmacy
+  layer: Shops
+  glyph: "$"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceShopGuns
+  name: nc-map-place-shop-guns
+  layer: Shops
+  glyph: "$"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceShopImplants
+  name: nc-map-place-shop-implants
+  layer: Shops
+  glyph: "$"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceShopFurniture
+  name: nc-map-place-shop-furniture
+  layer: Shops
+  glyph: "$"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceCarDealer
+  name: nc-map-place-car-dealer
+  layer: Shops
+  glyph: "C"
+  color: "#FFD66B"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceAtm
+  name: nc-map-place-atm
+  layer: Services
+  glyph: "E"
+  color: "#62FFF1"
+  detail: true
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceAutodoc
+  name: nc-map-place-autodoc
+  layer: Services
+  glyph: "+"
+  color: "#FF7A8C"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceCityHall
+  name: nc-map-place-city-hall
+  layer: Services
+  glyph: "L"
+  color: "#62FFF1"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceRealEstate
+  name: nc-map-place-real-estate
+  layer: Services
+  glyph: "H"
+  color: "#62FFF1"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceNewsroom
+  name: nc-map-place-newsroom
+  layer: Services
+  glyph: "N"
+  color: "#62FFF1"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceOffice
+  name: nc-map-place-office
+  layer: Organizations
+  glyph: "#"
+  color: "#8FB8FF"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceFixer
+  name: nc-map-place-fixer
+  layer: Underworld
+  glyph: "F"
+  color: "#D46BFF"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceBlackMarket
+  name: nc-map-place-black-market
+  layer: Underworld
+  glyph: "$"
+  color: "#D46BFF"
+
+- type: ncMapPlaceKind
+  id: NCMapPlacePawn
+  name: nc-map-place-pawn
+  layer: Underworld
+  glyph: "P"
+  color: "#D46BFF"
+
+- type: ncMapPlaceKind
+  id: NCMapPlaceLoanShark
+  name: nc-map-place-loan-shark
+  layer: Underworld
+  glyph: "%"
+  color: "#D46BFF"

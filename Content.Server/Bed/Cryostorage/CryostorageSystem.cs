@@ -59,6 +59,7 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
 
         SubscribeLocalEvent<CryostorageContainedComponent, PlayerSpawnCompleteEvent>(OnPlayerSpawned);
         SubscribeLocalEvent<CryostorageContainedComponent, MindRemovedMessage>(OnMindRemoved);
+        SubscribeLocalEvent<CryostorageContainedComponent, PlayerAttachedEvent>(OnPlayerAttached); // NC
 
         _playerManager.PlayerStatusChanged += PlayerStatusChanged;
     }
@@ -142,6 +143,17 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
         comp.UserId = args.Mind.Comp.UserId;
     }
 
+    // NC-Edit-Start
+    /// <summary>
+    /// A ghost that returns to a body already stored away comes back with it to the cryopod, as a reconnecting
+    /// player does, instead of waking up on the paused storage map.
+    /// </summary>
+    private void OnPlayerAttached(Entity<CryostorageContainedComponent> ent, ref PlayerAttachedEvent args)
+    {
+        HandleCryostorageReconnection(ent);
+    }
+    // NC-Edit-End
+
     private void PlayerStatusChanged(object? sender, SessionStatusEventArgs args)
     {
         if (args.Session.AttachedEntity is not { } entity)
@@ -210,6 +222,13 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
             {
                 _ghostSystem.OnGhostAttempt(mind.Value, false);
             }
+            // NC-Edit-Start: a ghost only visiting from this body can no longer return into it once it is stored.
+            else if (userId != null && Mind.TryGetMind(userId.Value, out var visitingMind) &&
+                     visitingMind.Value.Comp.VisitingEntity is { } ghost)
+            {
+                _ghostSystem.SetCanReturnToBody(ghost, false);
+            }
+            // NC-Edit-End
         }
 
         comp.AllowReEnteringBody = false;

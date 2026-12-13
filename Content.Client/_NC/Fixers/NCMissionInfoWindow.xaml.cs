@@ -38,7 +38,7 @@ public sealed partial class NCMissionInfoWindow : FancyWindow
         NoneLabel.Visible = !known && StoryContainer.ChildCount == 0;
         NameLabel.Visible = KindLabel.Visible = GiverLabel.Visible = DescriptionLabel.Visible =
             StatusLabel.Visible = RewardLabel.Visible = known;
-        ObjectiveLabel.Visible = DropLabel.Visible = TargetLabel.Visible = TierLabel.Visible = false;
+        ObjectiveLabel.Visible = DropLabel.Visible = TargetLabel.Visible = TierLabel.Visible = SkillsLabel.Visible = false;
         if (info == null || !_prototypes.TryIndex(info.Mission, out var mission))
             return;
 
@@ -49,6 +49,11 @@ public sealed partial class NCMissionInfoWindow : FancyWindow
             TierLabel.Text = tierText;
             TierLabel.FontColorOverride = tierColor;
             TierLabel.Visible = true;
+        }
+        if (NCMissionText.TrySkills(_prototypes, mission, out var skillsText))
+        {
+            SkillsLabel.Text = skillsText;
+            SkillsLabel.Visible = true;
         }
         var console = false;
         if (_prototypes.TryIndex(info.Fixer, out var fixer))

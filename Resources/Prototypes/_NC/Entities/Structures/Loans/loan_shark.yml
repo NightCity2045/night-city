@@ -13,6 +13,8 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: NCHintOnOpen
+    hint: NCHintLoanShark
   - type: Transform
     anchored: true
   - type: Clickable
@@ -45,7 +47,7 @@
     baseLimit: 5000
     limitPerLevel: 9000
     minimumLoan: 500
-    term: 10800 # 3 hours
+    term: 3600 # 60 minutes
     collectors:
     - NCMobHumanLoanCollectorTygerClaws
     - NCMobHumanLoanCollectorTygerClaws
@@ -55,3 +57,6 @@
     interfaces:
       enum.NCLoanSharkUiKey.Key:
         type: NCLoanSharkBoundUserInterface
+  - type: NCMapPlace
+    kind: NCMapPlaceLoanShark
+    useName: true

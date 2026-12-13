@@ -81,9 +81,13 @@ public sealed class NCCityMapSnapshotEvent(
     List<NCCityMapFeature> features,
     List<NCCityMapMarker> markers,
     string notice,
-    bool canEdit = false) : EntityEventArgs
+    bool canEdit = false,
+    List<NCCityMapPlace>? places = null) : EntityEventArgs
 {
     public readonly bool CanEdit = canEdit;
+
+    /// <summary>Shops, services, offices and fixers of the whole city network, every floor.</summary>
+    public readonly List<NCCityMapPlace> Places = places ?? [];
     public readonly string NetworkId = networkId;
     public readonly int Z = z;
     public readonly Vector2 UserPosition = userPosition;

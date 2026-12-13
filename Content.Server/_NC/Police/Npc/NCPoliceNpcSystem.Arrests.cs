@@ -58,6 +58,7 @@ public sealed partial class NCPoliceNpcSystem
     {
         var body = wanted.Body;
         var now = _timing.CurTime;
+        _hints.TryShow(body, "NCHintArrest"); // NC
         var cuffs = new List<EntityUid>();
         if (!IsCuffed(body) && HasComp<CuffableComponent>(body))
         {

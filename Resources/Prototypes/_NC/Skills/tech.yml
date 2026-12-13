@@ -1,0 +1,56 @@
+- type: ncSkillTree
+  id: NCTech
+  name: nc-skill-tree-tech
+
+# Skills only permit. Hand construction, the ordinary autolathes and plain tool jobs stay open; the skills close the
+# multitool trap work, hacking, vehicle repair, the weapon, armor and implant fabricators and the RCD.
+- type: ncSkill
+  id: NCElectronics
+  tree: NCTech
+  name: nc-skill-electronics
+  description: nc-skill-electronics-description
+  icon:
+    sprite: Objects/Tools/multitool.rsi
+    state: icon
+  position: 0, 0
+
+- type: ncSkill
+  id: NCHacking
+  tree: NCTech
+  name: nc-skill-hacking
+  description: nc-skill-hacking-description
+  prerequisites: [ NCElectronics ]
+  icon:
+    sprite: Objects/Devices/pda.rsi
+    state: pda
+  position: 2, 0
+
+- type: ncSkill
+  id: NCVehicleRepair
+  tree: NCTech
+  name: nc-skill-vehicle-repair
+  description: nc-skill-vehicle-repair-description
+  icon:
+    sprite: Objects/Tools/welder.rsi
+    state: icon
+  position: 0, 2
+
+- type: ncSkill
+  id: NCFabrication
+  tree: NCTech
+  name: nc-skill-fabrication
+  description: nc-skill-fabrication-description
+  icon:
+    sprite: Objects/Tools/wrench.rsi
+    state: icon
+  position: 2, 2
+
+- type: ncSkill
+  id: NCConstruction
+  tree: NCTech
+  name: nc-skill-construction
+  description: nc-skill-construction-description
+  icon:
+    sprite: Objects/Tools/rcd.rsi
+    state: icon
+  position: 4, 2

@@ -318,6 +318,16 @@ public sealed partial class NCFixerPrototype : IPrototype
     public List<LocId> Greetings = new();
 
     /// <summary>
+    /// Lines for a character the fixer already trusts (street reputation at <see cref="TrustedGreetingLevel"/> or
+    /// higher); the plain greetings otherwise.
+    /// </summary>
+    [DataField]
+    public List<LocId> TrustedGreetings = new();
+
+    /// <summary>The street reputation level from which the fixer greets a character as someone it knows.</summary>
+    public const int TrustedGreetingLevel = 3;
+
+    /// <summary>
     /// Picture shown beside the fixer's lines in dialogue scenes. Without one the fixer's own sprite is drawn
     /// large, taken from the entity prototype with the same id as this fixer.
     /// </summary>
@@ -326,6 +336,10 @@ public sealed partial class NCFixerPrototype : IPrototype
 
     [DataField]
     public NCFixerPayment Payment = NCFixerPayment.DeadDrop;
+
+    /// <summary>Whether the Dealer skill can open this fixer's jobs in the PDA program (the six street fixers).</summary>
+    [DataField]
+    public bool Dealer;
 
     /// <summary>How many missions the fixer offers each character at once, drawn from the jobs it can take.</summary>
     [DataField]

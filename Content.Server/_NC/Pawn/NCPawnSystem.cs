@@ -23,6 +23,7 @@ using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Physics.Components;
 
 namespace Content.Server._NC.Pawn;
 
@@ -261,7 +262,9 @@ public sealed partial class NCPawnSystem : EntitySystem
         {
             foreach (var entity in _lookup.GetEntitiesIntersecting(pallet, LookupFlags.Dynamic | LookupFlags.Sundries))
             {
-                if (entity != pallet.Owner)
+                // Sounds, effects and markers lie on the pallet too; only physical things are goods.
+                if (entity != pallet.Owner && HasComp<PhysicsComponent>(entity) &&
+                    !HasComp<Robust.Shared.Audio.Components.AudioComponent>(entity))
                     Collect(entity, goods, seen);
             }
         }

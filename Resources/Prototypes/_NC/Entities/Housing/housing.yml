@@ -16,6 +16,8 @@
   parent: BaseComputer
   id: NCRealEstateTerminal
   components:
+  - type: NCHintOnOpen
+    hint: NCHintRealEstate
   - type: NCRealEstateTerminal
   - type: Sprite
     layers:
@@ -42,6 +44,8 @@
         type: NCRealEstateBoundUserInterface
 
 # Issued by the agency, one per door. The agency names it after the property and the door.
+  - type: NCMapPlace
+    kind: NCMapPlaceRealEstate
 - type: entity
   parent: BaseItem
   id: NCPropertyKeyCard

@@ -98,6 +98,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
   - type: ActivatableUI
@@ -166,6 +167,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: NCDispatchCartridge # NC
@@ -185,6 +187,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: MedTekCartridge
@@ -452,6 +455,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
 
@@ -511,6 +515,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
 
@@ -559,6 +564,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: AstroNavCartridge
@@ -827,6 +833,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge
+        - id: NCDealerCartridge # NC
         - id: NCEmergencyCartridge
         - id: NCDispatchCartridge
         - id: MedTekCartridge
@@ -927,6 +934,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: WantedListCartridge
@@ -1000,6 +1008,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: MedTekCartridge
@@ -1032,6 +1041,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: MedTekCartridge
@@ -1159,6 +1169,7 @@
         - id: NotekeeperCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
 
@@ -1202,6 +1213,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: MedTekCartridge
@@ -1251,6 +1263,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: WantedListCartridge
@@ -1424,6 +1437,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: WantedListCartridge
@@ -1457,6 +1471,7 @@
         - id: NewsReaderCartridge
         - id: NanoTaskCartridge
         - id: NCBankCartridge # NC
+        - id: NCDealerCartridge # NC
         - id: NCPrivateLineCartridge # NC
         - id: NCEmergencyCartridge # NC
         - id: WantedListCartridge

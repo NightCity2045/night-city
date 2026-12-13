@@ -18,6 +18,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Robust.Shared.Physics.Components;
 
 namespace Content.Server._NC.Cleanup;
 
@@ -42,6 +43,7 @@ public sealed partial class NCCleanupSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private NCBankSystem _bank = default!;
+    [Dependency] private Content.Server._NC.Hints.NCHintSystem _hints = default!;
 
     /// <summary>Dirt mopped by each worker that has not yet added up to a paid item.</summary>
     private readonly Dictionary<EntityUid, FixedPoint2> _dirt = new();
@@ -75,8 +77,14 @@ public sealed partial class NCCleanupSystem : EntitySystem
     private bool TryPay(NCCleanupRatesPrototype rates, EntityUid user, long total, string note, out long bonus)
     {
         bonus = 0;
-        return _bank.TryGetCharacterAccount(user, out var account) &&
-               _bank.TryPayCleanup(rates.Department, user, account, total, rates.BonusShare, note, out bonus);
+        if (!_bank.TryGetCharacterAccount(user, out var account) ||
+            !_bank.TryPayCleanup(rates.Department, user, account, total, rates.BonusShare, note, out bonus))
+        {
+            return false;
+        }
+
+        _hints.TryShow(user, "NCHintCleanupPay"); // NC
+        return true;
     }
 
     #region Staff
@@ -115,7 +123,9 @@ public sealed partial class NCCleanupSystem : EntitySystem
         {
             foreach (var entity in _lookup.GetEntitiesIntersecting(pallet, LookupFlags.Dynamic | LookupFlags.Sundries))
             {
-                if (entity != pallet.Owner)
+                // Sounds, effects and markers lie on the pallet too; only physical things are goods.
+                if (entity != pallet.Owner && HasComp<PhysicsComponent>(entity) &&
+                    !HasComp<Robust.Shared.Audio.Components.AudioComponent>(entity))
                     Collect(entity, goods, seen);
             }
         }
