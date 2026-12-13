@@ -34,6 +34,81 @@ public sealed partial class NCDispatchSystem
     private readonly Dictionary<int, TraumaSubscription> _plans = new();
     private TimeSpan _nextPlanExpiryCheck;
 
+    /// <summary>How close to the patient a Trauma member has to be to count as working the call.</summary>
+    public const float TraumaCallRange = 20f;
+
+    /// <summary>
+    /// Whether a Trauma member is working a Trauma call: one is taken (accepted or on scene) and the member is near
+    /// its patient. The NPC police books no crime against them meanwhile, as it does not for NCPD on duty.
+    /// </summary>
+    public bool IsOnTraumaCall(EntityUid uid)
+    {
+        if (!IsMember(uid, TraumaService) || !_mapCoordinates.TryGetCoordinates(uid, out var at))
+            return false;
+
+        foreach (var incident in _incidents)
+        {
+            if (incident.Service == TraumaService &&
+                incident.Status is NCDispatchStatus.Accepted or NCDispatchStatus.OnScene &&
+                IsNearCall(incident, at))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsNearCall(NCDispatchIncident incident, Content.Shared._NC.Coordinates.NCMapCoordinates at)
+    {
+        return at.NetworkId == incident.Location.NetworkId && Math.Abs(at.Z - incident.Location.Z) <= 1 &&
+               (at.Position - incident.Location.Position).Length() <= TraumaCallRange;
+    }
+
+    /// <summary>
+    /// A call a member closes after the crew reached the patient, with the patient alive or still able to be brought
+    /// back, pays the crew on scene the service's <see cref="NCEmergencyServicePrototype.CrewBonusShare"/> of the
+    /// call price out of the service's account, shared equally.
+    /// </summary>
+    private void PayCrewBonus(NCDispatchIncident incident)
+    {
+        if (!incident.Arrived || incident.Subject is not { } patient || TerminatingOrDeleted(patient) ||
+            TryComp<Content.Shared._NC.Medical.Physiology.NCPhysiologyComponent>(patient, out var physiology) &&
+            physiology.Irreversible ||
+            !_prototypes.TryIndex(incident.Service, out var service) || service.Account is not { } department ||
+            service.CrewBonusShare <= 0 || service.CallPrice <= 0)
+        {
+            return;
+        }
+
+        CollectMembers();
+        var crew = new List<(EntityUid Uid, NCBankAccountRecord Account)>();
+        foreach (var (uid, member, at) in _members)
+        {
+            if (member == incident.Service && uid != patient && IsNearCall(incident, at) &&
+                _bank.TryGetCharacterAccount(uid, out var account))
+            {
+                crew.Add((uid, account));
+            }
+        }
+
+        if (crew.Count == 0)
+            return;
+
+        var total = (long) Math.Round(service.CallPrice * Math.Clamp(service.CrewBonusShare, 0f, 1f),
+            MidpointRounding.AwayFromZero);
+        var each = total / crew.Count;
+        if (each <= 0)
+            return;
+
+        foreach (var (uid, account) in crew)
+        {
+            var paid = _bank.PayServiceBonus(department, account, each, incident.Service.Id);
+            if (paid > 0)
+                _popup.PopupEntity(() => Loc.GetString("nc-dispatch-crew-bonus", ("amount", paid)), uid, uid);
+        }
+    }
+
     private void InitializeTrauma()
     {
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);

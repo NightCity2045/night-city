@@ -642,6 +642,26 @@ public sealed partial class NCBankSystem : EntitySystem
     }
 
     /// <summary>
+    /// Pays a crew member a bonus from the organization's account, as far as it allows. No bank fee applies.
+    /// Returns what was paid.
+    /// </summary>
+    public long PayServiceBonus(ProtoId<NCBankDepartmentPrototype> department, NCBankAccountRecord worker, long amount,
+        string service)
+    {
+        if (amount <= 0 || !_byDepartment.TryGetValue(department, out var source))
+            return 0;
+
+        var paid = Math.Min(amount, source.Balance);
+        if (paid <= 0)
+            return 0;
+
+        Apply(source, NCBankTransactionKind.ServiceBonus, -paid, 0, worker.Number, service);
+        Apply(worker, NCBankTransactionKind.ServiceBonus, paid, 0, source.Number, service);
+        _adminLog.Add(LogType.NCBank, LogImpact.Low, $"{source.Number} paid a {paid} bonus for {service} to {worker.Number}");
+        return paid;
+    }
+
+    /// <summary>
     /// Refunds a service payment from the organization, as far as its account allows. Returns what was refunded.
     /// </summary>
     public long RefundService(ProtoId<NCBankDepartmentPrototype> department, NCBankAccountRecord client, long amount, string service)

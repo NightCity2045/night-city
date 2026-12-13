@@ -194,7 +194,7 @@ nc-guide-jobs-medcenter-skills = [head=2]Jobs and skills[/head]
     • Medical technician — Cyber technician.
     • Intern — First aid.
 nc-guide-jobs-medcenter-autodoc = [head=2]Autodoc and budget[/head]
-    {""}[color=#58e6d9]Autodocs[/color] stand in the clinics. The patient is laid in the pod, the autodoc shows a quote, and the [bold]Pay and treat[/bold] button charges it to the patient's account — or, if that is short, to whoever pressed it. The money goes to the MedCenter budget. If the treatment is cut short, the payment comes back. The city's Trauma Team crew also brings patients to free autodocs.
+    {""}[color=#58e6d9]Autodocs[/color] stand in the clinics. The patient is laid in the pod, the autodoc shows a quote, and the [bold]Pay and treat[/bold] button charges it to the patient's account — or, if that is short, to whoever pressed it. A quote never goes above [bold]2500 €$[/bold], and Trauma Team subscribers pay with their plan's discount (25%, 70% or 90%). The money goes to the MedCenter budget. If the treatment is cut short, the payment comes back. The city's Trauma Team crew also brings patients to free autodocs.
     The autodoc does not touch cyberware, does not give back lost limbs and does not treat drug dependence — that is the doctors' work.
 nc-guide-jobs-medcenter-radio = [head=2]Comms[/head]
     MedCenter headset: [bold]:m[/bold] — the MedCenter band, [bold]:e[/bold] — 911, shared with NCPD and Trauma Team.
@@ -209,24 +209,30 @@ nc-guide-jobs-trauma-intro = Armed medical evacuation. Trauma Team flies out to 
     Any operative is the department head and handles the budget at the finance terminal.
 nc-guide-jobs-trauma-plans = [head=2]Subscriptions[/head]
     Residents subscribe in the PDA [bold]Emergency[/bold] program. One payment keeps a plan for 24 hours of active world time; paying again extends it. Prices are shown in the program.
-    • [bold]Silver[/bold] — arrival within 10 minutes.
-    • [bold]Gold[/bold] — within 7 minutes; when the city crew brings the patient in, the plan pays half the autodoc bill.
-    • [bold]Platinum[/bold] — within 5 minutes; the city crew brings the patient to an autodoc at the plan's expense.
+    • [bold]Silver[/bold] — arrival within 10 minutes, 25% off every autodoc bill.
+    • [bold]Gold[/bold] — within 7 minutes, 70% off at the autodoc.
+    • [bold]Platinum[/bold] — within 5 minutes, 90% off at the autodoc.
     A subscriber's biomonitor calls Trauma Team by itself when they fall critical or die. Subscribers call for free; without a plan a one-off call is paid up front. Subscriptions and calls go to the Trauma Team budget.
 nc-guide-jobs-trauma-calls = [head=2]Taking a call[/head]
     1. A call arrives as a PDA notification and is read out on the Trauma Team band. The [bold]Dispatch[/bold] program (installed on the operative's PDA) shows where the patient is and what plan they have.
     2. Press [bold]Take[/bold] — the patient learns you are on the way.
     3. Get to them. The call is "on scene" as soon as anyone from Trauma Team is within 3 tiles; the spot follows the patient.
-    4. Stabilize, evacuate and press [bold]Close[/bold].
+    4. Stabilize, evacuate and press [bold]Close[/bold]. If the crew reached the patient and they are alive or can still be brought back, everyone from Trauma Team near them (within 20 tiles) gets a bonus: [bold]30%[/bold] of the one-off call price between them, shared equally, from the department budget.
+    While a call is taken and you are within 20 tiles of the patient, the NPC police gives you no wanted level for shooting and fighting — as with NCPD staff on duty.
     Being late costs money: if the crew misses the plan's arrival time (10 minutes for a one-off call), the client gets one payment back from the Trauma Team budget. If nobody ever reaches a one-off call, it is refunded in full.
 nc-guide-jobs-trauma-npc = [head=2]The city crew[/head]
-    When Trauma Team has nobody on shift, or a call is not taken within [bold]60 seconds[/bold], the city's NPC crew takes it. Its AV sets down on open ground 5 to 14 tiles from the patient, the medics walk over, say aloud what they are doing, stabilize the patient and fly them to the nearest free clinic autodoc, where the treatment starts with the plan's coverage.
+    When Trauma Team has nobody on shift, or a call is not taken within [bold]60 seconds[/bold], the city's NPC crew takes it. Its AV sets down on open ground 5 to 14 tiles from the patient, the medics walk over, say aloud what they are doing, stabilize the patient and fly them to the nearest free clinic autodoc, where a subscriber pays with their plan's discount.
     • Every autodoc is busy — the patient is left stabilized where they lay.
     • The patient cannot pay for the autodoc — they stay in the pod until they pay in its window or a doctor comes.
     • The city has no autodoc at all — the crew treats on the spot at autodoc prices, if the patient can pay.
 nc-guide-jobs-trauma-av = [head=2]The Trauma Team AV[/head]
     Trauma Team has its own AV: a Trauma Team card opens its shutters, a 30 mm cannon sits in its nose, and the gunner console needs the AV gunner skill. Flying is covered in [textlink="Transport" link="NCGuideTransport"].
     Comms: [bold]:t[/bold] — the Trauma Team band, [bold]:e[/bold] — 911; operatives also carry a Trauma Team radio.
+nc-guide-jobs-trauma-supply = [head=2]Supplies[/head]
+    An operative orders dressings, blood, defibrillators, ammunition, AV fuel and fans at the [color=#58e6d9]Trauma Team supply console[/color], paid from the department budget.
+    1. Pick the goods and place the order: the money leaves the Trauma Team account.
+    2. A few minutes later a cargo AV lands on the supply pad.
+    3. Click the AV: the goods come out in locked crates that a Trauma Team card opens.
 
 ## Corporations
 

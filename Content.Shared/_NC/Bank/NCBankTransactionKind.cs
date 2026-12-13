@@ -28,4 +28,6 @@ public enum NCBankTransactionKind : byte
     LoanRepayment,
     NewsRoyalty,
     NewsIncome,
+    /// <summary>A service pays its crew a bonus for a job done (a Trauma evacuation).</summary>
+    ServiceBonus,
 }

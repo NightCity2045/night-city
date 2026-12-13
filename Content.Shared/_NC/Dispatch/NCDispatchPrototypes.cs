@@ -36,6 +36,13 @@ public sealed partial class NCEmergencyServicePrototype : IPrototype
     [DataField]
     public long CallPrice;
 
+    /// <summary>
+    /// Share of <see cref="CallPrice"/> the crew on scene shares out of the service's account when a member closes a
+    /// call the crew reached and the patient is still alive or can be brought back. Zero pays nothing.
+    /// </summary>
+    [DataField]
+    public float CrewBonusShare;
+
     /// <summary>Arrival target of a paid one-off call; late arrival refunds the call.</summary>
     [DataField]
     public TimeSpan? CallResponseTime;
@@ -76,8 +83,8 @@ public sealed partial class NCTraumaPlanPrototype : IPrototype
     public TimeSpan Duration = TimeSpan.FromHours(24);
 
     /// <summary>
-    /// Share of the autodoc bill the plan covers when the NPC crew evacuates the subscriber
-    /// (<see cref="NCTraumaResponsePrototype"/>).
+    /// Share of every autodoc bill the subscriber does not pay: at any autodoc, after an NPC crew evacuation and for
+    /// a field treatment alike.
     /// </summary>
     [DataField]
     public float AutodocCoverage;

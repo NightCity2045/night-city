@@ -32,6 +32,8 @@ public enum NCAutodocLineKind : byte
     Revival,
     /// <summary>Takes the total down to the autodoc's maximum fee.</summary>
     Cap,
+    /// <summary>The Trauma Team subscriber's discount; the count is the percent.</summary>
+    SubscriberDiscount,
 }
 
 [Serializable, NetSerializable]

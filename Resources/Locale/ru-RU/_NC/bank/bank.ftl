@@ -55,6 +55,7 @@ nc-bank-kind-purchase = Покупка
 nc-bank-kind-service-payment = Оплата услуги
 nc-bank-kind-service-refund = Возврат за услугу
 nc-bank-kind-cleanup-bonus = Премия за уборку
+nc-bank-kind-service-bonus = Премия службы
 nc-bank-kind-cleanup-income = Доход от уборки
 nc-bank-kind-loan-issued = Выдача кредита
 nc-bank-kind-loan-repayment = Погашение кредита

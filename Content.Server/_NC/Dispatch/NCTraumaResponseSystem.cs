@@ -141,7 +141,8 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
         if (incident.Plan is { } planId && _prototypes.TryIndex(planId, out var plan))
         {
             responseTime = plan.ResponseTime;
-            coverage = plan.AutodocCoverage;
+            // The subscriber's discount is already in every autodoc bill.
+            coverage = 0f;
         }
         else if (_prototypes.TryIndex(NCDispatchSystem.TraumaService, out var service))
         {
