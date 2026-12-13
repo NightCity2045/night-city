@@ -108,3 +108,21 @@ nc-skill-editor-button = Skills
 nc-skill-editor-button-tooltip = Learn the saved character's skills. Most jobs need some of them.
 nc-skill-job-locked = Needs the skills: { $skills }. Learn them under Skills in the character editor.
 nc-skill-job-missing = The job { $job } needs the skills: { $skills }. Learn them under Skills in the character editor.
+nc-skill-command-help = Usage: ncskills — opens your skills. Admins with the Server flag: ncskills enforced [true|false]; ncskills level <player> <1-10>; ncskills give|take <player> <skill|all>.
+nc-skill-command-no-permission = You need the Server admin flag to switch skill requirements.
+nc-skill-command-enforced = Skill requirements are { $enforced ->
+    [true] on
+   *[false] off
+}.
+nc-skill-command-no-player = No player named { $player } is online.
+nc-skill-command-player-hint = <player>
+nc-skill-command-failed = Nothing changed: the character's skills are not loaded, the character is dead, or the skill is unknown or already set.
+nc-skill-command-level-done = { $player } is now skill level { $level }.
+nc-skill-command-give-done = { $player } got { $count } skill(s).
+nc-skill-command-take-done = { $player } lost { $count } skill(s).
+nc-npc-command-desc = Shows or switches the NPC police and street life.
+nc-npc-command-help = Usage: ncnpc police|streetlife [true|false]
+nc-npc-command-state = { $what }: { $enabled ->
+    [true] on
+   *[false] off
+}.
