@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Biotechnica process stock: fuel wheat mash and wash on the way to CHOOH2, SCOP biomass and the cultures it grows
+# from, and the cell culture the organ bioreactor seeds.
+
+- type: reagent
+  id: NCStarchMash
+  name: reagent-name-nc-starch-mash
+  group: Foods
+  desc: reagent-desc-nc-starch-mash
+  physicalDesc: reagent-physical-desc-starchy
+  flavor: bitter
+  color: "#C9B27A"
+
+- type: reagent
+  id: NCFermentedWash
+  name: reagent-name-nc-fermented-wash
+  group: Foods
+  desc: reagent-desc-nc-fermented-wash
+  physicalDesc: reagent-physical-desc-bubbling
+  flavor: sour
+  color: "#B59A55"
+
+- type: reagent
+  id: NCScopCulture
+  name: reagent-name-nc-scop-culture
+  group: Biological
+  desc: reagent-desc-nc-scop-culture
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#9C7B5B"
+
+- type: reagent
+  id: NCProteinBiomass
+  name: reagent-name-nc-protein-biomass
+  group: Foods
+  desc: reagent-desc-nc-protein-biomass
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: meaty
+  color: "#B58A6B"
+
+- type: reagent
+  id: NCCellCulture
+  name: reagent-name-nc-cell-culture
+  group: Biological
+  desc: reagent-desc-nc-cell-culture
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E3A8B4"

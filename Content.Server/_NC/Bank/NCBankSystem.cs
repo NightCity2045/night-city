@@ -661,6 +661,15 @@ public sealed partial class NCBankSystem : EntitySystem
         return paid;
     }
 
+    /// <summary>Pays a shop's takings into the organization that sells through it.</summary>
+    public void PayShopRevenue(ProtoId<NCBankDepartmentPrototype> department, long amount, string item)
+    {
+        if (amount <= 0 || !_byDepartment.TryGetValue(department, out var account))
+            return;
+
+        Apply(account, NCBankTransactionKind.ShopRevenue, amount, 0, null, item);
+    }
+
     /// <summary>
     /// Refunds a service payment from the organization, as far as its account allows. Returns what was refunded.
     /// </summary>

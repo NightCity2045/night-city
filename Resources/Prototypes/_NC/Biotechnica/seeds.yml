@@ -1,0 +1,197 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Biotechnica's licensed seeds: bigger harvests, but seedless, so the seed extractor gets nothing from the crop and
+# every season the farmer buys again. Fuel wheat grinds into the starch mash the CHOOH2 line ferments.
+
+- type: seed
+  id: ncfuelwheat
+  name: seeds-nc-fuel-wheat-name
+  noun: seeds-noun-seeds
+  displayName: seeds-nc-fuel-wheat-display-name
+  plantRsi: Objects/Specific/Hydroponics/wheat.rsi
+  packetPrototype: NCSeedsFuelWheat
+  productPrototypes:
+    - NCFuelWheatBushel
+  seedless: true
+  lifespan: 30
+  maturation: 6
+  production: 3
+  yield: 5
+  potency: 10
+  idealLight: 8
+  nutrientConsumption: 0.40
+  chemicals:
+    NCStarchMash:
+      Min: 20
+      Max: 50
+      PotencyDivisor: 1
+
+- type: seed
+  id: ncgmwheat
+  name: seeds-nc-gm-wheat-name
+  noun: seeds-noun-seeds
+  displayName: seeds-nc-gm-wheat-display-name
+  plantRsi: Objects/Specific/Hydroponics/wheat.rsi
+  packetPrototype: NCSeedsGMWheat
+  productPrototypes:
+    - WheatBushel
+  seedless: true
+  lifespan: 30
+  maturation: 5
+  production: 3
+  yield: 6
+  potency: 15
+  idealLight: 8
+  nutrientConsumption: 0.40
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 20
+      PotencyDivisor: 20
+    Flour:
+      Min: 5
+      Max: 20
+      PotencyDivisor: 20
+
+- type: seed
+  id: ncgmtomato
+  name: seeds-nc-gm-tomato-name
+  noun: seeds-noun-seeds
+  displayName: seeds-nc-gm-tomato-display-name
+  plantRsi: Objects/Specific/Hydroponics/tomato.rsi
+  packetPrototype: NCSeedsGMTomato
+  productPrototypes:
+    - FoodTomato
+  seedless: true
+  harvestRepeat: Repeat
+  lifespan: 30
+  maturation: 6
+  production: 5
+  yield: 4
+  potency: 15
+  waterConsumption: 0.60
+  nutrientConsumption: 0.40
+  idealLight: 8
+  idealHeat: 298
+  splatPrototype: PuddleSplatter
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 7
+      PotencyDivisor: 14
+    Vitamin:
+      Min: 1
+      Max: 3
+      PotencyDivisor: 33
+    Water:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: seed
+  id: ncgmpotato
+  name: seeds-nc-gm-potato-name
+  noun: seeds-noun-seeds
+  displayName: seeds-nc-gm-potato-display-name
+  plantRsi: Objects/Specific/Hydroponics/potato.rsi
+  packetPrototype: NCSeedsGMPotato
+  productPrototypes:
+    - FoodPotato
+  seedless: true
+  lifespan: 35
+  maturation: 8
+  production: 3
+  yield: 5
+  potency: 15
+  growthStages: 4
+  waterConsumption: 0.60
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: seed
+  id: ncgmsoybeans
+  name: seeds-nc-gm-soybeans-name
+  noun: seeds-noun-seeds
+  displayName: seeds-nc-gm-soybeans-display-name
+  plantRsi: Objects/Specific/Hydroponics/soybeans.rsi
+  packetPrototype: NCSeedsGMSoybeans
+  productPrototypes:
+    - FoodSoybeans
+  seedless: true
+  growthStages: 4
+  lifespan: 30
+  maturation: 5
+  production: 5
+  yield: 5
+  potency: 10
+  idealLight: 7
+  nutrientConsumption: 0.40
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 2
+      PotencyDivisor: 50
+
+- type: entity
+  parent: SeedBase
+  id: NCSeedsFuelWheat
+  components:
+  - type: Seed
+    seedId: ncfuelwheat
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+
+- type: entity
+  parent: SeedBase
+  id: NCSeedsGMWheat
+  components:
+  - type: Seed
+    seedId: ncgmwheat
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+
+- type: entity
+  parent: SeedBase
+  id: NCSeedsGMTomato
+  components:
+  - type: Seed
+    seedId: ncgmtomato
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/tomato.rsi
+
+- type: entity
+  parent: SeedBase
+  id: NCSeedsGMPotato
+  components:
+  - type: Seed
+    seedId: ncgmpotato
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/potato.rsi
+
+- type: entity
+  parent: SeedBase
+  id: NCSeedsGMSoybeans
+  components:
+  - type: Seed
+    seedId: ncgmsoybeans
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/soybeans.rsi
+
+- type: entity
+  parent: WheatBushel
+  id: NCFuelWheatBushel
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NCStarchMash
+        Quantity: 25
+  - type: Produce
+    seedId: ncfuelwheat

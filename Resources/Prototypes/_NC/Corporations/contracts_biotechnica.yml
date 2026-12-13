@@ -1,46 +1,75 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-# Food and produce are cheap per unit; certified drugs are the expensive line.
+# Food, produce and CHOOH2 are cheap per unit; vat-grown organs and certified drugs are the expensive lines.
 
 - type: ncCorpContract
-  id: NCContractBiotechnicaBurgers
+  id: NCContractBiotechnicaKibble
   corporation: Biotechnica
-  name: nc-corp-contract-biotechnica-burgers
-  reward: 600
+  name: nc-corp-contract-biotechnica-kibble
+  reward: 180
   requirements:
   - !type:NCCorpItemRequirement
-    item: FoodBurgerCheese
+    item: NCFoodKibble
+    amount: 30
+
+- type: ncCorpContract
+  id: NCContractBiotechnicaScop
+  corporation: Biotechnica
+  name: nc-corp-contract-biotechnica-scop
+  reward: 240
+  requirements:
+  - !type:NCCorpItemRequirement
+    item: NCFoodScopBar
+    amount: 20
+
+- type: ncCorpContract
+  id: NCContractBiotechnicaChooh2
+  corporation: Biotechnica
+  name: nc-corp-contract-biotechnica-chooh2
+  reward: 500
+  requirements:
+  - !type:NCCorpItemRequirement
+    item: NCCHOOH2Canister
+    amount: 5
+
+- type: ncCorpContract
+  id: NCContractBiotechnicaChooh2Bulk
+  corporation: Biotechnica
+  name: nc-corp-contract-biotechnica-chooh2-bulk
+  reward: 1100
+  requirements:
+  - !type:NCCorpItemRequirement
+    item: NCCHOOH2Canister
     amount: 10
 
 - type: ncCorpContract
-  id: NCContractBiotechnicaPizza
+  id: NCContractBiotechnicaOrgansCardio
   corporation: Biotechnica
-  name: nc-corp-contract-biotechnica-pizza
-  reward: 800
+  name: nc-corp-contract-biotechnica-organs-cardio
+  reward: 1400
   requirements:
   - !type:NCCorpItemRequirement
-    item: FoodPizzaMargherita
-    amount: 8
+    item: NCOrganHumanHeartVat
+    amount: 1
+  - !type:NCCorpItemRequirement
+    item: NCOrganHumanLungsVat
+    amount: 1
 
 - type: ncCorpContract
-  id: NCContractBiotechnicaBread
+  id: NCContractBiotechnicaOrgansMetabolic
   corporation: Biotechnica
-  name: nc-corp-contract-biotechnica-bread
-  reward: 600
+  name: nc-corp-contract-biotechnica-organs-metabolic
+  reward: 2000
   requirements:
   - !type:NCCorpItemRequirement
-    item: FoodBreadPlain
-    amount: 15
-
-- type: ncCorpContract
-  id: NCContractBiotechnicaSoup
-  corporation: Biotechnica
-  name: nc-corp-contract-biotechnica-soup
-  reward: 700
-  requirements:
+    item: NCOrganHumanLiverVat
+    amount: 1
   - !type:NCCorpItemRequirement
-    item: FoodSoupTomato
-    amount: 10
+    item: NCOrganHumanKidneysVat
+    amount: 1
+  - !type:NCCorpItemRequirement
+    item: NCOrganHumanStomachVat
+    amount: 1
 
 - type: ncCorpContract
   id: NCContractBiotechnicaTomatoes

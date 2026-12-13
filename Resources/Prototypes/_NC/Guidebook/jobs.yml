@@ -69,11 +69,17 @@
   text: "/ServerInfo/Guidebook/_NC/Jobs/Corporations.xml"
   children:
   - NCGuideJobsCorpContracts
+  - NCGuideJobsBiotechnica
 
 - type: guideEntry
   id: NCGuideJobsCorpContracts
   name: guide-entry-nc-jobs-contracts
   text: "/ServerInfo/Guidebook/_NC/Jobs/CorpContracts.xml"
+
+- type: guideEntry
+  id: NCGuideJobsBiotechnica
+  name: guide-entry-nc-jobs-biotechnica
+  text: "/ServerInfo/Guidebook/_NC/Jobs/Biotechnica.xml"
 
 - type: guideEntry
   id: NCGuideJobsZhirafa

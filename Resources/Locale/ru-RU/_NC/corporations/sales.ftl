@@ -51,11 +51,13 @@ nc-corp-contract-militech-implant-desc = Готовые импланты: все
 nc-corp-contract-militech-vests = Бронежилеты Милитех
 nc-corp-contract-militech-hardsuits = Боевые скафандры Милитех
 
-nc-corp-contract-biotechnica-burgers = Чизбургеры для корпоративной столовой
-nc-corp-contract-biotechnica-pizza = Пицца для ночной смены
-nc-corp-contract-biotechnica-bread = Свежий хлеб
-nc-corp-contract-biotechnica-soup = Томатный суп
 nc-corp-contract-biotechnica-tomatoes = Урожай томатов
+nc-corp-contract-biotechnica-kibble = Кибл для городского продуктового фонда
+nc-corp-contract-biotechnica-scop = Брикеты SCOP для корпоративной столовой
+nc-corp-contract-biotechnica-chooh2 = CHOOH2 для заправки
+nc-corp-contract-biotechnica-chooh2-bulk = CHOOH2 для парка AV
+nc-corp-contract-biotechnica-organs-cardio = Выращенные сердце и лёгкие для клиники
+nc-corp-contract-biotechnica-organs-metabolic = Выращенные печень, почки и желудок для клиники
 nc-corp-contract-biotechnica-wheat = Урожай пшеницы
 nc-corp-contract-biotechnica-vegetables = Картофель и капуста
 nc-corp-contract-biotechnica-orchard = Яблоки и кукуруза

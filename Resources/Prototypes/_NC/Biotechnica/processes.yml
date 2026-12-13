@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# --- CHOOH2: fuel wheat mash ferments into wash, the still turns wash into fuel canisters
+- type: ncBioProcess
+  id: NCBioFermentWash
+  name: nc-bio-process-ferment-wash
+  inputs:
+    NCStarchMash: 100
+  outputs:
+    NCFermentedWash: 100
+  time: 60
+
+- type: ncBioProcess
+  id: NCBioDistillChooh2
+  name: nc-bio-process-distill-chooh2
+  inputs:
+    NCFermentedWash: 100
+  product: NCCHOOH2Canister
+  time: 60
+
+# --- SCOP: a culture grows protein biomass on nutrient, the processor packs it as food
+- type: ncBioProcess
+  id: NCBioGrowProtein
+  name: nc-bio-process-grow-protein
+  inputs:
+    Nutriment: 30
+    NCScopCulture: 2
+  outputs:
+    NCProteinBiomass: 100
+  time: 90
+
+- type: ncBioProcess
+  id: NCBioPackKibble
+  name: nc-bio-process-pack-kibble
+  inputs:
+    NCProteinBiomass: 50
+  product: NCFoodKibble
+  productCount: 2
+  time: 20
+
+- type: ncBioProcess
+  id: NCBioPressScop
+  name: nc-bio-process-press-scop
+  inputs:
+    NCProteinBiomass: 40
+  product: NCFoodScopBar
+  time: 20
+
+# --- Vat-grown organs: cell culture seeded on nutrient with growth factor
+- type: ncBioProcess
+  id: NCBioGrowHeart
+  name: nc-bio-process-grow-heart
+  inputs:
+    NCCellCulture: 10
+    Nutriment: 30
+    NCPharmaGrowthFactor: 5
+  product: NCOrganHumanHeartVat
+  time: 240
+
+- type: ncBioProcess
+  id: NCBioGrowLungs
+  name: nc-bio-process-grow-lungs
+  inputs:
+    NCCellCulture: 10
+    Nutriment: 30
+    NCPharmaGrowthFactor: 5
+  product: NCOrganHumanLungsVat
+  time: 240
+
+- type: ncBioProcess
+  id: NCBioGrowLiver
+  name: nc-bio-process-grow-liver
+  inputs:
+    NCCellCulture: 10
+    Nutriment: 30
+    NCPharmaGrowthFactor: 5
+  product: NCOrganHumanLiverVat
+  time: 240
+
+- type: ncBioProcess
+  id: NCBioGrowKidneys
+  name: nc-bio-process-grow-kidneys
+  inputs:
+    NCCellCulture: 10
+    Nutriment: 30
+    NCPharmaGrowthFactor: 5
+  product: NCOrganHumanKidneysVat
+  time: 240
+
+- type: ncBioProcess
+  id: NCBioGrowStomach
+  name: nc-bio-process-grow-stomach
+  inputs:
+    NCCellCulture: 10
+    Nutriment: 30
+    NCPharmaGrowthFactor: 5
+  product: NCOrganHumanStomachVat
+  time: 240
+
+- type: ncBioProcess
+  id: NCBioGrowEyes
+  name: nc-bio-process-grow-eyes
+  inputs:
+    NCCellCulture: 10
+    Nutriment: 30
+    NCPharmaGrowthFactor: 5
+  product: NCOrganHumanEyesVat
+  time: 240

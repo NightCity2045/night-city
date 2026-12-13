@@ -48,6 +48,7 @@ nc-city-map-mark-default = Mark { $number }
 
 nc-map-place-shop-clothing = Clothing store
 nc-map-place-shop-groceries = Grocery
+nc-map-place-shop-seeds = Biotechnica seeds
 nc-map-place-shop-bar = Bar supplies
 nc-map-place-shop-tools = Tools and electronics
 nc-map-place-shop-materials = Building materials

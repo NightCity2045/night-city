@@ -203,6 +203,9 @@ public sealed partial class NCShopSystem : EntitySystem
             return false;
         }
 
+        if (shop.Comp.Revenue is { } revenue)
+            _bank.PayShopRevenue(revenue, entry.Price, entry.Item);
+
         // A negative stock never runs out.
         if (stock[index] > 0)
             stock[index]--;

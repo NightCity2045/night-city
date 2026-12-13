@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# --- Cultures from the supply console
+- type: entity
+  parent: ChemistryEmptyVial
+  id: NCScopCultureVial
+  suffix: SCOP culture
+  components:
+  - type: Label
+    localizedLabel: reagent-name-nc-scop-culture
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NCScopCulture
+        Quantity: 30
+
+- type: entity
+  parent: ChemistryEmptyVial
+  id: NCCellCultureVial
+  suffix: cell culture
+  components:
+  - type: Label
+    localizedLabel: reagent-name-nc-cell-culture
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NCCellCulture
+        Quantity: 30
+
+# --- Food: the baseline kibble and pressed SCOP that feed the city
+- type: entity
+  parent: FoodSnackBase
+  id: NCFoodKibble
+  components:
+  - type: FlavorProfile
+    flavors:
+    - nutribrick
+  - type: Sprite
+    state: nutribrick-open
+  - type: Item
+    size: Small
+    heldPrefix: nutribrick-open
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Protein
+        Quantity: 2
+
+- type: entity
+  parent: FoodSnackBase
+  id: NCFoodScopBar
+  components:
+  - type: FlavorProfile
+    flavors:
+    - meaty
+  - type: Sprite
+    state: energybar-open
+  - type: Item
+    heldPrefix: energybar-open
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 8
+      - ReagentId: Protein
+        Quantity: 8
+
+# --- Vat-grown organs: the same organs the transplant takes, grown in Biotechnica's bioreactor
+
+- type: entity
+  parent: NCOrganHumanHeart
+  id: NCOrganHumanHeartVat
+  suffix: vat-grown
+
+- type: entity
+  parent: NCOrganHumanLungs
+  id: NCOrganHumanLungsVat
+  suffix: vat-grown
+
+- type: entity
+  parent: NCOrganHumanLiver
+  id: NCOrganHumanLiverVat
+  suffix: vat-grown
+
+- type: entity
+  parent: NCOrganHumanKidneys
+  id: NCOrganHumanKidneysVat
+  suffix: vat-grown
+
+- type: entity
+  parent: NCOrganHumanStomach
+  id: NCOrganHumanStomachVat
+  suffix: vat-grown
+
+- type: entity
+  parent: NCOrganHumanEyes
+  id: NCOrganHumanEyesVat
+  suffix: vat-grown

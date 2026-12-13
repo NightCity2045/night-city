@@ -18,6 +18,13 @@
   color: "#FFD66B"
 
 - type: ncMapPlaceKind
+  id: NCMapPlaceShopSeeds
+  name: nc-map-place-shop-seeds
+  layer: Shops
+  glyph: "$"
+  color: "#7FD67A"
+
+- type: ncMapPlaceKind
   id: NCMapPlaceShopBar
   name: nc-map-place-shop-bar
   layer: Shops

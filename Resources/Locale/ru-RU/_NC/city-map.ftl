@@ -48,6 +48,7 @@ nc-city-map-mark-default = Метка { $number }
 
 nc-map-place-shop-clothing = Магазин одежды
 nc-map-place-shop-groceries = Продукты
+nc-map-place-shop-seeds = Семена Biotechnica
 nc-map-place-shop-bar = Товары для бара
 nc-map-place-shop-tools = Инструменты и электроника
 nc-map-place-shop-materials = Стройматериалы

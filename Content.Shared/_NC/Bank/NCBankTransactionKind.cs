@@ -30,4 +30,6 @@ public enum NCBankTransactionKind : byte
     NewsIncome,
     /// <summary>A service pays its crew a bonus for a job done (a Trauma evacuation).</summary>
     ServiceBonus,
+    /// <summary>A shop that sells for an organization pays the takings into its budget (Biotechnica seeds).</summary>
+    ShopRevenue,
 }

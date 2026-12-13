@@ -25,6 +25,10 @@ public sealed partial class NCShopComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<NCBankDepartmentPrototype>? Department;
+
+    /// <summary>The takings go into this organization's budget instead of leaving the economy.</summary>
+    [DataField]
+    public ProtoId<NCBankDepartmentPrototype>? Revenue;
 }
 
 /// <summary>Mapping marker where a nearby shop puts goods too big to hand over, like furniture.</summary>

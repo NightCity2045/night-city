@@ -56,6 +56,7 @@ nc-bank-kind-service-payment = Service payment
 nc-bank-kind-service-refund = Service refund
 nc-bank-kind-cleanup-bonus = Cleanup bonus
 nc-bank-kind-service-bonus = Service bonus
+nc-bank-kind-shop-revenue = Shop takings
 nc-bank-kind-cleanup-income = Cleanup income
 nc-bank-kind-loan-issued = Loan issued
 nc-bank-kind-loan-repayment = Loan repayment

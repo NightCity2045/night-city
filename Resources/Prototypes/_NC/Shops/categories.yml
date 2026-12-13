@@ -81,6 +81,11 @@
   priority: 21
 
 - type: ncShopCategory
+  id: NCShopCatSeeds
+  name: nc-shop-category-seeds
+  priority: 22
+
+- type: ncShopCategory
   id: NCShopCatSnacks
   name: nc-shop-category-snacks
   priority: 22

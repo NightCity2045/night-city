@@ -1,0 +1,17 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-bio-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-bio-intro"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-bio-machines"/>
+<Box>
+<GuideEntityEmbed Entity="NCBioFermenter" Caption=""/>
+<GuideEntityEmbed Entity="NCBioStill" Caption=""/>
+<GuideEntityEmbed Entity="NCBioProteinVat" Caption=""/>
+<GuideEntityEmbed Entity="NCBioFoodProcessor" Caption=""/>
+<GuideEntityEmbed Entity="NCBioOrganBioreactor" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-bio-fuel"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-bio-food"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-bio-seeds"/>
+<NCGuideShopCatalog Catalog="NCShopBiotechnicaSeeds"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-bio-organs"/>
+</Document>

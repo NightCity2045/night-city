@@ -51,11 +51,13 @@ nc-corp-contract-militech-implant-desc = Finished implants: all required parts f
 nc-corp-contract-militech-vests = Militech bulletproof vests
 nc-corp-contract-militech-hardsuits = Militech combat hardsuits
 
-nc-corp-contract-biotechnica-burgers = Cheeseburgers for a corporate canteen
-nc-corp-contract-biotechnica-pizza = Pizza for a night shift
-nc-corp-contract-biotechnica-bread = Fresh bread
-nc-corp-contract-biotechnica-soup = Tomato soup
 nc-corp-contract-biotechnica-tomatoes = Tomato harvest
+nc-corp-contract-biotechnica-kibble = Kibble for a city food bank
+nc-corp-contract-biotechnica-scop = SCOP bars for a corporate canteen
+nc-corp-contract-biotechnica-chooh2 = CHOOH2 for a filling station
+nc-corp-contract-biotechnica-chooh2-bulk = CHOOH2 for an AV fleet
+nc-corp-contract-biotechnica-organs-cardio = Vat-grown heart and lungs for a clinic
+nc-corp-contract-biotechnica-organs-metabolic = Vat-grown liver, kidneys and stomach for a clinic
 nc-corp-contract-biotechnica-wheat = Wheat harvest
 nc-corp-contract-biotechnica-vegetables = Potatoes and cabbage
 nc-corp-contract-biotechnica-orchard = Apples and corn

@@ -13,6 +13,7 @@ guide-entry-nc-jobs-medcenter = MedCenter
 guide-entry-nc-jobs-trauma = Trauma Team
 guide-entry-nc-jobs-corp = Militech and Biotechnica
 guide-entry-nc-jobs-contracts = Sales contracts
+guide-entry-nc-jobs-biotechnica = Biotechnica production
 guide-entry-nc-jobs-zhirafa = Zhirafa
 guide-entry-nc-jobs-news = News54
 guide-entry-nc-jobs-photos = Press camera and photo grading
@@ -373,3 +374,32 @@ nc-guide-jobs-residents-money = [head=2]Making money[/head]
     More in [textlink="The Street" link="NCGuideStreet"] and [textlink="Money" link="NCGuideMoney"].
 nc-guide-jobs-residents-limits = [head=2]What a resident cannot do[/head]
     Only the staff of those organizations can fulfil corporate contracts, hand in trash at the Zhirafa depot or file photos with the News54 newsroom. A resident can buy a press camera, but the newsroom will not take their photos.
+
+## Biotechnica production
+
+nc-guide-jobs-bio-h = [head=1]Biotechnica production[/head]
+nc-guide-jobs-bio-intro = Biotechnica feeds the city, fuels it and grows donor organs. All of it runs on processing machines: pour the stock in, and while the machine has power it turns it into the product batch by batch. Examine a machine to see what it is doing and what it lacks.
+nc-guide-jobs-bio-machines = [head=2]Machines[/head]
+    • [color=#58e6d9]Fermenter[/color]: starch mash into wash.
+    • [color=#58e6d9]CHOOH2 still[/color]: wash into CHOOH2 canisters.
+    • [color=#58e6d9]Protein vat[/color]: nutrient and SCOP culture into protein biomass.
+    • [color=#58e6d9]Food processor[/color]: biomass into kibble or SCOP bars (pick which in the machine's menu).
+    • [color=#58e6d9]Organ bioreactor[/color]: cell culture, nutrient and growth factor into a donor organ. Only someone who knows pharmacology can choose the organ.
+nc-guide-jobs-bio-fuel = [head=2]CHOOH2 fuel[/head]
+    1. Plant fuel wheat seeds in a hydroponics tray and harvest the crop.
+    2. Grind the bushels in a grinder: you get starch mash.
+    3. Pour 100u of mash into the fermenter. A minute later it is wash.
+    4. Pour 100u of wash into the still. A minute later a full CHOOH2 canister appears beside it.
+    Canisters fuel AVs and cars and fill contracts.
+nc-guide-jobs-bio-food = [head=2]Protein food[/head]
+    1. Pour nutrient (a jug from supply) and a little SCOP culture (a vial from supply) into the protein vat: a batch takes 30u of nutrient and 2u of culture.
+    2. A minute and a half later the vat holds 100u of protein biomass.
+    3. Pour the biomass into the food processor and pick kibble or SCOP bars in its menu.
+    Kibble and SCOP fill contracts, and the city's grocery vendomats sell them too.
+nc-guide-jobs-bio-seeds = [head=2]Licensed seeds[/head]
+    Biotechnica seeds give bigger harvests, but the crop gives no new seed: the extractor gets nothing out of it. Residents buy them at the Biotechnica seed vendomat, and all the takings go to the department budget. Biotechnica orders its own seeds at the supply console.
+nc-guide-jobs-bio-organs = [head=2]Growing organs[/head]
+    1. Pour 10u of cell culture, 30u of nutrient and 5u of growth factor into the bioreactor (all of it comes from supply).
+    2. Open the bioreactor's menu and pick the organ: heart, lungs, liver, kidneys, stomach or eyes. This takes the Pharmacology skill.
+    3. Four minutes later the organ appears beside the bioreactor. It transplants like any other.
+    Organs fill contracts, and MedCenter and Trauma Team arrange their own deals with Biotechnica.

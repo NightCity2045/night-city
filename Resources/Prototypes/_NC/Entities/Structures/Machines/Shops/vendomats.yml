@@ -218,3 +218,21 @@
   - type: GuideHelp
     guides:
     - NCGuideJobsTraumaTeam
+
+# Biotechnica's seed vendomat: licensed seeds for anyone, the takings go to the Biotechnica budget.
+- type: entity
+  parent: NCShopVendomatBase
+  id: NCShopBiotechnicaSeedsVendomat
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Machines/Shops/groceries.rsi
+  - type: PointLight
+    color: "#7FD67A"
+  - type: NCShop
+    catalog: NCShopBiotechnicaSeeds
+    revenue: Biotechnica
+  - type: NCMapPlace
+    kind: NCMapPlaceShopSeeds
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops

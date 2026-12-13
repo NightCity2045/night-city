@@ -188,3 +188,17 @@
     amount: 2
     price: 100
     category: nc-corp-supply-category-agriculture
+  - item: NCSeedsFuelWheat
+    amount: 3
+    price: 120
+    category: nc-corp-supply-category-agriculture
+  - item: NCSeedsGMSoybeans
+    amount: 3
+    price: 100
+    category: nc-corp-supply-category-agriculture
+  - item: NCScopCultureVial
+    price: 150
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCCellCultureVial
+    price: 200
+    category: nc-corp-supply-category-pharma-reagents

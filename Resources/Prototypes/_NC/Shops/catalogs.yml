@@ -1318,6 +1318,14 @@
     category: NCShopCatSnacks
     price: 12
     stock: 10
+  - item: NCFoodKibble
+    category: NCShopCatSnacks
+    price: 8
+    stock: 20
+  - item: NCFoodScopBar
+    category: NCShopCatSnacks
+    price: 15
+    stock: 15
   - item: FoodDonutPlain
     category: NCShopCatSnacks
     price: 12
@@ -3113,3 +3121,29 @@
     category: NCShopCatGear
     price: 1500
     stock: 2
+
+# Biotechnica's licensed seeds, sold in the city; the takings go to the Biotechnica budget.
+- type: ncShopCatalog
+  id: NCShopBiotechnicaSeeds
+  name: nc-shop-biotechnica-seeds
+  entries:
+  - item: NCSeedsFuelWheat
+    category: NCShopCatSeeds
+    price: 60
+    stock: 10
+  - item: NCSeedsGMWheat
+    category: NCShopCatSeeds
+    price: 40
+    stock: 10
+  - item: NCSeedsGMTomato
+    category: NCShopCatSeeds
+    price: 40
+    stock: 10
+  - item: NCSeedsGMPotato
+    category: NCShopCatSeeds
+    price: 40
+    stock: 10
+  - item: NCSeedsGMSoybeans
+    category: NCShopCatSeeds
+    price: 50
+    stock: 10

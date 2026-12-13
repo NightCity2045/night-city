@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Biotechnica processing machines: pour the stock in, give them power, and they run their batches (NCBioProcessor).
+- type: entity
+  abstract: true
+  parent: NCLabMachineBase
+  id: NCBioProcessorBase
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      process:
+        maxVol: 1000
+        canReact: false
+  - type: RefillableSolution
+    solution: process
+  - type: DrainableSolution
+    solution: process
+  - type: ExaminableSolution
+    solution: process
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsBiotechnica
+
+- type: entity
+  parent: NCBioProcessorBase
+  id: NCBioFermenter
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Machines/Pharma/reactor.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+      color: "#E8D49A"
+    - state: lit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: work
+      shader: unshaded
+      visible: false
+      map: ["enum.NCLabMachineVisualLayers.Working"]
+  - type: Icon
+    sprite: _NC/Structures/Machines/Pharma/reactor.rsi
+    state: icon
+  - type: NCBioProcessor
+    processes:
+    - NCBioFermentWash
+
+- type: entity
+  parent: NCBioProcessorBase
+  id: NCBioStill
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Machines/Pharma/purifier.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+      color: "#E0B062"
+    - state: lit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: work
+      shader: unshaded
+      visible: false
+      map: ["enum.NCLabMachineVisualLayers.Working"]
+  - type: Icon
+    sprite: _NC/Structures/Machines/Pharma/purifier.rsi
+    state: icon
+  - type: NCBioProcessor
+    processes:
+    - NCBioDistillChooh2
+
+- type: entity
+  parent: NCBioProcessorBase
+  id: NCBioProteinVat
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Machines/Pharma/culture_station.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+      color: "#C99D7E"
+    - state: lit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: work
+      shader: unshaded
+      visible: false
+      map: ["enum.NCLabMachineVisualLayers.Working"]
+  - type: Icon
+    sprite: _NC/Structures/Machines/Pharma/culture_station.rsi
+    state: icon
+  - type: NCBioProcessor
+    processes:
+    - NCBioGrowProtein
+
+- type: entity
+  parent: NCBioProcessorBase
+  id: NCBioFoodProcessor
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Machines/Pharma/filling.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+      color: "#B8D08A"
+    - state: lit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: work
+      shader: unshaded
+      visible: false
+      map: ["enum.NCLabMachineVisualLayers.Working"]
+  - type: Icon
+    sprite: _NC/Structures/Machines/Pharma/filling.rsi
+    state: icon
+  - type: NCBioProcessor
+    processes:
+    - NCBioPackKibble
+    - NCBioPressScop
+
+- type: entity
+  parent: NCBioProcessorBase
+  id: NCBioOrganBioreactor
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Machines/Pharma/tissue_incubator.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+      color: "#F0B8C4"
+    - state: lit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: work
+      shader: unshaded
+      visible: false
+      map: ["enum.NCLabMachineVisualLayers.Working"]
+  - type: Icon
+    sprite: _NC/Structures/Machines/Pharma/tissue_incubator.rsi
+    state: icon
+  - type: NCBioProcessor
+    processes:
+    - NCBioGrowHeart
+    - NCBioGrowLungs
+    - NCBioGrowLiver
+    - NCBioGrowKidneys
+    - NCBioGrowStomach
+    - NCBioGrowEyes
+    requiredSkill: NCPharmacology
