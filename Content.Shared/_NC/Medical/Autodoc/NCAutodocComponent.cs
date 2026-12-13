@@ -23,49 +23,53 @@ public sealed partial class NCAutodocComponent : Component
     public ProtoId<NCBankDepartmentPrototype> Department = "MedicalNC";
 
     [DataField]
-    public long BaseFee = 200;
+    public long BaseFee = 100;
 
     [DataField]
     public Dictionary<NCWoundSeverity, long> WoundPrices = new()
     {
-        [NCWoundSeverity.Minor] = 100,
-        [NCWoundSeverity.Moderate] = 250,
-        [NCWoundSeverity.Severe] = 500,
-        [NCWoundSeverity.Critical] = 900,
-        [NCWoundSeverity.Catastrophic] = 1500,
+        [NCWoundSeverity.Minor] = 10,
+        [NCWoundSeverity.Moderate] = 25,
+        [NCWoundSeverity.Severe] = 50,
+        [NCWoundSeverity.Critical] = 90,
+        [NCWoundSeverity.Catastrophic] = 150,
     };
 
     /// <summary>Per infected wound.</summary>
     [DataField]
-    public long InfectionPrice = 300;
+    public long InfectionPrice = 30;
 
     /// <summary>Per bullet or splinter taken out.</summary>
     [DataField]
-    public long ForeignBodyPrice = 200;
+    public long ForeignBodyPrice = 20;
 
     /// <summary>Per damaged bone.</summary>
     [DataField]
-    public long FracturePrice = 600;
+    public long FracturePrice = 100;
 
     /// <summary>Per torn tendon, damaged joint or nerve.</summary>
     [DataField]
-    public long SoftTissuePrice = 250;
+    public long SoftTissuePrice = 30;
 
     /// <summary>For a destroyed organ; a damaged one pays its share of the damage.</summary>
     [DataField]
-    public long OrganPrice = 800;
+    public long OrganPrice = 150;
 
     /// <summary>For a full blood volume; a partial loss pays its share.</summary>
     [DataField]
-    public long BloodPrice = 1500;
+    public long BloodPrice = 300;
 
     /// <summary>Per systemic burden cleared (toxins, hypoxia, sepsis and the like).</summary>
     [DataField]
-    public long SystemicPrice = 400;
+    public long SystemicPrice = 50;
 
     /// <summary>For bringing a patient back from clinical death.</summary>
     [DataField]
-    public long RevivalPrice = 2500;
+    public long RevivalPrice = 500;
+
+    /// <summary>No treatment costs more than this, however many wounds a fight left.</summary>
+    [DataField]
+    public long MaximumFee = 2500;
 
     [DataField]
     public TimeSpan BaseDuration = TimeSpan.FromSeconds(20);

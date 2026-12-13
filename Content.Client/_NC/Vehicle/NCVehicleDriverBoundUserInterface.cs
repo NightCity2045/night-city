@@ -196,10 +196,11 @@ public sealed partial class NCVehicleDriverBoundUserInterface(EntityUid owner, E
             gas, brake, clutch, handbrake, _hud.SteeringHeld ||
             (focused && (Held(NCVehicleKeyFunctions.SteerLeft) || Held(NCVehicleKeyFunctions.SteerRight)))));
         // Arrow keys move the physical selector by one detent per press; drag remains available on the HUD.
-        UpdateGearKey(NCVehicleKeyFunctions.GearUp, NCVehicleDriverAction.GearUp, focused, ref _gearUp);
-        UpdateGearKey(NCVehicleKeyFunctions.GearDown, NCVehicleDriverAction.GearDown, focused, ref _gearDown);
+        // Across the gate first, then along it: left and up pressed together is first gear, not third.
         UpdateGearKey(NCVehicleKeyFunctions.GearLeft, NCVehicleDriverAction.GearLeft, focused, ref _gearLeft);
         UpdateGearKey(NCVehicleKeyFunctions.GearRight, NCVehicleDriverAction.GearRight, focused, ref _gearRight);
+        UpdateGearKey(NCVehicleKeyFunctions.GearUp, NCVehicleDriverAction.GearUp, focused, ref _gearUp);
+        UpdateGearKey(NCVehicleKeyFunctions.GearDown, NCVehicleDriverAction.GearDown, focused, ref _gearDown);
         UpdateGearKey(NCVehicleKeyFunctions.Reverse, NCVehicleDriverAction.Reverse, focused, ref _reverse);
     }
 
