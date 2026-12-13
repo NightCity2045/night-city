@@ -34,6 +34,10 @@ public sealed partial class NCPharmaPrefilledComponent : Component
 
     [DataField]
     public float Mixing = 0.98f;
+
+    /// <summary>Share of foreign matter that got into the batch: a street line is never quite clean.</summary>
+    [DataField]
+    public float Contaminants;
 }
 
 public sealed partial class NCPharmaPrefilledSystem : EntitySystem
@@ -78,7 +82,7 @@ public sealed partial class NCPharmaPrefilledSystem : EntitySystem
             return;
 
         var units = (int) MathF.Ceiling(pack.Comp.Doses / profile.YieldMultiplier) + 1;
-        var inputs = new NCPharmaProductionInputs(units, pack.Comp.InputPurity, pack.Comp.Sterility, pack.Comp.Mixing, 0f);
+        var inputs = new NCPharmaProductionInputs(units, pack.Comp.InputPurity, pack.Comp.Sterility, pack.Comp.Mixing, 0f, pack.Comp.Contaminants);
         if (!_batches.TryCreateBatch(pack.Comp.Formula, pack.Comp.Profile, inputs, "factory", "factory line", out var batch))
         {
             Log.Error($"Prefilled pack {ToPrettyString(pack)} could not make a batch of {pack.Comp.Formula}.");
