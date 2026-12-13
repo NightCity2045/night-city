@@ -49,6 +49,13 @@ public sealed partial class NCPharmaBatchSystem
             OnSessionStarted,
             after: [typeof(NCRoundRestoreContextSystem)],
             before: [typeof(Content.Server._NC.Medical.Persistence.NCMedicalPersistenceSystem)]);
+        InitializeRoutes();
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        ShutdownRoutes();
     }
 
     private void OnRoundSnapshotCapture(NCRoundSnapshotCaptureEvent args)
@@ -56,6 +63,7 @@ public sealed partial class NCPharmaBatchSystem
         CaptureFormulas(args);
         CaptureJournal(args);
         CaptureKnowledge(args);
+        CaptureRoutes(args);
         CaptureUnknown(args);
         CaptureExperiments(args);
 
@@ -92,6 +100,7 @@ public sealed partial class NCPharmaBatchSystem
         _derived.Clear();
         _journal.Clear();
         _knowledge.Clear();
+        _routes.Clear();
         _experiments.Clear();
         _nextExperiment = 1;
         _nextBatchNumber = 1;
@@ -121,6 +130,7 @@ public sealed partial class NCPharmaBatchSystem
         });
         RestoreSection("journal", snapshotId, () => RestoreJournal(snapshotId), _journal.Clear);
         RestoreSection("knowledge", snapshotId, () => RestoreKnowledge(snapshotId), _knowledge.Clear);
+        RestoreSection("routes", snapshotId, () => RestoreRoutes(snapshotId), _routes.Clear);
         RestoreSection("experiments", snapshotId, () => RestoreExperiments(snapshotId), () =>
         {
             _experiments.Clear();

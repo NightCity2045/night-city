@@ -227,7 +227,8 @@ public sealed partial class NCPharmaRdSystem : EntitySystem
                 TryGetBeaker(console, out var beaker),
                 BeakerContents(beaker),
                 hasChip,
-                hasChip ? chip.Comp.Researched.Count(NCPharmaNodeIds.IsCore) : 0));
+                hasChip ? chip.Comp.Researched.Count(NCPharmaNodeIds.IsCore) : 0,
+                _batches.BuildRouteKnowledge()));
     }
 
     private NCPharmaReagentAmount[] BeakerContents(Entity<Content.Shared.Chemistry.Components.SolutionComponent> beaker)

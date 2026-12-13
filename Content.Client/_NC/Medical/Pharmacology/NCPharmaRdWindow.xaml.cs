@@ -112,6 +112,8 @@ public sealed partial class NCPharmaRdWindow : FancyWindow
         Refresh();
     }
 
+    private readonly Dictionary<string, NCPharmaRouteLevel> _routes = new();
+
     public void UpdateState(NCPharmaRdState state)
     {
         var previous = Selected()?.Id;
@@ -124,6 +126,9 @@ public sealed partial class NCPharmaRdWindow : FancyWindow
         _knowledge.Clear();
         foreach (var entry in state.Knowledge)
             _knowledge[entry.Id] = entry.State;
+        _routes.Clear();
+        foreach (var entry in state.Routes)
+            _routes[entry.Reagent] = entry.Level;
 
         _updating = true;
         FormulaList.Clear();
@@ -429,7 +434,7 @@ public sealed partial class NCPharmaRdWindow : FancyWindow
             }
 
             if (_prototypes.TryIndex<NCPharmaFeedstockPrototype>(options.OrderByDescending(option => option.Yield).First().Id, out var main))
-                AppendRecipe(text, main);
+                AppendRoute(text, main);
         }
 
         return text.ToString();
@@ -451,44 +456,104 @@ public sealed partial class NCPharmaRdWindow : FancyWindow
         return result.ToArray();
     }
 
-    /// <summary>The way to the raw material: the substrate from ordinary reagents, the broth from the substrate, then extraction.</summary>
-    private void AppendRecipe(StringBuilder text, NCPharmaFeedstockPrototype feedstock)
+    /// <summary>
+    /// The way to the raw material: the hand-made route that ends in the drug's crude, as far as the laboratory knows it.
+    /// A brewed step shows its recipe, a named one only its name, the last step may show its temperature, and the
+    /// rest is counted as unknown. Then the extractor refines the crude into a source canister.
+    /// </summary>
+    private void AppendRoute(StringBuilder text, NCPharmaFeedstockPrototype feedstock)
     {
-        var substrate = RecipeFor(feedstock.Substrate.Id);
-        text.AppendLine(Loc.GetString("nc-pharma-rd-materials-substrate",
-            ("name", ReagentName(feedstock.Substrate.Id)),
-            ("recipe", substrate ?? Loc.GetString("nc-pharma-rd-materials-supplied"))));
-        var broth = RecipeFor(feedstock.Broth.Id);
-        text.AppendLine(Loc.GetString("nc-pharma-rd-materials-broth",
-            ("name", ReagentName(feedstock.Broth.Id)),
-            ("recipe", broth ?? Loc.GetString("nc-pharma-rd-materials-supplied"))));
+        var route = new List<string>();
+        CollectRoute(feedstock.Broth.Id, route);
+        if (route.Count == 0)
+        {
+            text.AppendLine(Loc.GetString("nc-pharma-rd-materials-supplied"));
+            return;
+        }
+
+        text.AppendLine(Loc.GetString("nc-pharma-rd-route-title"));
+        var unknown = 0;
+        foreach (var reagent in route)
+        {
+            var level = _routes.GetValueOrDefault(reagent);
+            switch (level)
+            {
+                case NCPharmaRouteLevel.Brewed:
+                    text.AppendLine(Loc.GetString("nc-pharma-rd-route-brewed",
+                        ("name", ReagentName(reagent)), ("recipe", StepRecipe(reagent))));
+                    break;
+                case NCPharmaRouteLevel.Window when RouteMaker(reagent) is { } step:
+                    text.AppendLine(Loc.GetString("nc-pharma-rd-route-window", ("name", ReagentName(reagent)),
+                        ("min", step.MinimumTemperature.ToString("0")), ("max", step.MaximumTemperature.ToString("0"))));
+                    break;
+                case NCPharmaRouteLevel.Named:
+                case NCPharmaRouteLevel.Window:
+                    text.AppendLine(Loc.GetString("nc-pharma-rd-route-named", ("name", ReagentName(reagent))));
+                    break;
+                default:
+                    unknown++;
+                    break;
+            }
+        }
+
+        if (unknown > 0)
+            text.AppendLine(Loc.GetString("nc-pharma-rd-route-unknown", ("count", unknown)));
         text.Append(Loc.GetString("nc-pharma-rd-materials-extract"));
+    }
+
+    /// <summary>The step of a route that makes a reagent: route reactions are named NCPharmaMake + what they make.</summary>
+    private ReactionPrototype? RouteMaker(string reagent)
+    {
+        const string prefix = "NCPharma";
+        if (!reagent.StartsWith(prefix, StringComparison.Ordinal))
+            return null;
+        return _prototypes.TryIndex<ReactionPrototype>("NCPharmaMake" + reagent[prefix.Length..], out var step) &&
+               step.Products.ContainsKey(reagent)
+            ? step
+            : null;
+    }
+
+    private void CollectRoute(string reagent, List<string> into)
+    {
+        if (into.Contains(reagent) || RouteMaker(reagent) is not { } step)
+            return;
+
+        into.Add(reagent);
+        foreach (var input in step.Reactants.Keys)
+            CollectRoute(input.Id, into);
+    }
+
+    /// <summary>"2 amine base + 1 phosphorus, iron as catalyst, stirred, 350-370 K".</summary>
+    private string StepRecipe(string reagent)
+    {
+        if (RouteMaker(reagent) is not { } step)
+            return string.Empty;
+
+        var parts = step.Reactants
+            .Where(pair => !pair.Value.Catalyst)
+            .Select(pair => $"{pair.Value.Amount.Float():0.#} {ReagentName(pair.Key.Id)}");
+        var recipe = string.Join(" + ", parts);
+        foreach (var (id, reactant) in step.Reactants)
+        {
+            if (reactant.Catalyst)
+                recipe += Loc.GetString("nc-pharma-rd-route-catalyst", ("name", ReagentName(id.Id)));
+        }
+
+        if (step.MixingCategories is { Count: > 0 } mixers)
+        {
+            foreach (var mixer in mixers)
+            {
+                if (_prototypes.TryIndex(mixer, out var category))
+                    recipe += Loc.GetString("nc-pharma-rd-route-mixer", ("how", Loc.GetString(category.VerbText)));
+            }
+        }
+
+        return recipe + Loc.GetString("nc-pharma-rd-materials-between",
+            ("min", step.MinimumTemperature.ToString("0")), ("max", step.MaximumTemperature.ToString("0")));
     }
 
     private string ReagentName(string id) =>
         _prototypes.TryIndex<ReagentPrototype>(id, out var reagent) ? reagent.LocalizedName : id;
-
-    /// <summary>"2 protein + 1 lithium, 310-340 K": the reaction that makes a reagent, if players can make it.</summary>
-    private string? RecipeFor(string product)
-    {
-        foreach (var reaction in _prototypes.EnumeratePrototypes<ReactionPrototype>())
-        {
-            if (!reaction.Products.ContainsKey(product) || reaction.Reactants.Count == 0)
-                continue;
-
-            var parts = string.Join(" + ", reaction.Reactants.Select(pair =>
-                $"{pair.Value.Amount.Float():0.#} {ReagentName(pair.Key.Id)}"));
-            var temperature = reaction.MinimumTemperature > 0f
-                ? float.IsInfinity(reaction.MaximumTemperature)
-                    ? Loc.GetString("nc-pharma-rd-materials-above", ("min", reaction.MinimumTemperature.ToString("0")))
-                    : Loc.GetString("nc-pharma-rd-materials-between",
-                        ("min", reaction.MinimumTemperature.ToString("0")), ("max", reaction.MaximumTemperature.ToString("0")))
-                : string.Empty;
-            return parts + temperature;
-        }
-
-        return null;
-    }
 
     // ---- inventing a compound ----------------------------------------------------------------------------
 
@@ -813,7 +878,7 @@ public sealed partial class NCPharmaRdWindow : FancyWindow
                 ("formula", entry.FormulaId),
                 ("batch", entry.BatchCode.Length == 0 ? "-" : entry.BatchCode),
                 ("actor", entry.Actor),
-                ("detail", entry.Detail)));
+                ("detail", entry.Kind == NCPharmaJournalKind.RouteBrewed ? ReagentName(entry.Detail) : entry.Detail)));
         }
 
         return text.ToString();

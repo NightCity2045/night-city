@@ -372,12 +372,8 @@ nc-pharma-rd-materials-hint = Choose a core and the console shows what it is mad
 nc-pharma-rd-materials-core = [bold]{$name}[/bold]
 nc-pharma-rd-materials-none = Not made from any raw material yet.
 nc-pharma-rd-materials-kind = • raw material: [color=#58e6d9]{$kind}[/color], {$yield}% of the doses
-nc-pharma-rd-materials-substrate = Substrate [bold]{$name}[/bold]: {$recipe}
-nc-pharma-rd-materials-broth = Broth [bold]{$name}[/bold]: {$recipe}
 nc-pharma-rd-materials-supplied = only from a supplier
-nc-pharma-rd-materials-extract = Then the extraction station turns the broth into a source canister.
-nc-pharma-rd-materials-above = , warm above {$min} K
-nc-pharma-rd-materials-between = , warm, {$min} to {$max} K
+nc-pharma-rd-materials-between = , at {$min}-{$max} K
 nc-pharma-rd-unidentified = {$name} (not studied)
 nc-pharma-rd-lines-hint = Pick a line to see its card and to continue it: its nodes go onto the map, and a new version becomes the next one of the line.
 nc-pharma-rd-continue = Continue this line on the map

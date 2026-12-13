@@ -86,10 +86,9 @@ public sealed class NCPharmaFormulaComposeTest : GameTest
         {
             Assert.That(pair.SecondCompound?.Id, Is.EqualTo(Sedative));
             Assert.That(pairToxicity, Is.EqualTo(singleToxicity * NCPharmaBatchMath.CombinationToxicity).Within(0.001f));
-            // Both cores are neuro-organic, and both accept the immune kind at half the doses.
-            Assert.That(_batches.ResolveFeedstockYield(pair, "NCFeedstockNeuro"), Is.EqualTo(1f));
-            Assert.That(_batches.ResolveFeedstockYield(pair, "NCFeedstockImmune"), Is.EqualTo(0.5f));
-            Assert.That(_batches.ResolveFeedstockYield(pair, "NCFeedstockCardio"), Is.EqualTo(0f));
+            // Each core is made only from its own extract, so one canister cannot make the pair.
+            Assert.That(_batches.ResolveFeedstockYield(pair, "NCFeedstockTraumaAnalgesic"), Is.EqualTo(0f));
+            Assert.That(_batches.ResolveFeedstockYield(pair, "NCFeedstockVasopressor"), Is.EqualTo(0f));
         });
     }
 

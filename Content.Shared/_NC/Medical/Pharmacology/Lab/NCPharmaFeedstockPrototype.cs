@@ -25,8 +25,8 @@ public sealed partial class NCPharmaFeedstockPrototype : IPrototype
     public LocId Description { get; private set; }
 
     /// <summary>
-    /// The reagent a brew of this feedstock turns into. The extractor reads it out of a beaker, so a player
-    /// who brews raw material makes exactly this kind.
+    /// The crude a hand-made route of this drug ends in. The extractor reads it out of a jug, so a player who brews
+    /// the route makes exactly this kind.
     /// </summary>
     [DataField(required: true)]
     public ProtoId<ReagentPrototype> Broth { get; private set; }
@@ -38,9 +38,6 @@ public sealed partial class NCPharmaFeedstockPrototype : IPrototype
     [DataField(required: true)]
     public ProtoId<ReagentPrototype> Source { get; private set; }
 
-    /// <summary>The reagent that is brewed into the broth. The console shows how to make it.</summary>
-    [DataField(required: true)]
-    public ProtoId<ReagentPrototype> Substrate { get; private set; }
 }
 
 /// <summary>One feedstock a formula can be made from and what share of the doses it gives.</summary>

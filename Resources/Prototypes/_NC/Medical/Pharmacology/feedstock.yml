@@ -2,610 +2,361 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
-# Raw material comes in kinds. Every compound is made from one main kind and, with a poorer yield, from a few others.
-# Players can brew a kind themselves: a typed substrate warmed with ethanol from the chemical dispenser gives a broth of
-# that kind, and the extractor turns the broth into a source canister of the same kind.
+# Raw material is the refined extract of one drug. The crude of a drug is brewed by hand (routes.yml), the extractor
+# reads it out of a jug and pours the refined reagent into a source canister, and the synthesizer only takes a canister
+# of the drug a formula is made of. A formula with two cores takes two canisters.
 
 - type: ncPharmaFeedstock
-  id: NCFeedstockNeuro
-  name: nc-pharma-feedstock-neuro
-  description: nc-pharma-feedstock-neuro-desc
-  broth: NCPharmaBrothNeuro
-  source: NCPharmaSourceNeuro
-  substrate: NCPharmaSubstrateNeuro
+  id: NCFeedstockTraumaAnalgesic
+  name: nc-pharma-feedstock-trauma-analgesic
+  description: nc-pharma-feedstock-trauma-analgesic-desc
+  broth: NCPharmaCrudeTraumaAnalgesic
+  source: NCPharmaRefinedTraumaAnalgesic
 
 - type: ncPharmaFeedstock
-  id: NCFeedstockCardio
-  name: nc-pharma-feedstock-cardio
-  description: nc-pharma-feedstock-cardio-desc
-  broth: NCPharmaBrothCardio
-  source: NCPharmaSourceCardio
-  substrate: NCPharmaSubstrateCardio
+  id: NCFeedstockMaintenanceAnalgesic
+  name: nc-pharma-feedstock-maintenance-analgesic
+  description: nc-pharma-feedstock-maintenance-analgesic-desc
+  broth: NCPharmaCrudeMaintenanceAnalgesic
+  source: NCPharmaRefinedMaintenanceAnalgesic
 
 - type: ncPharmaFeedstock
-  id: NCFeedstockHemato
-  name: nc-pharma-feedstock-hemato
-  description: nc-pharma-feedstock-hemato-desc
-  broth: NCPharmaBrothHemato
-  source: NCPharmaSourceHemato
-  substrate: NCPharmaSubstrateHemato
+  id: NCFeedstockSurgicalAnesthetic
+  name: nc-pharma-feedstock-surgical-anesthetic
+  description: nc-pharma-feedstock-surgical-anesthetic-desc
+  broth: NCPharmaCrudeSurgicalAnesthetic
+  source: NCPharmaRefinedSurgicalAnesthetic
 
 - type: ncPharmaFeedstock
-  id: NCFeedstockMicrobial
-  name: nc-pharma-feedstock-microbial
-  description: nc-pharma-feedstock-microbial-desc
-  broth: NCPharmaBrothMicrobial
-  source: NCPharmaSourceMicrobial
-  substrate: NCPharmaSubstrateMicrobial
+  id: NCFeedstockSedative
+  name: nc-pharma-feedstock-sedative
+  description: nc-pharma-feedstock-sedative-desc
+  broth: NCPharmaCrudeSedative
+  source: NCPharmaRefinedSedative
 
 - type: ncPharmaFeedstock
-  id: NCFeedstockImmune
-  name: nc-pharma-feedstock-immune
-  description: nc-pharma-feedstock-immune-desc
-  broth: NCPharmaBrothImmune
-  source: NCPharmaSourceImmune
-  substrate: NCPharmaSubstrateImmune
+  id: NCFeedstockKnockout
+  name: nc-pharma-feedstock-knockout
+  description: nc-pharma-feedstock-knockout-desc
+  broth: NCPharmaCrudeKnockout
+  source: NCPharmaRefinedKnockout
 
-# --- Reagents players brew from ---------------------------------------------------------------------------------
-- type: reagent
-  id: NCPharmaSubstrateNeuro
-  name: reagent-name-nc-pharma-substrate-neuro
-  group: Biological
-  desc: reagent-desc-nc-pharma-substrate-neuro
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#8E6BB5"
+- type: ncPharmaFeedstock
+  id: NCFeedstockStimulant
+  name: nc-pharma-feedstock-stimulant
+  description: nc-pharma-feedstock-stimulant-desc
+  broth: NCPharmaCrudeStimulant
+  source: NCPharmaRefinedStimulant
 
-- type: reagent
-  id: NCPharmaBrothNeuro
-  name: reagent-name-nc-pharma-broth-neuro
-  group: Biological
-  desc: reagent-desc-nc-pharma-broth-neuro
-  physicalDesc: reagent-physical-desc-opaque
-  flavor: bitter
-  color: "#8E6BB5"
+- type: ncPharmaFeedstock
+  id: NCFeedstockAlertness
+  name: nc-pharma-feedstock-alertness
+  description: nc-pharma-feedstock-alertness-desc
+  broth: NCPharmaCrudeAlertness
+  source: NCPharmaRefinedAlertness
 
-- type: reagent
-  id: NCPharmaSubstrateCardio
-  name: reagent-name-nc-pharma-substrate-cardio
-  group: Biological
-  desc: reagent-desc-nc-pharma-substrate-cardio
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#C2455A"
+- type: ncPharmaFeedstock
+  id: NCFeedstockX17
+  name: nc-pharma-feedstock-x17
+  description: nc-pharma-feedstock-x17-desc
+  broth: NCPharmaCrudeX17
+  source: NCPharmaRefinedX17
 
-- type: reagent
-  id: NCPharmaBrothCardio
-  name: reagent-name-nc-pharma-broth-cardio
-  group: Biological
-  desc: reagent-desc-nc-pharma-broth-cardio
-  physicalDesc: reagent-physical-desc-opaque
-  flavor: bitter
-  color: "#C2455A"
+- type: ncPharmaFeedstock
+  id: NCFeedstockRespiratoryStimulant
+  name: nc-pharma-feedstock-respiratory-stimulant
+  description: nc-pharma-feedstock-respiratory-stimulant-desc
+  broth: NCPharmaCrudeRespiratoryStimulant
+  source: NCPharmaRefinedRespiratoryStimulant
 
-- type: reagent
-  id: NCPharmaSubstrateHemato
-  name: reagent-name-nc-pharma-substrate-hemato
-  group: Biological
-  desc: reagent-desc-nc-pharma-substrate-hemato
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#9B2D30"
+- type: ncPharmaFeedstock
+  id: NCFeedstockCombatStimulant
+  name: nc-pharma-feedstock-combat-stimulant
+  description: nc-pharma-feedstock-combat-stimulant-desc
+  broth: NCPharmaCrudeCombatStimulant
+  source: NCPharmaRefinedCombatStimulant
 
-- type: reagent
-  id: NCPharmaBrothHemato
-  name: reagent-name-nc-pharma-broth-hemato
-  group: Biological
-  desc: reagent-desc-nc-pharma-broth-hemato
-  physicalDesc: reagent-physical-desc-opaque
-  flavor: bitter
-  color: "#9B2D30"
+- type: ncPharmaFeedstock
+  id: NCFeedstockReflexBooster
+  name: nc-pharma-feedstock-reflex-booster
+  description: nc-pharma-feedstock-reflex-booster-desc
+  broth: NCPharmaCrudeReflexBooster
+  source: NCPharmaRefinedReflexBooster
 
-- type: reagent
-  id: NCPharmaSubstrateMicrobial
-  name: reagent-name-nc-pharma-substrate-microbial
-  group: Biological
-  desc: reagent-desc-nc-pharma-substrate-microbial
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#5FA14C"
+- type: ncPharmaFeedstock
+  id: NCFeedstockBerserk
+  name: nc-pharma-feedstock-berserk
+  description: nc-pharma-feedstock-berserk-desc
+  broth: NCPharmaCrudeBerserk
+  source: NCPharmaRefinedBerserk
 
-- type: reagent
-  id: NCPharmaBrothMicrobial
-  name: reagent-name-nc-pharma-broth-microbial
-  group: Biological
-  desc: reagent-desc-nc-pharma-broth-microbial
-  physicalDesc: reagent-physical-desc-opaque
-  flavor: bitter
-  color: "#5FA14C"
+- type: ncPharmaFeedstock
+  id: NCFeedstockDermalHardener
+  name: nc-pharma-feedstock-dermal-hardener
+  description: nc-pharma-feedstock-dermal-hardener-desc
+  broth: NCPharmaCrudeDermalHardener
+  source: NCPharmaRefinedDermalHardener
 
-- type: reagent
-  id: NCPharmaSubstrateImmune
-  name: reagent-name-nc-pharma-substrate-immune
-  group: Biological
-  desc: reagent-desc-nc-pharma-substrate-immune
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#4A90B8"
+- type: ncPharmaFeedstock
+  id: NCFeedstockSteadyHand
+  name: nc-pharma-feedstock-steady-hand
+  description: nc-pharma-feedstock-steady-hand-desc
+  broth: NCPharmaCrudeSteadyHand
+  source: NCPharmaRefinedSteadyHand
 
-- type: reagent
-  id: NCPharmaBrothImmune
-  name: reagent-name-nc-pharma-broth-immune
-  group: Biological
-  desc: reagent-desc-nc-pharma-broth-immune
-  physicalDesc: reagent-physical-desc-opaque
-  flavor: bitter
-  color: "#4A90B8"
+- type: ncPharmaFeedstock
+  id: NCFeedstockBlackLace
+  name: nc-pharma-feedstock-black-lace
+  description: nc-pharma-feedstock-black-lace-desc
+  broth: NCPharmaCrudeBlackLace
+  source: NCPharmaRefinedBlackLace
 
+- type: ncPharmaFeedstock
+  id: NCFeedstockVasopressor
+  name: nc-pharma-feedstock-vasopressor
+  description: nc-pharma-feedstock-vasopressor-desc
+  broth: NCPharmaCrudeVasopressor
+  source: NCPharmaRefinedVasopressor
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockVasodilator
+  name: nc-pharma-feedstock-vasodilator
+  description: nc-pharma-feedstock-vasodilator-desc
+  broth: NCPharmaCrudeVasodilator
+  source: NCPharmaRefinedVasodilator
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockAntiarrhythmic
+  name: nc-pharma-feedstock-antiarrhythmic
+  description: nc-pharma-feedstock-antiarrhythmic-desc
+  broth: NCPharmaCrudeAntiarrhythmic
+  source: NCPharmaRefinedAntiarrhythmic
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockProcoagulant
+  name: nc-pharma-feedstock-procoagulant
+  description: nc-pharma-feedstock-procoagulant-desc
+  broth: NCPharmaCrudeProcoagulant
+  source: NCPharmaRefinedProcoagulant
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockAnticoagulant
+  name: nc-pharma-feedstock-anticoagulant
+  description: nc-pharma-feedstock-anticoagulant-desc
+  broth: NCPharmaCrudeAnticoagulant
+  source: NCPharmaRefinedAnticoagulant
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockSyntheticOxygenCarrier
+  name: nc-pharma-feedstock-synthetic-oxygen-carrier
+  description: nc-pharma-feedstock-synthetic-oxygen-carrier-desc
+  broth: NCPharmaCrudeSyntheticOxygenCarrier
+  source: NCPharmaRefinedSyntheticOxygenCarrier
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockBroadAntibiotic
+  name: nc-pharma-feedstock-broad-antibiotic
+  description: nc-pharma-feedstock-broad-antibiotic-desc
+  broth: NCPharmaCrudeBroadAntibiotic
+  source: NCPharmaRefinedBroadAntibiotic
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockGramPositiveAntibiotic
+  name: nc-pharma-feedstock-gram-positive-antibiotic
+  description: nc-pharma-feedstock-gram-positive-antibiotic-desc
+  broth: NCPharmaCrudeGramPositiveAntibiotic
+  source: NCPharmaRefinedGramPositiveAntibiotic
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockGramNegativeAntibiotic
+  name: nc-pharma-feedstock-gram-negative-antibiotic
+  description: nc-pharma-feedstock-gram-negative-antibiotic-desc
+  broth: NCPharmaCrudeGramNegativeAntibiotic
+  source: NCPharmaRefinedGramNegativeAntibiotic
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockAntitoxin
+  name: nc-pharma-feedstock-antitoxin
+  description: nc-pharma-feedstock-antitoxin-desc
+  broth: NCPharmaCrudeAntitoxin
+  source: NCPharmaRefinedAntitoxin
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockSedationReversal
+  name: nc-pharma-feedstock-sedation-reversal
+  description: nc-pharma-feedstock-sedation-reversal-desc
+  broth: NCPharmaCrudeSedationReversal
+  source: NCPharmaRefinedSedationReversal
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockStimulantReversal
+  name: nc-pharma-feedstock-stimulant-reversal
+  description: nc-pharma-feedstock-stimulant-reversal-desc
+  broth: NCPharmaCrudeStimulantReversal
+  source: NCPharmaRefinedStimulantReversal
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockImmunosuppressant
+  name: nc-pharma-feedstock-immunosuppressant
+  description: nc-pharma-feedstock-immunosuppressant-desc
+  broth: NCPharmaCrudeImmunosuppressant
+  source: NCPharmaRefinedImmunosuppressant
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockTissueAccelerant
+  name: nc-pharma-feedstock-tissue-accelerant
+  description: nc-pharma-feedstock-tissue-accelerant-desc
+  broth: NCPharmaCrudeTissueAccelerant
+  source: NCPharmaRefinedTissueAccelerant
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockOrganRestorative
+  name: nc-pharma-feedstock-organ-restorative
+  description: nc-pharma-feedstock-organ-restorative-desc
+  broth: NCPharmaCrudeOrganRestorative
+  source: NCPharmaRefinedOrganRestorative
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockRegenerativeNanites
+  name: nc-pharma-feedstock-regenerative-nanites
+  description: nc-pharma-feedstock-regenerative-nanites-desc
+  broth: NCPharmaCrudeRegenerativeNanites
+  source: NCPharmaRefinedRegenerativeNanites
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockCyberwareCoolant
+  name: nc-pharma-feedstock-cyberware-coolant
+  description: nc-pharma-feedstock-cyberware-coolant-desc
+  broth: NCPharmaCrudeCyberwareCoolant
+  source: NCPharmaRefinedCyberwareCoolant
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockImplantServiceGel
+  name: nc-pharma-feedstock-implant-service-gel
+  description: nc-pharma-feedstock-implant-service-gel-desc
+  broth: NCPharmaCrudeImplantServiceGel
+  source: NCPharmaRefinedImplantServiceGel
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockNeuralStabilizer
+  name: nc-pharma-feedstock-neural-stabilizer
+  description: nc-pharma-feedstock-neural-stabilizer-desc
+  broth: NCPharmaCrudeNeuralStabilizer
+  source: NCPharmaRefinedNeuralStabilizer
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockNeuralRestorative
+  name: nc-pharma-feedstock-neural-restorative
+  description: nc-pharma-feedstock-neural-restorative-desc
+  broth: NCPharmaCrudeNeuralRestorative
+  source: NCPharmaRefinedNeuralRestorative
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockCombinedNeuralSupport
+  name: nc-pharma-feedstock-combined-neural-support
+  description: nc-pharma-feedstock-combined-neural-support-desc
+  broth: NCPharmaCrudeCombinedNeuralSupport
+  source: NCPharmaRefinedCombinedNeuralSupport
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockSynthcoke
+  name: nc-pharma-feedstock-synthcoke
+  description: nc-pharma-feedstock-synthcoke-desc
+  broth: NCPharmaCrudeSynthcoke
+  source: NCPharmaRefinedSynthcoke
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockGlitter
+  name: nc-pharma-feedstock-glitter
+  description: nc-pharma-feedstock-glitter-desc
+  broth: NCPharmaCrudeGlitter
+  source: NCPharmaRefinedGlitter
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockBlueGlass
+  name: nc-pharma-feedstock-blue-glass
+  description: nc-pharma-feedstock-blue-glass-desc
+  broth: NCPharmaCrudeBlueGlass
+  source: NCPharmaRefinedBlueGlass
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockBoost
+  name: nc-pharma-feedstock-boost
+  description: nc-pharma-feedstock-boost-desc
+  broth: NCPharmaCrudeBoost
+  source: NCPharmaRefinedBoost
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockSmash
+  name: nc-pharma-feedstock-smash
+  description: nc-pharma-feedstock-smash-desc
+  broth: NCPharmaCrudeSmash
+  source: NCPharmaRefinedSmash
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockEuphoric
+  name: nc-pharma-feedstock-euphoric
+  description: nc-pharma-feedstock-euphoric-desc
+  broth: NCPharmaCrudeEuphoric
+  source: NCPharmaRefinedEuphoric
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockSocial
+  name: nc-pharma-feedstock-social
+  description: nc-pharma-feedstock-social-desc
+  broth: NCPharmaCrudeSocial
+  source: NCPharmaRefinedSocial
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockToxinHepatic
+  name: nc-pharma-feedstock-toxin-hepatic
+  description: nc-pharma-feedstock-toxin-hepatic-desc
+  broth: NCPharmaCrudeToxinHepatic
+  source: NCPharmaRefinedToxinHepatic
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockToxinOcular
+  name: nc-pharma-feedstock-toxin-ocular
+  description: nc-pharma-feedstock-toxin-ocular-desc
+  broth: NCPharmaCrudeToxinOcular
+  source: NCPharmaRefinedToxinOcular
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockToxinCardiac
+  name: nc-pharma-feedstock-toxin-cardiac
+  description: nc-pharma-feedstock-toxin-cardiac-desc
+  broth: NCPharmaCrudeToxinCardiac
+  source: NCPharmaRefinedToxinCardiac
+
+- type: ncPharmaFeedstock
+  id: NCFeedstockToxinNeural
+  name: nc-pharma-feedstock-toxin-neural
+  description: nc-pharma-feedstock-toxin-neural-desc
+  broth: NCPharmaCrudeToxinNeural
+  source: NCPharmaRefinedToxinNeural
+
+# The toxic residue of a route. Its share of a canister becomes hidden contamination of every batch made from it.
 - type: reagent
   id: NCPharmaSludge
   name: reagent-name-nc-pharma-sludge
-  group: Biological
+  group: NCPharma
   desc: reagent-desc-nc-pharma-sludge
   physicalDesc: reagent-physical-desc-murky
   flavor: bitter
   color: "#3A2A1B"
 
-# Two parts of a substrate and one part of ethanol, kept warm, give a broth of the substrate's kind and a little residue.
-- type: reaction
-  id: NCPharmaBrewNeuro
-  minTemp: 330
-  maxTemp: 380
-  reactants:
-    NCPharmaSubstrateNeuro:
-      amount: 2
-    Ethanol:
-      amount: 1
-  products:
-    NCPharmaBrothNeuro: 2.7
-    NCPharmaImpurity: 0.3
-
-- type: reaction
-  id: NCPharmaBrewCardio
-  minTemp: 330
-  maxTemp: 380
-  reactants:
-    NCPharmaSubstrateCardio:
-      amount: 2
-    Ethanol:
-      amount: 1
-  products:
-    NCPharmaBrothCardio: 2.7
-    NCPharmaImpurity: 0.3
-
-- type: reaction
-  id: NCPharmaBrewHemato
-  minTemp: 330
-  maxTemp: 380
-  reactants:
-    NCPharmaSubstrateHemato:
-      amount: 2
-    Ethanol:
-      amount: 1
-  products:
-    NCPharmaBrothHemato: 2.7
-    NCPharmaImpurity: 0.3
-
-- type: reaction
-  id: NCPharmaBrewMicrobial
-  minTemp: 330
-  maxTemp: 380
-  reactants:
-    NCPharmaSubstrateMicrobial:
-      amount: 2
-    Ethanol:
-      amount: 1
-  products:
-    NCPharmaBrothMicrobial: 2.7
-    NCPharmaImpurity: 0.3
-
-- type: reaction
-  id: NCPharmaBrewImmune
-  minTemp: 330
-  maxTemp: 380
-  reactants:
-    NCPharmaSubstrateImmune:
-      amount: 2
-    Ethanol:
-      amount: 1
-  products:
-    NCPharmaBrothImmune: 2.7
-    NCPharmaImpurity: 0.3
-
-# --- Source material: what the extractor pours into a canister -----------------------------------------------------
-
-- type: reagent
-  id: NCPharmaSourceNeuro
-  name: reagent-name-nc-pharma-source-neuro
-  group: Biological
-  desc: reagent-desc-nc-pharma-source-neuro
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#8E6BB5"
-
-- type: reagent
-  id: NCPharmaSourceCardio
-  name: reagent-name-nc-pharma-source-cardio
-  group: Biological
-  desc: reagent-desc-nc-pharma-source-cardio
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#C2455A"
-
-- type: reagent
-  id: NCPharmaSourceHemato
-  name: reagent-name-nc-pharma-source-hemato
-  group: Biological
-  desc: reagent-desc-nc-pharma-source-hemato
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#9B2D30"
-
-- type: reagent
-  id: NCPharmaSourceMicrobial
-  name: reagent-name-nc-pharma-source-microbial
-  group: Biological
-  desc: reagent-desc-nc-pharma-source-microbial
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#5FA14C"
-
-- type: reagent
-  id: NCPharmaSourceImmune
-  name: reagent-name-nc-pharma-source-immune
-  group: Biological
-  desc: reagent-desc-nc-pharma-source-immune
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: bitter
-  color: "#4A90B8"
-
 # A neutral filler. It dilutes whatever it is mixed into and does nothing else.
 - type: reagent
   id: NCPharmaImpurity
   name: reagent-name-nc-pharma-impurity
-  group: Biological
+  group: NCPharma
   desc: reagent-desc-nc-pharma-impurity
   physicalDesc: reagent-physical-desc-murky
   flavor: bitter
   color: "#6B6F57"
 
-# --- Substrate is made, not found: warm organic matter and one reagent of the kind's own chemistry -----------------
-
-- type: reaction
-  id: NCPharmaMakeSubstrateNeuro
-  minTemp: 310
-  maxTemp: 340
-  reactants:
-    Protein:
-      amount: 2
-    Lithium:
-      amount: 1
-    Phosphorus:
-      amount: 1
-  products:
-    NCPharmaSubstrateNeuro: 4
-
-- type: reaction
-  id: NCPharmaMakeSubstrateCardio
-  minTemp: 310
-  maxTemp: 340
-  reactants:
-    Blood:
-      amount: 2
-    Potassium:
-      amount: 1
-    Sugar:
-      amount: 1
-  products:
-    NCPharmaSubstrateCardio: 4
-
-- type: reaction
-  id: NCPharmaMakeSubstrateHemato
-  minTemp: 310
-  maxTemp: 340
-  reactants:
-    Blood:
-      amount: 2
-    Iron:
-      amount: 1
-    Protein:
-      amount: 1
-  products:
-    NCPharmaSubstrateHemato: 4
-
-- type: reaction
-  id: NCPharmaMakeSubstrateMicrobial
-  minTemp: 310
-  maxTemp: 340
-  reactants:
-    Nutriment:
-      amount: 2
-    Sugar:
-      amount: 1
-    Ammonia:
-      amount: 1
-  products:
-    NCPharmaSubstrateMicrobial: 4
-
-- type: reaction
-  id: NCPharmaMakeSubstrateImmune
-  minTemp: 310
-  maxTemp: 340
-  reactants:
-    Protein:
-      amount: 2
-    Nutriment:
-      amount: 1
-    Sodium:
-      amount: 1
-  products:
-    NCPharmaSubstrateImmune: 4
-
-# Overheat a broth and it spoils into sludge, which later ends up as contamination in the extract.
-- type: reaction
-  id: NCPharmaSpoilNeuro
-  minTemp: 400
-  reactants:
-    NCPharmaBrothNeuro:
-      amount: 1
-  products:
-    NCPharmaSludge: 1
-
-- type: reaction
-  id: NCPharmaSpoilCardio
-  minTemp: 400
-  reactants:
-    NCPharmaBrothCardio:
-      amount: 1
-  products:
-    NCPharmaSludge: 1
-
-- type: reaction
-  id: NCPharmaSpoilHemato
-  minTemp: 400
-  reactants:
-    NCPharmaBrothHemato:
-      amount: 1
-  products:
-    NCPharmaSludge: 1
-
-- type: reaction
-  id: NCPharmaSpoilMicrobial
-  minTemp: 400
-  reactants:
-    NCPharmaBrothMicrobial:
-      amount: 1
-  products:
-    NCPharmaSludge: 1
-
-- type: reaction
-  id: NCPharmaSpoilImmune
-  minTemp: 400
-  reactants:
-    NCPharmaBrothImmune:
-      amount: 1
-  products:
-    NCPharmaSludge: 1
-
-- type: entity
-  parent: Jug
-  id: NCPharmaSubstrateNeuroJug
-  suffix: substrate
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-substrate-neuro
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaSubstrateNeuro
-        Quantity: 150
-
-- type: entity
-  parent: Jug
-  id: NCPharmaSubstrateCardioJug
-  suffix: substrate
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-substrate-cardio
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaSubstrateCardio
-        Quantity: 150
-
-- type: entity
-  parent: Jug
-  id: NCPharmaSubstrateHematoJug
-  suffix: substrate
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-substrate-hemato
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaSubstrateHemato
-        Quantity: 150
-
-- type: entity
-  parent: Jug
-  id: NCPharmaSubstrateMicrobialJug
-  suffix: substrate
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-substrate-microbial
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaSubstrateMicrobial
-        Quantity: 150
-
-- type: entity
-  parent: Jug
-  id: NCPharmaSubstrateImmuneJug
-  suffix: substrate
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-substrate-immune
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaSubstrateImmune
-        Quantity: 150
-
-# --- Raw material of each kind: a jug of broth, diluted and spoiled the way the supplier made it -------------------------
-
-- type: entity
-  parent: NCPharmaRawBiomass
-  id: NCPharmaRawBiomassNeuro
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-neuro
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothNeuro
-        Quantity: 50
-      - ReagentId: NCPharmaImpurity
-        Quantity: 22
-      - ReagentId: NCPharmaSludge
-        Quantity: 5
-
-- type: entity
-  parent: NCPharmaRawCorporateStock
-  id: NCPharmaRawCorporateNeuro
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-neuro
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothNeuro
-        Quantity: 40
-      - ReagentId: NCPharmaImpurity
-        Quantity: 4
-
-- type: entity
-  parent: NCPharmaRawBiomass
-  id: NCPharmaRawBiomassCardio
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-cardio
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothCardio
-        Quantity: 50
-      - ReagentId: NCPharmaImpurity
-        Quantity: 22
-      - ReagentId: NCPharmaSludge
-        Quantity: 5
-
-- type: entity
-  parent: NCPharmaRawCorporateStock
-  id: NCPharmaRawCorporateCardio
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-cardio
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothCardio
-        Quantity: 40
-      - ReagentId: NCPharmaImpurity
-        Quantity: 4
-
-- type: entity
-  parent: NCPharmaRawBiomass
-  id: NCPharmaRawBiomassHemato
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-hemato
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothHemato
-        Quantity: 50
-      - ReagentId: NCPharmaImpurity
-        Quantity: 22
-      - ReagentId: NCPharmaSludge
-        Quantity: 5
-
-- type: entity
-  parent: NCPharmaRawCorporateStock
-  id: NCPharmaRawCorporateHemato
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-hemato
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothHemato
-        Quantity: 40
-      - ReagentId: NCPharmaImpurity
-        Quantity: 4
-
-- type: entity
-  parent: NCPharmaRawBiomass
-  id: NCPharmaRawBiomassMicrobial
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-microbial
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothMicrobial
-        Quantity: 50
-      - ReagentId: NCPharmaImpurity
-        Quantity: 22
-      - ReagentId: NCPharmaSludge
-        Quantity: 5
-
-- type: entity
-  parent: NCPharmaRawCorporateStock
-  id: NCPharmaRawCorporateMicrobial
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-microbial
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothMicrobial
-        Quantity: 40
-      - ReagentId: NCPharmaImpurity
-        Quantity: 4
-
-- type: entity
-  parent: NCPharmaRawBiomass
-  id: NCPharmaRawBiomassImmune
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-immune
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothImmune
-        Quantity: 50
-      - ReagentId: NCPharmaImpurity
-        Quantity: 22
-      - ReagentId: NCPharmaSludge
-        Quantity: 5
-
-- type: entity
-  parent: NCPharmaRawCorporateStock
-  id: NCPharmaRawCorporateImmune
-  components:
-  - type: Label
-    localizedLabel: reagent-name-nc-pharma-broth-immune
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: NCPharmaBrothImmune
-        Quantity: 40
-      - ReagentId: NCPharmaImpurity
-        Quantity: 4
-
-# --- Stock for brewing substrate ----------------------------------------------------------------------------------
-# Organic matter comes in jugs; the rest of a recipe is chemistry from the dispenser, and blood from the blood bank.
+# Organic stock for the routes comes in jugs; the rest of a recipe is chemistry from the dispenser, ordinary
+# medicines and blood from the blood bank.
 - type: entity
   parent: Jug
   id: NCPharmaProteinJug

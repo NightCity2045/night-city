@@ -68,6 +68,7 @@ public enum NCPharmaJournalKind : byte
     Approved,
     Experiment,
     Note,
+    RouteBrewed,
 }
 
 /// <summary>The five branches of the formula tree.</summary>

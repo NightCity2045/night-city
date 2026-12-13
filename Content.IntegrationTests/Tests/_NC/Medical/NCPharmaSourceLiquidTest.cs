@@ -43,11 +43,11 @@ public sealed class NCPharmaSourceLiquidTest : GameTest
         var canister = SEntMan.SpawnEntity("NCPharmaSourceCanister", Spot());
         Assert.That(_sources.TryRead(canister, out _), Is.False, "an empty canister holds no source");
 
-        Assert.That(_sources.Fill(canister, "NCFeedstockCardio", 20f, 0.8f, 0.1f), Is.True);
+        Assert.That(_sources.Fill(canister, "NCFeedstockVasopressor", 20f, 0.8f, 0.1f), Is.True);
         Assert.That(_sources.TryRead(canister, out var reading), Is.True);
         Assert.Multiple(() =>
         {
-            Assert.That(reading.Feedstock, Is.EqualTo("NCFeedstockCardio"));
+            Assert.That(reading.Feedstock, Is.EqualTo("NCFeedstockVasopressor"));
             Assert.That(reading.Units, Is.EqualTo(20f).Within(0.1f));
             Assert.That(reading.Purity, Is.EqualTo(0.8f).Within(0.02f));
             Assert.That(reading.Contaminants, Is.EqualTo(0.1f).Within(0.02f));
@@ -83,51 +83,9 @@ public sealed class NCPharmaSourceLiquidTest : GameTest
         Assert.That(_sources.TryRead(canister, out var clean), Is.True);
 
         Assert.That(_solutions.TryGetDrainableSolution(canister, out var soln, out _), Is.True);
-        Assert.That(_solutions.TryAddReagent(soln!.Value, "NCPharmaSourceHemato", 15f), Is.True);
+        Assert.That(_solutions.TryAddReagent(soln!.Value, "NCPharmaRefinedAntitoxin", 15f), Is.True);
         Assert.That(_sources.TryRead(canister, out var mixed), Is.True);
         Assert.That(mixed.Purity, Is.LessThan(clean.Purity), "a second kind counts as impurity");
-    }
-
-    [Test]
-    [RunOnSide(Side.Server)]
-    public void SubstrateIsMadeFromOrdinaryReagents()
-    {
-        var recipes = new (string Substrate, (string Reagent, float Amount)[] Inputs)[]
-        {
-            ("NCPharmaSubstrateNeuro", [("Protein", 20), ("Lithium", 10), ("Phosphorus", 10)]),
-            ("NCPharmaSubstrateCardio", [("Blood", 20), ("Potassium", 10), ("Sugar", 10)]),
-            ("NCPharmaSubstrateHemato", [("Blood", 20), ("Iron", 10), ("Protein", 10)]),
-            ("NCPharmaSubstrateMicrobial", [("Nutriment", 20), ("Sugar", 10), ("Ammonia", 10)]),
-            ("NCPharmaSubstrateImmune", [("Protein", 20), ("Nutriment", 10), ("Sodium", 10)]),
-        };
-
-        _maps.CreateMap(out var map);
-        foreach (var (substrate, inputs) in recipes)
-        {
-            var beaker = SEntMan.SpawnEntity("Beaker", new MapCoordinates(Vector2.Zero, map));
-            Assert.That(_solutions.TryGetSolution(beaker, "beaker", out var soln, out _), Is.True);
-            _solutions.SetTemperature(soln!.Value, 320f);
-            foreach (var (reagent, amount) in inputs)
-                Assert.That(_solutions.TryAddReagent(soln.Value, reagent, amount), Is.True);
-
-            Assert.That((float) soln.Value.Comp.Solution.GetTotalPrototypeQuantity(substrate),
-                Is.GreaterThan(30f), $"{substrate} must come out of its recipe");
-        }
-    }
-
-    [Test]
-    [RunOnSide(Side.Server)]
-    public void ReadyMadeRawMaterialIsAJugOfBroth()
-    {
-        foreach (var kind in new[] { "Neuro", "Cardio", "Hemato", "Microbial", "Immune" })
-        {
-            foreach (var grade in new[] { "Biomass", "Corporate" })
-            {
-                var raw = SEntMan.SpawnEntity($"NCPharmaRaw{grade}{kind}", Spot());
-                Assert.That(_solutions.TryGetDrainableSolution(raw, out _, out var contents), Is.True);
-                Assert.That((float) contents!.GetTotalPrototypeQuantity($"NCPharmaBroth{kind}"), Is.GreaterThan(30f));
-            }
-        }
     }
 
     [Test]
@@ -150,7 +108,11 @@ public sealed class NCPharmaSourceLiquidTest : GameTest
         Assert.That(slots.TryInsert(extractor, "waste", wasteCanister, user), Is.True);
         SEntMan.GetComponent<Content.Server.Power.Components.ApcPowerReceiverComponent>(extractor).Powered = true;
 
-        var jug = SEntMan.SpawnEntity("NCPharmaRawCorporateHemato", at);
+        // A brewed crude of procoagulant with a little residue in it, as a player would leave it.
+        var jug = SEntMan.SpawnEntity("Jug", at);
+        Assert.That(_solutions.TryGetDrainableSolution(jug, out var brew, out _), Is.True);
+        Assert.That(_solutions.TryAddReagent(brew!.Value, "NCPharmaCrudeProcoagulant", 40f), Is.True);
+        Assert.That(_solutions.TryAddReagent(brew.Value, "NCPharmaMurk", 5f), Is.True);
         Assert.That(slots.TryInsert(extractor, "material", jug, user), Is.True);
 
         var done = new NCPharmaExtractDoAfterEvent();
@@ -168,7 +130,7 @@ public sealed class NCPharmaSourceLiquidTest : GameTest
         {
             if (!_sources.TryRead(uid, out var reading))
                 continue;
-            if (reading.Feedstock != "NCFeedstockHemato")
+            if (reading.Feedstock != "NCFeedstockProcoagulant")
                 continue; // canisters of other tests share the pooled server
 
             canisterFound = true;

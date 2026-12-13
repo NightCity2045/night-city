@@ -39,7 +39,7 @@ public sealed class NCPharmaComplexityTests
     }
 
     [Test]
-    public void HigherTiersAskForPurerMaterialAndMoreReagents()
+    public void HigherTiersAskForPurerMaterialAndCostMore()
     {
         for (var tier = NCPharmaComplexity.MinimumTier; tier < NCPharmaComplexity.MaximumTier; tier++)
         {
@@ -48,11 +48,6 @@ public sealed class NCPharmaComplexityTests
             Assert.That(NCPharmaComplexity.BaseDosePrice(tier + 1),
                 Is.GreaterThan(NCPharmaComplexity.BaseDosePrice(tier)));
         }
-
-        Assert.That(NCPharmaComplexity.CatalystUnits(1), Is.Zero);
-        Assert.That(NCPharmaComplexity.CatalystUnits(3), Is.GreaterThan(0f));
-        Assert.That(NCPharmaComplexity.StabilizerUnits(3), Is.Zero);
-        Assert.That(NCPharmaComplexity.StabilizerUnits(4), Is.GreaterThan(0f));
     }
 
     [Test]

@@ -24,7 +24,7 @@ public sealed partial class NCPharmaFullRestoreComponent : Component
 /// the body gets the same full treatment a clinic autodoc gives (<see cref="NCAutodocSystem.FieldTreat"/>), through the
 /// NC medical model, once per dose. Bullets come out at the patient's feet.
 /// </summary>
-public sealed class NCPharmaFullRestoreSystem : EntitySystem
+public sealed partial class NCPharmaFullRestoreSystem : EntitySystem
 {
     private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(1);
 

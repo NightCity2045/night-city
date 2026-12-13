@@ -1946,6 +1946,14 @@
     category: NCShopCatPharma
     price: 420
     stock: 1
+  - item: NCPharmaSynapticBufferVial
+    category: NCShopCatPharma
+    price: 400
+    stock: 1
+  - item: NCPharmaGrowthFactorVial
+    category: NCShopCatPharma
+    price: 450
+    stock: 1
   # street drugs
   - item: NCStreetBlackLace
     category: NCShopCatStreetDrugs

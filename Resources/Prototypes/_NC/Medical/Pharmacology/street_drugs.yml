@@ -76,7 +76,7 @@
   id: NCDrugBlackLace
   category: CombatStimulant
   tier: 4
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockBlackLace
   dependence: NCDependenceBlackLace
   maximumConcentration: 25
   removalConcentration: 0.05
@@ -119,7 +119,7 @@
   id: NCDrugSynthcoke
   category: Recreational
   tier: 2
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockSynthcoke
   dependence: NCDependenceSynthcoke
   maximumConcentration: 25
   removalConcentration: 0.05
@@ -154,8 +154,8 @@
 - type: ncDrugProfile
   id: NCDrugGlitter
   category: Recreational
-  tier: 2
-  feedstock: NCFeedstockNeuro
+  tier: 1
+  feedstock: NCFeedstockGlitter
   dependence: NCDependenceGlitter
   maximumConcentration: 25
   removalConcentration: 0.05
@@ -189,8 +189,8 @@
 - type: ncDrugProfile
   id: NCDrugBlueGlass
   category: Recreational
-  tier: 3
-  feedstock: NCFeedstockNeuro
+  tier: 2
+  feedstock: NCFeedstockBlueGlass
   dependence: NCDependenceBlueGlass
   maximumConcentration: 25
   removalConcentration: 0.05
@@ -228,7 +228,7 @@
   id: NCDrugBoost
   category: Recreational
   tier: 1
-  feedstock: NCFeedstockCardio
+  feedstock: NCFeedstockBoost
   dependence: NCDependenceStimulant
   maximumConcentration: 25
   removalConcentration: 0.05
@@ -258,7 +258,7 @@
   id: NCDrugSmash
   category: Recreational
   tier: 1
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockSmash
   dependence: NCDependenceEuphoric
   maximumConcentration: 25
   removalConcentration: 0.05

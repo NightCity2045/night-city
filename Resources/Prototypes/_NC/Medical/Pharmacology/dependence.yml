@@ -93,9 +93,7 @@
     neurological: 1.0
     hepatic: 1.2
     renal: 0.8
-  feedstock: NCFeedstockNeuro
-  alternateFeedstocks:
-    NCFeedstockImmune: 0.5
+  feedstock: NCFeedstockMaintenanceAnalgesic
   maximumConcentration: 30
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -194,7 +192,7 @@
     hepatic: 1.0
     renal: 0.6
     psychosis: 0.6
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockEuphoric
   dependence: NCDependenceEuphoric
   interactionsCharted: false
   maximumConcentration: 25
@@ -241,7 +239,7 @@
     hepatic: 0.8
     renal: 0.6
     psychosis: 0.4
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockSocial
   dependence: NCDependenceSocial
   interactionsCharted: false
   maximumConcentration: 25

@@ -13,7 +13,7 @@
   id: NCDrugAlertness
   category: Stimulant
   tier: 1
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockAlertness
   maximumConcentration: 20
   removalConcentration: 0.05
   minimumEffectiveConcentration: 0.75
@@ -40,7 +40,7 @@
   id: NCDrugBerserk
   category: CombatStimulant
   tier: 3
-  feedstock: NCFeedstockCardio
+  feedstock: NCFeedstockBerserk
   dependence: NCDependenceStimulant
   maximumConcentration: 25
   removalConcentration: 0.05
@@ -80,7 +80,7 @@
   id: NCDrugSteadyHand
   category: CombatStimulant
   tier: 2
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockSteadyHand
   maximumConcentration: 20
   removalConcentration: 0.05
   minimumEffectiveConcentration: 0.75
@@ -108,7 +108,7 @@
   id: NCDrugKnockout
   category: Sedative
   tier: 3
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockKnockout
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -657,7 +657,6 @@
   tier: 4
   adminOnly: true
   fullRestoreAfter: 20
-  feedstock: NCFeedstockImmune
   maximumConcentration: 100
   removalConcentration: 0.05
   minimumEffectiveConcentration: 0.5

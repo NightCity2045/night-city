@@ -78,6 +78,7 @@ public sealed partial class NCPharmaBatchSystem
 
         var updated = NCCompoundDossierMath.Include(GetKnowledge(compound), performed);
         _knowledge[compound] = updated;
+        LearnRouteFromAnalysis(compound, performed);
         RaiseResearch([NCPharmaNodeIds.Core(compound.Id)], site);
         return updated;
     }

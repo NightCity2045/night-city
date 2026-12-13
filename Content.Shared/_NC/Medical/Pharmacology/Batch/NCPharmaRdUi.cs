@@ -23,7 +23,8 @@ public sealed class NCPharmaRdState(
     bool hasBeaker,
     NCPharmaReagentAmount[] beaker,
     bool hasChip,
-    int researched) : BoundUserInterfaceState
+    int researched,
+    NCPharmaRouteKnowledge[] routes) : BoundUserInterfaceState
 {
     public readonly NCPharmaFormulaSummary[] Formulas = formulas;
     public readonly NCPharmaJournalSummary[] Journal = journal;
@@ -46,7 +47,29 @@ public sealed class NCPharmaRdState(
 
     /// <summary>How many nodes of the tree the chip has studied.</summary>
     public readonly int Researched = researched;
+
+    /// <summary>What the laboratory knows of the hand-made routes, by reagent. Anything not listed is unknown.</summary>
+    public readonly NCPharmaRouteKnowledge[] Routes = routes;
 }
+
+/// <summary>How far the laboratory knows one reagent of a hand-made route.</summary>
+[Serializable, NetSerializable]
+public enum NCPharmaRouteLevel : byte
+{
+    Unknown,
+
+    /// <summary>A chemical analysis of a drug named it as part of the drug's route.</summary>
+    Named,
+
+    /// <summary>A study of the drug in tissue showed the temperature of the last step.</summary>
+    Window,
+
+    /// <summary>Somebody brewed it: the step is written in the journal and its recipe is known.</summary>
+    Brewed,
+}
+
+[Serializable, NetSerializable]
+public readonly record struct NCPharmaRouteKnowledge(string Reagent, NCPharmaRouteLevel Level);
 
 /// <summary>
 /// Invents a compound from two or three ingredient reagents in the console's beaker. The server checks that the

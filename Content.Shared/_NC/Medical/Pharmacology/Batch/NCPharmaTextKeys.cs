@@ -37,6 +37,7 @@ public static class NCPharmaTextKeys
         NCPharmaJournalKind.Approved => "nc-pharma-journal-approved",
         NCPharmaJournalKind.Experiment => "nc-pharma-journal-experiment",
         NCPharmaJournalKind.Note => "nc-pharma-journal-note",
+        NCPharmaJournalKind.RouteBrewed => "nc-pharma-journal-route-brewed",
         _ => "nc-pharma-journal-version-created",
     };
 

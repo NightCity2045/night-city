@@ -123,8 +123,8 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
     private string FeedstockName(string? id) => NCPharmaSourceView.FeedstockName(_prototypes, id);
 
     /// <summary>
-    /// Reagents a formula uses up from the additive vial when it is produced: what its modifiers ask for and what the
-    /// tier of its compounds asks for. Mirrors the server's check.
+    /// Reagents a formula uses up from the additive vial when it is produced: what its modifiers ask for. Mirrors the
+    /// server's check.
     /// </summary>
     private Dictionary<string, float> RequiredReagents(NCPharmaFormulaSummary formula)
     {
@@ -138,11 +138,6 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
             }
         }
 
-        var tier = FormulaTier(formula);
-        if (NCPharmaComplexity.CatalystUnits(tier) is > 0f and var catalyst)
-            required[NCPharmaComplexity.CatalystReagent] = required.GetValueOrDefault(NCPharmaComplexity.CatalystReagent) + catalyst;
-        if (NCPharmaComplexity.StabilizerUnits(tier) is > 0f and var stabilizer)
-            required[NCPharmaComplexity.StabilizerReagent] = required.GetValueOrDefault(NCPharmaComplexity.StabilizerReagent) + stabilizer;
         return required;
     }
 
