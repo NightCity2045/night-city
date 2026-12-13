@@ -23243,20 +23243,6 @@ entities:
       inSlot: eyes
     - type: Physics
       canCollide: False
-- proto: ClothingEyesHudSyndicateAgent
-  entities:
-  - uid: 5129
-    components:
-    - type: MetaData
-      name: Синий нетранерский визор
-      desc: Я вижу саму структуру сети
-    - type: Transform
-      parent: 5126
-    - type: Clothing
-      inSlotFlag: EYES
-      inSlot: eyes
-    - type: Physics
-      canCollide: False
 - proto: ClothingEyesVisorNinja
   entities:
   - uid: 5112
@@ -23334,20 +23320,6 @@ entities:
     components:
     - type: Transform
       parent: 5088
-    - type: Clothing
-      inSlotFlag: HEAD
-      inSlot: head
-    - type: Physics
-      canCollide: False
-- proto: ClothingHeadHatBeretHoS
-  entities:
-  - uid: 4928
-    components:
-    - type: MetaData
-      name: Берет дизертира
-      desc: Даже бунт должен быть стильным!
-    - type: Transform
-      parent: 4895
     - type: Clothing
       inSlotFlag: HEAD
       inSlot: head
@@ -26210,16 +26182,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 101.5,-51.5
-- proto: DrinkBottlePatron
-  entities:
-  - uid: 4627
-    components:
-    - type: MetaData
-      name: Бутылка от коньяка
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 82.01851,-75.759705
 - proto: DrinkBottleTequila
   entities:
   - uid: 4628
@@ -32867,35 +32829,6 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-  - uid: 6931
-    components:
-    - type: MetaData
-      name: Блендер
-    - type: Transform
-      parent: 1
-      pos: -101.5,137.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: ContainerContainer
-      containers:
-        beakerSlot: !type:ContainerSlot
-          ent: 6932
-          showEnts: False
-          occludes: True
-        inputContainer: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        machine_board: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        machine_parts: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
 - proto: KitchenSpike
   entities:
   - uid: 13031
@@ -34123,512 +34056,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 76.5,-67.5
-  - uid: 4842
-    components:
-    - type: MetaData
-      name: Сэкси-Бэйбэ
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -96.5,156.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 4845
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 4843
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: 4846
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: 4847
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 4844
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 4848
-    components:
-    - type: MetaData
-      name: Богатый Костюм
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -101.5,156.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 4849
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: 4853
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: 4854
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: 4852
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 4895
-    components:
-    - type: MetaData
-      name: Глава-дизертиров
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -101.5,153.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5035
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 4913
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: 4927
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: 4931
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 4928
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5057
-    components:
-    - type: MetaData
-      name: Чупик-Ин
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -101.5,152.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5058
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: 5059
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: 5061
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 5060
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5075
-    components:
-    - type: MetaData
-      name: Дальний путь
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -101.5,151.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5078
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5076
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 5077
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5079
-    components:
-    - type: MetaData
-      name: Билли-Джианс
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -101.5,150.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5080
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5081
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5082
-    components:
-    - type: MetaData
-      name: Пристиж
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -98.5,150.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5085
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5083
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: 5087
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 5086
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: 5084
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5088
-    components:
-    - type: MetaData
-      name: Олд-Смыслес
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -98.5,151.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5091
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5089
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: 5092
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 5090
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5093
-    components:
-    - type: MetaData
-      name: Продай коммунизм
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -98.5,152.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5094
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 5095
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5096
-    components:
-    - type: MetaData
-      name: Бунт-на-витрине
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -98.5,153.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5097
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5099
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: 5098
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: 5100
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5101
-    components:
-    - type: MetaData
-      name: Нео-Чинао
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -96.5,151.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5104
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5103
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 5102
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
   - uid: 5105
     components:
     - type: MetaData
@@ -34658,190 +34085,6 @@ entities:
           occludes: False
         eyes: !type:ContainerSlot
           ent: 5108
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5110
-    components:
-    - type: MetaData
-      name: Невидимый Фронт
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -96.5,153.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5111
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5113
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: 5112
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5114
-    components:
-    - type: MetaData
-      name: Синдикалист
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -94.5,151.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5115
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5116
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 5117
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5118
-    components:
-    - type: MetaData
-      name: Статус Кey-во
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -94.5,152.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5122
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5120
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: 5124
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: 5125
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: 5119
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: 5123
-          showEnts: False
-          occludes: False
-        suitstorage: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: 5121
-          showEnts: False
-          occludes: False
-    - type: Physics
-      bodyType: Static
-    - type: AdminFrozen
-  - uid: 5126
-    components:
-    - type: MetaData
-      name: Стайл-Раннер
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -94.5,153.5
-      anchored: True
-    - type: ContainerContainer
-      containers:
-        jumpsuit: !type:ContainerSlot
-          ent: 5128
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: 5127
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: 5129
           showEnts: False
           occludes: False
         head: !type:ContainerSlot
@@ -55899,25 +55142,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 180.5,85.5
-- proto: NCWeaponFlamerFlamethrower
-  entities:
-  - uid: 7315
-    components:
-    - type: MetaData
-      name: Огнемёт с пробитым баком
-    - type: Transform
-      parent: 1
-      rot: -2.617993877991494 rad
-      pos: 118.89583,78.43929
-    - type: SolutionAmmoProvider
-      maxShots: 5
-    - type: Solution
-      solution:
-        temperature: 293.15
-        maxVol: 20
-        reagents: []
-        canReact: True
-    - type: AdminFrozen
 - proto: NCWeaponPistolAvenger
   entities:
   - uid: 1579
@@ -56324,15 +55548,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -64.371704,-57.25874
-- proto: PaperBin
-  entities:
-  - uid: 6649
-    components:
-    - type: MetaData
-      name: Лоток для палочек
-    - type: Transform
-      parent: 1
-      pos: -98.5,137.5
 - proto: PaperBin10
   entities:
   - uid: 9381
@@ -56790,18 +56005,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -11.082214,0.6627381
-- proto: PenCap
-  entities:
-  - uid: 5137
-    components:
-    - type: MetaData
-      name: Элегантная ручка
-      desc: Калеграфическая, богато украшенная золотом, ручка перьевого типа. Она явно одаривает своего владельца каллеграфмческим почерком.
-    - type: Transform
-      parent: 1
-      rot: -0.5235987755982988 rad
-      pos: -99.26428,157.81152
-    - type: AdminFrozen
 - proto: PenCentcom
   entities:
   - uid: 10565
@@ -62689,15 +61892,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 4.320098,-21.276598
-  - uid: 9363
-    components:
-    - type: MetaData
-      name: Ну точно не очередное устройство слежения стройтельной компании.
-      desc: Ещё посидим, посидим.
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -92.56944,89.461716
   - uid: 13368
     components:
     - type: Transform
@@ -67877,16 +67071,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 68.38914,17.288326
-- proto: SyndicateBomb
-  entities:
-  - uid: 7480
-    components:
-    - type: MetaData
-      name: Бомба синдикалистов.
-    - type: Transform
-      parent: 1
-      pos: 111.5,72.5
-    - type: AdminFrozen
 - proto: SyndicateMicrowave
   entities:
   - uid: 9610
@@ -71517,13 +70701,6 @@ entities:
       pos: -117.5,174.5
 - proto: TablePlasmaGlass
   entities:
-  - uid: 3780
-    components:
-    - type: MetaData
-      name: Гламурный стол
-    - type: Transform
-      parent: 1
-      pos: -99.5,157.5
   - uid: 7126
     components:
     - type: Transform
@@ -139018,27 +138195,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -126.303085,22.524565
-- proto: WelderMini
-  entities:
-  - uid: 4549
-    components:
-    - type: MetaData
-      name: Паяльник
-      desc: Идеальный инструмент что бы паять микросхемы или подгонять импланты.
-    - type: Transform
-      parent: 1
-      rot: -0.5235987755982997 rad
-      pos: 78.680725,-73.34914
-    - type: Solution
-      solution:
-        temperature: 293.15
-        maxVol: 5
-        reagents:
-        - ReagentId: WeldingFuel
-          data: []
-          Quantity: 2
-        canReact: True
-    - type: AdminFrozen
 - proto: WeldingFuelTank
   entities:
   - uid: 17040
@@ -140263,5 +139419,828 @@ entities:
     - type: Transform
       parent: 1
       pos: -99.47793,155.57379
+    - type: AdminFrozen
+- proto: NCUniqueBlender
+  entities:
+  - uid: 6931
+    components:
+    - type: Transform
+      parent: 1
+      pos: -101.5,137.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: ContainerContainer
+      containers:
+        beakerSlot: !type:ContainerSlot
+          ent: 6932
+          showEnts: False
+          occludes: True
+        inputContainer: !type:Container
+          ents: []
+          showEnts: False
+          occludes: True
+        machine_board: !type:Container
+          ents: []
+          showEnts: False
+          occludes: True
+        machine_parts: !type:Container
+          ents: []
+          showEnts: False
+          occludes: True
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+- proto: NCUniqueChopstickTray
+  entities:
+  - uid: 6649
+    components:
+    - type: Transform
+      parent: 1
+      pos: -98.5,137.5
+- proto: NCUniqueCognacBottle
+  entities:
+  - uid: 4627
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 82.01851,-75.759705
+- proto: NCUniqueDeserterBeret
+  entities:
+  - uid: 4928
+    components:
+    - type: Transform
+      parent: 4895
+    - type: Clothing
+      inSlotFlag: HEAD
+      inSlot: head
+    - type: Physics
+      canCollide: False
+- proto: NCUniqueElegantPen
+  entities:
+  - uid: 5137
+    components:
+    - type: Transform
+      parent: 1
+      rot: -0.5235987755982988 rad
+      pos: -99.26428,157.81152
+    - type: AdminFrozen
+- proto: NCUniqueFlamethrowerPierced
+  entities:
+  - uid: 7315
+    components:
+    - type: Transform
+      parent: 1
+      rot: -2.617993877991494 rad
+      pos: 118.89583,78.43929
+    - type: SolutionAmmoProvider
+      maxShots: 5
+    - type: Solution
+      solution:
+        temperature: 293.15
+        maxVol: 20
+        reagents: []
+        canReact: True
+    - type: AdminFrozen
+- proto: NCUniqueGlamourTable
+  entities:
+  - uid: 3780
+    components:
+    - type: Transform
+      parent: 1
+      pos: -99.5,157.5
+- proto: NCUniqueMannequinBillyJeans
+  entities:
+  - uid: 5079
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -101.5,150.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5080
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5081
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinChupikIn
+  entities:
+  - uid: 5057
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -101.5,152.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5058
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: 5059
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: 5061
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 5060
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinDeserterChief
+  entities:
+  - uid: 4895
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -101.5,153.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5035
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 4913
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: 4927
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: 4931
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 4928
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinInvisibleFront
+  entities:
+  - uid: 5110
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -96.5,153.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5111
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5113
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: 5112
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinLongRoad
+  entities:
+  - uid: 5075
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -101.5,151.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5078
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5076
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 5077
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinNeoChinao
+  entities:
+  - uid: 5101
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -96.5,151.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5104
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5103
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 5102
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinOldSense
+  entities:
+  - uid: 5088
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -98.5,151.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5091
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5089
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: 5092
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 5090
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinPrestige
+  entities:
+  - uid: 5082
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -98.5,150.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5085
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5083
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: 5087
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 5086
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: 5084
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinRichSuit
+  entities:
+  - uid: 4848
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -101.5,156.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 4849
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: 4853
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: 4854
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: 4852
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinSellCommunism
+  entities:
+  - uid: 5093
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -98.5,152.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5094
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 5095
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinSexyBabe
+  entities:
+  - uid: 4842
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -96.5,156.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 4845
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 4843
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: 4846
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: 4847
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 4844
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinShopRiot
+  entities:
+  - uid: 5096
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -98.5,153.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5097
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5099
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: 5098
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: 5100
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinStatusQuo
+  entities:
+  - uid: 5118
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -94.5,152.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5122
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5120
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: 5124
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: 5125
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: 5119
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 5123
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: 5121
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinStyleRunner
+  entities:
+  - uid: 5126
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -94.5,153.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5128
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5127
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: 5129
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueMannequinSyndicalist
+  entities:
+  - uid: 5114
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -94.5,151.5
+      anchored: True
+    - type: ContainerContainer
+      containers:
+        jumpsuit: !type:ContainerSlot
+          ent: 5115
+          showEnts: False
+          occludes: False
+        outerClothing: !type:ContainerSlot
+          ent: 5116
+          showEnts: False
+          occludes: False
+        neck: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        mask: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        eyes: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        head: !type:ContainerSlot
+          ent: 5117
+          showEnts: False
+          occludes: False
+        suitstorage: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        back: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+    - type: Physics
+      bodyType: Static
+    - type: AdminFrozen
+- proto: NCUniqueNetrunnerVisorBlue
+  entities:
+  - uid: 5129
+    components:
+    - type: Transform
+      parent: 5126
+    - type: Clothing
+      inSlotFlag: EYES
+      inSlot: eyes
+    - type: Physics
+      canCollide: False
+- proto: NCUniqueNotASurveillanceDevice
+  entities:
+  - uid: 9363
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -92.56944,89.461716
+- proto: NCUniqueSolderingIron
+  entities:
+  - uid: 4549
+    components:
+    - type: Transform
+      parent: 1
+      rot: -0.5235987755982997 rad
+      pos: 78.680725,-73.34914
+    - type: Solution
+      solution:
+        temperature: 293.15
+        maxVol: 5
+        reagents:
+        - ReagentId: WeldingFuel
+          data: []
+          Quantity: 2
+        canReact: True
+    - type: AdminFrozen
+- proto: NCUniqueSyndicalistBomb
+  entities:
+  - uid: 7480
+    components:
+    - type: Transform
+      parent: 1
+      pos: 111.5,72.5
     - type: AdminFrozen
 ...

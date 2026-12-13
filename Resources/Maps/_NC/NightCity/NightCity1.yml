@@ -11649,27 +11649,6 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-- proto: DogBed
-  entities:
-  - uid: 1800
-    components:
-    - type: MetaData
-      name: Лежанка для питомца
-    - type: Transform
-      parent: 1
-      pos: -97.5,99.5
-    - type: Strap
-      buckledEntities:
-      - invalid
-    - type: HealOnBuckle
-      sleepAction: 1801
-    - type: HealOnBuckleHealing
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 1801
 - proto: Dresser
   entities:
   - uid: 1199
@@ -16298,17 +16277,6 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-- proto: NCAVEmpBatterySpent
-  entities:
-  - uid: 1525
-    components:
-    - type: MetaData
-      name: Повреждённая ЭМИ-батарея
-    - type: Transform
-      parent: 1
-      rot: -0.5235987755982988 rad
-      pos: 104.41941,75.96202
-    - type: AdminFrozen
 - proto: NCBox11mm
   entities:
   - uid: 1817
@@ -23597,26 +23565,6 @@ entities:
       rentPerHour: 30
       name: Markthalle, apt 204
       id: le-markthalle-104
-- proto: NCRipperLaptop
-  entities:
-  - uid: 1431
-    components:
-    - type: MetaData
-      name: Ноутбук начальника отдела.
-      desc: На экране вы видите налоговые таблицы в Exel. И квартальные отчёты.
-    - type: Transform
-      parent: 1
-      pos: -99.49976,150.7232
-    - type: AdminFrozen
-  - uid: 1694
-    components:
-    - type: MetaData
-      name: Ноутбук Директора СМИ
-      desc: Глядя на его монитор вы чётко понимаете, что 99% заголовков - туалетные новости...
-    - type: Transform
-      parent: 1
-      pos: -99.55611,87.66586
-    - type: AdminFrozen
 - proto: NCShopBarVendomat
   entities:
   - uid: 6115
@@ -24907,15 +24855,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -100.40458,-51.467438
-- proto: PaperBin
-  entities:
-  - uid: 1799
-    components:
-    - type: MetaData
-      desc: Это даже несколько иронично
-    - type: Transform
-      parent: 1
-      pos: -96.5,100.5
 - proto: PaperBin10
   entities:
   - uid: 1430
@@ -71113,4 +71052,55 @@ entities:
     - type: Transform
       parent: 1
       pos: 17.5,-45.5
+- proto: NCUniqueDamagedEmpBattery
+  entities:
+  - uid: 1525
+    components:
+    - type: Transform
+      parent: 1
+      rot: -0.5235987755982988 rad
+      pos: 104.41941,75.96202
+    - type: AdminFrozen
+- proto: NCUniqueIronicPaperBin
+  entities:
+  - uid: 1799
+    components:
+    - type: Transform
+      parent: 1
+      pos: -96.5,100.5
+- proto: NCUniqueLaptopDepartmentHead
+  entities:
+  - uid: 1431
+    components:
+    - type: Transform
+      parent: 1
+      pos: -99.49976,150.7232
+    - type: AdminFrozen
+- proto: NCUniqueLaptopMediaDirector
+  entities:
+  - uid: 1694
+    components:
+    - type: Transform
+      parent: 1
+      pos: -99.55611,87.66586
+    - type: AdminFrozen
+- proto: NCUniquePetBed
+  entities:
+  - uid: 1800
+    components:
+    - type: Transform
+      parent: 1
+      pos: -97.5,99.5
+    - type: Strap
+      buckledEntities:
+      - invalid
+    - type: HealOnBuckle
+      sleepAction: 1801
+    - type: HealOnBuckleHealing
+    - type: ActionsContainer
+    - type: ContainerContainer
+      containers:
+        actions: !type:Container
+          ents:
+          - 1801
 ...

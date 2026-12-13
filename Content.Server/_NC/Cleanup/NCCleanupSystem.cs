@@ -18,6 +18,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Robust.Shared.Physics.Components;
 
 namespace Content.Server._NC.Cleanup;
 
@@ -122,7 +123,9 @@ public sealed partial class NCCleanupSystem : EntitySystem
         {
             foreach (var entity in _lookup.GetEntitiesIntersecting(pallet, LookupFlags.Dynamic | LookupFlags.Sundries))
             {
-                if (entity != pallet.Owner)
+                // Sounds, effects and markers lie on the pallet too; only physical things are goods.
+                if (entity != pallet.Owner && HasComp<PhysicsComponent>(entity) &&
+                    !HasComp<Robust.Shared.Audio.Components.AudioComponent>(entity))
                     Collect(entity, goods, seen);
             }
         }

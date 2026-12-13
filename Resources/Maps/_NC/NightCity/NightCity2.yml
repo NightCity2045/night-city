@@ -13016,14 +13016,6 @@ entities:
       parent: 1
       pos: -100.65439,95.4928
     - type: AdminFrozen
-  - uid: 8878
-    components:
-    - type: MetaData
-      name: Стационарный микрофон на подставке
-    - type: Transform
-      parent: 1
-      pos: -96.80671,97.791115
-    - type: AdminFrozen
 - proto: Mirror
   entities:
   - uid: 8782
@@ -19526,17 +19518,6 @@ entities:
       rentPerHour: 45
       name: Europa Residences, apt 308
       id: le-residences-208
-- proto: NCRipperLaptop
-  entities:
-  - uid: 8761
-    components:
-    - type: MetaData
-      name: Ноутбук главы отдела.
-      desc: На экране вы видите налоговые таблицы в Exel. Также вы замечаете чёрную бухгалтерию и информцию о стрип-казино в подвале, пожалуй стоит стиснуть зубы и покинуть это место поскорее.
-    - type: Transform
-      parent: 1
-      pos: -99.472244,150.67012
-    - type: AdminFrozen
 - proto: NCShopBarVendomat
   entities:
   - uid: 4514
@@ -19781,17 +19762,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 137.46773,9.052456
-- proto: NCVehicleTorqueWrench
-  entities:
-  - uid: 8871
-    components:
-    - type: MetaData
-      name: Рукоятка телескопического штатива
-      desc: Держи ровно. ДЕРЖИ РОВНО Я ТЕБЕ ГОВОРЮ, КАДР, КАДР!
-    - type: Transform
-      parent: 1
-      pos: -99.884834,94.54926
-    - type: AdminFrozen
 - proto: NCWallbeton
   entities:
   - uid: 298
@@ -19998,28 +19968,6 @@ entities:
       pos: 115.5,184.5
 - proto: OreBox
   entities:
-  - uid: 408
-    components:
-    - type: MetaData
-      name: ore box (Ящик для хранения)
-    - type: Transform
-      parent: 1
-      pos: 142.5,10.5
-    - type: Label
-      currentLabel: Ящик для хранения
-    - type: NameModifier
-      baseName: ore box
-  - uid: 416
-    components:
-    - type: MetaData
-      name: ore box (Ящик для хранения)
-    - type: Transform
-      parent: 1
-      pos: 143.5,11.5
-    - type: Label
-      currentLabel: Ящик для хранения
-    - type: NameModifier
-      baseName: ore box
   - uid: 657
     components:
     - type: Transform
@@ -20171,28 +20119,6 @@ entities:
     - type: Physics
       linearDamping: 8
       angularDamping: 8
-  - uid: 1995
-    components:
-    - type: MetaData
-      name: ore box (Ящик для хранения)
-    - type: Transform
-      parent: 1
-      pos: 143.5,14.5
-    - type: Label
-      currentLabel: Ящик для хранения
-    - type: NameModifier
-      baseName: ore box
-  - uid: 2030
-    components:
-    - type: MetaData
-      name: ore box (Ящик для хранения)
-    - type: Transform
-      parent: 1
-      pos: 143.5,13.5
-    - type: Label
-      currentLabel: Ящик для хранения
-    - type: NameModifier
-      baseName: ore box
 - proto: Paper
   entities:
   - uid: 399
@@ -20351,17 +20277,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 108.36476,20.72984
-- proto: PartRodMetal1
-  entities:
-  - uid: 8872
-    components:
-    - type: MetaData
-      name: Вторая ступень телескопического штатива
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -100.48316,95.07696
-    - type: AdminFrozen
 - proto: Pen
   entities:
   - uid: 1236
@@ -26077,16 +25992,6 @@ entities:
       anchored: True
     - type: Physics
       bodyType: Static
-- proto: SyndicateSponge
-  entities:
-  - uid: 8606
-    components:
-    - type: MetaData
-      name: кубик злого гнома
-      desc: Остуди карлика свежей водичкой!
-    - type: Transform
-      parent: 1
-      pos: 101.95245,22.611286
 - proto: Table
   entities:
   - uid: 199
@@ -54373,4 +54278,82 @@ entities:
     - type: Transform
       parent: 1
       pos: -98.15373,100.77246
+- proto: NCUniqueEvilGnomeCube
+  entities:
+  - uid: 8606
+    components:
+    - type: Transform
+      parent: 1
+      pos: 101.95245,22.611286
+- proto: NCUniqueLaptopDivisionHead
+  entities:
+  - uid: 8761
+    components:
+    - type: Transform
+      parent: 1
+      pos: -99.472244,150.67012
+    - type: AdminFrozen
+- proto: NCUniqueStandMicrophone
+  entities:
+  - uid: 8878
+    components:
+    - type: Transform
+      parent: 1
+      pos: -96.80671,97.791115
+    - type: AdminFrozen
+- proto: NCUniqueStorageBox
+  entities:
+  - uid: 408
+    components:
+    - type: Transform
+      parent: 1
+      pos: 142.5,10.5
+    - type: Label
+      currentLabel: Ящик для хранения
+    - type: NameModifier
+      baseName: ore box
+  - uid: 416
+    components:
+    - type: Transform
+      parent: 1
+      pos: 143.5,11.5
+    - type: Label
+      currentLabel: Ящик для хранения
+    - type: NameModifier
+      baseName: ore box
+  - uid: 1995
+    components:
+    - type: Transform
+      parent: 1
+      pos: 143.5,14.5
+    - type: Label
+      currentLabel: Ящик для хранения
+    - type: NameModifier
+      baseName: ore box
+  - uid: 2030
+    components:
+    - type: Transform
+      parent: 1
+      pos: 143.5,13.5
+    - type: Label
+      currentLabel: Ящик для хранения
+    - type: NameModifier
+      baseName: ore box
+- proto: NCUniqueTripodHandle
+  entities:
+  - uid: 8871
+    components:
+    - type: Transform
+      parent: 1
+      pos: -99.884834,94.54926
+    - type: AdminFrozen
+- proto: NCUniqueTripodSecondStage
+  entities:
+  - uid: 8872
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -100.48316,95.07696
+    - type: AdminFrozen
 ...

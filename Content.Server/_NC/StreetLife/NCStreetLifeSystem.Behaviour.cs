@@ -119,14 +119,27 @@ public sealed partial class NCStreetLifeSystem
             return;
         }
 
+        // A passer-by that ended up inside a building (a short cut through a lobby, a door left open) does not
+        // stay to stand about: it heads for the nearest door and is gone there.
+        if (comp.State == NCPedestrianState.Walking && !comp.GoingInside && !IsOnStreet(at))
+        {
+            var mapUid = _map.GetMapOrInvalid(at.MapId);
+            if (mapUid.IsValid() && FindNearestEntrance(_atlas.GetBuildings(mapUid), at) is { } door)
+            {
+                GoTo(pedestrian, door, true);
+                return;
+            }
+        }
+
         var arrived = (destination.Position - at.Position).Length() <= ArrivalRange;
         var stuck = _walkStarted.TryGetValue(pedestrian, out var started) && now - started > WalkTimeout;
         if (!arrived && !stuck)
             return;
 
-        // At a door with nobody watching closely: it goes inside and is gone.
-        if (arrived && comp.GoingInside && comp.State == NCPedestrianState.Walking &&
-            NearestPlayer(at) > GoInsideClearance)
+        // At a door with nobody right beside it: it goes inside and is gone. One that cannot get to its door
+        // in time is gone too once it is out of everyone's way, rather than wandering into the building.
+        if (comp.GoingInside && comp.State == NCPedestrianState.Walking &&
+            (arrived || !IsOnStreet(at)) && NearestPlayer(at) > GoInsideClearance)
         {
             QueueDel(pedestrian);
             return;

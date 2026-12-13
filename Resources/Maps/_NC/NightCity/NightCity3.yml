@@ -2293,15 +2293,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -41.5,95.5
-- proto: ChairWeb
-  entities:
-  - uid: 711
-    components:
-    - type: MetaData
-      name: Пуфик
-    - type: Transform
-      parent: 1
-      pos: 73.02192,-56.8578
 - proto: ChairWood
   entities:
   - uid: 1190
@@ -3358,24 +3349,6 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-- proto: KitchenSpike
-  entities:
-  - uid: 2713
-    components:
-    - type: MetaData
-      name: Крюк для каната
-      desc: Парень, постой, слезай с каната.
-    - type: Transform
-      parent: 1
-      pos: -80.5,89.5
-  - uid: 2715
-    components:
-    - type: MetaData
-      name: Крюк для троса
-      desc: Парень, постой, слезай с каната.
-    - type: Transform
-      parent: 1
-      pos: -91.5,89.5
 - proto: Lamp
   entities:
   - uid: 547
@@ -17124,4 +17097,25 @@ entities:
     - type: Transform
       parent: 1
       pos: 177.5,75.5
+- proto: NCUniqueCableHook
+  entities:
+  - uid: 2715
+    components:
+    - type: Transform
+      parent: 1
+      pos: -91.5,89.5
+- proto: NCUniquePouf
+  entities:
+  - uid: 711
+    components:
+    - type: Transform
+      parent: 1
+      pos: 73.02192,-56.8578
+- proto: NCUniqueRopeHook
+  entities:
+  - uid: 2713
+    components:
+    - type: Transform
+      parent: 1
+      pos: -80.5,89.5
 ...

@@ -45,7 +45,9 @@ public sealed partial class NCFixerWindow : FancyWindow
             return;
 
         Title = Loc.GetString(fixer.Name);
-        DescriptionLabel.Text = fixer.Description is { } description ? Loc.GetString(description) : string.Empty;
+        // A long description wraps instead of pushing the window off the screen.
+        DescriptionLabel.SetMessage(FormattedMessage.FromUnformatted(
+            fixer.Description is { } description ? Loc.GetString(description) : string.Empty), defaultColor: Color.FromHex("#AAAAAA"));
         DescriptionLabel.Visible = fixer.Description != null;
         var lines = state.TrustedGreeting && fixer.TrustedGreetings.Count > 0 ? fixer.TrustedGreetings : fixer.Greetings;
         var greeting = lines.Count > 0

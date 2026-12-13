@@ -60,18 +60,29 @@ public sealed partial class NCMedicalRejuvenationSystem : EntitySystem
     /// </summary>
     public bool TryRejuvenateMedicalState(EntityUid body)
     {
-        if (!TryComp<NCMedicalBodyComponent>(body, out var medical) ||
-            !TryRestoreMissingAnatomy(body, out var organs))
-        {
+        if (!TryComp<NCMedicalBodyComponent>(body, out var medical))
             return false;
-        }
 
-        foreach (var organ in organs)
-            ResetOrgan(organ);
+        // A part that cannot be put back must not leave the body dead: everything else is still reset and the
+        // failure is logged, so an admin revive always brings the patient back.
+        var complete = true;
+        if (TryRestoreMissingAnatomy(body, out var organs))
+        {
+            foreach (var organ in organs)
+                ResetOrgan(organ);
+        }
+        else
+        {
+            complete = false;
+            Log.Warning($"Rejuvenate could not restore the missing anatomy of {ToPrettyString(body)}.");
+        }
 
         _wounds.ResetBody(body);
         if (!_cyberware.ResetBody(body))
-            return false;
+        {
+            complete = false;
+            Log.Warning($"Rejuvenate could not reset the cyberware of {ToPrettyString(body)}.");
+        }
         _bleeding.ResetBody(body);
         _blood.ResetCavities(body);
         _systemic.ResetBody(body);
@@ -81,10 +92,13 @@ public sealed partial class NCMedicalRejuvenationSystem : EntitySystem
         RemComp<NCSurgeryPatientStateComponent>(body);
         _physiology.ResetBody(body);
         if (!_blood.SynchronizeSolution(body))
-            return false;
+        {
+            complete = false;
+            Log.Warning($"Rejuvenate could not synchronize the blood of {ToPrettyString(body)}.");
+        }
 
         _medicalBodies.TryMarkDirty((body, medical), NCMedicalDirtyDomains.All);
-        return _scheduler.ProcessNow(body, TimeSpan.Zero);
+        return _scheduler.ProcessNow(body, TimeSpan.Zero) && complete;
     }
 
     private bool TryRestoreMissingAnatomy(EntityUid body, out List<EntityUid> organs)

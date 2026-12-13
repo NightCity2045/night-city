@@ -5143,32 +5143,6 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-- proto: IncompleteBaseBallBat
-  entities:
-  - uid: 2931
-    components:
-    - type: MetaData
-      name: кий
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -94.534584,152.65883
-  - uid: 2964
-    components:
-    - type: MetaData
-      name: кий
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -94.41228,152.56099
-  - uid: 2967
-    components:
-    - type: MetaData
-      name: кий
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -94.31444,152.43867
 - proto: IngotGold1
   entities:
   - uid: 1239
@@ -5457,16 +5431,6 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-- proto: Memorial
-  entities:
-  - uid: 3236
-    components:
-    - type: MetaData
-      name: Мемориал.
-      desc: Каждому великаму эджранеру и не мение великим фиксеру.
-    - type: Transform
-      parent: 1
-      pos: -93.5,144.5
 - proto: MetalDoor
   entities:
   - uid: 2926
@@ -23784,38 +23748,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 74.131134,-67.63355
     - type: AdminFrozen
-- proto: WelderIndustrialAdvanced
-  entities:
-  - uid: 2734
-    components:
-    - type: MetaData
-      name: Резак
-    - type: Transform
-      parent: 1
-      rot: 1.0471975511965976 rad
-      pos: 80.15921,-63.51487
-    - type: AdminFrozen
-- proto: WelderMini
-  entities:
-  - uid: 2857
-    components:
-    - type: MetaData
-      name: Паяльник
-      desc: Идеально для тонкой работы. Ну или вставить кому-нибудь в жопу.
-    - type: Transform
-      parent: 1
-      rot: 3.6651914291880914 rad
-      pos: 78.10458,-72.221825
-    - type: Solution
-      solution:
-        temperature: 293.15
-        maxVol: 5
-        reagents:
-        - ReagentId: WeldingFuel
-          data: []
-          Quantity: 3
-        canReact: True
-    - type: AdminFrozen
 - proto: WeldingFuelTank
   entities:
   - uid: 1631
@@ -23976,4 +23908,58 @@ entities:
     - type: Transform
       parent: 1
       pos: -13.691547,13.83318
+- proto: NCUniqueCutter
+  entities:
+  - uid: 2734
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.0471975511965976 rad
+      pos: 80.15921,-63.51487
+    - type: AdminFrozen
+- proto: NCUniqueMemorialEdgerunners
+  entities:
+  - uid: 3236
+    components:
+    - type: Transform
+      parent: 1
+      pos: -93.5,144.5
+- proto: NCUniquePoolCue
+  entities:
+  - uid: 2931
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -94.534584,152.65883
+  - uid: 2964
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -94.41228,152.56099
+  - uid: 2967
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -94.31444,152.43867
+- proto: NCUniqueSolderingIronCrude
+  entities:
+  - uid: 2857
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.6651914291880914 rad
+      pos: 78.10458,-72.221825
+    - type: Solution
+      solution:
+        temperature: 293.15
+        maxVol: 5
+        reagents:
+        - ReagentId: WeldingFuel
+          data: []
+          Quantity: 3
+        canReact: True
+    - type: AdminFrozen
 ...
