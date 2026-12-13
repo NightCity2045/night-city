@@ -1,0 +1,4 @@
+- files: ["surgical_body_layers.png", "surgical_body_silhouette.png", "surgical_wound_atlas.png", "surgical_openings.png", "surgical_zones.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Night City 2045: blue body, skeleton, organ map and x-ray from the original surgery atlases; tissue, cavity and wounds painted by Tools/_NC/SurgeryArt"
+  source: "https://github.com/NightCity2045/night-city"

@@ -1,0 +1,155 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Night City 2045 surgery art; organs, body, skeleton and x-ray from the original surgery atlases, resampled by Tools/_NC/SurgeryArt",
+    "size": {
+        "x": 160,
+        "y": 160
+    },
+    "states": [
+        {
+            "name": "clamp"
+        },
+        {
+            "name": "retractor"
+        },
+        {
+            "name": "retractor-down"
+        },
+        {
+            "name": "retractor-left"
+        },
+        {
+            "name": "retractor-right"
+        },
+        {
+            "name": "drip",
+            "delays": [
+                [
+                    0.25,
+                    0.2,
+                    0.2,
+                    0.2,
+                    0.25,
+                    0.6
+                ]
+            ]
+        },
+        {
+            "name": "tendon"
+        },
+        {
+            "name": "tendon-outline"
+        },
+        {
+            "name": "tongue"
+        },
+        {
+            "name": "liver"
+        },
+        {
+            "name": "stomach"
+        },
+        {
+            "name": "kidneys"
+        },
+        {
+            "name": "appendix"
+        },
+        {
+            "name": "nerve"
+        },
+        {
+            "name": "cyberware"
+        },
+        {
+            "name": "organ"
+        },
+        {
+            "name": "heart",
+            "delays": [
+                [
+                    0.12,
+                    0.1,
+                    0.14,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "lungs",
+            "delays": [
+                [
+                    0.7,
+                    0.6,
+                    0.7,
+                    0.6
+                ]
+            ]
+        },
+        {
+            "name": "brain"
+        },
+        {
+            "name": "eyes"
+        },
+        {
+            "name": "ears"
+        },
+        {
+            "name": "tongue-outline"
+        },
+        {
+            "name": "liver-outline"
+        },
+        {
+            "name": "stomach-outline"
+        },
+        {
+            "name": "kidneys-outline"
+        },
+        {
+            "name": "appendix-outline"
+        },
+        {
+            "name": "nerve-outline"
+        },
+        {
+            "name": "cyberware-outline"
+        },
+        {
+            "name": "organ-outline"
+        },
+        {
+            "name": "heart-outline",
+            "delays": [
+                [
+                    0.12,
+                    0.1,
+                    0.14,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "lungs-outline",
+            "delays": [
+                [
+                    0.7,
+                    0.6,
+                    0.7,
+                    0.6
+                ]
+            ]
+        },
+        {
+            "name": "brain-outline"
+        },
+        {
+            "name": "eyes-outline"
+        },
+        {
+            "name": "ears-outline"
+        }
+    ]
+}

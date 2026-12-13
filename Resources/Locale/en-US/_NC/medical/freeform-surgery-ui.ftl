@@ -130,3 +130,6 @@ nc-surgery-ui-failure-invalid-input = The surgical input was rejected.
 
 nc-surgery-ui-failure-surgical-access-not-retracted = The incision is deep enough but its edges are closed. Spread them with a retractor first.
 nc-surgery-ui-failure-surgical-access-too-shallow = The local incision is too shallow for this depth. Deepen it with a scalpel first.
+nc-surgery-ui-step = {$zone}: {$action}
+nc-surgery-ui-step-target = {$zone}: {$action} → {$target}
+nc-surgery-ui-step-no-tool = {$zone}: take a surgical instrument in hand
