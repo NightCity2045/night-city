@@ -10,7 +10,6 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.ContentPack;
-using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client.Guidebook.Controls;
@@ -20,10 +19,8 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 {
     [Dependency] private DocumentParsingManager _parsingMan = default!;
     [Dependency] private IResourceManager _resourceManager = default!;
-    [Dependency] private ILocalizationManager _loc = default!; // NC
 
     private Dictionary<ProtoId<GuideEntryPrototype>, GuideEntry> _entries = [];
-    private string? _builtCulture; // NC: the language the tree was last built in
 
     private readonly ISawmill _sawmill;
 
@@ -232,17 +229,6 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
     {
         // check if old and new entries are equal
         var sameAsLastUpdate = entries.Count != _entries.Count || !entries.All(_entries.Contains);
-        // NC-Edit-Start: the window lives on after the player switches language; rebuild its names then.
-        var culture = _loc.DefaultCulture?.Name;
-        if (culture != _builtCulture)
-        {
-            _builtCulture = culture;
-            sameAsLastUpdate = true;
-            Title = Loc.GetString("guidebook-window-title");
-            HomeButton.Text = Loc.GetString("ui-rules-button-home");
-            SearchBar.PlaceHolder = Loc.GetString("guidebook-filter-placeholder-text");
-        }
-        // NC-Edit-End
         if (sameAsLastUpdate)
         {
             _entries = entries;
