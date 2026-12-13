@@ -24,13 +24,17 @@
   artPixelsPerUnit: 4
   openingRim: 2.5
   bodyLayerAtlas: /Textures/_NC/Interface/Surgery/surgical_body_layers.png
-  bodyLayerAtlasGrid: "3, 2"
+  bodyLayerAtlasGrid: "4, 3"
   bodySkinSprite: "0, 0"
   bodySkeletonSprite: "1, 0"
   bodyTissueSprite: "2, 0"
   bodyOrganSprite: "0, 1"
   bodyRadiographSprite: "1, 1"
   bodyCavitySprite: "2, 1"
+  bodyOpeningRimSprite: "3, 0"
+  bodyTissueOpenSprite: "0, 2"
+  bodySkeletonOpenSprite: "1, 2"
+  bodyCavityOpenSprite: "2, 2"
   woundAtlas: /Textures/_NC/Interface/Surgery/surgical_wound_atlas.png
   woundAtlasGrid: "4, 3"
   ballisticMarkerRadius: 1.8
@@ -43,14 +47,14 @@
     NCZoneChest: { position: "42, 29", size: "44, 35", openingSize: "36, 32", interactionAnchor: "0.5, 0.514", incisionDirection: "0, 1", incisionLength: 0.42 }
     NCZoneAbdomen: { position: "47, 62", size: "34, 28", openingSize: "30, 24", interactionAnchor: "0.5, 0.464", incisionDirection: "0, 1", incisionLength: 0.38 }
     NCZoneGroin: { position: "45, 88", size: "38, 23", openingSize: "26, 14", interactionAnchor: "0.5, 0.435", incisionDirection: "1, 0", incisionLength: 0.32 }
-    NCZoneArmRight: { position: "24, 31", size: "24, 59", openingSize: "10, 24", interactionAnchor: "0.667, 0.441", incisionDirection: "0, 1", incisionLength: 0.34 }
-    NCZoneHandRight: { position: "14, 84", size: "23, 27", openingSize: "10, 12", interactionAnchor: "0.435, 0.593", incisionDirection: "0, 1", incisionLength: 0.3 }
-    NCZoneArmLeft: { position: "80, 31", size: "24, 59", openingSize: "10, 24", interactionAnchor: "0.333, 0.441", incisionDirection: "0, 1", incisionLength: 0.34 }
-    NCZoneHandLeft: { position: "91, 84", size: "23, 27", openingSize: "10, 12", interactionAnchor: "0.565, 0.593", incisionDirection: "0, 1", incisionLength: 0.3 }
-    NCZoneLegRight: { position: "39, 103", size: "25, 62", openingSize: "12, 26", interactionAnchor: "0.5, 0.306", incisionDirection: "0, 1", incisionLength: 0.36 }
-    NCZoneFootRight: { position: "29, 159", size: "34, 32", openingSize: "10, 12", interactionAnchor: "0.426, 0.4375", incisionDirection: "1, 0", incisionLength: 0.32 }
-    NCZoneLegLeft: { position: "64, 103", size: "25, 62", openingSize: "12, 26", interactionAnchor: "0.5, 0.306", incisionDirection: "0, 1", incisionLength: 0.36 }
-    NCZoneFootLeft: { position: "65, 159", size: "34, 32", openingSize: "10, 12", interactionAnchor: "0.574, 0.4375", incisionDirection: "1, 0", incisionLength: 0.32 }
+    NCZoneArmRight: { position: "24, 31", size: "24, 59", openingSize: "10, 24", interactionAnchor: "0.667, 0.441", incisionDirection: "0, 1", incisionLength: 0.34, shaped: true }
+    NCZoneHandRight: { position: "14, 84", size: "23, 27", openingSize: "10, 12", interactionAnchor: "0.435, 0.593", incisionDirection: "0, 1", incisionLength: 0.3, shaped: true }
+    NCZoneArmLeft: { position: "80, 31", size: "24, 59", openingSize: "10, 24", interactionAnchor: "0.333, 0.441", incisionDirection: "0, 1", incisionLength: 0.34, shaped: true }
+    NCZoneHandLeft: { position: "91, 84", size: "23, 27", openingSize: "10, 12", interactionAnchor: "0.565, 0.593", incisionDirection: "0, 1", incisionLength: 0.3, shaped: true }
+    NCZoneLegRight: { position: "39, 103", size: "25, 62", openingSize: "12, 26", interactionAnchor: "0.5, 0.306", incisionDirection: "0, 1", incisionLength: 0.36, shaped: true }
+    NCZoneFootRight: { position: "29, 159", size: "34, 32", openingSize: "10, 12", interactionAnchor: "0.426, 0.4375", incisionDirection: "1, 0", incisionLength: 0.32, shaped: true }
+    NCZoneLegLeft: { position: "64, 103", size: "25, 62", openingSize: "12, 26", interactionAnchor: "0.5, 0.306", incisionDirection: "0, 1", incisionLength: 0.36, shaped: true }
+    NCZoneFootLeft: { position: "65, 159", size: "34, 32", openingSize: "10, 12", interactionAnchor: "0.574, 0.4375", incisionDirection: "1, 0", incisionLength: 0.32, shaped: true }
   incisionSprite: "1, 1"
   sutureSprite: "3, 1"
   scarSprite: "3, 2"
@@ -102,10 +106,10 @@
     ArmBoneRight: { position: "0.5, 0.5", size: "0.3, 0.82", minimumDepth: 0.5, visual: LongBone, zones: [ NCZoneArmRight, NCZoneHandRight ], detachableBySeparation: true }
     LegBoneLeft: { position: "0.5, 0.5", size: "0.3, 0.84", minimumDepth: 0.5, visual: LongBone, zones: [ NCZoneLegLeft, NCZoneFootLeft ], detachableBySeparation: true }
     LegBoneRight: { position: "0.5, 0.5", size: "0.3, 0.84", minimumDepth: 0.5, visual: LongBone, zones: [ NCZoneLegRight, NCZoneFootRight ], detachableBySeparation: true }
-    TendonSetLeftArm: { position: "0.5, 0.5", size: "0.3, 0.8", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneArmLeft, NCZoneHandLeft ] }
-    TendonSetRightArm: { position: "0.5, 0.5", size: "0.3, 0.8", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneArmRight, NCZoneHandRight ] }
-    TendonSetLeftLeg: { position: "0.5, 0.5", size: "0.25, 0.73", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneLegLeft, NCZoneFootLeft ] }
-    TendonSetRightLeg: { position: "0.5, 0.5", size: "0.25, 0.73", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneLegRight, NCZoneFootRight ] }
+    TendonSetLeftArm: { position: "0.5, 0.5", size: "0.3, 0.58", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneArmLeft, NCZoneHandLeft ] }
+    TendonSetRightArm: { position: "0.5, 0.5", size: "0.3, 0.58", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneArmRight, NCZoneHandRight ] }
+    TendonSetLeftLeg: { position: "0.5, 0.5", size: "0.25, 0.54", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneLegLeft, NCZoneFootLeft ] }
+    TendonSetRightLeg: { position: "0.5, 0.5", size: "0.25, 0.54", minimumDepth: 0.42, visual: Tendon, zones: [ NCZoneLegRight, NCZoneFootRight ] }
   cyberwareSlots:
     NCSlotChipSocket: { position: "0.84, 0.3", size: "0.208, 0.2", minimumDepth: 0.5, visual: Cyberware, zones: [ NCZoneHead ] }
     NCSlotMuscleBoneLacePrimary: { position: "0.12, 0.4", size: "0.18, 0.26", minimumDepth: 0.68, visual: Cyberware, zones: [ NCZoneChest ] }

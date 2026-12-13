@@ -160,6 +160,20 @@ public sealed partial class NCFreeformSurgeryProfilePrototype : IPrototype
     [DataField]
     public Vector2 BodyCavitySprite = new(2f, 1f);
 
+    /// <summary>Wound edges around the shaped (limb) openings, registered to the body.</summary>
+    [DataField]
+    public Vector2 BodyOpeningRimSprite = new(3f, 0f);
+
+    /// <summary>Tissue, skeleton and cavity cut to the shaped (limb) openings.</summary>
+    [DataField]
+    public Vector2 BodyTissueOpenSprite = new(0f, 2f);
+
+    [DataField]
+    public Vector2 BodySkeletonOpenSprite = new(1f, 2f);
+
+    [DataField]
+    public Vector2 BodyCavityOpenSprite = new(2f, 2f);
+
     [DataField(required: true)]
     public ResPath WoundAtlas;
 
@@ -242,6 +256,13 @@ public sealed partial class NCFreeformSurgeryBodyZoneDefinition
 
     [DataField]
     public float IncisionLength = 0.28f;
+
+    /// <summary>
+    /// NC: The opening is drawn from the body atlas's shaped cells (a lens cut to the limb's silhouette) instead of
+    /// as a rectangle with retractors.
+    /// </summary>
+    [DataField]
+    public bool Shaped;
 }
 
 /// <summary>
