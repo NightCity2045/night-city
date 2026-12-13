@@ -37,6 +37,7 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
     private static readonly Color Grid = Color.FromHex("#16404458");
     private static readonly Color Border = Color.FromHex("#36D7C8C0");
     private static readonly Color HoverOutline = Color.FromHex("#FFE66DDD");
+    private static readonly Color OpenedCasingTint = Color.FromHex("#9C8478");
 
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IResourceCache _resources = default!;
@@ -807,17 +808,26 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             }
 
             var unit = ArtScale;
+            // NC: Hardware only where it fits: a small site (a hand, the eyes, the mouth) would vanish under it.
+            var widthUnits = aperture.Width / MathF.Max(0.01f, CanvasScale);
+            var heightUnits = aperture.Height / MathF.Max(0.01f, CanvasScale);
             // Blade rows in the 160 px retractor frames: the hooked wound lip sits 80 px from the handle side.
             const float lip = 80f;
             const float half = 80f;
-            if (!above)
-                DrawArtState(handle, "retractor", new Vector2(aperture.Center.X, aperture.Top - (lip - half) * unit), Color.White);
-            if (!below)
-                DrawArtState(handle, "retractor-down", new Vector2(aperture.Center.X, aperture.Bottom + (lip - half) * unit), Color.White);
-            DrawArtState(handle, "retractor-left", new Vector2(aperture.Left - (lip - half) * unit, aperture.Center.Y), Color.White);
-            DrawArtState(handle, "retractor-right", new Vector2(aperture.Right + (lip - half) * unit, aperture.Center.Y), Color.White);
+            if (widthUnits >= 12f && heightUnits >= 8f)
+            {
+                if (!above)
+                    DrawArtState(handle, "retractor", new Vector2(aperture.Center.X, aperture.Top - (lip - half) * unit), Color.White);
+                if (!below)
+                    DrawArtState(handle, "retractor-down", new Vector2(aperture.Center.X, aperture.Bottom + (lip - half) * unit), Color.White);
+            }
+            if (heightUnits >= 10f && widthUnits >= 10f)
+            {
+                DrawArtState(handle, "retractor-left", new Vector2(aperture.Left - (lip - half) * unit, aperture.Center.Y), Color.White);
+                DrawArtState(handle, "retractor-right", new Vector2(aperture.Right + (lip - half) * unit, aperture.Center.Y), Color.White);
+            }
 
-            if (below)
+            if (below || widthUnits < 14f)
                 return;
             // The drip frames start their stream 72 px down the frame.
             for (var i = 0; i < 2; i++)
@@ -1052,12 +1062,13 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             // stays inside the opening instead of spilling over the wound edge.
             var gap = aperture.Width * OpenedBoneGap;
             var middle = aperture.Left + aperture.Width * 0.5f;
+            // Shaded: the spread casing is background to the organs it protected.
             DrawBodyLayerRegion(handle, _visuals.Profile.BodySkeletonSprite,
                 new UIBox2(aperture.Left, aperture.Top, middle - gap, aperture.Bottom),
-                Color.White, new UIBox2(aperture.Left + gap, aperture.Top, middle, aperture.Bottom));
+                OpenedCasingTint, new UIBox2(aperture.Left + gap, aperture.Top, middle, aperture.Bottom));
             DrawBodyLayerRegion(handle, _visuals.Profile.BodySkeletonSprite,
                 new UIBox2(middle + gap, aperture.Top, aperture.Right, aperture.Bottom),
-                Color.White, new UIBox2(middle, aperture.Top, aperture.Right - gap, aperture.Bottom));
+                OpenedCasingTint, new UIBox2(middle, aperture.Top, aperture.Right - gap, aperture.Bottom));
         }
 
         private void DrawBodyLayerRegion(

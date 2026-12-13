@@ -38,7 +38,7 @@ APERTURES = {
     'NCZoneChest': (46.0, 31.0, 36.0, 32.0),
     'NCZoneAbdomen': (49.0, 63.0, 30.0, 24.0),
     'NCZoneHead': (52.0, 1.5, 24.0, 24.0),
-    'NCZoneMouth': (56.5, 20.5, 14.0, 12.0),
+    'NCZoneMouth': (57.5, 23.0, 12.0, 8.0),
 }
 
 # Organ frame centres in canvas units, per structure prototype key in freeform.yml.
@@ -47,10 +47,10 @@ PLACEMENT = {
     'Heart': ('heart', 'NCZoneChest', (66.0, 49.0)),
     'Liver': ('liver', 'NCZoneAbdomen', (59.5, 70.5)),
     'Stomach': ('stomach', 'NCZoneAbdomen', (72.5, 71.0)),
-    'Kidneys': ('kidneys', 'NCZoneAbdomen', (64.0, 76.0)),
+    'Kidneys': ('kidneys', 'NCZoneAbdomen', (64.0, 74.5)),
     'Appendix': ('appendix', 'NCZoneAbdomen', (55.0, 83.0)),
     'Brain': ('brain', 'NCZoneHead', (63.0, 10.5)),
-    'Tongue': ('tongue', 'NCZoneMouth', (63.5, 26.5)),
+    'Tongue': ('tongue', 'NCZoneMouth', (63.5, 27.0)),
 }
 
 

@@ -129,7 +129,7 @@ def pair(col: int, row: int, height: int) -> np.ndarray:
 # (atlas cell, target width in art pixels) of every organ. Four art pixels make one canvas unit.
 ORGANS = {
     'brain': ((0, 2), 60),
-    'tongue': ((1, 4), 30),
+    'tongue': ((1, 4), 24),
     'liver': ((3, 2), 86),
     'stomach': ((4, 2), 46),
     'kidneys': ((0, 3), 96),
@@ -143,7 +143,11 @@ ORGANS = {
 def states() -> dict:
     result = {}
     for name, (cell, width) in ORGANS.items():
-        result[name] = ([place(pixelate(source_cell(*cell), width=width))], None)
+        src = source_cell(*cell)
+        if name == 'kidneys':
+            # The source hangs long ureters under the kidneys; in the open belly they read as sticks.
+            src = src.crop((0, 0, src.width, round(src.height * 0.6)))
+        result[name] = ([place(pixelate(src, width=width))], None)
     # The heart beats: each frame is resampled from the source at its own size.
     heart_src = source_cell(2, 2)
     result['heart'] = ([place(pixelate(heart_src, width=round(54 * k))) for k in (1.0, 0.93, 0.97, 1.0)],

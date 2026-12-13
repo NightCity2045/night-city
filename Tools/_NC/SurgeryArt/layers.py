@@ -97,9 +97,9 @@ def tissue(body: B.Body) -> np.ndarray:
     ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
     # Fibres: stripes across the fibre direction, broken up by noise so they do not look ruled.
     across = xs * -np.sin(angle) + ys * np.cos(angle)
-    wobble = noise(W, H, 11, 6) * 6.0
+    wobble = noise(W, H, 11, 6) * 2.0
     stripes = np.sin((across + wobble) * (2 * np.pi / 4.0))
-    fibre_light = np.clip(light + stripes * 0.09 + (noise(W, H, 12, 3) - 0.5) * 0.08, 0, 1)
+    fibre_light = np.clip(light + stripes * 0.035 + (noise(W, H, 12, 3) - 0.5) * 0.05, 0, 1)
     index = quantize(fibre_light, MUSCLE, dither=0.15)
     img = colorize(index, MUSCLE, body.mask)
 
@@ -122,8 +122,7 @@ def tissue(body: B.Body) -> np.ndarray:
     for stroke in CENTRE[:8]:
         seams |= line_mask(W, H, [B.s(p) for p in stroke], 1.5)
     seams &= body.mask & ~fat
-    put(img, seams, '#d9a69a')
-    put(img, dilate(seams, 1) & ~seams & body.mask & ~fat, MUSCLE[1])
+    put(img, seams, '#b86a62')
 
     # Blood: small vessels and seeping droplets.
     rng = np.random.default_rng(14)
@@ -252,7 +251,7 @@ def cavity(body: B.Body) -> np.ndarray:
     put(img, shine, '#ffe0d6')
 
     # Blood pooling at the lowest part of each cavity.
-    _blood_pool(img, abdomen & ~gut_mask, u(94.0), 2.0)
+    _blood_pool(img, abdomen & ~gut_mask & (ys < u(87)), u(82.0), 2.0)
 
     # Limbs and head: deep muscle with the bone glimpsed at the centre.
     head = body.mask & (ys < u(27))
