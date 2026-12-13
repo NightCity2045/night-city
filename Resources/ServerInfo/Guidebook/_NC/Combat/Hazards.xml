@@ -1,0 +1,22 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-combat-hazards-h"/>
+<NCGuideLocalizedText Key="nc-guide-combat-hazards-intro"/>
+<NCGuideLocalizedText Key="nc-guide-combat-hazards-air"/>
+<Box>
+<GuideEntityEmbed Entity="ClothingMaskBreath" Caption=""/>
+<GuideEntityEmbed Entity="ClothingMaskGas" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-combat-hazards-ruins"/>
+<NCGuideLocalizedText Key="nc-guide-combat-hazards-pit"/>
+<NCGuideLocalizedText Key="nc-guide-combat-hazards-traps"/>
+<Box>
+<GuideEntityEmbed Entity="NCHazardShockPlate" Caption=""/>
+<GuideEntityEmbed Entity="NCHazardBladeArm" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-combat-hazards-disarm"/>
+<NCGuideLocalizedText Key="nc-guide-combat-hazards-panel"/>
+<Box>
+<GuideEntityEmbed Entity="Multitool" Caption=""/>
+<GuideEntityEmbed Entity="NCHazardTrapPanel" Caption=""/>
+</Box>
+</Document>

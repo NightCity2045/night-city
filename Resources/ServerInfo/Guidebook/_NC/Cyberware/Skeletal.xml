@@ -1,0 +1,14 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-skel-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-skel-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCImplantMuscleBoneLace" Caption=""/>
+<GuideEntityEmbed Entity="NCImplantLinearFrameSigma" Caption=""/>
+<GuideEntityEmbed Entity="NCImplantLinearFrameBeta" Caption=""/>
+<GuideEntityEmbed Entity="NCSkeletalMountingTool" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-skel-lace"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-skel-sigma"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-skel-beta"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-skel-errors"/>
+</Document>

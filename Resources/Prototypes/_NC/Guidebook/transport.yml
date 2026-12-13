@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+- type: guideEntry
+  id: NCGuideTransport
+  name: guide-entry-nc-transport
+  text: "/ServerInfo/Guidebook/_NC/Transport/Root.xml"
+  priority: 9
+  children:
+  - NCGuideTransportDriving
+  - NCGuideTransportGearbox
+  - NCGuideTransportRoad
+  - NCGuideTransportOwnership
+  - NCGuideTransportWorkshop
+  - NCGuideTransportRepair
+  - NCGuideTransportTowing
+  - NCGuideTransportAV
+  - NCGuideTransportAVUpkeep
+  - NCGuideTransportAVCannon
+  - NCGuideTransportAVEmp
+
+- type: guideEntry
+  id: NCGuideTransportDriving
+  name: guide-entry-nc-transport-driving
+  text: "/ServerInfo/Guidebook/_NC/Transport/Driving.xml"
+
+- type: guideEntry
+  id: NCGuideTransportGearbox
+  name: guide-entry-nc-transport-gearbox
+  text: "/ServerInfo/Guidebook/_NC/Transport/Gearbox.xml"
+
+- type: guideEntry
+  id: NCGuideTransportRoad
+  name: guide-entry-nc-transport-road
+  text: "/ServerInfo/Guidebook/_NC/Transport/Road.xml"
+
+- type: guideEntry
+  id: NCGuideTransportOwnership
+  name: guide-entry-nc-transport-ownership
+  text: "/ServerInfo/Guidebook/_NC/Transport/Ownership.xml"
+
+- type: guideEntry
+  id: NCGuideTransportWorkshop
+  name: guide-entry-nc-transport-workshop
+  text: "/ServerInfo/Guidebook/_NC/Transport/Workshop.xml"
+
+- type: guideEntry
+  id: NCGuideTransportRepair
+  name: guide-entry-nc-transport-repair
+  text: "/ServerInfo/Guidebook/_NC/Transport/Repair.xml"
+
+- type: guideEntry
+  id: NCGuideTransportTowing
+  name: guide-entry-nc-transport-towing
+  text: "/ServerInfo/Guidebook/_NC/Transport/Towing.xml"
+
+- type: guideEntry
+  id: NCGuideTransportAV
+  name: guide-entry-nc-transport-av
+  text: "/ServerInfo/Guidebook/_NC/Transport/AV.xml"
+
+- type: guideEntry
+  id: NCGuideTransportAVUpkeep
+  name: guide-entry-nc-transport-avupkeep
+  text: "/ServerInfo/Guidebook/_NC/Transport/AVUpkeep.xml"
+
+- type: guideEntry
+  id: NCGuideTransportAVCannon
+  name: guide-entry-nc-transport-avcannon
+  text: "/ServerInfo/Guidebook/_NC/Transport/AVCannon.xml"
+
+- type: guideEntry
+  id: NCGuideTransportAVEmp
+  name: guide-entry-nc-transport-avemp
+  text: "/ServerInfo/Guidebook/_NC/Transport/AVEmp.xml"

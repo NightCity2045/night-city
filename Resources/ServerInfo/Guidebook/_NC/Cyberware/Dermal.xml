@@ -1,0 +1,10 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-dermal-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-dermal-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCImplantSkinweaveTorso" Caption=""/>
+<GuideEntityEmbed Entity="NCImplantSubdermalArmorTorso" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-dermal-steps"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-dermal-errors"/>
+</Document>

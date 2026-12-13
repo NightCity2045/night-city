@@ -1,0 +1,22 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-med-surg-field-h"/>
+<NCGuideLocalizedText Key="nc-guide-med-surg-field-open"/>
+<NCGuideLocalizedText Key="nc-guide-med-surg-field-window"/>
+<NCGuideLocalizedText Key="nc-guide-med-surg-field-controls"/>
+<NCGuideLocalizedText Key="nc-guide-med-surg-field-depth"/>
+<NCGuideLocalizedText Key="nc-guide-med-surg-field-tools"/>
+<Box>
+<GuideEntityEmbed Entity="Scalpel" Caption=""/>
+<GuideEntityEmbed Entity="Hemostat" Caption=""/>
+<GuideEntityEmbed Entity="Cautery" Caption=""/>
+<GuideEntityEmbed Entity="Retractor" Caption=""/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="Drill" Caption=""/>
+<GuideEntityEmbed Entity="Saw" Caption=""/>
+<GuideEntityEmbed Entity="MedicatedSuture" Caption=""/>
+<GuideEntityEmbed Entity="SyringeSaline" Caption=""/>
+<GuideEntityEmbed Entity="NCSurgicalDrain" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-med-surg-field-risks"/>
+</Document>

@@ -103,3 +103,6 @@
         name: nc-cyberware-power-bench-cell
         whitelist:
           components: [ PowerCell ]
+  - type: GuideHelp
+    guides:
+    - NCCyberwareProductionGuide

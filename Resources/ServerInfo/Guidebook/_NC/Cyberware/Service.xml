@@ -1,0 +1,15 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-service-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-service-power"/>
+<Box>
+<GuideEntityEmbed Entity="NCImplantPowerBusMk1" Caption=""/>
+<GuideEntityEmbed Entity="NCImplantBioconverterMk1" Caption=""/>
+<GuideEntityEmbed Entity="NCSyringeCyberwareCoolantAgent" Caption=""/>
+<GuideEntityEmbed Entity="NCCyberwareServiceKit" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-service-cell"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-service-heat"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-service-kit"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-service-bench"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-service-scan"/>
+</Document>

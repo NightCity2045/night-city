@@ -2,6 +2,7 @@
   id: SS14
   name: guide-entry-ss14
   priority: 20
+  hidden: true # NC: Space Station 14 jobs and survival, not Night City
   text: "/ServerInfo/Guidebook/SpaceStation14.xml"
   children:
   - Jobs

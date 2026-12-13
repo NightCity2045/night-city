@@ -1,0 +1,13 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-money-bank-h"/>
+<NCGuideLocalizedText Key="nc-guide-money-bank-account"/>
+<Box>
+<GuideEntityEmbed Entity="NCATM" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-money-bank-atm"/>
+<NCGuideLocalizedText Key="nc-guide-money-bank-pda"/>
+<NCGuideLocalizedText Key="nc-guide-money-bank-fees"/>
+<NCGuideLocalizedText Key="nc-guide-money-bank-salary"/>
+<NCGuideLocalizedText Key="nc-guide-money-bank-history"/>
+<NCGuideLocalizedText Key="nc-guide-money-bank-terminal"/>
+</Document>

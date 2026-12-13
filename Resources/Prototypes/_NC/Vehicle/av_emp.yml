@@ -63,6 +63,9 @@
     color: "#2AD9D0"
   - type: StaticPrice
     price: 14000
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportAVEmp
 
 - type: entity
   parent: BaseItem

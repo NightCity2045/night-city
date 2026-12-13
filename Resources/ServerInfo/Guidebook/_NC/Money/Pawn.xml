@@ -1,0 +1,11 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-money-pawn-h"/>
+<NCGuideLocalizedText Key="nc-guide-money-pawn-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCPawnPallet" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-money-pawn-sell"/>
+<NCGuideLocalizedText Key="nc-guide-money-pawn-price"/>
+<NCGuideLocalizedText Key="nc-guide-money-pawn-refused"/>
+<NCGuideLocalizedText Key="nc-guide-money-pawn-log"/>
+</Document>

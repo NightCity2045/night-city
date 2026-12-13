@@ -335,6 +335,9 @@
     factoryPrepared: true
   - type: NCNeuralHardware
     kind: Link
+  - type: GuideHelp
+    guides:
+    - NCGuideCyberwareNeural
 
 - type: entity
   id: NCImplantCirculatoryAssistMk1

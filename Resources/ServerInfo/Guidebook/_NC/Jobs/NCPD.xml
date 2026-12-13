@@ -1,0 +1,13 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-ncpd-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-ncpd-intro"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-ncpd-ranks"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-ncpd-kit"/>
+<Box>
+<GuideEntityEmbed Entity="NCIdScanner" Caption=""/>
+<GuideEntityEmbed Entity="NCEvidenceBag" Caption=""/>
+<GuideEntityEmbed Entity="ForensicScanner" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-ncpd-precinct"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-ncpd-pages"/>
+</Document>

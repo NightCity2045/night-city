@@ -1,0 +1,9 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-med-surg-bone-h"/>
+<Box>
+<GuideEntityEmbed Entity="Drill" Caption=""/>
+<GuideEntityEmbed Entity="Saw" Caption=""/>
+<GuideEntityEmbed Entity="NCFieldSplint" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-med-surg-bone-steps"/>
+</Document>

@@ -60,3 +60,6 @@
   - type: NCMapPlace
     kind: NCMapPlaceLoanShark
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneySharks

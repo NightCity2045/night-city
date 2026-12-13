@@ -1,0 +1,10 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-dispatch-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-dispatch-program"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-dispatch-steps"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-dispatch-wanted"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-dispatch-arrest"/>
+<Box>
+<GuideEntityEmbed Entity="Handcuffs" Caption=""/>
+</Box>
+</Document>

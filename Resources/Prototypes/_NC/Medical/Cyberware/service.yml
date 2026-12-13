@@ -23,6 +23,9 @@
       NCSurgeryToolConnectMedical: 1
       NCSurgeryToolCheckMedical: 1
       NCSurgeryToolSkeletalLoadTest: 1
+  - type: GuideHelp
+    guides:
+    - NCCyberwareMedicine
 
 - type: entity
   parent: BaseItem
@@ -37,6 +40,9 @@
     capabilities:
       NCSurgeryToolCyberwareRepair: 1
     usesRemaining: 10
+  - type: GuideHelp
+    guides:
+    - NCGuideCyberwareService
 
 - type: ncSurgeryToolCapability
   id: NCSurgeryToolCyberwareCalibration

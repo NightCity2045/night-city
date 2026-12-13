@@ -1,0 +1,9 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-publish-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-publish-file"/>
+<Box>
+<GuideEntityEmbed Entity="NCNewsroomTerminal" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-publish-steps"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-publish-money"/>
+</Document>

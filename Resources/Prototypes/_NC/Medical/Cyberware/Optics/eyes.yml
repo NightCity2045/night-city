@@ -31,6 +31,9 @@
       sprite: _NC/Objects/Cyberware/optics.rsi
       state: worn_pair
       color: '#44E6DA'
+  - type: GuideHelp
+    guides:
+    - NCGuideCyberwareOptics
 
 - type: entity
   parent: NCCyberEyesStandard

@@ -1,0 +1,15 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-money-property-h"/>
+<NCGuideLocalizedText Key="nc-guide-money-property-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCRealEstateTerminal" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-money-property-rent"/>
+<NCGuideLocalizedText Key="nc-guide-money-property-cards"/>
+<Box>
+<GuideEntityEmbed Entity="NCPropertyKeyCard" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-money-property-resale"/>
+<NCGuideLocalizedText Key="nc-guide-money-property-home"/>
+<NCGuideLocalizedText Key="nc-guide-money-property-expiry"/>
+</Document>

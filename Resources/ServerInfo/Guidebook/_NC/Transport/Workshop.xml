@@ -1,0 +1,16 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-transport-workshop-h"/>
+<NCGuideLocalizedText Key="nc-guide-transport-workshop-skill"/>
+<NCGuideLocalizedText Key="nc-guide-transport-workshop-equipment"/>
+<Box>
+<GuideEntityEmbed Entity="NCVehicleWorkshopLift" Caption=""/>
+<GuideEntityEmbed Entity="NCVehicleEngineHoist" Caption=""/>
+<GuideEntityEmbed Entity="NCVehicleRepairBench" Caption=""/>
+<GuideEntityEmbed Entity="NCVehicleTorqueWrench" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-transport-workshop-tools"/>
+<NCGuideLocalizedText Key="nc-guide-transport-workshop-window"/>
+<NCGuideLocalizedText Key="nc-guide-transport-workshop-remove"/>
+<NCGuideLocalizedText Key="nc-guide-transport-workshop-install"/>
+<NCGuideLocalizedText Key="nc-guide-transport-workshop-slots"/>
+</Document>

@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+- type: guideEntry
+  id: NCGuideCity
+  name: guide-entry-nc-city
+  text: "/ServerInfo/Guidebook/_NC/City/Root.xml"
+  priority: 2
+  children:
+  - NCGuideCityDistricts
+  - NCGuideCityStreets
+  - NCGuideCityPolice
+  - NCGuideCityLicenses
+  - NCGuideCityFactions
+
+- type: guideEntry
+  id: NCGuideCityDistricts
+  name: guide-entry-nc-city-districts
+  text: "/ServerInfo/Guidebook/_NC/City/Districts.xml"
+
+- type: guideEntry
+  id: NCGuideCityStreets
+  name: guide-entry-nc-city-streets
+  text: "/ServerInfo/Guidebook/_NC/City/Streets.xml"
+
+- type: guideEntry
+  id: NCGuideCityPolice
+  name: guide-entry-nc-city-police
+  text: "/ServerInfo/Guidebook/_NC/City/Police.xml"
+
+- type: guideEntry
+  id: NCGuideCityLicenses
+  name: guide-entry-nc-city-licenses
+  text: "/ServerInfo/Guidebook/_NC/City/Licenses.xml"
+
+- type: guideEntry
+  id: NCGuideCityFactions
+  name: guide-entry-nc-city-factions
+  text: "/ServerInfo/Guidebook/_NC/City/Factions.xml"

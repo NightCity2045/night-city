@@ -13,3 +13,6 @@
       sprite: _NC/Interface/Misc/dealer_program.rsi
       state: dealer
   - type: NCDealerCartridge
+  - type: GuideHelp
+    guides:
+    - NCGuideStreetDealer

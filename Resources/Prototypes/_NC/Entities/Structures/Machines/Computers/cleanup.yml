@@ -29,6 +29,9 @@
     interfaces:
       enum.NCCleanupUiKey.Key:
         type: NCCleanupBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsZhirafa
 
 - type: entity
   parent: BaseCargoPallet
@@ -45,3 +48,6 @@
     - sprite: Structures/catwalk.rsi
       state: catwalk_preview
       color: "#D8A65055"
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsZhirafa

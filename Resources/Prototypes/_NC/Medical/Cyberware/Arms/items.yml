@@ -201,6 +201,9 @@
     profile: NCArmPowerDriveStandardPart
   - type: NCArmDrive
     strength: 1.35
+  - type: GuideHelp
+    guides:
+    - NCCyberarmsGuide
 
 - type: entity
   parent: NCCyberwareAbilityImplantBase

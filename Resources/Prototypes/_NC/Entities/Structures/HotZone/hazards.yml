@@ -236,3 +236,6 @@
     state: panel
   - type: NCTrapControl
     network: maze
+  - type: GuideHelp
+    guides:
+    - NCGuideCombatHazards

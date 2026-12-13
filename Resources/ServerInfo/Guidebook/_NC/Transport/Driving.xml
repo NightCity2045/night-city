@@ -1,0 +1,11 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-transport-driving-h"/>
+<Box>
+<GuideEntityEmbed Entity="NCVehicleKey" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-transport-driving-enter"/>
+<NCGuideLocalizedText Key="nc-guide-transport-driving-key"/>
+<NCGuideLocalizedText Key="nc-guide-transport-driving-start"/>
+<NCGuideLocalizedText Key="nc-guide-transport-driving-controls"/>
+<NCGuideLocalizedText Key="nc-guide-transport-driving-exit"/>
+</Document>

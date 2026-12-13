@@ -1,0 +1,11 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-street-fixers-h"/>
+<NCGuideLocalizedText Key="nc-guide-street-fixers-who"/>
+<NCGuideLocalizedText Key="nc-guide-street-fixers-pool"/>
+<NCGuideLocalizedText Key="nc-guide-street-fixers-take"/>
+<Box>
+<GuideEntityEmbed Entity="NCFixerMissionDeadDrop" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-street-fixers-drop"/>
+<NCGuideLocalizedText Key="nc-guide-street-fixers-pay"/>
+</Document>

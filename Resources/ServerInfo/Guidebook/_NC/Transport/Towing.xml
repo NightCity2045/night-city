@@ -1,0 +1,9 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-transport-towing-h"/>
+<Box>
+<GuideEntityEmbed Entity="NCVehicleTowCable" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-transport-towing-cable"/>
+<NCGuideLocalizedText Key="nc-guide-transport-towing-truck"/>
+<NCGuideLocalizedText Key="nc-guide-transport-towing-unload"/>
+</Document>

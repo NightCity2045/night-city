@@ -46,6 +46,9 @@
 # Issued by the agency, one per door. The agency names it after the property and the door.
   - type: NCMapPlace
     kind: NCMapPlaceRealEstate
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyProperty
 - type: entity
   parent: BaseItem
   id: NCPropertyKeyCard

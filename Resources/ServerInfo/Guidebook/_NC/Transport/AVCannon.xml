@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-transport-avcannon-h"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avcannon-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCAVGunnerConsoleMilitech" Caption=""/>
+<GuideEntityEmbed Entity="NCAVCannonAmmoBox" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-transport-avcannon-take"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avcannon-levels"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avcannon-safe"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avcannon-ammo"/>
+</Document>

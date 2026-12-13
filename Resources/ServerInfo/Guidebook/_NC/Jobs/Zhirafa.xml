@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-zhirafa-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-zhirafa-intro"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-zhirafa-depot"/>
+<Box>
+<GuideEntityEmbed Entity="NCCleanupDepotTerminal" Caption=""/>
+<GuideEntityEmbed Entity="NCCleanupPallet" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-zhirafa-pay"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-zhirafa-refused"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-zhirafa-mop"/>
+</Document>

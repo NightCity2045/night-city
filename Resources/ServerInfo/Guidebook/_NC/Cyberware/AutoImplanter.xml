@@ -1,0 +1,8 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-auto-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-auto-booth"/>
+<Box>
+<GuideEntityEmbed Entity="NCAutoImplanter" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-auto-preset"/>
+</Document>

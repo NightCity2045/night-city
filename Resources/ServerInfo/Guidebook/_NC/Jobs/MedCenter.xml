@@ -1,0 +1,10 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-medcenter-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-medcenter-intro"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-medcenter-skills"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-medcenter-autodoc"/>
+<Box>
+<GuideEntityEmbed Entity="NCAutodoc" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-medcenter-radio"/>
+</Document>

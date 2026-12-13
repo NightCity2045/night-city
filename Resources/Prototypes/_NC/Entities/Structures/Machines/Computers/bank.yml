@@ -38,6 +38,9 @@
         type: NCAtmBoundUserInterface
   - type: NCMapPlace
     kind: NCMapPlaceAtm
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyBank
 
 - type: entity
   abstract: true
@@ -84,6 +87,10 @@
   - type: NCMapPlace
     kind: NCMapPlaceOffice
     label: nc-map-place-office-ncpd
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsFinance
+    - NCGuideMoneyBank
 
 - type: entity
   parent: NCBankTerminalBase
@@ -95,6 +102,10 @@
   - type: NCMapPlace
     kind: NCMapPlaceOffice
     label: nc-map-place-office-medcenter
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsFinance
+    - NCGuideMoneyBank
 
 - type: entity
   parent: NCBankTerminalBase
@@ -106,6 +117,10 @@
   - type: NCMapPlace
     kind: NCMapPlaceOffice
     label: nc-map-place-office-trauma-team
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsFinance
+    - NCGuideMoneyBank
 
 - type: entity
   parent: NCBankTerminalBase
@@ -117,6 +132,10 @@
   - type: NCMapPlace
     kind: NCMapPlaceOffice
     label: nc-map-place-office-militech
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsFinance
+    - NCGuideMoneyBank
 
 - type: entity
   parent: NCBankTerminalBase
@@ -128,6 +147,10 @@
   - type: NCMapPlace
     kind: NCMapPlaceOffice
     label: nc-map-place-office-biotechnica
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsFinance
+    - NCGuideMoneyBank
 
 - type: entity
   parent: NCBankTerminalBase
@@ -139,3 +162,7 @@
   - type: NCMapPlace
     kind: NCMapPlaceOffice
     label: nc-map-place-office-zhirafa
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsFinance
+    - NCGuideMoneyBank

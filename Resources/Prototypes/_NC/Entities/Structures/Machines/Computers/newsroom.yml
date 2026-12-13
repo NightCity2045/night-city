@@ -35,3 +35,6 @@
         type: NCNewsroomBoundUserInterface
   - type: NCMapPlace
     kind: NCMapPlaceNewsroom
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNewsPublish

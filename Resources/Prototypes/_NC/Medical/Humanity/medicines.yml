@@ -171,6 +171,9 @@
       reagents:
       - ReagentId: NCNeuralStabilizer
         Quantity: 10
+  - type: GuideHelp
+    guides:
+    - NCCyberpsychosisGuide
 
 - type: entity
   parent: PrefilledSyringe

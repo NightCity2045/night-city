@@ -1,0 +1,8 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-med-surg-tn-h"/>
+<Box>
+<GuideEntityEmbed Entity="MedicatedSuture" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-med-surg-tn-tendon"/>
+<NCGuideLocalizedText Key="nc-guide-med-surg-tn-nerve"/>
+</Document>

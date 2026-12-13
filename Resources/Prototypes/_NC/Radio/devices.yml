@@ -61,6 +61,9 @@
 
 
 # Handheld radios on an organization's band: they talk (held close) and listen there.
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNews54
 
 - type: entity
   parent: RadioHandheld

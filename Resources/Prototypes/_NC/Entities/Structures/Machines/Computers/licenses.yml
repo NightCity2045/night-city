@@ -35,3 +35,6 @@
         type: NCLicenseTerminalBoundUserInterface
   - type: NCMapPlace
     kind: NCMapPlaceCityHall
+  - type: GuideHelp
+    guides:
+    - NCGuideCityLicenses

@@ -1,0 +1,11 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-photos-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-photos-camera"/>
+<Box>
+<GuideEntityEmbed Entity="NCPressCamera" Caption=""/>
+<GuideEntityEmbed Entity="NCPhotograph" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-photos-points"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-photos-bonus"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-photos-grades"/>
+</Document>

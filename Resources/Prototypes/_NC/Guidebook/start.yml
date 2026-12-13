@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+- type: guideEntry
+  id: NCGuideStart
+  name: guide-entry-nc-start
+  text: "/ServerInfo/Guidebook/_NC/Start/Root.xml"
+  priority: 1
+  children:
+  - NCGuideStartCharacter
+  - NCGuideStartControls
+  - NCGuideStartStrangers
+  - NCGuideStartPapers
+  - NCGuideStartPersistence
+  - NCGuideStartSkills
+
+- type: guideEntry
+  id: NCGuideStartCharacter
+  name: guide-entry-nc-start-character
+  text: "/ServerInfo/Guidebook/_NC/Start/FirstCharacter.xml"
+
+- type: guideEntry
+  id: NCGuideStartControls
+  name: guide-entry-nc-start-controls
+  text: "/ServerInfo/Guidebook/_NC/Start/Controls.xml"
+
+- type: guideEntry
+  id: NCGuideStartStrangers
+  name: guide-entry-nc-start-strangers
+  text: "/ServerInfo/Guidebook/_NC/Start/Strangers.xml"
+
+- type: guideEntry
+  id: NCGuideStartPapers
+  name: guide-entry-nc-start-papers
+  text: "/ServerInfo/Guidebook/_NC/Start/Papers.xml"
+
+- type: guideEntry
+  id: NCGuideStartPersistence
+  name: guide-entry-nc-start-persistence
+  text: "/ServerInfo/Guidebook/_NC/Start/Persistence.xml"
+
+- type: guideEntry
+  id: NCGuideStartSkills
+  name: guide-entry-nc-start-skills
+  text: "/ServerInfo/Guidebook/_NC/Start/Skills.xml"

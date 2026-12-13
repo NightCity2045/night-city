@@ -34,6 +34,9 @@
   - type: Machine
     board: NCWeaponFabricatorMachineCircuitboard
   - type: OreSiloClient
+  - type: GuideHelp
+    guides:
+    - NCGuideCombatWeapons
 
 - type: entity
   parent: BaseMachineCircuitboard

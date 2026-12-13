@@ -24,7 +24,7 @@ public sealed partial class CCVars
     ///     Guide entry that is displayed by default when a guide is opened.
     /// </summary>
     public static readonly CVarDef<string> DefaultGuide =
-        CVarDef.Create("server.default_guide", "NewPlayer", CVar.REPLICATED | CVar.SERVER);
+        CVarDef.Create("server.default_guide", "NCGuideStart", CVar.REPLICATED | CVar.SERVER); // NC
 
     /// <summary>
     ///     If greater than 0, automatically restart the server after this many minutes of uptime.

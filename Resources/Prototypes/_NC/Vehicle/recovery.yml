@@ -19,6 +19,9 @@
     ropeSprite:
       sprite: Objects/Weapons/Guns/Launchers/grappling_gun.rsi
       state: rope
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportTowing
 
 - type: entity
   parent: NCVehicleTowCable

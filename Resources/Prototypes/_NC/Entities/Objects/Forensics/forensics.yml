@@ -41,6 +41,9 @@
           Broken: { state: broken }
   - type: StaticPrice
     price: 5
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNCPDScene
 
 - type: entity
   parent: BoxCardboard
@@ -94,6 +97,9 @@
   - type: NCGpsTracker
   - type: StaticPrice
     price: 150
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNCPDTracking
 
 - type: entity
   parent: NCGpsTracker
@@ -103,6 +109,9 @@
   components:
   - type: NCGpsTracker
     police: true
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNCPDTracking
 
 - type: entity
   parent: BaseItem
@@ -121,6 +130,9 @@
   - type: NCGpsReceiver
   - type: StaticPrice
     price: 120
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNCPDTracking
 
 - type: entity
   parent: BaseItem
@@ -140,3 +152,6 @@
   - type: NCBugSweeper
   - type: StaticPrice
     price: 200
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNCPDTracking

@@ -22,6 +22,9 @@
   - type: NCPressCamera
   - type: StaticPrice
     price: 400
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNewsPhotos
 
 - type: entity
   parent: BaseItem
@@ -35,3 +38,6 @@
   - type: Item
     size: Tiny
   - type: NCPhoto
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNewsPhotos

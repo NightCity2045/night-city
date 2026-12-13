@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-cyberware-root-h"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-root-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCShopImplantsVendomat" Caption=""/>
+<GuideEntityEmbed Entity="NCImplantFabricator" Caption=""/>
+<GuideEntityEmbed Entity="NCCyberwareServiceTool" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-cyberware-root-buy"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-root-skills"/>
+<NCGuideLocalizedText Key="nc-guide-cyberware-root-pages"/>
+</Document>

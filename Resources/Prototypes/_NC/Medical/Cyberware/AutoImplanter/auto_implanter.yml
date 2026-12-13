@@ -26,3 +26,6 @@
     energy: 1.4
     color: "#28FFD0"
   - type: NCAutoImplanter
+  - type: GuideHelp
+    guides:
+    - NCGuideCyberwareAutoImplanter

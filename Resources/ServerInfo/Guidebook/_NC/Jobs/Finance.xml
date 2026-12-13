@@ -1,0 +1,10 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-finance-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-finance-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCBankTerminalNCPD" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-finance-who"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-finance-use"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-finance-payday"/>
+</Document>
