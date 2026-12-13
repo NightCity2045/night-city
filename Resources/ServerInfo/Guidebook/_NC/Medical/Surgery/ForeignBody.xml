@@ -1,0 +1,8 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-med-surg-fb-h"/>
+<Box>
+<GuideEntityEmbed Entity="Hemostat" Caption=""/>
+<GuideEntityEmbed Entity="Scalpel" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-med-surg-fb-steps"/>
+</Document>

@@ -1,0 +1,15 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-money-shops-h"/>
+<NCGuideLocalizedText Key="nc-guide-money-shops-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCShopGroceriesVendomat" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-money-shops-buy"/>
+<NCGuideLocalizedText Key="nc-guide-money-shops-stock"/>
+<NCGuideLocalizedText Key="nc-guide-money-shops-special"/>
+<NCGuideLocalizedText Key="nc-guide-money-shops-street"/>
+<NCGuideLocalizedText Key="nc-guide-money-shops-black"/>
+<Box>
+<GuideEntityEmbed Entity="NCShopBlackMarketVendomat" Caption=""/>
+</Box>
+</Document>

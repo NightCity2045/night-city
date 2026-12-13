@@ -50,6 +50,9 @@
     catalog: NCShopFurniture
   - type: NCMapPlace
     kind: NCMapPlaceShopFurniture
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops
 
 - type: entity
   parent: NCShopVendomatBase
@@ -63,6 +66,9 @@
     catalog: NCShopClothing
   - type: NCMapPlace
     kind: NCMapPlaceShopClothing
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops
 
 - type: entity
   parent: NCShopVendomatBase
@@ -76,6 +82,9 @@
     catalog: NCShopGroceries
   - type: NCMapPlace
     kind: NCMapPlaceShopGroceries
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops
 
 - type: entity
   parent: NCShopVendomatBase
@@ -89,6 +98,9 @@
     catalog: NCShopBar
   - type: NCMapPlace
     kind: NCMapPlaceShopBar
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops
 
 - type: entity
   parent: NCShopVendomatBase
@@ -102,6 +114,9 @@
     catalog: NCShopTools
   - type: NCMapPlace
     kind: NCMapPlaceShopTools
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops
 
 - type: entity
   parent: NCShopVendomatBase
@@ -115,6 +130,9 @@
     catalog: NCShopMaterials
   - type: NCMapPlace
     kind: NCMapPlaceShopMaterials
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops
 
 - type: entity
   parent: NCShopVendomatBase
@@ -128,6 +146,9 @@
     catalog: NCShopPharmacy
   - type: NCMapPlace
     kind: NCMapPlaceShopPharmacy
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops
 
 - type: entity
   parent: NCShopVendomatBase
@@ -141,6 +162,9 @@
     catalog: NCShopGuns
   - type: NCMapPlace
     kind: NCMapPlaceShopGuns
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops
 
 - type: entity
   parent: NCShopVendomatBase
@@ -154,6 +178,9 @@
     catalog: NCShopImplants
   - type: NCMapPlace
     kind: NCMapPlaceShopImplants
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops
 
 - type: entity
   parent: NCShopVendomatBase
@@ -167,3 +194,6 @@
     catalog: NCShopBlackMarket
   - type: NCMapPlace
     kind: NCMapPlaceBlackMarket
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyShops

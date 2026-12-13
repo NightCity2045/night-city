@@ -1,0 +1,8 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-med-surg-drain-h"/>
+<Box>
+<GuideEntityEmbed Entity="NCSurgicalDrain" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-med-surg-drain-intro"/>
+<NCGuideLocalizedText Key="nc-guide-med-surg-drain-steps"/>
+</Document>

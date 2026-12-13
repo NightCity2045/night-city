@@ -13,3 +13,6 @@
     capabilities:
       NCSurgeryToolCavityDrainage: 1
     sterility: 1
+  - type: GuideHelp
+    guides:
+    - NCSurgeryDrainageGuide

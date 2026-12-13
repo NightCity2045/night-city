@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-start-papers-h"/>
+<NCGuideLocalizedText Key="nc-guide-start-papers-cards"/>
+<Box>
+<GuideEntityEmbed Entity="CivilIDCard" Caption=""/>
+<GuideEntityEmbed Entity="NCIdScanner" Caption=""/>
+<GuideEntityEmbed Entity="NCForgedSINCard" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-start-papers-why"/>
+<NCGuideLocalizedText Key="nc-guide-start-papers-scanner"/>
+<NCGuideLocalizedText Key="nc-guide-start-papers-forged"/>
+</Document>

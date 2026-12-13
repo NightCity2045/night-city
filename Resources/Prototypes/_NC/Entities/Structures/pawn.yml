@@ -54,6 +54,9 @@
   - type: NCMapPlace
     kind: NCMapPlacePawn
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyPawn
 
 - type: entity
   parent: NCPawnShopBase
@@ -69,6 +72,9 @@
   - type: NCMapPlace
     kind: NCMapPlacePawn
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyPawn
 
 - type: entity
   parent: NCPawnShopBase
@@ -84,6 +90,9 @@
   - type: NCMapPlace
     kind: NCMapPlacePawn
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyPawn
 
 - type: entity
   parent: BaseCargoPallet
@@ -102,3 +111,6 @@
     - sprite: Structures/catwalk.rsi
       state: catwalk_preview
       color: "#E0B02A55"
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyPawn

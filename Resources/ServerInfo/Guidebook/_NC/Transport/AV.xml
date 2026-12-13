@@ -1,0 +1,14 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-transport-av-h"/>
+<NCGuideLocalizedText Key="nc-guide-transport-av-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCAVHullCivilian" Caption=""/>
+<GuideEntityEmbed Entity="NCAVPilotConsole" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-transport-av-shutters"/>
+<NCGuideLocalizedText Key="nc-guide-transport-av-console"/>
+<NCGuideLocalizedText Key="nc-guide-transport-av-controls"/>
+<NCGuideLocalizedText Key="nc-guide-transport-av-levels"/>
+<NCGuideLocalizedText Key="nc-guide-transport-av-landing"/>
+<NCGuideLocalizedText Key="nc-guide-transport-av-panel"/>
+</Document>

@@ -1,0 +1,10 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-money-sharks-h"/>
+<NCGuideLocalizedText Key="nc-guide-money-sharks-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCLoanSharkTygerClaws" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-money-sharks-terms"/>
+<NCGuideLocalizedText Key="nc-guide-money-sharks-borrow"/>
+<NCGuideLocalizedText Key="nc-guide-money-sharks-collectors"/>
+</Document>

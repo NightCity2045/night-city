@@ -1,0 +1,14 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-transport-repair-h"/>
+<Box>
+<GuideEntityEmbed Entity="NCVehicleScanner" Caption=""/>
+<GuideEntityEmbed Entity="NCVehicleRepairKit" Caption=""/>
+<GuideEntityEmbed Entity="NCCHOOH2Canister" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-transport-repair-diagnostics"/>
+<NCGuideLocalizedText Key="nc-guide-transport-repair-kits"/>
+<NCGuideLocalizedText Key="nc-guide-transport-repair-howto"/>
+<NCGuideLocalizedText Key="nc-guide-transport-repair-fluids"/>
+<NCGuideLocalizedText Key="nc-guide-transport-repair-right"/>
+<NCGuideLocalizedText Key="nc-guide-transport-repair-tune"/>
+</Document>

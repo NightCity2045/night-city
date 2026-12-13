@@ -1,0 +1,11 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-records-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-records-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCComputerPoliceRecords" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-records-search"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-records-dossier"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-records-cases"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-records-pawn"/>
+</Document>

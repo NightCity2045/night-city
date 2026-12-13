@@ -42,6 +42,9 @@
       state: generic_panel_open
   - type: PointLight
     color: "#E34A4A"
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsCorporations
 
 - type: entity
   parent: NCCorpSupplyConsoleBase
@@ -67,3 +70,6 @@
       state: generic_panel_open
   - type: PointLight
     color: "#4AE38C"
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsCorporations

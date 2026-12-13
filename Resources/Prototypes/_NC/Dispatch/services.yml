@@ -83,6 +83,9 @@
   - type: NCDispatchCartridge
 
 # The city's own Trauma Team: answers Trauma calls nobody on shift takes (NCTraumaResponseSystem).
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNCPDDispatch
 - type: ncTraumaResponse
   id: Default
   takeoverDelay: 60

@@ -89,6 +89,9 @@
   - type: NCEmergencyCareItem
     capability: NCManualVentilatorCapability
     chargesRemaining: 10
+  - type: GuideHelp
+    guides:
+    - NCEmergencyMedicine
 
 - type: entity
   id: NCCrystalloidBag
@@ -103,3 +106,6 @@
   - type: NCEmergencyCareItem
     capability: NCCrystalloidInfusionCapability
     chargesRemaining: 1
+  - type: GuideHelp
+    guides:
+    - NCEmergencyMedicine

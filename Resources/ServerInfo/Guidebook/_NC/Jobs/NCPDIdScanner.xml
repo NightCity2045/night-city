@@ -1,0 +1,8 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-idscan-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-idscan-what"/>
+<Box>
+<GuideEntityEmbed Entity="NCIdScanner" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-idscan-how"/>
+</Document>

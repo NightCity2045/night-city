@@ -119,3 +119,6 @@
   - type: Stack
     stackType: NCFieldSplintStack
     count: 5
+  - type: GuideHelp
+    guides:
+    - NCFieldTreatment

@@ -1,0 +1,17 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-combat-weapons-h"/>
+<NCGuideLocalizedText Key="nc-guide-combat-weapons-skills"/>
+<NCGuideLocalizedText Key="nc-guide-combat-weapons-mags"/>
+<Box>
+<GuideEntityEmbed Entity="NCWeaponPistolDaiLungMagnum" Caption=""/>
+<GuideEntityEmbed Entity="NCMagazineDaiLungMagnum" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-combat-weapons-where"/>
+<Box>
+<GuideEntityEmbed Entity="NCShopGunsVendomat" Caption=""/>
+<GuideEntityEmbed Entity="NCShopBlackMarketVendomat" Caption=""/>
+<GuideEntityEmbed Entity="NCWeaponFabricator" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-combat-weapons-license"/>
+<NCGuideLocalizedText Key="nc-guide-combat-weapons-police"/>
+</Document>

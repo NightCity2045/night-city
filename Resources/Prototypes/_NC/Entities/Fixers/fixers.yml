@@ -20,6 +20,9 @@
   - type: NCMapPlace
     kind: NCMapPlaceFixer
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideStreetFixers
 
 - type: entity
   parent: NCFixerBase
@@ -36,6 +39,9 @@
   - type: NCMapPlace
     kind: NCMapPlaceFixer
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideStreetFixers
 
 - type: entity
   parent: NCFixerDeadDropBase
@@ -75,6 +81,9 @@
   - type: NCMapPlace
     kind: NCMapPlaceFixer
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideStreetFixers
 
 - type: entity
   parent: NCFixerDeadDropBase
@@ -99,6 +108,9 @@
   - type: NCMapPlace
     kind: NCMapPlaceFixer
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideStreetFixers
 
 - type: entity
   parent: NCFixerDeadDropBase
@@ -123,6 +135,9 @@
   - type: NCMapPlace
     kind: NCMapPlaceFixer
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideStreetFixers
 
 - type: entity
   parent: NCFixerDeadDropBase
@@ -147,6 +162,9 @@
   - type: NCMapPlace
     kind: NCMapPlaceFixer
     useName: true
+  - type: GuideHelp
+    guides:
+    - NCGuideStreetFixers
 
 - type: entity
   parent: NCFixerDeadDropBase

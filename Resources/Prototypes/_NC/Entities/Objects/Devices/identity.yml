@@ -19,6 +19,10 @@
   - type: NCIdScanner
   - type: StaticPrice
     price: 500
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNCPDIdScanner
+    - NCGuideStartPapers
 
 - type: entity
   parent: CivilIDCard
@@ -30,3 +34,6 @@
   - type: NCForgedId
   - type: StaticPrice
     price: 300
+  - type: GuideHelp
+    guides:
+    - NCGuideStartPapers

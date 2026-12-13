@@ -1,0 +1,13 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-contracts-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-contracts-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCCorpSalesConsoleMilitech" Caption=""/>
+<GuideEntityEmbed Entity="NCCorpSalesConsoleBiotechnica" Caption=""/>
+<GuideEntityEmbed Entity="NCCorpSalesPallet" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-contracts-accepted"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-contracts-steps"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-contracts-money"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-contracts-wrong"/>
+</Document>

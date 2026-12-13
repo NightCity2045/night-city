@@ -1,0 +1,15 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-tracking-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-tracking-tools"/>
+<Box>
+<GuideEntityEmbed Entity="NCGpsTrackerPolice" Caption=""/>
+<GuideEntityEmbed Entity="NCGpsReceiver" Caption=""/>
+<GuideEntityEmbed Entity="NCBugSweeper" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-tracking-plant"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-tracking-sweep"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-tracking-monitor"/>
+<Box>
+<GuideEntityEmbed Entity="NCComputerPoliceMonitor" Caption=""/>
+</Box>
+</Document>

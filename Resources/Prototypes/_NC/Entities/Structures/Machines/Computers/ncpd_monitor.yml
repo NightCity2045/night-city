@@ -39,6 +39,9 @@
     board: NCPoliceMonitorComputerCircuitboard
   - type: AccessReader
     access: [[NCPD_Patrol]]
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsNCPDTracking
 
 - type: entity
   parent: BaseComputerCircuitboard

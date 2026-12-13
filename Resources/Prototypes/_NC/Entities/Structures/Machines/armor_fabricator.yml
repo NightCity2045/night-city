@@ -32,6 +32,9 @@
   - type: Machine
     board: NCArmorFabricatorMachineCircuitboard
   - type: OreSiloClient
+  - type: GuideHelp
+    guides:
+    - NCGuideCombatArmor
 
 - type: entity
   parent: BaseMachineCircuitboard

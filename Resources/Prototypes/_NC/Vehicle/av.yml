@@ -47,6 +47,9 @@
     rotateWhileAnchored: true
   - type: StaticPrice
     price: 2500
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportAVUpkeep
 
 - type: entity
   parent: NCAVLifter
@@ -77,6 +80,9 @@
     zoom: 3, 3
   - type: ApcPowerReceiver
     needsPower: false
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportAV
 
 - type: entity
   id: NCAVHolographicProjector
@@ -208,6 +214,9 @@
 # Ready AVs: a spawner loads the cabin grid centred on itself and facing its way, puts the hull model on it and
 # marks the side shutters. The hull hides its roof from whoever is aboard; clicking it from outside opens or closes
 # the shutters for the AV's crew (its access reader).
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportAVUpkeep
 - type: entity
   abstract: true
   id: NCAVHullBase
@@ -366,6 +375,9 @@
   components:
   - type: AccessReader
     access: [["Trauma_Operative"], ["Trauma_Command"]]
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportAVCannon
 
 - type: entity
   parent: NCAVGunnerConsoleBase
@@ -374,6 +386,9 @@
   components:
   - type: AccessReader
     access: [["Militech_General"]]
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportAVCannon
 
 - type: entity
   parent: BaseItem

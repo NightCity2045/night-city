@@ -291,6 +291,7 @@ When a local player action should feel immediate, check whether it should be pre
 - Prefer `suffix` for spawn-menu distinctions instead of changing prototype `name`.
 - Use sound collections/specifiers and sprite specifiers instead of ad-hoc raw asset strings in code when reusable content is intended.
 - Keep RSI `meta.json` ordered as `version`, `license`, `copyright`, `size`, `states` with 4-space indentation.
+- The guidebook is the players' manual. NC guides live in `Resources/Prototypes/_NC/Guidebook/<section>.yml` (roots: `NCGuideStart` opens by default, `NCGuideCity`, `NCGuideMoney`, `NCGuideJobs`, `NCGuideStreet`, `NCGuideCombat`, `NCDoctor` for medicine, `NCGuideCyberware`, `NCGuideTransport`; the vanilla roots are `hidden`), pages in `Resources/ServerInfo/Guidebook/_NC/<Section>/` made only of `<NCGuideLocalizedText Key="..."/>` blocks (text in `Resources/Locale/{ru-RU,en-US}/_NC/guidebook/<section>.ftl`, Russian first), entity embeds and live tables that read prototypes (`NCGuideLicenseTable`, `NCGuideTraumaPlans`, `NCGuideLoanTerms`, `NCGuideShopCatalog Catalog="..."` in `Content.Client/_NC/Guidebook/NCGuideTables.cs`). Procedures are written as numbered steps, with no story spoilers. A change to a player-facing mechanic updates its guide page in the same change; machines and tools point to their page with `GuideHelp`.
 
 ## Localization
 

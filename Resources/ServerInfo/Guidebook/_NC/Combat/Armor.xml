@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-combat-armor-h"/>
+<NCGuideLocalizedText Key="nc-guide-combat-armor-sp"/>
+<NCGuideLocalizedText Key="nc-guide-combat-armor-layers"/>
+<NCGuideLocalizedText Key="nc-guide-combat-armor-wear"/>
+<Box>
+<GuideEntityEmbed Entity="NCClothingOuterJacketEdgerunnerBlack" Caption=""/>
+<GuideEntityEmbed Entity="ClothingOuterArmorBasic" Caption=""/>
+<GuideEntityEmbed Entity="ClothingOuterArmorBulletproof" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-combat-armor-values"/>
+</Document>

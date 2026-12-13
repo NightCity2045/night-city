@@ -1,0 +1,9 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-med-surg-infect-h"/>
+<Box>
+<GuideEntityEmbed Entity="SyringeSaline" Caption=""/>
+<GuideEntityEmbed Entity="Scalpel" Caption=""/>
+<GuideEntityEmbed Entity="NCSyringeBroadAntibiotic" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-med-surg-infect-steps"/>
+</Document>

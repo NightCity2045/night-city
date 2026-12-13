@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-news-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-news-intro"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-news-kit"/>
+<Box>
+<GuideEntityEmbed Entity="NCPressCamera" Caption=""/>
+<GuideEntityEmbed Entity="NCPoliceScanner" Caption=""/>
+<GuideEntityEmbed Entity="NCClothingHeadsetNews54" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-news-fm"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-news-pages"/>
+</Document>

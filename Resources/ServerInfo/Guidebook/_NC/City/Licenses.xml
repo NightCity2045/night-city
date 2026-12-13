@@ -1,0 +1,11 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-city-licenses-h"/>
+<NCGuideLocalizedText Key="nc-guide-city-licenses-buy"/>
+<Box>
+<GuideEntityEmbed Entity="NCLicenseTerminal" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-city-licenses-list"/>
+<NCGuideLicenseTable/>
+<NCGuideLocalizedText Key="nc-guide-city-licenses-skill"/>
+<NCGuideLocalizedText Key="nc-guide-city-licenses-arrest"/>
+</Document>

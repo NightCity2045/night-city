@@ -1,0 +1,11 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-med-autodoc-h"/>
+<Box>
+<GuideEntityEmbed Entity="NCAutodoc" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-med-autodoc-intro"/>
+<NCGuideLocalizedText Key="nc-guide-med-autodoc-steps"/>
+<NCGuideLocalizedText Key="nc-guide-med-autodoc-what"/>
+<NCGuideLocalizedText Key="nc-guide-med-autodoc-trauma"/>
+<NCGuideTraumaPlans/>
+</Document>

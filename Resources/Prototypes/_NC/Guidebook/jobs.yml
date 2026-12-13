@@ -1,0 +1,109 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+- type: guideEntry
+  id: NCGuideJobs
+  name: guide-entry-nc-jobs
+  text: "/ServerInfo/Guidebook/_NC/Jobs/Root.xml"
+  priority: 4
+  children:
+  - NCGuideJobsNCPD
+  - NCGuideJobsMedCenter
+  - NCGuideJobsTraumaTeam
+  - NCGuideJobsCorporations
+  - NCGuideJobsZhirafa
+  - NCGuideJobsNews54
+  - NCGuideJobsResidents
+  - NCGuideJobsFinance
+
+- type: guideEntry
+  id: NCGuideJobsNCPD
+  name: guide-entry-nc-jobs-ncpd
+  text: "/ServerInfo/Guidebook/_NC/Jobs/NCPD.xml"
+  children:
+  - NCGuideJobsNCPDRecords
+  - NCGuideJobsNCPDScene
+  - NCGuideJobsNCPDTracking
+  - NCGuideJobsNCPDIdScanner
+  - NCGuideJobsNCPDDispatch
+
+- type: guideEntry
+  id: NCGuideJobsNCPDRecords
+  name: guide-entry-nc-jobs-ncpd-records
+  text: "/ServerInfo/Guidebook/_NC/Jobs/NCPDRecords.xml"
+
+- type: guideEntry
+  id: NCGuideJobsNCPDScene
+  name: guide-entry-nc-jobs-ncpd-scene
+  text: "/ServerInfo/Guidebook/_NC/Jobs/NCPDScene.xml"
+
+- type: guideEntry
+  id: NCGuideJobsNCPDTracking
+  name: guide-entry-nc-jobs-ncpd-tracking
+  text: "/ServerInfo/Guidebook/_NC/Jobs/NCPDTracking.xml"
+
+- type: guideEntry
+  id: NCGuideJobsNCPDIdScanner
+  name: guide-entry-nc-jobs-ncpd-idscanner
+  text: "/ServerInfo/Guidebook/_NC/Jobs/NCPDIdScanner.xml"
+
+- type: guideEntry
+  id: NCGuideJobsNCPDDispatch
+  name: guide-entry-nc-jobs-ncpd-dispatch
+  text: "/ServerInfo/Guidebook/_NC/Jobs/NCPDDispatch.xml"
+
+- type: guideEntry
+  id: NCGuideJobsMedCenter
+  name: guide-entry-nc-jobs-medcenter
+  text: "/ServerInfo/Guidebook/_NC/Jobs/MedCenter.xml"
+
+- type: guideEntry
+  id: NCGuideJobsTraumaTeam
+  name: guide-entry-nc-jobs-trauma
+  text: "/ServerInfo/Guidebook/_NC/Jobs/TraumaTeam.xml"
+
+- type: guideEntry
+  id: NCGuideJobsCorporations
+  name: guide-entry-nc-jobs-corp
+  text: "/ServerInfo/Guidebook/_NC/Jobs/Corporations.xml"
+  children:
+  - NCGuideJobsCorpContracts
+
+- type: guideEntry
+  id: NCGuideJobsCorpContracts
+  name: guide-entry-nc-jobs-contracts
+  text: "/ServerInfo/Guidebook/_NC/Jobs/CorpContracts.xml"
+
+- type: guideEntry
+  id: NCGuideJobsZhirafa
+  name: guide-entry-nc-jobs-zhirafa
+  text: "/ServerInfo/Guidebook/_NC/Jobs/Zhirafa.xml"
+
+- type: guideEntry
+  id: NCGuideJobsNews54
+  name: guide-entry-nc-jobs-news
+  text: "/ServerInfo/Guidebook/_NC/Jobs/News54.xml"
+  children:
+  - NCGuideJobsNewsPhotos
+  - NCGuideJobsNewsPublish
+
+- type: guideEntry
+  id: NCGuideJobsNewsPhotos
+  name: guide-entry-nc-jobs-photos
+  text: "/ServerInfo/Guidebook/_NC/Jobs/NewsPhotos.xml"
+
+- type: guideEntry
+  id: NCGuideJobsNewsPublish
+  name: guide-entry-nc-jobs-publish
+  text: "/ServerInfo/Guidebook/_NC/Jobs/NewsPublish.xml"
+
+- type: guideEntry
+  id: NCGuideJobsResidents
+  name: guide-entry-nc-jobs-residents
+  text: "/ServerInfo/Guidebook/_NC/Jobs/Residents.xml"
+
+- type: guideEntry
+  id: NCGuideJobsFinance
+  name: guide-entry-nc-jobs-finance
+  text: "/ServerInfo/Guidebook/_NC/Jobs/Finance.xml"

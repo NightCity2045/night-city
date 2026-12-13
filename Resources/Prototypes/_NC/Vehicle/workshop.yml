@@ -70,6 +70,9 @@
     sprite: _NC/Vehicle/equipment.rsi
     layers:
     - state: lift
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportWorkshop
 
 - type: entity
   parent: BaseStructure
@@ -85,6 +88,9 @@
     sprite: _NC/Vehicle/equipment.rsi
     layers:
     - state: hoist
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportWorkshop
 
 - type: entity
   parent: BaseStructure
@@ -121,6 +127,9 @@
     sprite: _NC/Vehicle/equipment.rsi
     layers:
     - state: bench
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportRepair
 
 - type: entity
   parent: BaseStructure
@@ -141,6 +150,9 @@
       shader: unshaded
     - state: generic_keys
       shader: unshaded
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportWorkshop
 
 - type: entity
   parent: BaseStructure
@@ -176,6 +188,9 @@
     sprite: _NC/Vehicle/equipment.rsi
     layers:
     - state: tyrechanger
+  - type: GuideHelp
+    guides:
+    - NCGuideTransportRepair
 
 - type: entity
   parent: BaseItem

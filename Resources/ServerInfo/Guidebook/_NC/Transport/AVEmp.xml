@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-transport-avemp-h"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avemp-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCAVEmpEmitter" Caption=""/>
+<GuideEntityEmbed Entity="NCAVEmpBattery" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-transport-avemp-setup"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avemp-range"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avemp-pulse"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avemp-battery"/>
+</Document>

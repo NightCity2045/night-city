@@ -6,19 +6,15 @@
   id: NCDoctor
   name: guide-entry-nc-doctor
   text: "/ServerInfo/Guidebook/_NC/Medical/Doctor.xml"
+  priority: 7
   children:
   - NCDiagnosticsAndTriage
   - NCWoundsAndTrauma
   - NCFieldTreatment
   - NCEmergencyMedicine
-  - NCPharmacologyGuide
+  - NCAutodocGuide
   - NCSurgeryGuide
-  - NCCyberwareMedicine
-  - NCCyberwareProductionGuide
-  - NCCyberarmsGuide
-  - NCCyberpsychosisGuide
-  - NCDermalArmorGuide
-  - NCInternalMedicalGuide
+  - NCPharmacologyGuide
   - NCAftercare
   - NCDoctorQuickReference
 
@@ -43,6 +39,107 @@
   text: "/ServerInfo/Guidebook/_NC/Medical/EmergencyMedicine.xml"
 
 - type: guideEntry
+  id: NCAutodocGuide
+  name: guide-entry-nc-autodoc
+  text: "/ServerInfo/Guidebook/_NC/Medical/Autodoc.xml"
+
+- type: guideEntry
+  id: NCSurgeryGuide
+  name: guide-entry-nc-surgery
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery.xml"
+  children:
+  - NCSurgeryFieldGuide
+  - NCSurgeryAccessGuide
+  - NCSurgeryBleedingGuide
+  - NCSurgeryInfectionGuide
+  - NCSurgeryForeignBodyGuide
+  - NCSurgeryBoneGuide
+  - NCSurgeryTendonNerveGuide
+  - NCSurgeryChestGuide
+  - NCSurgeryAbdomenGuide
+  - NCSurgeryHeadGuide
+  - NCSurgeryDrainageGuide
+  - NCSurgeryRemovalGuide
+  - NCSurgeryAmputationGuide
+  - NCSurgeryTransplantGuide
+  - NCSurgeryAutopsyGuide
+
+- type: guideEntry
+  id: NCSurgeryFieldGuide
+  name: guide-entry-nc-surgery-field
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Field.xml"
+
+- type: guideEntry
+  id: NCSurgeryAccessGuide
+  name: guide-entry-nc-surgery-access
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Access.xml"
+
+- type: guideEntry
+  id: NCSurgeryBleedingGuide
+  name: guide-entry-nc-surgery-bleeding
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Bleeding.xml"
+
+- type: guideEntry
+  id: NCSurgeryInfectionGuide
+  name: guide-entry-nc-surgery-infection
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Infection.xml"
+
+- type: guideEntry
+  id: NCSurgeryForeignBodyGuide
+  name: guide-entry-nc-surgery-foreign-body
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/ForeignBody.xml"
+
+- type: guideEntry
+  id: NCSurgeryBoneGuide
+  name: guide-entry-nc-surgery-bone
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Bone.xml"
+
+- type: guideEntry
+  id: NCSurgeryTendonNerveGuide
+  name: guide-entry-nc-surgery-tendon-nerve
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/TendonNerve.xml"
+
+- type: guideEntry
+  id: NCSurgeryChestGuide
+  name: guide-entry-nc-surgery-chest
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Chest.xml"
+
+- type: guideEntry
+  id: NCSurgeryAbdomenGuide
+  name: guide-entry-nc-surgery-abdomen
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Abdomen.xml"
+
+- type: guideEntry
+  id: NCSurgeryHeadGuide
+  name: guide-entry-nc-surgery-head
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Head.xml"
+
+- type: guideEntry
+  id: NCSurgeryDrainageGuide
+  name: guide-entry-nc-surgery-drainage
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Drainage.xml"
+
+- type: guideEntry
+  id: NCSurgeryRemovalGuide
+  name: guide-entry-nc-surgery-removal
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Removal.xml"
+
+- type: guideEntry
+  id: NCSurgeryAmputationGuide
+  name: guide-entry-nc-surgery-amputation
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Amputation.xml"
+
+- type: guideEntry
+  id: NCSurgeryTransplantGuide
+  name: guide-entry-nc-surgery-transplant
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Transplant.xml"
+
+- type: guideEntry
+  id: NCSurgeryAutopsyGuide
+  name: guide-entry-nc-surgery-autopsy
+  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery/Autopsy.xml"
+
+- type: guideEntry
   id: NCPharmacologyGuide
   name: guide-entry-nc-pharmacology
   text: "/ServerInfo/Guidebook/_NC/Medical/Pharmacology.xml"
@@ -62,16 +159,6 @@
   - NCPharmaWalkthroughGuide
 
 - type: guideEntry
-  id: NCSurgeryGuide
-  name: guide-entry-nc-surgery
-  text: "/ServerInfo/Guidebook/_NC/Medical/Surgery.xml"
-
-- type: guideEntry
-  id: NCCyberwareMedicine
-  name: guide-entry-nc-cyberware-medicine
-  text: "/ServerInfo/Guidebook/_NC/Medical/CyberwareMedicine.xml"
-
-- type: guideEntry
   id: NCAftercare
   name: guide-entry-nc-aftercare
   text: "/ServerInfo/Guidebook/_NC/Medical/Aftercare.xml"
@@ -80,28 +167,3 @@
   id: NCDoctorQuickReference
   name: guide-entry-nc-doctor-quick-reference
   text: "/ServerInfo/Guidebook/_NC/Medical/QuickReference.xml"
-
-- type: guideEntry
-  id: NCCyberwareProductionGuide
-  name: guide-entry-nc-cyberware-production
-  text: "/ServerInfo/Guidebook/_NC/Medical/CyberwareProduction.xml"
-
-- type: guideEntry
-  id: NCDermalArmorGuide
-  name: guide-entry-nc-dermal
-  text: "/ServerInfo/Guidebook/_NC/Medical/DermalArmor.xml"
-
-- type: guideEntry
-  id: NCInternalMedicalGuide
-  name: guide-entry-nc-medical-implants
-  text: "/ServerInfo/Guidebook/_NC/Medical/InternalImplants.xml"
-
-- type: guideEntry
-  id: NCCyberarmsGuide
-  name: guide-entry-nc-cyberarms
-  text: "/ServerInfo/Guidebook/_NC/Medical/Cyberarms.xml"
-
-- type: guideEntry
-  id: NCCyberpsychosisGuide
-  name: guide-entry-nc-cyberpsychosis
-  text: "/ServerInfo/Guidebook/_NC/Medical/Cyberpsychosis.xml"

@@ -1,0 +1,14 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-transport-avupkeep-h"/>
+<Box>
+<GuideEntityEmbed Entity="NCAVLifter" Caption=""/>
+<GuideEntityEmbed Entity="NCAVFuelTank" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-transport-avupkeep-fans"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avupkeep-fuel"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avupkeep-avionics"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avupkeep-repair"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avupkeep-parts"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avupkeep-hits"/>
+<NCGuideLocalizedText Key="nc-guide-transport-avupkeep-crash"/>
+</Document>

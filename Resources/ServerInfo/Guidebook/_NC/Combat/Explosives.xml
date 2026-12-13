@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-combat-explosives-h"/>
+<NCGuideLocalizedText Key="nc-guide-combat-explosives-skill"/>
+<NCGuideLocalizedText Key="nc-guide-combat-explosives-use"/>
+<Box>
+<GuideEntityEmbed Entity="GrenadeFrag" Caption=""/>
+<GuideEntityEmbed Entity="PipeBomb" Caption=""/>
+<GuideEntityEmbed Entity="C4" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-combat-explosives-kinds"/>
+<NCGuideLocalizedText Key="nc-guide-combat-explosives-license"/>
+</Document>

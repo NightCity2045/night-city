@@ -1,0 +1,13 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-transport-ownership-h"/>
+<Box>
+<GuideEntityEmbed Entity="NCVehicleKey" Caption=""/>
+<GuideEntityEmbed Entity="NCShopCarDealerTerminal" Caption=""/>
+<GuideEntityEmbed Entity="NCVehicleDeliveryPallet" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-transport-ownership-keys"/>
+<NCGuideLocalizedText Key="nc-guide-transport-ownership-register"/>
+<NCGuideLocalizedText Key="nc-guide-transport-ownership-deals"/>
+<NCGuideLocalizedText Key="nc-guide-transport-ownership-persist"/>
+<NCGuideLocalizedText Key="nc-guide-transport-ownership-theft"/>
+</Document>

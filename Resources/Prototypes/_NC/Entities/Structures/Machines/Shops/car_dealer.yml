@@ -25,6 +25,9 @@
 # so the pallet covers whole tiles; rotate it so the arrow points where the car's nose should.
   - type: NCMapPlace
     kind: NCMapPlaceCarDealer
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyCars
 - type: entity
   id: NCVehicleDeliveryPallet
   name: car delivery pallet
@@ -45,3 +48,6 @@
     vehicles: true
     size: 3, 4
     offset: 0, 0.5
+  - type: GuideHelp
+    guides:
+    - NCGuideMoneyCars

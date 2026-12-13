@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+- type: guideEntry
+  id: NCGuideStreet
+  name: guide-entry-nc-street
+  text: "/ServerInfo/Guidebook/_NC/Street/Root.xml"
+  priority: 5
+  children:
+  - NCGuideStreetFixers
+  - NCGuideStreetJobKinds
+  - NCGuideStreetCrews
+  - NCGuideStreetMercenaries
+  - NCGuideStreetReputation
+  - NCGuideStreetTalks
+  - NCGuideStreetStories
+  - NCGuideStreetDealer
+
+- type: guideEntry
+  id: NCGuideStreetFixers
+  name: guide-entry-nc-street-fixers
+  text: "/ServerInfo/Guidebook/_NC/Street/Fixers.xml"
+
+- type: guideEntry
+  id: NCGuideStreetJobKinds
+  name: guide-entry-nc-street-job-kinds
+  text: "/ServerInfo/Guidebook/_NC/Street/JobKinds.xml"
+
+- type: guideEntry
+  id: NCGuideStreetCrews
+  name: guide-entry-nc-street-crews
+  text: "/ServerInfo/Guidebook/_NC/Street/Crews.xml"
+
+- type: guideEntry
+  id: NCGuideStreetMercenaries
+  name: guide-entry-nc-street-mercenaries
+  text: "/ServerInfo/Guidebook/_NC/Street/Mercenaries.xml"
+
+- type: guideEntry
+  id: NCGuideStreetReputation
+  name: guide-entry-nc-street-reputation
+  text: "/ServerInfo/Guidebook/_NC/Street/Reputation.xml"
+
+- type: guideEntry
+  id: NCGuideStreetTalks
+  name: guide-entry-nc-street-talks
+  text: "/ServerInfo/Guidebook/_NC/Street/Talks.xml"
+
+- type: guideEntry
+  id: NCGuideStreetStories
+  name: guide-entry-nc-street-stories
+  text: "/ServerInfo/Guidebook/_NC/Street/Stories.xml"
+
+- type: guideEntry
+  id: NCGuideStreetDealer
+  name: guide-entry-nc-street-dealer
+  text: "/ServerInfo/Guidebook/_NC/Street/Dealer.xml"

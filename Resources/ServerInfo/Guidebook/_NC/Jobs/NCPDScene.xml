@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-scene-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-scene-tools"/>
+<Box>
+<GuideEntityEmbed Entity="ForensicScanner" Caption=""/>
+<GuideEntityEmbed Entity="NCEvidenceBag" Caption=""/>
+<GuideEntityEmbed Entity="NCLockerEvidenceNCPD" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-scene-steps"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-scene-seal"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-scene-ballistics"/>
+</Document>

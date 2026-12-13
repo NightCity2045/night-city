@@ -1,0 +1,15 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-money-cars-h"/>
+<NCGuideLocalizedText Key="nc-guide-money-cars-intro"/>
+<Box>
+<GuideEntityEmbed Entity="NCShopCarDealerTerminal" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-money-cars-buy"/>
+<NCGuideLocalizedText Key="nc-guide-money-cars-limit"/>
+<NCGuideLocalizedText Key="nc-guide-money-cars-keys"/>
+<Box>
+<GuideEntityEmbed Entity="NCVehicleKey" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-money-cars-sale"/>
+<NCGuideLocalizedText Key="nc-guide-money-cars-persist"/>
+</Document>

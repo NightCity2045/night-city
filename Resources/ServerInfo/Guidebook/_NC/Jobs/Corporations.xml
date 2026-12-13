@@ -1,0 +1,12 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-jobs-corp-h"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-corp-intro"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-corp-militech"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-corp-biotechnica"/>
+<NCGuideLocalizedText Key="nc-guide-jobs-corp-supply"/>
+<Box>
+<GuideEntityEmbed Entity="NCCorpSupplyConsoleMilitech" Caption=""/>
+<GuideEntityEmbed Entity="NCCorpSupplyConsoleBiotechnica" Caption=""/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-jobs-corp-cipher"/>
+</Document>
