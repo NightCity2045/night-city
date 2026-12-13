@@ -106,14 +106,29 @@ public sealed partial class NCFreeformSurgeryProfilePrototype : IPrototype
     public Dictionary<ProtoId<NCCyberwareSlotPrototype>, NCFreeformSurgeryStructureDefinition> CyberwareSlots = new();
 
     /// <summary>
-    /// NC: Client-safe sprite atlases used by both the body overview and the magnified operative site.
-    /// Gameplay never derives anatomy from these textures; server-owned entities remain authoritative.
+    /// NC: Organ, tool and blood sprites of the operative site, drawn at the field's native pixel density (see
+    /// <see cref="ArtPixelsPerUnit"/>) and never stretched. Gameplay never derives anatomy from these sprites.
     /// </summary>
     [DataField(required: true)]
-    public ResPath AnatomyAtlas;
+    public ResPath AnatomyRsi;
 
+    /// <summary>
+    /// Art pixels per body-canvas unit in <see cref="AnatomyRsi"/> and <see cref="BodyLayerAtlas"/>.
+    /// </summary>
     [DataField]
-    public Vector2 AnatomyAtlasGrid = new(5f, 4f);
+    public float ArtPixelsPerUnit = 4f;
+
+    /// <summary>
+    /// Sprite state of each structure visual. Visuals without art are hit-tested by their box but not drawn.
+    /// </summary>
+    [DataField]
+    public Dictionary<NCFreeformSurgeryStructureVisual, NCFreeformSurgeryStructureArt> StructureArt = new();
+
+    /// <summary>
+    /// Width, in body-canvas units, of the raw wound edge drawn around an opened aperture.
+    /// </summary>
+    [DataField]
+    public float OpeningRim = 2.5f;
 
     /// <summary>
     /// NC: Co-registered full-body skin, skeleton, organ and radiographic projections. Every cell uses the same
@@ -137,17 +152,19 @@ public sealed partial class NCFreeformSurgeryProfilePrototype : IPrototype
     [DataField]
     public Vector2 BodyRadiographSprite = new(1f, 1f);
 
+    /// <summary>Retracted skin: fat and muscle, registered to the body.</summary>
+    [DataField]
+    public Vector2 BodyTissueSprite = new(2f, 0f);
+
+    /// <summary>The opened cavities behind the organs, registered to the body.</summary>
+    [DataField]
+    public Vector2 BodyCavitySprite = new(2f, 1f);
+
     [DataField(required: true)]
     public ResPath WoundAtlas;
 
     [DataField]
     public Vector2 WoundAtlasGrid = new(4f, 3f);
-
-    [DataField]
-    public Dictionary<NCTissueLayerKind, Vector2> LayerSprites = new();
-
-    [DataField]
-    public Dictionary<NCFreeformSurgeryStructureVisual, Vector2> StructureSprites = new();
 
     [DataField]
     public Dictionary<NCWoundType, Vector2> WoundSprites = new();
@@ -161,12 +178,6 @@ public sealed partial class NCFreeformSurgeryProfilePrototype : IPrototype
 
     [DataField]
     public Vector2 IncisionSprite = new(1f, 1f);
-
-    [DataField]
-    public Vector2 ClosedSiteSprite;
-
-    [DataField]
-    public Vector2 RetractedSiteSprite = new(1f, 0f);
 
     [DataField]
     public Vector2 SutureSprite = new(3f, 1f);
@@ -231,6 +242,29 @@ public sealed partial class NCFreeformSurgeryBodyZoneDefinition
 
     [DataField]
     public float IncisionLength = 0.28f;
+}
+
+/// <summary>
+/// How one structure visual is drawn from the anatomy RSI.
+/// </summary>
+[DataDefinition]
+public sealed partial class NCFreeformSurgeryStructureArt
+{
+    [DataField(required: true)]
+    public string State = string.Empty;
+
+    /// <summary>
+    /// Draw order among exposed structures; higher draws on top. Equal values fall back to working depth.
+    /// </summary>
+    [DataField]
+    public int Order;
+
+    /// <summary>
+    /// The frame holds a pair (eyes, ears): its left half is drawn against the left edge of the structure box and
+    /// its right half against the right edge, so the pair follows the skull halves when they open.
+    /// </summary>
+    [DataField]
+    public bool Split;
 }
 
 [DataDefinition]
