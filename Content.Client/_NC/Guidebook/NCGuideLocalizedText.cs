@@ -4,9 +4,9 @@
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Client.Guidebook.Richtext;
-using Content.Client.Message;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Utility;
 
 namespace Content.Client._NC.Guidebook;
 
@@ -20,7 +20,8 @@ public sealed class NCGuideLocalizedText : RichTextLabel, IDocumentTag
             return false;
         HorizontalExpand = true;
         Margin = new Thickness(0, 0, 0, 15);
-        this.SetMarkup(text);
+        // Like the guidebook's own text: every markup tag is allowed, so [textlink] links to other pages render.
+        SetMessage(FormattedMessage.FromMarkupOrThrow(text), tagsAllowed: null);
         control = this;
         return true;
     }
