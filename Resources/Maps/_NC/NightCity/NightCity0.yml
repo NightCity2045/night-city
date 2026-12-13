@@ -5,7 +5,7 @@ meta:
   forkId: EchoCyber
   forkVersion: 7747f84a372ad286de656724f57843794b9fc4e7
   time: 12/11/2026 05:18:54
-  entityCount: 22919
+  entityCount: 22922
 maps:
 - 1
 grids:
@@ -140243,4 +140243,23 @@ entities:
       parent: 1
       pos: 111.5,72.5
     - type: AdminFrozen
+- proto: NCAutodoc
+  entities:
+  - uid: 24852
+    components:
+    - type: Transform
+      parent: 1
+      pos: 129.5,16.5
+  - uid: 24853
+    components:
+    - type: Transform
+      parent: 1
+      pos: 140.5,16.5
+- proto: NCBankTerminalMedicalNC
+  entities:
+  - uid: 24854
+    components:
+    - type: Transform
+      parent: 1
+      pos: 138.5,7.5
 ...
