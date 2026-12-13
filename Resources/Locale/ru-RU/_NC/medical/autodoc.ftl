@@ -31,6 +31,7 @@ nc-autodoc-line-blood = Восполнение крови
 nc-autodoc-line-systemic = Токсины, гипоксия и сепсис: {$count}
 nc-autodoc-line-revival = Реанимация
 nc-autodoc-line-cap = Скидка до предельной цены
+nc-autodoc-line-subscriber = Скидка подписчика Trauma Team: {$count}%
 nc-autodoc-locked = Капсула заблокирована до конца лечения.
 nc-autodoc-busy = Капсула уже кого-то лечит.
 nc-autodoc-no-patient = В капсуле никого нет.

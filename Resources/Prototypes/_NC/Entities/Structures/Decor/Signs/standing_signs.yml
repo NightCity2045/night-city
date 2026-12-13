@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Big signs on posts.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorStandingSignOpen
+  name: standing sign
+  suffix: we are open
+  description: "A big sign on posts: WE'RE OPEN."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/signs_64x64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: we_open
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorStandingSignBazaar
+  name: standing sign
+  suffix: bazaar
+  description: "A big sign on posts: BAZAAR."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/signs_64x64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: bazaar
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable

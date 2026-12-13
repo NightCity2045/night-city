@@ -1,0 +1,792 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Steel drums, alone and in clusters.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelGrey1
+  name: barrel
+  suffix: grey 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: grey_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelGrey2
+  name: barrel
+  suffix: grey 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: grey_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelGrey3
+  name: barrel
+  suffix: grey 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: grey_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelRed1
+  name: barrel
+  suffix: red 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: red_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelRed2
+  name: barrel
+  suffix: red 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: red_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelRed3
+  name: barrel
+  suffix: red 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: red_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelYellow1
+  name: barrel
+  suffix: yellow 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: yellow_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelYellow2
+  name: barrel
+  suffix: yellow 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: yellow_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelYellow3
+  name: barrel
+  suffix: yellow 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: yellow_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelLabel1
+  name: barrel
+  suffix: label 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: label_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelLabel2
+  name: barrel
+  suffix: label 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: label_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelLabel3
+  name: barrel
+  suffix: label 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: label_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelHazard1
+  name: barrel
+  suffix: hazard 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: hazard_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelHazard2
+  name: barrel
+  suffix: hazard 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: hazard_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelHazard3
+  name: barrel
+  suffix: hazard 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: hazard_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelRedAlt1
+  name: barrel
+  suffix: red alt 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: red_alt_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelRedAlt2
+  name: barrel
+  suffix: red alt 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: red_alt_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelRedAlt3
+  name: barrel
+  suffix: red alt 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: red_alt_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelToxic1
+  name: barrel
+  suffix: toxic 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: toxic_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelToxic2
+  name: barrel
+  suffix: toxic 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: toxic_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelToxic3
+  name: barrel
+  suffix: toxic 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: toxic_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelToxic4
+  name: barrel
+  suffix: toxic 4
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: toxic_4
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelWaste1
+  name: barrel
+  suffix: waste 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: waste_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelWaste2
+  name: barrel
+  suffix: waste 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: waste_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelWaste3
+  name: barrel
+  suffix: waste 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: waste_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelFlammable1
+  name: barrel
+  suffix: flammable 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: flammable_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelFlammable2
+  name: barrel
+  suffix: flammable 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: flammable_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelFlammable3
+  name: barrel
+  suffix: flammable 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: flammable_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelWarning1
+  name: barrel
+  suffix: warning 1
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: warning_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelWarning2
+  name: barrel
+  suffix: warning 2
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: warning_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelWarning3
+  name: barrel
+  suffix: warning 3
+  description: "A steel drum. What is inside is anyone's guess."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: warning_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsDoubleGrey1
+  name: barrels
+  suffix: double grey 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: double_grey_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsDoubleGrey2
+  name: barrels
+  suffix: double grey 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: double_grey_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleGrey1
+  name: barrels
+  suffix: triple grey 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_grey_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleGrey2
+  name: barrels
+  suffix: triple grey 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_grey_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleGrey3
+  name: barrels
+  suffix: triple grey 3
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_grey_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsQuadGrey1
+  name: barrels
+  suffix: quad grey 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: quad_grey_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsDoubleRed1
+  name: barrels
+  suffix: double red 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: double_red_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsDoubleRed2
+  name: barrels
+  suffix: double red 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: double_red_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleRed1
+  name: barrels
+  suffix: triple red 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_red_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleRed2
+  name: barrels
+  suffix: triple red 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_red_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsQuadRed1
+  name: barrels
+  suffix: quad red 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: quad_red_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsQuadRed2
+  name: barrels
+  suffix: quad red 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: quad_red_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsDoubleYellow1
+  name: barrels
+  suffix: double yellow 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: double_yellow_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsDoubleYellow2
+  name: barrels
+  suffix: double yellow 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: double_yellow_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleYellow1
+  name: barrels
+  suffix: triple yellow 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_yellow_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleYellow2
+  name: barrels
+  suffix: triple yellow 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_yellow_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleYellow3
+  name: barrels
+  suffix: triple yellow 3
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_yellow_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsQuadYellow1
+  name: barrels
+  suffix: quad yellow 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: quad_yellow_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsDoubleToxic1
+  name: barrels
+  suffix: double toxic 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: double_toxic_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleToxic1
+  name: barrels
+  suffix: triple toxic 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_toxic_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleToxic2
+  name: barrels
+  suffix: triple toxic 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_toxic_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsQuadToxic1
+  name: barrels
+  suffix: quad toxic 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: quad_toxic_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsDoubleWaste1
+  name: barrels
+  suffix: double waste 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: double_waste_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsDoubleWaste2
+  name: barrels
+  suffix: double waste 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: double_waste_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleWaste1
+  name: barrels
+  suffix: triple waste 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_waste_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleWaste2
+  name: barrels
+  suffix: triple waste 2
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_waste_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsTripleWaste3
+  name: barrels
+  suffix: triple waste 3
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: triple_waste_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBarrelsQuadWaste1
+  name: barrels
+  suffix: quad waste 1
+  description: "A cluster of steel drums."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    layers:
+    - state: quad_waste_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorRustyBarrelsBarrels1
+  name: rusty barrels
+  suffix: barrels1
+  description: "Rusted-through barrels."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: barrels1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorRustyBarrelsBarrels2
+  name: rusty barrels
+  suffix: barrels2
+  description: "Rusted-through barrels."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: barrels2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorRustyBarrelsBarrels3
+  name: rusty barrels
+  suffix: barrels3
+  description: "Rusted-through barrels."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: barrels3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorRustyBarrelsBarrels4
+  name: rusty barrels
+  suffix: barrels4
+  description: "Rusted-through barrels."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: barrels4
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorRustyBarrelsBarrels5
+  name: rusty barrels
+  suffix: barrels5
+  description: "Rusted-through barrels."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: barrels5
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorRustyBarrelsBarrels6
+  name: rusty barrels
+  suffix: barrels6
+  description: "Rusted-through barrels."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: barrels6

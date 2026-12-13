@@ -86,6 +86,7 @@ public sealed partial class NCAutodocWindow : FancyWindow
             NCAutodocLineKind.Blood => "nc-autodoc-line-blood",
             NCAutodocLineKind.Systemic => "nc-autodoc-line-systemic",
             NCAutodocLineKind.Cap => "nc-autodoc-line-cap",
+            NCAutodocLineKind.SubscriberDiscount => "nc-autodoc-line-subscriber",
             _ => "nc-autodoc-line-revival",
         };
     }

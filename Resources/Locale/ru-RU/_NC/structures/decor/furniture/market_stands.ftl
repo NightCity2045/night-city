@@ -1,0 +1,10 @@
+ent-NCDecorWoodStandStandWood = деревянная стойка
+    .desc = Деревянная торговая стойка.
+ent-NCDecorWoodStandStandWoodSmall = деревянная стойка
+    .desc = Деревянная торговая стойка.
+ent-NCDecorDeliStand = прилавок с деликатесами
+    .desc = Прилавок с мясом и сыром.
+ent-NCDecorFruitStand = фруктовый прилавок
+    .desc = Прилавок с фруктами, в основном настоящими.
+ent-NCDecorFruitStandEmpty = фруктовый прилавок
+    .desc = Пустой фруктовый прилавок.

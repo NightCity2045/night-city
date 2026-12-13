@@ -39,6 +39,7 @@ nc-dispatch-closed = Call #{$id} is closed.
 nc-dispatch-closed-expired = Call #{$id} is closed: nobody answered it in time.
 nc-dispatch-closed-cancelled = Call #{$id} is called off.
 nc-dispatch-refund = Call #{$id}: {$amount} €$ refunded.
+nc-dispatch-crew-bonus = Evacuation bonus: {$amount} €$ to your account.
 
 ## Dispatcher program
 
@@ -88,11 +89,11 @@ nc-trauma-renewed = Trauma Team: {$plan} plan extended by {$hours} h.
 nc-trauma-expired = Trauma Team: your {$plan} plan has run out.
 nc-trauma-unsubscribed = Trauma Team subscription cancelled.
 nc-trauma-plan-silver = Silver
-nc-trauma-plan-silver-desc = Biomonitor, crew, stabilization on site and a flight to a clinic autodoc; the autodoc is paid in full.
+nc-trauma-plan-silver-desc = Biomonitor, crew, stabilization on site and a flight to a clinic autodoc; every autodoc bill is 25% off.
 nc-trauma-plan-gold = Gold
-nc-trauma-plan-gold-desc = Faster crew and evacuation to a clinic autodoc; the plan pays half the autodoc bill.
+nc-trauma-plan-gold-desc = Faster crew and evacuation to a clinic autodoc; every autodoc bill is 70% off.
 nc-trauma-plan-platinum = Platinum
-nc-trauma-plan-platinum-desc = The fastest crew, evacuation even under fire; the plan pays the whole autodoc bill.
+nc-trauma-plan-platinum-desc = The fastest crew, evacuation even under fire; every autodoc bill is 90% off.
 
 ## NCPD monitoring console
 

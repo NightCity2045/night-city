@@ -1,0 +1,349 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Racks, shelves, dressers, bookcases and lockers.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorRack
+  name: rack
+  description: "A metal rack."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: rack
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorShelfShelfWood
+  name: shelf
+  suffix: shelf wood
+  description: "A shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: shelf_wood
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorShelfShelf
+  name: shelf
+  suffix: shelf
+  description: "A shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: shelf
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorDresser
+  name: dresser
+  description: "A chest of drawers."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: dresser
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBookcase
+  name: bookcase
+  suffix: empty
+  description: "An empty bookcase."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: bookempty
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBookcaseFull
+  name: bookcase
+  suffix: full
+  description: "A bookcase full of paper books."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: bookempty
+    - state: book-5
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBookcaseSome
+  name: bookcase
+  suffix: some
+  description: "A bookcase with a few books."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: bookempty
+    - state: book-2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBigShelfBigshelf1OpenR
+  name: big shelf
+  suffix: bigshelf1 openR
+  description: "A big open shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x64_furniture.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: bigshelf1_openR
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBigShelfBigshelf1OpenL
+  name: big shelf
+  suffix: bigshelf1 openL
+  description: "A big open shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x64_furniture.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: bigshelf1_openL
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBigShelfBigshelf2Open
+  name: big shelf
+  suffix: bigshelf2 open
+  description: "A big open shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x64_furniture.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: bigshelf2_open
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorClothingRack
+  name: clothing rack
+  description: "A rack of hanging clothes."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x96_furniture.rsi
+    offset: "0.5,1"
+    layers:
+    - state: clothing_rack
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorMedShelves
+  name: medicine shelves
+  description: "Shelves of medicine and supplies."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x96_furniture.rsi
+    offset: "0.5,1"
+    layers:
+    - state: medshelves
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTallShelfMetalShelf
+  name: tall shelf
+  suffix: metal shelf
+  description: "A tall shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x96_furniture.rsi
+    offset: "0.5,1"
+    layers:
+    - state: metal_shelf
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTallShelfShelfShop
+  name: tall shelf
+  suffix: shelf shop
+  description: "A tall shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x96_furniture.rsi
+    offset: "0.5,1"
+    layers:
+    - state: shelf_shop
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTallShelfWoodShelf
+  name: tall shelf
+  suffix: wood shelf
+  description: "A tall shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x96_furniture.rsi
+    offset: "0.5,1"
+    layers:
+    - state: wood_shelf
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTallShelfWoodShelfBig
+  name: tall shelf
+  suffix: wood shelf big
+  description: "A tall shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x96_furniture.rsi
+    offset: "0.5,1"
+    layers:
+    - state: wood_shelf_big
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTallShelfWoodShelfAlt
+  name: tall shelf
+  suffix: wood shelf-alt
+  description: "A tall shelf."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x96_furniture.rsi
+    offset: "0.5,1"
+    layers:
+    - state: wood_shelf-alt
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorLocker
+  name: locker
+  description: "A metal locker."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/storage.rsi
+    layers:
+    - state: locker

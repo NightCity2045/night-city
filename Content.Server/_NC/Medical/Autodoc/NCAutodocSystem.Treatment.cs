@@ -41,6 +41,7 @@ public sealed partial class NCAutodocSystem
 
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private Content.Server._NC.Dispatch.NCDispatchSystem _dispatch = default!;
     [Dependency] private NCMedicalBodySystem _medicalBodies = default!;
     [Dependency] private NCWoundProgressionSystem _woundProgression = default!;
     [Dependency] private NCBleedingSystem _bleeding = default!;
@@ -171,6 +172,19 @@ public sealed partial class NCAutodocSystem
         {
             plan.Lines.Add(new NCAutodocLine(NCAutodocLineKind.Cap, 1, prices.MaximumFee - plan.Total));
             plan.Total = prices.MaximumFee;
+        }
+
+        // A Trauma Team subscriber pays less at every autodoc, by the plan's discount.
+        if (_dispatch.GetPlan(patient) is { AutodocCoverage: > 0 } subscription)
+        {
+            var share = Math.Clamp(subscription.AutodocCoverage, 0f, 1f);
+            var discount = (long) Math.Round(plan.Total * share, MidpointRounding.AwayFromZero);
+            if (discount > 0)
+            {
+                plan.Lines.Add(new NCAutodocLine(NCAutodocLineKind.SubscriberDiscount,
+                    (int) Math.Round(share * 100), -discount));
+                plan.Total -= discount;
+            }
         }
         plan.Status = NCAutodocPatientStatus.Treatable;
         var duration = prices.BaseDuration + prices.ItemDuration * items;

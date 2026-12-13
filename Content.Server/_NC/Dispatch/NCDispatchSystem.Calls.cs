@@ -158,6 +158,7 @@ public sealed partial class NCDispatchSystem
             return false;
         }
 
+        PayCrewBonus(incident);
         Close(incident, "nc-dispatch-closed");
         return true;
     }

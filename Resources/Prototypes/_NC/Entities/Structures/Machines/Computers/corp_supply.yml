@@ -73,3 +73,30 @@
   - type: GuideHelp
     guides:
     - NCGuideJobsCorporations
+
+- type: entity
+  parent: NCCorpSupplyConsoleBase
+  id: NCCorpSupplyConsoleTraumaTeam
+  suffix: Trauma Team
+  components:
+  - type: NCCorpSupplyConsole
+    catalog: TraumaTeam
+  - type: AccessReader
+    access: [ [ "Trauma_Operative" ] ]
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      state: computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      state: medcomp
+    - map: [ "computerLayerKeys" ]
+      state: med_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: PointLight
+    color: "#4777C8"
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsTraumaTeam

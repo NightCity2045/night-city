@@ -1,0 +1,12 @@
+ent-NCDecorWorkbench = верстак
+    .desc = Заваленный верстак.
+ent-NCDecorTinkerBench = стол мастера
+    .desc = Стол для ремонта мелкой электроники.
+ent-NCDecorChemistrySet = химический стол
+    .desc = Колбы и горелки на столе.
+ent-NCDecorWeaponBench = оружейный верстак
+    .desc = Верстак с тисками и деталями оружия.
+ent-NCDecorAmmoBench = станок для патронов
+    .desc = Станок для снаряжения патронов.
+ent-NCDecorDyeDispenser = автомат краски для волос
+    .desc = Все цвета, в основном неоновые.

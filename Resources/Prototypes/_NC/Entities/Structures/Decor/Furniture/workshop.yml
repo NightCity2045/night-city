@@ -1,0 +1,137 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Workbenches and a hair dye dispenser.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorWorkbench
+  name: workbench
+  description: "A cluttered workbench."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/workbenches.rsi
+    offset: "0.5,0.25"
+    layers:
+    - state: workbench
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTinkerBench
+  name: tinkerer's bench
+  description: "A bench for fixing small electronics."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/workbenches.rsi
+    offset: "0.5,0.25"
+    layers:
+    - state: tinkerbench
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorChemistrySet
+  name: chemistry set
+  description: "Glassware and burners on a bench."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/workbenches.rsi
+    offset: "0.5,0.25"
+    layers:
+    - state: chemicalset
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorWeaponBench
+  name: gunsmith's bench
+  description: "A bench with a vice and gun parts."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/workbenches.rsi
+    offset: "0.5,0.25"
+    layers:
+    - state: weaponbench
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorAmmoBench
+  name: reloading bench
+  description: "A bench for reloading ammunition."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/workbenches.rsi
+    offset: "0.5,0.25"
+    layers:
+    - state: ammobench
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorDyeDispenser
+  name: hair dye dispenser
+  description: "Every colour, mostly neon."
+  components:
+  - type: Sprite
+    sprite: Structures/Specific/barbershop.rsi
+    layers:
+    - state: dyedispenser

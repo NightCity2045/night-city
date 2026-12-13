@@ -25,7 +25,8 @@ public sealed partial class NCBankSystem
             or NCBankTransactionKind.FixerPayment
             or NCBankTransactionKind.ServiceRefund
             or NCBankTransactionKind.CleanupBonus
-            or NCBankTransactionKind.NewsRoyalty;
+            or NCBankTransactionKind.NewsRoyalty
+            or NCBankTransactionKind.ServiceBonus;
     }
 
     /// <summary>Pays a bank loan out onto the account. The money is new; no fee applies.</summary>

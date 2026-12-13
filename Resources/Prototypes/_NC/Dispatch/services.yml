@@ -19,6 +19,7 @@
   account: TraumaTeam
   radioChannel: NCTraumaTeam
   callPrice: 1000
+  crewBonusShare: 0.3
   callResponseTime: 600
   callCooldown: 60
 
@@ -32,7 +33,7 @@
   price: 500
   responseTime: 600
   rank: 1
-  autodocCoverage: 0
+  autodocCoverage: 0.25
 
 - type: ncTraumaPlan
   id: Gold
@@ -41,7 +42,7 @@
   price: 5000
   responseTime: 420
   rank: 2
-  autodocCoverage: 0.5
+  autodocCoverage: 0.7
 
 - type: ncTraumaPlan
   id: Platinum
@@ -50,7 +51,7 @@
   price: 15000
   responseTime: 300
   rank: 3
-  autodocCoverage: 1
+  autodocCoverage: 0.9
 
 - type: entity
   parent: BasePDACartridge

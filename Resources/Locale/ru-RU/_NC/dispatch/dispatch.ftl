@@ -39,6 +39,7 @@ nc-dispatch-closed = Вызов #{$id} закрыт.
 nc-dispatch-closed-expired = Вызов #{$id} закрыт: никто не ответил вовремя.
 nc-dispatch-closed-cancelled = Вызов #{$id} отменён.
 nc-dispatch-refund = Вызов #{$id}: возвращено {$amount} €$.
+nc-dispatch-crew-bonus = Премия за эвакуацию: {$amount} €$ на ваш счёт.
 
 ## Dispatcher program
 
@@ -88,11 +89,11 @@ nc-trauma-renewed = Trauma Team: тариф {$plan} продлён на {$hours}
 nc-trauma-expired = Trauma Team: срок тарифа {$plan} истёк.
 nc-trauma-unsubscribed = Подписка Trauma Team отменена.
 nc-trauma-plan-silver = Серебряный
-nc-trauma-plan-silver-desc = Биомонитор, бригада, стабилизация на месте и доставка в автодок клиники; автодок оплачивается полностью.
+nc-trauma-plan-silver-desc = Биомонитор, бригада, стабилизация на месте и доставка в автодок клиники; скидка 25% на любой счёт автодока.
 nc-trauma-plan-gold = Золотой
-nc-trauma-plan-gold-desc = Более быстрая бригада и эвакуация в автодок клиники; план покрывает половину счёта автодока.
+nc-trauma-plan-gold-desc = Более быстрая бригада и эвакуация в автодок клиники; скидка 70% на любой счёт автодока.
 nc-trauma-plan-platinum = Платиновый
-nc-trauma-plan-platinum-desc = Самая быстрая бригада, эвакуация даже под огнём; план покрывает весь счёт автодока.
+nc-trauma-plan-platinum-desc = Самая быстрая бригада, эвакуация даже под огнём; скидка 90% на любой счёт автодока.
 
 ## NCPD monitoring console
 

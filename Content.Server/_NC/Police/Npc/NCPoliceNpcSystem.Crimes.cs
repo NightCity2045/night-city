@@ -164,12 +164,13 @@ public sealed partial class NCPoliceNpcSystem
             Raise(suspect, level, reason);
     }
 
-    /// <summary>A player character, not on NCPD duty, where the police watches.</summary>
+    /// <summary>A player character, not on NCPD duty nor working a Trauma call, where the police watches.</summary>
     private bool CanBeBooked(EntityUid uid)
     {
         return _enabled &&
                TryGetProfile(uid, out _) &&
                !_dispatch.IsMember(uid, NCDispatchSystem.PoliceService) &&
+               !_dispatch.IsOnTraumaCall(uid) &&
                _mapCoordinates.TryGetCoordinates(uid, out var location) &&
                _coverage.IsCovered(location);
     }

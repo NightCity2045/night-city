@@ -1,0 +1,161 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Televisions and clocks.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorGrandfatherClock
+  name: grandfather clock
+  description: "A tall clock, ticking loudly."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: grand_clock
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionWoodTv
+  name: television
+  suffix: wood tv
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: wood_tv
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionWoodTv1
+  name: television
+  suffix: wood tv1
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: wood_tv1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionSmallTv
+  name: television
+  suffix: small tv
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: small_tv
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionSmallTv1
+  name: television
+  suffix: small tv1
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: small_tv1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionRedwoodTv
+  name: television
+  suffix: redwood tv
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: redwood_tv
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionRedwoodTv1
+  name: television
+  suffix: redwood tv1
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: redwood_tv1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionTinyTv
+  name: television
+  suffix: tiny tv
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: tiny_tv
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionTinyTv1
+  name: television
+  suffix: tiny tv1
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: tiny_tv1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionCabinetTv
+  name: television
+  suffix: cabinet tv
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: cabinet_tv
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionCabinetTv1
+  name: television
+  suffix: cabinet tv1
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: cabinet_tv1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionTubeTv
+  name: television
+  suffix: tube tv
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: tube_tv
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTelevisionTubeTv1
+  name: television
+  suffix: tube tv1
+  description: "An old television set."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    layers:
+    - state: tube_tv1
