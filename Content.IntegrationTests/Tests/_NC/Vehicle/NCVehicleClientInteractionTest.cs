@@ -95,12 +95,18 @@ public sealed class NCVehicleClientInteractionTest : InteractionTest
             await Client.WaitPost(() =>
             {
                 InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.Shift, false, false, false, true, false, 0));
-                InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.A, false, false, false, true, false, 0));
-                InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.W, false, false, false, true, false, 0));
-                InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.Q, false, false, false, true, false, 0));
+                InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.Left, false, false, false, true, false, 0));
             });
             try
             {
+                // The lever rests in the middle gate: left, then up, is first gear.
+                await RunTicks(10);
+                await Client.WaitPost(() =>
+                {
+                    InputManager.KeyUp(new KeyEventArgs(Keyboard.Key.Left, false, false, false, false, false, 0));
+                    InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.Up, false, false, false, true, false, 0));
+                    InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.W, false, false, false, true, false, 0));
+                });
                 await RunSeconds(1);
                 await Client.WaitPost(() => InputManager.KeyUp(new KeyEventArgs(Keyboard.Key.Shift, false, false, false, false, false, 0)));
                 await RunSeconds(2);
@@ -117,7 +123,7 @@ public sealed class NCVehicleClientInteractionTest : InteractionTest
             {
                 await Client.WaitPost(() =>
                 {
-                    foreach (var keyCode in new[] { Keyboard.Key.Shift, Keyboard.Key.A, Keyboard.Key.W, Keyboard.Key.Q })
+                    foreach (var keyCode in new[] { Keyboard.Key.Shift, Keyboard.Key.Left, Keyboard.Key.Up, Keyboard.Key.W })
                         InputManager.KeyUp(new KeyEventArgs(keyCode, false, false, false, false, false, 0));
                 });
             }
@@ -139,22 +145,28 @@ public sealed class NCVehicleClientInteractionTest : InteractionTest
         await Client.WaitAssertion(() =>
         {
             InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.Shift, false, false, false, true, false, 0));
-            InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.A, false, false, false, true, false, 0));
-            InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.W, false, false, false, true, false, 0));
+            InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.Left, false, false, false, true, false, 0));
         });
+        // The lever rests in the middle gate: left, then up, is first gear, with the clutch held throughout.
+        await RunTicks(10);
+        await Client.WaitPost(() => InputManager.KeyDown(new KeyEventArgs(Keyboard.Key.Up, false, false, false, true, false, 0)));
         try
         {
             // Hold actual key bindings across frames: this exercises aggregation, BUI delivery and authority.
             await RunTicks(30);
-            await Server.WaitAssertion(() => Assert.That(SEntMan.GetComponent<NCVehicleDriveComponent>(car).Gear, Is.EqualTo(1)));
+            await Server.WaitAssertion(() =>
+            {
+                var d = SEntMan.GetComponent<NCVehicleDriveComponent>(car);
+                Assert.That(d.Gear, Is.EqualTo(1), $"col={d.LeverColumn} row={d.LeverRow} shift={d.ShiftStatus} pending={d.PendingShift} clutchHeld={d.ClutchHeld} clutch={d.Clutch} driver={d.Driver} lastInput={d.LastInput} auth={d.Authority}");
+            });
             await Client.WaitAssertion(() => Assert.That(CEntMan.GetComponent<NCVehicleDriveComponent>(ToClient(Target.Value)).Gear, Is.EqualTo(1)));
         }
         finally
         {
             await Client.WaitPost(() =>
             {
-                InputManager.KeyUp(new KeyEventArgs(Keyboard.Key.W, false, false, false, true, false, 0));
-                InputManager.KeyUp(new KeyEventArgs(Keyboard.Key.A, false, false, false, true, false, 0));
+                InputManager.KeyUp(new KeyEventArgs(Keyboard.Key.Up, false, false, false, true, false, 0));
+                InputManager.KeyUp(new KeyEventArgs(Keyboard.Key.Left, false, false, false, true, false, 0));
                 InputManager.KeyUp(new KeyEventArgs(Keyboard.Key.Shift, false, false, false, false, false, 0));
             });
         }

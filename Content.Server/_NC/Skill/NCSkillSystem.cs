@@ -222,8 +222,23 @@ public sealed partial class NCSkillSystem : EntitySystem
 
     private void OnPhysiologyChanged(Entity<NCSkillPermissionsComponent> entity, ref NCPhysiologyChangedEvent args)
     {
-        if (!TryComp<NCPhysiologyComponent>(entity.Owner, out var physiology) || !physiology.Irreversible ||
+        if (!TryComp<NCPhysiologyComponent>(entity.Owner, out var physiology) ||
             !_bodies.TryGetValue(entity.Owner, out var progress))
+            return;
+
+        // An admin revive takes the body back from irreversible death: its skills come back with it.
+        if (!physiology.Irreversible)
+        {
+            if (!progress.Dead)
+                return;
+
+            progress.Dead = false;
+            Sample(progress, _timing.RealTime);
+            UpdatePermissions(progress);
+            return;
+        }
+
+        if (progress.Dead)
             return;
 
         Accrue(progress, _timing.RealTime);
