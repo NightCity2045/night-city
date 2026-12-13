@@ -1,0 +1,192 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Shop and neon signs on walls.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignOpenLit
+  name: neon sign
+  suffix: open, lit
+  description: "A glowing OPEN sign."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_32x32.rsi
+    layers:
+    - state: open_on
+      shader: unshaded
+  - type: PointLight
+    color: "#ff4fa0"
+    radius: 2
+    energy: 1.2
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignOpen
+  name: sign
+  suffix: open
+  description: "An OPEN sign, switched off."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_32x32.rsi
+    layers:
+    - state: open
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignRent
+  name: sign
+  suffix: for rent
+  description: "FOR RENT."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_32x32.rsi
+    layers:
+    - state: rent
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignBar
+  name: neon sign
+  suffix: bar
+  description: "A BAR sign."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_32x32.rsi
+    layers:
+    - state: bar
+      shader: unshaded
+  - type: PointLight
+    color: "#ffcf5a"
+    radius: 2
+    energy: 1.0
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignClinic
+  name: neon sign
+  suffix: clinic
+  description: "A CLINIC sign."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_32x32.rsi
+    layers:
+    - state: clinic
+      shader: unshaded
+  - type: PointLight
+    color: "#5aff9c"
+    radius: 2
+    energy: 1.0
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignOpenBar
+  name: sign
+  suffix: open bar
+  description: "An OPEN BAR sign, switched off."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_32x32.rsi
+    layers:
+    - state: open_bar
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignOpenBarLit
+  name: neon sign
+  suffix: open bar, lit
+  description: "A glowing OPEN BAR sign."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_32x32.rsi
+    layers:
+    - state: open_bar_on
+      shader: unshaded
+  - type: PointLight
+    color: "#ff4fa0"
+    radius: 2
+    energy: 1.2
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignWorkersOnly
+  name: sign
+  suffix: workers only
+  description: "WORKERS ONLY. NO TRESPASSING."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_64x32.rsi
+    offset: "0.5,0"
+    layers:
+    - state: workers
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignBazaar
+  name: neon sign
+  suffix: bazaar
+  description: "A glowing BAZAAR sign."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_64x32.rsi
+    offset: "0.5,0"
+    layers:
+    - state: bazaar_on
+      shader: unshaded
+  - type: PointLight
+    color: "#ff7a3a"
+    radius: 2.5
+    energy: 1.0
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignHotel
+  name: sign
+  suffix: hotel
+  description: "A HOTEL sign."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_64x32.rsi
+    offset: "0.5,0"
+    layers:
+    - state: hotel
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignPrivate
+  name: sign
+  suffix: private property
+  description: "PRIVATE PROPERTY."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_64x32.rsi
+    offset: "0.5,0"
+    layers:
+    - state: private
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorSignWereOpen
+  name: sign
+  suffix: we are open
+  description: "WE'RE OPEN."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_64x32.rsi
+    offset: "0.5,0"
+    layers:
+    - state: we_open_open
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorBarberSign
+  name: sign
+  suffix: barbershop
+  description: "A barbershop sign: The Snip."
+  components:
+  - type: Sprite
+    sprite: Structures/Specific/barbershop.rsi
+    layers:
+    - state: thesnip

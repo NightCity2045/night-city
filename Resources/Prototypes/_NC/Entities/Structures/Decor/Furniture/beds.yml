@@ -1,0 +1,149 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Beds, bunks, mattresses and bedrolls.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorBedroll
+  name: bedroll
+  description: "A bedroll on the floor."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: bedroll_unrolled
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorMattressMattress0
+  name: mattress
+  suffix: mattress0
+  description: "An old mattress."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: mattress0
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorMattressMattress1
+  name: mattress
+  suffix: mattress1
+  description: "An old mattress."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: mattress1
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorMattressMattress2
+  name: mattress
+  suffix: mattress2
+  description: "An old mattress."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: mattress2
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorMattressMattress3
+  name: mattress
+  suffix: mattress3
+  description: "An old mattress."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: mattress3
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorMattressMattress4
+  name: mattress
+  suffix: mattress4
+  description: "An old mattress."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: mattress4
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorMattressMattress5
+  name: mattress
+  suffix: mattress5
+  description: "An old mattress."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: mattress5
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorBedBed
+  name: bed
+  suffix: bed
+  description: "A bed."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: bed
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorBedBedDirty
+  name: bed
+  suffix: bed dirty
+  description: "A bed."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: bed_dirty
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorBedBedWood
+  name: bed
+  suffix: bed wood
+  description: "A bed."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: bed_wood
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorBedBedBunk
+  name: bed
+  suffix: bed bunk
+  description: "A bed."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: bed_bunk
+
+- type: entity
+  parent: NCDecorBedBase
+  id: NCDecorBedBedWoodBunk
+  name: bed
+  suffix: bed wood bunk
+  description: "A bed."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: bed_wood_bunk

@@ -1,0 +1,328 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Broken furniture and fittings.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorChairJunkMetalChairBrokenToppled
+  name: broken chair
+  suffix: metal chair broken toppled
+  description: "A broken chair on its side."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: metal_chair_broken_toppled
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorChairJunkOfficeChairBrokenToppled
+  name: broken chair
+  suffix: office chair broken toppled
+  description: "A broken chair on its side."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: office_chair_broken_toppled
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorChairJunkWoodChairToppled
+  name: broken chair
+  suffix: wood chair toppled
+  description: "A broken chair on its side."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: wood_chair_toppled
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorChairJunkPlasticChairToppled
+  name: broken chair
+  suffix: plastic chair toppled
+  description: "A broken chair on its side."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: plastic_chair_toppled
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkDresser
+  name: broken dresser
+  suffix: dresser
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_dresser
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkCabinet
+  name: broken cabinet
+  suffix: cabinet
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_cabinet
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkMachine
+  name: broken machine
+  suffix: machine
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_machine
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkLocker
+  name: broken locker
+  suffix: locker
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_locker
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkMicro
+  name: broken microwave
+  suffix: micro
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_micro
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkJukebox
+  name: broken jukebox
+  suffix: jukebox
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_jukebox
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkBed1
+  name: broken bed
+  suffix: bed1
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_bed1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkBed2
+  name: broken bed
+  suffix: bed2
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_bed2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkTv
+  name: broken TV
+  suffix: tv
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_tv
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkTable
+  name: broken table
+  suffix: table
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_table
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkBench
+  name: broken bench
+  suffix: bench
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_bench
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkArcade
+  name: broken arcade cabinet
+  suffix: arcade
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_arcade
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkUrinal
+  name: broken urinal
+  suffix: urinal
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_urinal
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkToilet
+  name: broken toilet
+  suffix: toilet
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_toilet
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkShower
+  name: broken shower
+  suffix: shower
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_shower
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorJunkSink
+  name: broken sink
+  suffix: sink
+  description: "Junk that nobody bothered to throw out."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_sink
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorJunkMirror
+  name: cracked mirror
+  description: "A cracked mirror."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_mirror
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorJunkClock
+  name: stopped clock
+  description: "A clock that stopped long ago."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    layers:
+    - state: junk_clock
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPlantPotBrokenPot1Broken
+  name: broken plant pot
+  suffix: pot-1-broken
+  description: "A smashed plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-1-broken
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPlantPotBrokenPot2Broken
+  name: broken plant pot
+  suffix: pot-2-broken
+  description: "A smashed plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-2-broken
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPlantPotBrokenPot3Broken
+  name: broken plant pot
+  suffix: pot-3-broken
+  description: "A smashed plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-3-broken
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPlantPotBrokenPot4Broken
+  name: broken plant pot
+  suffix: pot-4-broken
+  description: "A smashed plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-4-broken
+
+- type: entity
+  parent: NCDecorFloorBase
+  id: NCDecorPlantPotBrokenPot5Broken
+  name: broken plant pot
+  suffix: pot-5-broken
+  description: "A smashed plant pot."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    layers:
+    - state: pot-5-broken

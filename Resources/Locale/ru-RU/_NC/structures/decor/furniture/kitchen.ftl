@@ -1,0 +1,16 @@
+ent-NCDecorStove = плита
+    .desc = Старая кухонная плита.
+ent-NCDecorPotbellyStove = буржуйка
+    .desc = Чугунная буржуйка.
+ent-NCDecorPotbellyStoveLit = буржуйка
+    .desc = Чугунная буржуйка, в ней горит огонь.
+ent-NCDecorBarrelGrillBarrelGrill = бочка-гриль
+    .desc = Распиленная бочка, ставшая грилем.
+ent-NCDecorBarrelGrillBarrelgrill = бочка-гриль
+    .desc = Распиленная бочка, ставшая грилем.
+ent-NCDecorCampfire = костёр
+    .desc = Круг из камней и пепла.
+ent-NCDecorCampfireLit = костёр
+    .desc = Небольшой огонь в кругу из камней.
+ent-NCDecorFridge = холодильник
+    .desc = Гудящий холодильник.

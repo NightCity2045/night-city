@@ -1,0 +1,257 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Chairs, armchairs, stools and diner seats.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairErgoChair
+  name: office chair
+  suffix: ergo chair
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: ergo_chair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairMetalChair
+  name: metal chair
+  suffix: metal chair
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: metal_chair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairMetalChairBlue
+  name: metal chair
+  suffix: metal chair blue
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: metal_chair_blue
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairMetalChairRed
+  name: metal chair
+  suffix: metal chair red
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: metal_chair_red
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairMetalChairFolding
+  name: folding chair
+  suffix: metal chair folding
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: metal_chair_folding
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairOfficeChair
+  name: office chair
+  suffix: office chair
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: office_chair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairOfficeChairBlue
+  name: office chair
+  suffix: office chair blue
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: office_chair_blue
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairOfficeChairGreen
+  name: office chair
+  suffix: office chair green
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: office_chair_green
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairPlasticChair
+  name: plastic chair
+  suffix: plastic chair
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: plastic_chair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairRetroChair
+  name: retro chair
+  suffix: retro chair
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: retro_chair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairWoodChair
+  name: wooden chair
+  suffix: wood chair
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: wood_chair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairWoodChairPadded
+  name: padded chair
+  suffix: wood chair padded
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: wood_chair_padded
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairArmchair
+  name: armchair
+  suffix: armchair
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: armchair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairBarstool
+  name: bar stool
+  suffix: barstool
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: barstool
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairCaptainChair
+  name: captain's chair
+  suffix: captain chair
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: captain_chair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorChairDinerChair
+  name: diner seat
+  suffix: diner chair
+  description: "Something to sit on."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    layers:
+    - state: diner_chair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorWoodenChairRoughWoodenChair
+  name: wooden chair
+  suffix: wooden chair
+  description: "A rough wooden chair."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: wooden_chair
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorWoodenChairRoughWoodenChairSettler
+  name: wooden chair
+  suffix: wooden chair settler
+  description: "A rough wooden chair."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: wooden_chair_settler
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorBarStoolBarBlack
+  name: bar stool
+  suffix: bar black
+  description: "A bar stool."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: bar_black
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorBarStoolBarTan
+  name: bar stool
+  suffix: bar tan
+  description: "A bar stool."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    layers:
+    - state: bar_tan
+
+- type: entity
+  parent: NCDecorSeatBase
+  id: NCDecorBarberChair
+  name: barber chair
+  description: "A barber chair."
+  components:
+  - type: Sprite
+    sprite: Structures/Specific/barberchair.rsi
+    layers:
+    - state: barberchair

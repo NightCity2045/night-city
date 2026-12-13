@@ -1,0 +1,156 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Rugs and mats.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorMatMatWelcome
+  name: door mat
+  suffix: mat welcome
+  description: "A door mat."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs.rsi
+    layers:
+    - state: mat_welcome
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorMatMatBlank
+  name: door mat
+  suffix: mat blank
+  description: "A door mat."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs.rsi
+    layers:
+    - state: mat_blank
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRubberMatRubberSingle
+  name: rubber mat
+  suffix: rubber single
+  description: "A rubber floor mat."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs.rsi
+    layers:
+    - state: rubber_single
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRubberMatRubber1
+  name: rubber mat
+  suffix: rubber 1
+  description: "A rubber floor mat."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs.rsi
+    layers:
+    - state: rubber_1
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRubberMatRubber2
+  name: rubber mat
+  suffix: rubber 2
+  description: "A rubber floor mat."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs.rsi
+    layers:
+    - state: rubber_2
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRubberMatRubber3
+  name: rubber mat
+  suffix: rubber 3
+  description: "A rubber floor mat."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs.rsi
+    layers:
+    - state: rubber_3
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRugRugRubber
+  name: rug
+  suffix: rug rubber
+  description: "A rug."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: rug_rubber
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRugRugFancy
+  name: rug
+  suffix: rug fancy
+  description: "A rug."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: rug_fancy
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRugRugRed
+  name: rug
+  suffix: rug red
+  description: "A rug."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: rug_red
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRugRugYellow
+  name: rug
+  suffix: rug yellow
+  description: "A rug."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: rug_yellow
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRugRugBlueShag
+  name: rug
+  suffix: rug blue shag
+  description: "A rug."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: rug_blue_shag
+
+- type: entity
+  parent: NCDecorRugBase
+  id: NCDecorRugRugBlue
+  name: rug
+  suffix: rug blue
+  description: "A rug."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: rug_blue

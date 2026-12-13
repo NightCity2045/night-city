@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# City decor: anchored dressing for streets and interiors. A decor piece stands on its tile; a sprite wider or
+# taller than a tile reaches north and east from it.
+
+# Something in the way: barrels, furniture, trees.
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: NCDecorSolidBase
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Objects
+  - type: InteractionOutline
+
+# Walked over: rubble, papers, trash bags, broken things on the floor.
+- type: entity
+  abstract: true
+  parent: NCDecorSolidBase
+  id: NCDecorFloorBase
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+    fixtures: {}
+
+# Lies flat under everything: rugs and mats.
+- type: entity
+  abstract: true
+  parent: NCDecorFloorBase
+  id: NCDecorRugBase
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+
+# On a wall: signs, notices, cabinets, lamps.
+- type: entity
+  abstract: true
+  parent: BaseSign
+  id: NCDecorWallBase
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+
+# Can be sat on.
+- type: entity
+  abstract: true
+  parent: ChairBase
+  id: NCDecorSeatBase
+  components:
+  - type: Sprite
+    noRot: true
+
+# Can be lain on.
+- type: entity
+  abstract: true
+  parent: ChairBase
+  id: NCDecorBedBase
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: FloorObjects
+  - type: Strap
+    position: Down
+    buckleOffset: "0,0"

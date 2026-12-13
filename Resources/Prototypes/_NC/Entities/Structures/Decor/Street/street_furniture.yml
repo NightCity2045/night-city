@@ -1,0 +1,399 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Mailboxes, payphones, trash bins, flower pots, burn barrels, tanks and old tires.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTiresJunktire1
+  name: old tires
+  suffix: junktire1
+  description: "A heap of worn-out tires."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    layers:
+    - state: junktire1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTiresJunktire2
+  name: old tires
+  suffix: junktire2
+  description: "A heap of worn-out tires."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    layers:
+    - state: junktire2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTiresJunktire3
+  name: old tires
+  suffix: junktire3
+  description: "A heap of worn-out tires."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    layers:
+    - state: junktire3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTiresJunktire4
+  name: old tires
+  suffix: junktire4
+  description: "A heap of worn-out tires."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    layers:
+    - state: junktire4
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTiresJunktire5
+  name: old tires
+  suffix: junktire5
+  description: "A heap of worn-out tires."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    layers:
+    - state: junktire5
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorMailboxMailbox
+  name: mailbox
+  suffix: mailbox
+  description: "A street mailbox. Nobody has emptied it in years."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: mailbox
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorMailboxMailboxOld
+  name: mailbox
+  suffix: mailbox old
+  description: "A street mailbox. Nobody has emptied it in years."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: mailbox_old
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPayphonePayphone
+  name: payphone
+  suffix: payphone
+  description: "An old payphone. The line is dead."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: payphone
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPayphonePayphoneAlt
+  name: payphone
+  suffix: payphone alt
+  description: "An old payphone. The line is dead."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: payphone_alt
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTrashBinTrashbin
+  name: trash bin
+  suffix: trashbin
+  description: "A street trash bin, overflowing as usual."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbin
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTrashBinTrashbin1
+  name: trash bin
+  suffix: trashbin-1
+  description: "A street trash bin, overflowing as usual."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbin-1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTrashBinTrashbin2
+  name: trash bin
+  suffix: trashbin-2
+  description: "A street trash bin, overflowing as usual."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbin-2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTrashBinTrashbin3
+  name: trash bin
+  suffix: trashbin-3
+  description: "A street trash bin, overflowing as usual."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: trashbin-3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorFlowerPotPot1
+  name: flower pot
+  suffix: pot 1
+  description: "A pot with something that used to be a plant."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: pot_1
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorFlowerPotPot2
+  name: flower pot
+  suffix: pot 2
+  description: "A pot with something that used to be a plant."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: pot_2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorFlowerPotPot3
+  name: flower pot
+  suffix: pot 3
+  description: "A pot with something that used to be a plant."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: pot_3
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorFlowerPotPot4
+  name: flower pot
+  suffix: pot 4
+  description: "A pot with something that used to be a plant."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    offset: "0,0.25"
+    layers:
+    - state: pot_4
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBurnBarrel
+  name: burn barrel
+  description: "A barrel for a fire, cold for now."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/burningbarrel.rsi
+    layers:
+    - state: burnbarrel
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBurnBarrelLit
+  name: burning barrel
+  description: "A barrel with a fire inside. The street's heating."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/burningbarrel.rsi
+    layers:
+    - state: burnbarrel_lit
+      shader: unshaded
+  - type: PointLight
+    color: "#ff8a3d"
+    radius: 2.5
+    energy: 1.2
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTankLargetank
+  name: storage tank
+  suffix: largetank
+  description: "A big industrial tank."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/tanksx64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: largetank
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTankLargetankChemical
+  name: storage tank
+  suffix: largetank chemical
+  description: "A big industrial tank."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/tanksx64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: largetank_chemical
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTankLargetankPipe
+  name: storage tank
+  suffix: largetank pipe
+  description: "A big industrial tank."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/tanksx64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: largetank_pipe
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTankLargetankChemicalHuge
+  name: storage tank
+  suffix: largetank chemical huge
+  description: "A big industrial tank."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/tanksx64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: largetank_chemical_huge
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTankChemicalContainer
+  name: storage tank
+  suffix: chemical container
+  description: "A big industrial tank."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/tanksx64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: chemical_container
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorTankChemicalContainerBroken
+  name: storage tank
+  suffix: chemical container broken
+  description: "A big industrial tank."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/tanksx64.rsi
+    offset: "0.5,0.5"
+    layers:
+    - state: chemical_container_broken
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable

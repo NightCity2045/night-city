@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Punching bags and weight machines.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorPunchingBag
+  name: punching bag
+  description: "A heavy bag, patched with tape."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: punchingbag
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorWeightMachine
+  name: weight machine
+  description: "A weight machine."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: fitnesslifter
+
+- type: entity
+  parent: NCDecorSolidBase
+  id: NCDecorBenchPress
+  name: bench press
+  description: "A bench with a barbell."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    layers:
+    - state: fitnessweight

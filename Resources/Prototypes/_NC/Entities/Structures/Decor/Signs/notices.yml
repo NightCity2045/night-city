@@ -1,0 +1,147 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Notices, posters, clocks, calendars and notice boards.
+# Sprites keep their owners' folders and licences.
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorWallClock
+  name: wall clock
+  description: "A wall clock, a little slow."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    layers:
+    - state: clock
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorCalendarCalendar
+  name: calendar
+  suffix: calendar
+  description: "A wall calendar from some year."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    layers:
+    - state: calendar
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorCalendarCalendarBlank
+  name: calendar
+  suffix: calendar blank
+  description: "A wall calendar from some year."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    layers:
+    - state: calendar_blank
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorNoticeSign
+  name: sign
+  suffix: notice
+  description: "NOTICE."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    layers:
+    - state: notice_sign
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorDangerSign
+  name: sign
+  suffix: danger
+  description: "DANGER."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    layers:
+    - state: danger_sign
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorWantedPoster
+  name: wanted poster
+  description: "A WANTED poster, half torn off."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    layers:
+    - state: wanted_poster
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorWallCross
+  name: wooden cross
+  description: "A small cross on the wall."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    layers:
+    - state: cross
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorExitSign
+  name: exit sign
+  description: "EXIT."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    layers:
+    - state: exit
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorWallScreen
+  name: wall screen
+  description: "A flat screen on the wall."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    layers:
+    - state: wallscreen
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorNoticeBoard
+  name: notice board
+  suffix: empty
+  description: "A cork board for notices."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/noticeboard.rsi
+    layers:
+    - state: noticeboard
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorNoticeBoardFull
+  name: notice board
+  suffix: full
+  description: "A cork board covered in notices, offers and threats."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/noticeboard.rsi
+    layers:
+    - state: noticeboard
+    - state: notice-5
+
+- type: entity
+  parent: NCDecorWallBase
+  id: NCDecorNoticeBoardSome
+  name: notice board
+  suffix: some
+  description: "A cork board with a few notices."
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/noticeboard.rsi
+    layers:
+    - state: noticeboard
+    - state: notice-2
