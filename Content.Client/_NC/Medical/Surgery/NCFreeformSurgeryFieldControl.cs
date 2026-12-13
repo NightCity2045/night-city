@@ -144,7 +144,8 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             !_resources.TryGetResource<TextureResource>(surgery.BodyLayerAtlas, out var bodyLayers) ||
             !_resources.TryGetResource<RSIResource>(surgery.AnatomyRsi, out var anatomy3) ||
             !_resources.TryGetResource<TextureResource>(surgery.WoundAtlas, out var woundTexture) ||
-            !TryGetForeignBodyTexture(surgery.ForeignBodySprite, out var foreignBodyTexture))
+            !TryGetForeignBodyTexture(surgery.ForeignBodySprite, out var foreignBodyTexture) ||
+            surgery.OpeningAtlas is { } openingPath && !_resources.TryGetResource<TextureResource>(openingPath, out _))
         {
             _body.Configure(new Vector2(128f, 192f), [], null);
             return;
@@ -165,7 +166,7 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
                 definition.OpeningSize,
                 definition.InteractionAnchor,
                 zone.HitPriority,
-                definition.Shaped));
+                definition.OpeningTile));
         }
 
         var visuals = new SurgeryVisuals(
@@ -174,7 +175,8 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             bodyLayers.Texture,
             anatomy3.RSI,
             woundTexture.Texture,
-            foreignBodyTexture);
+            foreignBodyTexture,
+            surgery.OpeningAtlas is { } openings ? _resources.GetResource<TextureResource>(openings).Texture : null);
         _body.Configure(
             surgery.BodyCanvasSize,
             zones.OrderByDescending(zone => zone.Priority)
@@ -209,7 +211,7 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         Vector2 OpeningSize,
         Vector2 InteractionAnchor,
         int Priority,
-        bool Shaped);
+        int OpeningTile);
 
     private sealed record SurgeryVisuals(
         NCFreeformSurgeryProfilePrototype Profile,
@@ -217,7 +219,8 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         Texture BodyLayerAtlas,
         RSI Anatomy,
         Texture WoundAtlas,
-        Texture ForeignBodySprite);
+        Texture ForeignBodySprite,
+        Texture? OpeningAtlas);
 
     /// <summary>
     /// One persistent interactive composition. A scalpel click creates a canonical data-driven incision; every
@@ -737,12 +740,8 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         {
             if (_visuals == null || !TryOpeningRects(incision, out var site, out var aperture))
                 return;
-            if (IsShaped(incision))
-            {
-                // NC: Limb sites open as a lens cut to the limb; its wound edge is pre-drawn in the body atlas.
-                DrawBodyLayerRegion(handle, _visuals.Profile.BodyOpeningRimSprite, site, Color.White);
+            if (DrawOpeningTile(handle, incision, site, OpeningTileRim))
                 return;
-            }
             var inner = Grow(aperture, _visuals.Profile.OpeningRim * 0.45f * CanvasScale);
             handle.DrawRect(Grow(site, 1f), RimLine);
             handle.DrawRect(site, RimOuter);
@@ -757,16 +756,20 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
                 return;
             }
 
+            // NC: A site with its own tiles shows each layer cut to the site's shape; others fall back to rectangles.
             var shaped = IsShaped(incision);
-            var tissueCell = shaped ? _visuals.Profile.BodyTissueOpenSprite : _visuals.Profile.BodyTissueSprite;
-            var skeletonCell = shaped ? _visuals.Profile.BodySkeletonOpenSprite : _visuals.Profile.BodySkeletonSprite;
-            var cavityCell = shaped ? _visuals.Profile.BodyCavityOpenSprite : _visuals.Profile.BodyCavitySprite;
+            TryOpeningRects(incision, out var site, out _);
+            void Layer(int tile, Vector2 cell)
+            {
+                if (!shaped || !DrawOpeningTile(handle, incision, site, tile))
+                    DrawBodyLayerRegion(handle, cell, aperture, Color.White);
+            }
             if (!shaped)
                 handle.DrawRect(aperture, ApertureBacking);
             if (incision.Stage == NCInteractiveSurgerySiteStage.Retracted)
             {
                 // NC: Retracting skin reveals fat and muscle, registered to the body so it never drifts or stretches.
-                DrawBodyLayerRegion(handle, tissueCell, aperture, Color.White);
+                Layer(OpeningTileTissue, _visuals.Profile.BodyTissueSprite);
                 // Dermal bays and implants are exposed within soft tissue, before any bone is opened.
                 DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: false);
                 return;
@@ -774,21 +777,21 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
 
             if (incision.Stage == NCInteractiveSurgerySiteStage.StructuralExposed)
             {
-                DrawBodyLayerRegion(handle, tissueCell, aperture, Color.White);
+                Layer(OpeningTileTissue, _visuals.Profile.BodyTissueSprite);
                 DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: false,
                     NCFreeformSurgeryStructureLayer.Behind);
-                DrawBodyLayerRegion(handle, skeletonCell, aperture, Color.White);
+                Layer(OpeningTileSkeleton, _visuals.Profile.BodySkeletonSprite);
                 DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: false);
                 DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: false,
                     NCFreeformSurgeryStructureLayer.Front);
                 return;
             }
 
-            DrawBodyLayerRegion(handle, cavityCell, aperture, Color.White);
+            Layer(OpeningTileCavity, _visuals.Profile.BodyCavitySprite);
             DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true,
                 NCFreeformSurgeryStructureLayer.Behind);
             // NC: The opened casing (skull halves, spread ribs) lies behind the organs it protected.
-            if (incision.BoneCasingOpen)
+            if (incision.BoneCasingOpen && !(shaped && DrawOpeningTile(handle, incision, site, OpeningTileCasing)))
                 DrawOpenedBoneLayerRegion(handle, aperture);
             DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true);
             DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true,
@@ -807,14 +810,6 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             if (_visuals == null || !TryOpeningRects(incision, out var site, out var aperture))
                 return;
 
-            if (IsShaped(incision))
-            {
-                // A lens on a limb has no retractors; blood runs from its lower tip.
-                DrawArtState(handle, DripState, new Vector2(aperture.Center.X, aperture.Bottom - 2f * CanvasScale +
-                    (80f - 72f) * ArtScale), Color.White, incision.IncisionId.GetHashCode() % 7 * 0.11f);
-                return;
-            }
-
             bool above = false, below = false;
             foreach (var other in open)
             {
@@ -826,6 +821,15 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
                 var tolerance = MathF.Max(2f, CanvasScale);
                 above |= MathF.Abs(neighbour.Bottom - aperture.Top) <= tolerance;
                 below |= MathF.Abs(neighbour.Top - aperture.Bottom) <= tolerance;
+            }
+
+            if (IsShaped(incision))
+            {
+                // A shaped site has no retractors; blood runs from its lower edge unless another open site joins it there.
+                if (!below)
+                    DrawArtState(handle, DripState, new Vector2(aperture.Center.X, aperture.Bottom + CanvasScale +
+                        (80f - 72f) * ArtScale), Color.White, incision.IncisionId.GetHashCode() % 7 * 0.11f);
+                return;
             }
 
             var unit = ArtScale;
@@ -1620,9 +1624,29 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             return aperture.Width > 0f && aperture.Height > 0f;
         }
 
+        private const int OpeningTileRim = 0;
+        private const int OpeningTileTissue = 1;
+        private const int OpeningTileSkeleton = 2;
+        private const int OpeningTileCavity = 3;
+        private const int OpeningTileCasing = 4;
+
         private bool IsShaped(NCFreeformSurgeryIncisionSummary incision)
         {
-            return TryGetZone(incision.Zone, out var zone) && zone.Shaped;
+            return _visuals?.OpeningAtlas != null && TryGetZone(incision.Zone, out var zone) && zone.OpeningTile >= 0;
+        }
+
+        /// <summary>NC: Draws one of the site's own tiles over its site rectangle. False when it has none.</summary>
+        private bool DrawOpeningTile(DrawingHandleScreen handle, NCFreeformSurgeryIncisionSummary incision, UIBox2 site,
+            int column)
+        {
+            if (_visuals?.OpeningAtlas is not { } atlas || !TryGetZone(incision.Zone, out var zone) || zone.OpeningTile < 0)
+                return false;
+            var size = _visuals.Profile.OpeningTileSize;
+            var pixels = site.Size / MathF.Max(0.0001f, ArtScale);
+            var source = UIBox2.FromDimensions(new Vector2(column * size, zone.OpeningTile * size),
+                Vector2.Min(pixels, new Vector2(size)));
+            handle.DrawTextureRectRegion(atlas, site, source, Color.White);
+            return true;
         }
 
         private bool TryGetZone(ProtoId<NCTargetZonePrototype> zone, out ZoneProjection projection)
