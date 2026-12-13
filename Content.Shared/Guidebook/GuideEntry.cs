@@ -46,4 +46,10 @@ public partial class GuideEntry
     ///     If the guide is the child of some other guide, the order simply determined by the order of children in <see cref="Children"/>.
     /// </summary>
     [DataField] public int Priority = 0;
+
+    /// <summary>
+    ///     NC: Left out of the table of contents when it would be a root. The guide and its children still open
+    ///     from links and help buttons.
+    /// </summary>
+    [DataField] public bool Hidden; // NC
 }

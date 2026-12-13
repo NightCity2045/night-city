@@ -268,7 +268,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
                 entries.ExceptWith(entry.Children);
             }
 
-            rootEntries = [.. entries];
+            rootEntries = [.. entries.Where(id => !_entries[id].Hidden)]; // NC
         }
 
         // Only roots need to be sorted.

@@ -2,6 +2,7 @@
   id: NewPlayer
   name: guide-entry-newplayer
   priority: 0
+  hidden: true # NC: Space Station 14 onboarding, not Night City
   text: "/ServerInfo/Guidebook/NewPlayer/NewPlayer.xml"
   children:
   - Controls
