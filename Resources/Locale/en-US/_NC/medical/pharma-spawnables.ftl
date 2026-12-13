@@ -31,3 +31,11 @@ nc-pharma-formula-steady-hand = steady hand drops
 nc-pharma-formula-steady-hand-desc = Drops under the tongue: a slow, even heartbeat, a still hand and a truer aim. The legs go heavy.
 nc-pharma-formula-knockout = knockout gas
 nc-pharma-formula-knockout-desc = One breath and the body drops: deep sedation, anesthesia and full immobility. It suppresses breathing.
+
+nc-medical-diagnostics-drug-drug-admin-regeneration = "Young Jew"
+nc-medical-diagnostics-drug-drug-admin-full-restore = "Elderly Rabbi"
+nc-pharma-formula-admin-regeneration = "Young Jew" autoinjector
+nc-pharma-formula-admin-regeneration-desc = Everything pharmacology can do, at its limit: blood clots at once, pain vanishes, poisons and infection go, organs and implants mend, wounds close eight times faster and incoming trauma drops to a third. Bones and lost blood stay as they were.
+nc-pharma-formula-admin-full-restore = "Elderly Rabbi" autoinjector
+nc-pharma-formula-admin-full-restore-desc = The same as the "Young Jew", and twenty seconds after the shot the body gets an autodoc's full treatment: wounds close, bullets come out, bones, tendons and nerves knit, blood returns, poisoning and sepsis lift, and a patient in clinical death is brought back.
+nc-pharma-full-restore-done = The nanites finish: wounds pull shut and bones set.

@@ -58,6 +58,7 @@ public sealed partial class NCPharmaBatchSystem
                 if (!cores.Contains(core) &&
                     _prototypes.TryIndex(core, out var compound) &&
                     compound.Feedstock != null &&
+                    !compound.AdminOnly && // NC: admin compounds are never a core to build on
                     IsIdentified(core))
                 {
                     cores.Add(core);

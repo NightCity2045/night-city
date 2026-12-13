@@ -644,3 +644,119 @@
         - id: NCPharmaPackKnockout
           amount: 2
         - id: NCPharmaPackSteadyHand
+
+# --- Admin regeneratives ------------------------------------------------------------------------------------
+# Spawn-only autoinjectors for admins. The compounds are AdminOnly (never a lab core) and the formulas Banned (no
+# synthesizer makes them). Every effect sits at the limit NCPharmacologySystem.ValidateDrug allows.
+
+- type: ncDrugProfile
+  id: NCDrugAdminRegeneration
+  category: Regenerative
+  tier: 4
+  adminOnly: true
+  feedstock: NCFeedstockImmune
+  maximumConcentration: 100
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 0.5
+  therapeuticConcentration: 5
+  toxicConcentration: 90
+  clearancePerSecond: 0.002
+  baselineClearanceFraction: 0.4
+  liverClearanceFraction: 0.3
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 0
+  woundHealingMultiplierAtTherapeutic: 8
+  organRepairPerSecondAtTherapeutic: 0.02
+  cyberwareRepairPerSecondAtTherapeutic: 0.02
+  bleedingMultiplierAtTherapeutic: 0
+  toxinRecoveryPerSecondAtTherapeutic: 2
+  oxygenCarrierContributionAtTherapeutic: 1
+  analgesiaAtTherapeutic: 1
+  antibioticPowerAtTherapeutic: 1
+  rhythmStabilityAtTherapeutic: 1
+  humanityRecoveryPerSecondAtTherapeutic: 0.033333334
+  crisisSuppressionPerSecondAtTherapeutic: 1
+  incomingTraumaMultiplierAtTherapeutic: 0.3
+
+# The same, and once a dose has acted for 20 seconds the body gets a clinic autodoc's full treatment.
+- type: ncDrugProfile
+  id: NCDrugAdminFullRestore
+  category: Regenerative
+  tier: 4
+  adminOnly: true
+  fullRestoreAfter: 20
+  feedstock: NCFeedstockImmune
+  maximumConcentration: 100
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 0.5
+  therapeuticConcentration: 5
+  toxicConcentration: 90
+  clearancePerSecond: 0.002
+  baselineClearanceFraction: 0.4
+  liverClearanceFraction: 0.3
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 0
+  woundHealingMultiplierAtTherapeutic: 8
+  organRepairPerSecondAtTherapeutic: 0.02
+  cyberwareRepairPerSecondAtTherapeutic: 0.02
+  bleedingMultiplierAtTherapeutic: 0
+  toxinRecoveryPerSecondAtTherapeutic: 2
+  oxygenCarrierContributionAtTherapeutic: 1
+  analgesiaAtTherapeutic: 1
+  antibioticPowerAtTherapeutic: 1
+  rhythmStabilityAtTherapeutic: 1
+  humanityRecoveryPerSecondAtTherapeutic: 0.033333334
+  crisisSuppressionPerSecondAtTherapeutic: 1
+  incomingTraumaMultiplierAtTherapeutic: 0.3
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaAdminRegeneration
+  name: nc-pharma-formula-admin-regeneration
+  description: nc-pharma-formula-admin-regeneration-desc
+  version: 1
+  compound: NCDrugAdminRegeneration
+  deliveryForm: NCPharmaDeliveryAutoinjector
+  targetConcentration: 6
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 1
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Banned
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaAdminFullRestore
+  name: nc-pharma-formula-admin-full-restore
+  description: nc-pharma-formula-admin-full-restore-desc
+  version: 1
+  compound: NCDrugAdminFullRestore
+  deliveryForm: NCPharmaDeliveryAutoinjector
+  targetConcentration: 6
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 1
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Banned
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCAdminInjectorRegeneration
+  suffix: Admin, max regeneration
+  components:
+  - type: Sprite
+    state: hypovolemic
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAdminRegeneration
+    inputPurity: 1
+    sterility: 1
+    mixing: 1
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCAdminInjectorFullRestore
+  suffix: Admin, full restore
+  components:
+  - type: Sprite
+    state: atropen
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAdminFullRestore
+    inputPurity: 1
+    sterility: 1
+    mixing: 1
