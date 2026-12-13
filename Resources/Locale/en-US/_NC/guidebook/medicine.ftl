@@ -502,6 +502,16 @@ nc-guide-med-pharm-list = [head=2]Drugs[/head]
     • [color=#58e6d9]Immunosuppressant[/color] — suppresses immunity, speeds infection. Helps transplanted tissue take.
     • [color=#58e6d9]Synthetic oxygen carrier[/color] — the blood carries more oxygen.
     • [color=#58e6d9]Cyberware coolant[/color] — spreads through implants and lowers their overheating.
+    • [color=#58e6d9]Combat stimulants and the reflex booster[/color] — speed, melee damage, aim and stagger resistance; hard on the heart and habit-forming.
+    • [color=#58e6d9]Regeneratives[/color] (accelerant gel, organ restorative, nanites) — faster wound healing, organ repair; nanites also mend implants.
+    • [color=#58e6d9]Dermal hardener[/color] — lowers incoming trauma for a while.
+    • [color=#58e6d9]Field healer[/color] — a regeneration accelerant and an analgesic in one shot.
+    • [color=#58e6d9]Sober-up[/color] — an antitoxin and a stimulant reversal in one shot.
+    • [color=#58e6d9]Patches[/color] (analgesic, alertness, antibiotic) — weak but long-lasting.
+    • [color=#58e6d9]Tablets[/color] (antibiotic, antitoxin, sedative) — weaker than injections, easy to hand out.
+    • [color=#58e6d9]Steady hand drops[/color] — truer aim, slower feet.
+    • [color=#ff5c5c]Berserk[/color] — a street combat cocktail: hard hits and no pain, but shaking hands.
+    • [color=#ff5c5c]Poisons[/color] (hepato-, cardio-, neuro- and oculotoxin) and [color=#ff5c5c]knockout gas[/color] — destroy an organ or drop a body; antitoxin helps against poisons.
 nc-guide-med-pharm-interactions = [head=2]Interactions[/head]
     • Sedative + anesthetic: stronger therapeutic and toxic effects.
     • Analgesic + sedative: higher toxicity.
