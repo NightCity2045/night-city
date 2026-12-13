@@ -39,12 +39,18 @@ public sealed partial class NCShopWindow : FancyWindow
         if (catalog != null)
             Title = Loc.GetString(catalog.Name);
 
-        AccountLabel.Text = state.CashOnly
+        AccountLabel.Text = state.Department is { } department
+            ? state.HasAccount
+                ? Loc.GetString("nc-shop-budget", ("department", Loc.TryGetString(department, out var name) ? name : department), ("amount", state.Balance))
+                : Loc.GetString("nc-shop-error-no-budget")
+            : state.CashOnly
             ? Loc.GetString("nc-shop-cash", ("amount", state.Cash))
             : state.HasAccount
                 ? Loc.GetString("nc-shop-balance-cash", ("amount", state.Balance), ("cash", state.Cash))
                 : Loc.GetString("nc-shop-error-no-account");
-        HintLabel.Text = Loc.GetString(state.CashOnly ? "nc-shop-hint-cash-only" : "nc-shop-hint");
+        HintLabel.Text = Loc.GetString(state.Department != null
+            ? "nc-shop-hint-department"
+            : state.CashOnly ? "nc-shop-hint-cash-only" : "nc-shop-hint");
 
         if (Tabs.ChildCount > 0 && Tabs.CurrentTab < _tabCategories.Count)
             _selectedCategory = _tabCategories[Tabs.CurrentTab];
@@ -142,7 +148,7 @@ public sealed partial class NCShopWindow : FancyWindow
         row.Buy.Visible = !state.CashOnly;
         row.Buy.Disabled = !state.HasAccount || line.Stock == 0 || line.Price > state.Balance;
         row.BuyCash.Text = Loc.GetString("nc-shop-buy-cash", ("price", line.Price));
-        row.BuyCash.Visible = !line.Vehicle;
+        row.BuyCash.Visible = !line.Vehicle && state.Department == null;
         row.BuyCash.Disabled = line.Stock == 0 || line.Price > state.Cash;
     }
 }

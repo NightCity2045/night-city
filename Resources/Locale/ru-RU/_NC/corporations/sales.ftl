@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 nc-corp-militech = Милитех
-nc-corp-trauma-team = Trauma Team
 nc-corp-biotechnica = Биотехника
 
 nc-corp-sales-title = Контракты сбыта

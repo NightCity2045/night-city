@@ -15,7 +15,7 @@ public enum NCShopUiKey : byte
 public sealed record NCShopLine(int Index, string Item, int Price, int Stock, bool Vehicle = false);
 
 [Serializable, NetSerializable]
-public sealed class NCShopUiState(string catalog, bool hasAccount, long balance, List<NCShopLine> lines, long cash = 0, bool cashOnly = false) : BoundUserInterfaceState
+public sealed class NCShopUiState(string catalog, bool hasAccount, long balance, List<NCShopLine> lines, long cash = 0, bool cashOnly = false, string? department = null) : BoundUserInterfaceState
 {
     /// <summary>The catalog prototype, for its name.</summary>
     public readonly string Catalog = catalog;
@@ -28,6 +28,9 @@ public sealed class NCShopUiState(string catalog, bool hasAccount, long balance,
 
     /// <summary>The seller takes cash only (a street vendor has no bank terminal).</summary>
     public readonly bool CashOnly = cashOnly;
+
+    /// <summary>Name of the department whose budget pays (a department's supply machine), else null.</summary>
+    public readonly string? Department = department;
 }
 
 [Serializable, NetSerializable]

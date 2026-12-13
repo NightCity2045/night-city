@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
+using Content.Shared._NC.Bank;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._NC.Shops;
@@ -17,6 +18,13 @@ public sealed partial class NCShopComponent : Component
     /// <summary>The seller takes cash only, no bank account (street vendors).</summary>
     [DataField]
     public bool CashOnly;
+
+    /// <summary>
+    /// A department's own supply machine: every purchase is paid from this department's budget, never by the buyer,
+    /// and only those the machine's access reader lets in can buy. Cash is not taken.
+    /// </summary>
+    [DataField]
+    public ProtoId<NCBankDepartmentPrototype>? Department;
 }
 
 /// <summary>Mapping marker where a nearby shop puts goods too big to hand over, like furniture.</summary>

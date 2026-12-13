@@ -11,11 +11,3 @@
   name: nc-corp-biotechnica
   department: Biotechnica
   corporation: BiotechnicaHQ
-
-# Trauma Team has no contracts; this record only lets it order supplies from its own budget.
-- type: ncCorpSales
-  id: TraumaTeam
-  name: nc-corp-trauma-team
-  department: TraumaTeam
-  corporation: TraumaTeam
-  openContracts: 0

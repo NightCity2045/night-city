@@ -4,6 +4,7 @@ using System.Linq;
 using Content.Server._NC.Bank;
 using Content.Shared._NC.Shops;
 using Content.Shared._NC.Vehicle.Components;
+using Content.Shared.Access.Systems;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Item;
@@ -29,6 +30,7 @@ public sealed partial class NCShopSystem : EntitySystem
     /// <summary>How far a car dealer looks for its delivery bay.</summary>
     private const float VehicleBayRange = 14f;
 
+    [Dependency] private readonly AccessReaderSystem _access = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
@@ -68,7 +70,11 @@ public sealed partial class NCShopSystem : EntitySystem
         var user = args.Actor;
         string error;
         bool bought;
-        if (args.Cash)
+        if (ent.Comp.Department is { } department)
+        {
+            bought = TryBuyForDepartment(ent, user, department, args.Index, out error);
+        }
+        else if (args.Cash)
         {
             bought = TryBuyCash(ent, user, args.Index, out error);
         }
@@ -105,6 +111,35 @@ public sealed partial class NCShopSystem : EntitySystem
         }
 
         return TryBuyCore(shop, user, index, false, (price, item) => _bank.TryPayPurchase(account, price, item, user), out error);
+    }
+
+    /// <summary>
+    /// Hands one of a catalog line to a member of the machine's department, paid from the department budget. Only
+    /// those the machine's access reader lets in can buy.
+    /// </summary>
+    public bool TryBuyForDepartment(Entity<NCShopComponent> shop, EntityUid user,
+        ProtoId<Content.Shared._NC.Bank.NCBankDepartmentPrototype> department, int index, out string error)
+    {
+        if (!_access.IsAllowed(user, shop))
+        {
+            error = "nc-shop-error-access";
+            return false;
+        }
+
+        if (!_bank.TryGetDepartmentAccount(department, out var account))
+        {
+            error = "nc-shop-error-no-budget";
+            return false;
+        }
+
+        if (!TryBuyCore(shop, user, index, false, (price, item) => _bank.TryPayPurchase(account, price, item, user), out error))
+        {
+            if (error == "nc-shop-error-funds")
+                error = "nc-shop-error-funds-budget";
+            return false;
+        }
+
+        return true;
     }
 
     /// <summary>Sells one of a catalog line to the user, paid in cash they carry. Cars are sold only through an account.</summary>
@@ -302,6 +337,19 @@ public sealed partial class NCShopSystem : EntitySystem
         var lines = catalog.Entries
             .Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, stock[index], IsVehicle(entry.Item)))
             .ToList();
+
+        if (ent.Comp.Department is { } department)
+        {
+            var hasBudget = _bank.TryGetDepartmentAccount(department, out var budget);
+            var name = _bank.GetAccountName(department) ?? department.Id;
+            foreach (var actor in _ui.GetActors(ent.Owner, NCShopUiKey.Key).ToList())
+            {
+                _ui.SetUiState(ent.Owner, NCShopUiKey.Key,
+                    new NCShopUiState(catalog.ID, hasBudget, hasBudget ? budget.Balance : 0, lines, 0, false, name));
+            }
+
+            return;
+        }
 
         foreach (var actor in _ui.GetActors(ent.Owner, NCShopUiKey.Key).ToList())
         {
