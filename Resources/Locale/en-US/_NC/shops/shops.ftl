@@ -53,8 +53,16 @@ ent-NCShopImplantsVendomat = cyberware vendomat
     .desc = Civilian cyberware. No combat implants.
 
 nc-shop-black-market = Black market
+nc-shop-trauma-team-supply = Trauma Team supply
+nc-shop-budget = { $department } budget: { $amount } €$
+nc-shop-hint-department = Paid from the department budget. Stock refills every round.
+nc-shop-error-access = Access denied.
+nc-shop-error-no-budget = The department has no account.
+nc-shop-error-funds-budget = Not enough money in the department budget.
 ent-NCShopBlackMarketVendomat = black market vendomat
     .desc = Bolted into a back alley. No questions, no receipts, no refunds.
+ent-NCShopTraumaTeamSupplyVendomat = Trauma Team supply vendomat
+    .desc = Dressings, blood, ammunition and AV parts for the crew, billed to the Trauma Team budget.
 
 nc-shop-tab = {$name} ({$count})
 nc-shop-category-other = Other

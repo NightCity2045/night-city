@@ -198,3 +198,23 @@
   - type: GuideHelp
     guides:
     - NCGuideMoneyShops
+
+# Trauma Team's supply machine: the department budget pays, only Trauma staff can open it.
+- type: entity
+  parent: NCShopVendomatBase
+  id: NCShopTraumaTeamSupplyVendomat
+  suffix: Trauma Team
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Machines/Shops/pharmacy.rsi
+  - type: PointLight
+    color: "#4777C8"
+  - type: NCShop
+    catalog: NCShopTraumaTeamSupply
+    department: TraumaTeam
+  - type: AccessReader
+    access: [ [ "Trauma_Operative" ], [ "Trauma_Morgue" ] ]
+  - type: ActivatableUIRequiresAccess
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsTraumaTeam

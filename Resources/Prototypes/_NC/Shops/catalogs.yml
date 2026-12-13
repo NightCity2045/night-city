@@ -3043,3 +3043,73 @@
     category: NCShopCatAutoTools
     price: 300
     stock: 2
+
+# Trauma Team's own supply machine: paid from the department budget, handed straight to the crew.
+- type: ncShopCatalog
+  id: NCShopTraumaTeamSupply
+  name: nc-shop-trauma-team-supply
+  entries:
+  - item: Gauze
+    category: NCShopCatMedical
+    price: 25
+    stock: 20
+  - item: Brutepack
+    category: NCShopCatMedical
+    price: 40
+    stock: 20
+  - item: Ointment
+    category: NCShopCatMedical
+    price: 40
+    stock: 20
+  - item: Tourniquet
+    category: NCShopCatMedical
+    price: 50
+    stock: 15
+  - item: MedkitFilled
+    category: NCShopCatMedical
+    price: 300
+    stock: 6
+  - item: NCTraumaTeamCombatMedicBag
+    category: NCShopCatMedical
+    price: 900
+    stock: 2
+  - item: NCBloodBagFilled
+    category: NCShopCatMedical
+    price: 150
+    stock: 10
+  - item: NCBloodBagRedCells
+    category: NCShopCatMedical
+    price: 130
+    stock: 10
+  - item: NCBloodBagPlasma
+    category: NCShopCatMedical
+    price: 110
+    stock: 10
+  - item: ChemistryBottleSaline
+    category: NCShopCatMedical
+    price: 60
+    stock: 10
+  - item: DefibrillatorOneHandedUnpowered
+    category: NCShopCatMedical
+    price: 1200
+    stock: 2
+  - item: PowerCellHigh
+    category: NCShopCatGear
+    price: 160
+    stock: 10
+  - item: NCBox9x19
+    category: NCShopCatAmmo
+    price: 150
+    stock: 10
+  - item: NCBox556
+    category: NCShopCatAmmo
+    price: 350
+    stock: 10
+  - item: NCCHOOH2Canister
+    category: NCShopCatGear
+    price: 120
+    stock: 4
+  - item: NCAVLifterFlatpack
+    category: NCShopCatGear
+    price: 1500
+    stock: 2

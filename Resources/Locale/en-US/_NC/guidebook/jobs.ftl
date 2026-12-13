@@ -229,10 +229,7 @@ nc-guide-jobs-trauma-av = [head=2]The Trauma Team AV[/head]
     Trauma Team has its own AV: a Trauma Team card opens its shutters, a 30 mm cannon sits in its nose, and the gunner console needs the AV gunner skill. Flying is covered in [textlink="Transport" link="NCGuideTransport"].
     Comms: [bold]:t[/bold] — the Trauma Team band, [bold]:e[/bold] — 911; operatives also carry a Trauma Team radio.
 nc-guide-jobs-trauma-supply = [head=2]Supplies[/head]
-    An operative orders dressings, blood, defibrillators, ammunition, AV fuel and fans at the [color=#58e6d9]Trauma Team supply console[/color], paid from the department budget.
-    1. Pick the goods and place the order: the money leaves the Trauma Team account.
-    2. A few minutes later a cargo AV lands on the supply pad.
-    3. Click the AV: the goods come out in locked crates that a Trauma Team card opens.
+    Dressings, blood, defibrillators, ammunition, AV fuel and fans come from the [color=#58e6d9]Trauma Team supply vendomat[/color]. Only a Trauma Team card opens it, the department budget pays for everything, and the goods land straight in your hands. Stock refills every round.
 
 ## Corporations
 

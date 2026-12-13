@@ -53,8 +53,16 @@ ent-NCShopImplantsVendomat = автомат имплантов
     .desc = Гражданские импланты. Без боевых.
 
 nc-shop-black-market = Чёрный рынок
+nc-shop-trauma-team-supply = Снабжение Trauma Team
+nc-shop-budget = Бюджет { $department }: { $amount } €$
+nc-shop-hint-department = Оплата из бюджета отдела. Запас пополняется каждый раунд.
+nc-shop-error-access = Доступ запрещён.
+nc-shop-error-no-budget = У отдела нет счёта.
+nc-shop-error-funds-budget = В бюджете отдела недостаточно денег.
 ent-NCShopBlackMarketVendomat = вендомат чёрного рынка
     .desc = Прикручен в глухом переулке. Без вопросов, без чеков, без возвратов.
+ent-NCShopTraumaTeamSupplyVendomat = вендомат снабжения Trauma Team
+    .desc = Перевязка, кровь, патроны и запчасти AV для бригады, за счёт бюджета Trauma Team.
 
 nc-shop-tab = {$name} ({$count})
 nc-shop-category-other = Разное
