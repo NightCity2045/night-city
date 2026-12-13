@@ -5,6 +5,7 @@
 Outputs (under Resources/Textures/_NC/Interface/Surgery/):
   surgical_body_layers.png   3x2 atlas of full-body layers, 512x768 each (skin, skeleton, tissue / organs, x-ray, cavity)
   surgical_openings.png      one row of 192 px tiles per operative site: wound edge, tissue, skeleton, cavity, spread casing
+  surgical_zones.png         one 256 px tile per zone: the skin it owns, for the selection highlight
   The organs, blue body, skeleton, organ map and x-ray come from the original art in Art/ (see legacy.py).
   surgical_body_silhouette.png  512x768 click mask
   surgical_wound_atlas.png   4x3 atlas of 64x64 wound marks
@@ -281,6 +282,44 @@ def openings_atlas(skin, tissue, bones, cavity, head_casing) -> np.ndarray:
     return atlas
 
 
+ZONE_TILE = 256
+# Click priority of the target zones (Resources/Prototypes/_NC/Combat/Targeting/human.yml): higher wins, then the
+# smaller rectangle, exactly as the field resolves a click on the skin.
+ZONE_PRIORITY = {'NCZoneEyes': 20, 'NCZoneMouth': 20, 'NCZoneGroin': 10}
+
+
+def zones_atlas(skin: np.ndarray) -> np.ndarray:
+    """One tile per zone over its body rectangle: the skin it really owns, a faint fill with a bright edge."""
+    import yaml
+    from paint import edge
+    profile = yaml.safe_load((ROOT / 'Resources/Prototypes/_NC/Medical/Surgery/freeform.yml').read_text())[0]
+    body_mask = skin[..., 3] > 0
+    rects = {}
+    for zone in OPENING_ORDER:
+        d = profile['bodyZones'][zone]
+        px, py = map(float, d['position'].split(','))
+        sx, sy = map(float, d['size'].split(','))
+        rects[zone] = (px * B.SCALE, py * B.SCALE, sx * B.SCALE, sy * B.SCALE)
+    order = sorted(OPENING_ORDER, key=lambda z: (-ZONE_PRIORITY.get(z, 0), rects[z][2] * rects[z][3]))
+    owner = np.full((B.H, B.W), -1, dtype=np.int32)
+    ys, xs = np.mgrid[0:B.H, 0:B.W]
+    for zone in reversed(order):
+        left, top, w, h = rects[zone]
+        inside = (xs >= left) & (xs < left + w) & (ys >= top) & (ys < top + h) & body_mask
+        owner[inside] = OPENING_ORDER.index(zone)
+    atlas = np.zeros((ZONE_TILE * len(OPENING_ORDER), ZONE_TILE, 4), dtype=np.uint8)
+    for row, zone in enumerate(OPENING_ORDER):
+        region = owner == row
+        layer = np.zeros((B.H, B.W, 4), dtype=np.uint8)
+        layer[region] = (255, 255, 255, 70)
+        rim = edge(region, True)
+        layer[rim | edge(region & ~rim)] = (255, 255, 255, 255)
+        left, top, w, h = (int(round(v)) for v in rects[zone])
+        piece = layer[max(0, top):top + h, max(0, left):left + w]
+        atlas[row * ZONE_TILE:row * ZONE_TILE + piece.shape[0], :piece.shape[1]] = piece
+    return atlas
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     # The blue body, skeleton, organ map and x-ray are the original art; tissue and cavity are painted here on the
@@ -302,6 +341,7 @@ def main() -> None:
         atlas[row * B.H:(row + 1) * B.H, col * B.W:(col + 1) * B.W] = img
     Image.fromarray(atlas, 'RGBA').save(OUT / 'surgical_body_layers.png')
     Image.fromarray(openings_atlas(skin, tissue, bones, cavity, head_casing), 'RGBA').save(OUT / 'surgical_openings.png')
+    Image.fromarray(zones_atlas(skin), 'RGBA').save(OUT / 'surgical_zones.png')
 
     silhouette = np.zeros((B.H, B.W, 4), dtype=np.uint8)
     silhouette[skin[..., 3] > 0] = (255, 255, 255, 255)

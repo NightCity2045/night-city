@@ -43,6 +43,8 @@ public sealed partial class NCFreeformSurgeryWindow : FancyWindow
     private readonly List<Button> _depthButtons = [];
     private NCFreeformSurgeryLayerSummary[]? _depthLayout;
     private float _depth;
+    private ProtoId<NCTargetZonePrototype>? _hoverZone;
+    private string? _hoverTarget;
 
     public NCFreeformSurgeryWindow(IPrototypeManager prototypes)
     {
@@ -59,6 +61,36 @@ public sealed partial class NCFreeformSurgeryWindow : FancyWindow
             (zone, surface, incision) => SiteRequested?.Invoke(zone, surface, incision);
         // The wheel steps between the discrete tissue layers, exactly like the depth buttons.
         SurgicalField.DepthAdjusted += delta => StepLayer(delta > 0f ? 1 : -1);
+        SurgicalField.HoverChanged += (zone, target) =>
+        {
+            _hoverZone = zone;
+            _hoverTarget = target;
+            UpdateStep();
+        };
+    }
+
+    /// <summary>
+    /// NC: The step line above the field: the zone under the cursor (else the selected one), what the selected
+    /// instrument mode does, and the structure it would reach.
+    /// </summary>
+    private void UpdateStep()
+    {
+        if (_state == null)
+            return;
+        var zoneId = _hoverZone ?? _state.SelectedZone;
+        var zone = _prototypes.TryIndex(zoneId, out var zonePrototype)
+            ? Loc.GetString(zonePrototype.DisplayName)
+            : zoneId.Id;
+        var selected = _state.Capabilities.FirstOrDefault(value => value.Selected);
+        if (selected.Capability == default)
+        {
+            StepLabel.Text = Loc.GetString("nc-surgery-ui-step-no-tool", ("zone", zone));
+            return;
+        }
+        var action = ActionName(selected.Action);
+        StepLabel.Text = _hoverTarget is { Length: > 0 } target
+            ? Loc.GetString("nc-surgery-ui-step-target", ("zone", zone), ("action", action), ("target", target))
+            : Loc.GetString("nc-surgery-ui-step", ("zone", zone), ("action", action));
     }
 
     public void SetState(NCFreeformSurgeryState state, float predictedDepth)
@@ -96,6 +128,8 @@ public sealed partial class NCFreeformSurgeryWindow : FancyWindow
         PopulateSite(state, displayedDepth);
         PopulateAttachments(state);
         SurgicalField.SetState(state, displayedDepth);
+        SurgicalField.SetTool(string.IsNullOrEmpty(state.ToolPrototype) ? null : (EntProtoId?) new EntProtoId(state.ToolPrototype));
+        UpdateStep();
 
         FeedbackPanel.Visible = !state.Accepted || state.Failure != NCFreeformSurgeryFailure.None;
         FeedbackLabel.Text = FeedbackText(state.Failure);

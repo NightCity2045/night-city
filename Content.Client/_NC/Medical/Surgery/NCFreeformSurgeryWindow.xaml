@@ -69,8 +69,8 @@ SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY
                         <Label Name="LayerLabel" FontColorOverride="#7DBDB7" />
                     </BoxContainer>
                     <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-                        <Label Text="{Loc 'nc-surgery-ui-hint'}"
-                               FontColorOverride="#839C9D" HorizontalExpand="True" />
+                        <Label Name="StepLabel" Text="{Loc 'nc-surgery-ui-hint'}"
+                               FontColorOverride="#9EFFB0" HorizontalExpand="True" ClipText="True" />
                     </BoxContainer>
                     <PanelContainer HorizontalExpand="True" VerticalExpand="True" RectClipContent="True">
                         <PanelContainer.PanelOverride>

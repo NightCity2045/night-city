@@ -9,6 +9,7 @@ using Content.Shared._NC.Combat.Targeting;
 using Content.Shared._NC.Medical.Anatomy;
 using Content.Shared._NC.Medical.Surgery;
 using Content.Shared._NC.Medical.Wounds;
+using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
@@ -49,6 +50,8 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
     public event Action<ProtoId<NCTargetZonePrototype>, NCWoundSurface, Vector2>? AttachRequested;
     public event Action<ProtoId<NCTargetZonePrototype>, NCWoundSurface, Guid?>? SiteRequested;
     public event Action<float>? DepthAdjusted;
+    /// <summary>NC: The zone and structure under the cursor changed (either may be null).</summary>
+    public event Action<ProtoId<NCTargetZonePrototype>?, string?>? HoverChanged;
 
     private readonly SchematicBodyField _body;
     private ProtoId<NCAnatomyProfilePrototype>? _profile;
@@ -71,6 +74,7 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         _body.SiteRequested +=
             (zone, surface, incision) => SiteRequested?.Invoke(zone, surface, incision);
         _body.DepthAdjusted += delta => DepthAdjusted?.Invoke(delta);
+        _body.HoverChanged += (zone, structure) => HoverChanged?.Invoke(zone, structure);
         AddChild(_body);
     }
 
@@ -88,6 +92,14 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
     public void SetPredictedDepth(float depth)
     {
         _body.SetPredictedDepth(depth);
+    }
+
+    /// <summary>NC: Shows the held instrument next to the cursor while it is over the field.</summary>
+    public void SetTool(EntProtoId? tool)
+    {
+        _body.ToolIcon = tool is { } id && _prototypes.HasIndex(id)
+            ? IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<SpriteSystem>().GetPrototypeIcon(id).Default
+            : null;
     }
 
     /// <summary>Magnifies the selected operative zone while its incision is open.</summary>
@@ -145,7 +157,8 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             !_resources.TryGetResource<RSIResource>(surgery.AnatomyRsi, out var anatomy3) ||
             !_resources.TryGetResource<TextureResource>(surgery.WoundAtlas, out var woundTexture) ||
             !TryGetForeignBodyTexture(surgery.ForeignBodySprite, out var foreignBodyTexture) ||
-            surgery.OpeningAtlas is { } openingPath && !_resources.TryGetResource<TextureResource>(openingPath, out _))
+            surgery.OpeningAtlas is { } openingPath && !_resources.TryGetResource<TextureResource>(openingPath, out _) ||
+            surgery.ZoneAtlas is { } zonePath && !_resources.TryGetResource<TextureResource>(zonePath, out _))
         {
             _body.Configure(new Vector2(128f, 192f), [], null);
             return;
@@ -176,7 +189,8 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             anatomy3.RSI,
             woundTexture.Texture,
             foreignBodyTexture,
-            surgery.OpeningAtlas is { } openings ? _resources.GetResource<TextureResource>(openings).Texture : null);
+            surgery.OpeningAtlas is { } openings ? _resources.GetResource<TextureResource>(openings).Texture : null,
+            surgery.ZoneAtlas is { } zoneTiles ? _resources.GetResource<TextureResource>(zoneTiles).Texture : null);
         _body.Configure(
             surgery.BodyCanvasSize,
             zones.OrderByDescending(zone => zone.Priority)
@@ -220,7 +234,8 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         RSI Anatomy,
         Texture WoundAtlas,
         Texture ForeignBodySprite,
-        Texture? OpeningAtlas);
+        Texture? OpeningAtlas,
+        Texture? ZoneAtlas);
 
     /// <summary>
     /// One persistent interactive composition. A scalpel click creates a canonical data-driven incision; every
@@ -233,6 +248,16 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         public event Action<ProtoId<NCTargetZonePrototype>, NCWoundSurface, Vector2>? AttachRequested;
         public event Action<ProtoId<NCTargetZonePrototype>, NCWoundSurface, Guid?>? SiteRequested;
         public event Action<float>? DepthAdjusted;
+        public event Action<ProtoId<NCTargetZonePrototype>?, string?>? HoverChanged;
+
+        /// <summary>NC: Icon of the held instrument, drawn at the cursor.</summary>
+        public Texture? ToolIcon { get; set; }
+
+        private Vector2? _mouse;
+        private ProtoId<NCTargetZonePrototype>? _hoverZone;
+        private string? _hoverName;
+        private static readonly Color SelectedZoneColor = Color.FromHex("#5CFF7A");
+        private static readonly Color HoverZoneColor = Color.FromHex("#C8FFD2");
 
         private readonly IClickMapManager _clickMaps;
         private readonly IGameTiming _timing;
@@ -524,13 +549,34 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         protected override void MouseMove(GUIMouseMoveEventArgs args)
         {
             base.MouseMove(args);
-            ToolTip = ResolveStructureTooltip(ViewToContent(args.RelativePixelPosition));
+            var content = ViewToContent(args.RelativePixelPosition);
+            _mouse = args.RelativePixelPosition;
+            ToolTip = ResolveStructureTooltip(content);
+            // NC: The step hint names the zone and the structure under the cursor.
+            ProtoId<NCTargetZonePrototype>? zone = null;
+            if (_hoverHandle > 0 && _state != null)
+                zone = _state.SelectedZone;
+            else if (TryResolvePoint(content, out var pointed, out _))
+                zone = pointed;
+            var name = _hoverHandle > 0 ? ToolTip : null;
+            if (zone == _hoverZone && name == _hoverName)
+                return;
+            _hoverZone = zone;
+            _hoverName = name;
+            HoverChanged?.Invoke(zone, name);
         }
 
         protected override void MouseExited()
         {
             base.MouseExited();
             _hoverHandle = 0;
+            _mouse = null;
+            if (_hoverZone != null || _hoverName != null)
+            {
+                _hoverZone = null;
+                _hoverName = null;
+                HoverChanged?.Invoke(null, null);
+            }
         }
 
         protected override void MouseWheel(GUIMouseWheelEventArgs args)
@@ -555,6 +601,13 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             DrawContent(handle);
             if (zoomed)
                 handle.SetTransform(Matrix3x2.CreateTranslation(GlobalPixelPosition));
+
+            // NC: The held instrument follows the cursor, drawn in view space so zoom does not move it.
+            if (ToolIcon is { } icon && _mouse is { } mouse)
+            {
+                var size = (Vector2) icon.Size * MathF.Max(1f, MathF.Round(UIScale * 2f));
+                handle.DrawTextureRect(icon, UIBox2.FromDimensions(mouse + new Vector2(6f, 6f), size), Color.White.WithAlpha(0.92f));
+            }
         }
 
         /// <summary>
@@ -624,6 +677,10 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
                     Color.White,
                     destination);
             }
+            // NC: The selected zone (and the one under the cursor) is outlined over exactly the skin it owns.
+            if (_hoverZone is { } hovered && hovered != _state.SelectedZone)
+                DrawZoneHighlight(handle, hovered, HoverZoneColor.WithAlpha(0.65f));
+            DrawZoneHighlight(handle, _state.SelectedZone, SelectedZoneColor);
 
             // A staged prosthesis exposes a receiving-site target, not a fake restored limb. Ordinary missing
             // zones remain absent and cannot be clicked; the server resolves this marker to the live parent.
@@ -671,6 +728,18 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
 
             if (_pendingPosition is { } pending)
                 DrawInteractionPrediction(handle, _pendingZone, _pendingSurface, pending);
+        }
+
+        /// <summary>NC: The zone's own skin from the zone atlas: a faint fill with a bright edge, tinted.</summary>
+        private void DrawZoneHighlight(DrawingHandleScreen handle, ProtoId<NCTargetZonePrototype> zoneId, Color color)
+        {
+            if (_visuals?.ZoneAtlas is not { } atlas || _state == null || _state.MissingZones.Contains(zoneId) ||
+                !TryGetZone(zoneId, out var zone) || zone.OpeningTile < 0)
+                return;
+            var size = _visuals.Profile.ZoneTileSize;
+            var pixels = zone.Bounds.Size * _visuals.Profile.ArtPixelsPerUnit;
+            var source = UIBox2.FromDimensions(new Vector2(0f, zone.OpeningTile * size), Vector2.Min(pixels, new Vector2(size)));
+            handle.DrawTextureRectRegion(atlas, ZoneScreenBounds(zone), source, color);
         }
 
         private void DrawClosedSite(DrawingHandleScreen handle, NCFreeformSurgeryIncisionSummary incision)

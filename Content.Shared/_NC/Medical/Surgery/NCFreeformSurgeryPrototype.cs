@@ -170,6 +170,16 @@ public sealed partial class NCFreeformSurgeryProfilePrototype : IPrototype
     [DataField]
     public int OpeningTileSize = 192;
 
+    /// <summary>
+    /// NC: One tile per zone (same row as <see cref="NCFreeformSurgeryBodyZoneDefinition.OpeningTile"/>) over its
+    /// body rectangle: the exact skin the zone owns, used to highlight the selected and hovered zones.
+    /// </summary>
+    [DataField]
+    public ResPath? ZoneAtlas;
+
+    [DataField]
+    public int ZoneTileSize = 256;
+
     [DataField(required: true)]
     public ResPath WoundAtlas;
 

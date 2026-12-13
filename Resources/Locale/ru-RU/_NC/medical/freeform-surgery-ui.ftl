@@ -130,3 +130,6 @@ nc-surgery-ui-failure-invalid-input = Хирургический ввод отк
 
 nc-surgery-ui-failure-surgical-access-not-retracted = Разрез достаточно глубокий, но края сомкнуты. Сначала разведите их ретрактором.
 nc-surgery-ui-failure-surgical-access-too-shallow = Местный разрез слишком мелкий для этой глубины. Сначала углубите его скальпелем.
+nc-surgery-ui-step = {$zone}: {$action}
+nc-surgery-ui-step-target = {$zone}: {$action} → {$target}
+nc-surgery-ui-step-no-tool = {$zone}: возьмите хирургический инструмент в руку
