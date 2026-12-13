@@ -45,6 +45,21 @@
   components:
   - type: Pda
     id: TraumaTeamParamedicIDCard
+  # Paramedics answer Trauma calls too, so they carry the dispatch program like the operatives.
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NewsReaderCartridge
+        - id: NanoTaskCartridge
+        - id: NCBankCartridge
+        - id: NCDealerCartridge
+        - id: NCPrivateLineCartridge
+        - id: NCEmergencyCartridge
+        - id: NCDispatchCartridge
+        - id: MedTekCartridge
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:

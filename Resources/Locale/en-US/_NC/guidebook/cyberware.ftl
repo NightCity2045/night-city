@@ -113,7 +113,7 @@ nc-guide-cyberware-service-heat = [head=2]Heat, EMP and blows[/head]
     • EMP switches electronics off for a while and can damage the neural interface. Calibration fails until it wears off.
     • Blows and bullets damage the implants under the wound.
 nc-guide-cyberware-service-kit = [head=2]Repair inside the body[/head]
-    The [color=#58e6d9]cyberware service kit[/color] is a consumable with 10 uses.
+    The [color=#58e6d9]cyberware service kit[/color] is a consumable with 10 uses. The cyberware store sells it and the body battery.
     1. Open access to the implant as for calibration.
     2. Take the kit, "Local cyberware service" mode — left-click the implant.
     3. One use repairs the housing, cools it and restores the neural interface, or, if the housing is intact, repairs one damaged part. If there is nothing to repair, the kit is not spent.
@@ -299,7 +299,7 @@ nc-guide-cyberware-neural-use = [head=2]Using them[/head]
 nc-guide-cyberware-optics-h = [head=1]Cyberoptics[/head]
 nc-guide-cyberware-optics-what = [head=2]Modular cybereyes[/head]
     They replace both eyes. The frame holds a controller, a light-sensitive matrix, a neural interface and a power unit, plus three module places and a decorative shell. The cyberware store sells eyes without modules; modules are printed at the fabricator. The eyes need the body power bus.
-    They go in as an organ: remove the natural eyes by organ separation, pick the "Eyes" zone, click the patient with the cybereyes and attach them by transplant (Surgery II, the [textlink="Surgery" link="NCSurgeryGuide"] section). Then check the scanner's "Cyberware" tab.
+    They go in as an organ: remove the natural eyes by organ separation, pick the "Eyes" zone, click the patient with the cybereyes and attach them by transplant (Surgery II, the [textlink="Surgery" link="NCSurgeryGuide"] section). Then, with the "Eyes" access still open (the "vessels" layer, 44%), use the cyberware service probe (Cyber surgery) on the eyes for "Secure medical implant", "Connect sensors or delivery line" and "Check medical connections" in turn. Suture the access and check the scanner's "Cyberware" tab.
 nc-guide-cyberware-optics-modules = [head=2]Modules[/head]
     • Low-light amplifier — night vision. It needs at least some light around: in complete darkness it does not help.
     • Infrared module — warm living beings within 6 tiles show as marks if nothing stands between you.

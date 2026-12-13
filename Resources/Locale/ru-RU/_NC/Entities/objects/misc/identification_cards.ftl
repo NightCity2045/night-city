@@ -4,6 +4,9 @@
 ent-CivilIDCard = карта SIN
     .desc = Карта государственного идентификационного номера (SIN): имя, адрес, судимости, лицензии и биометрия владельца на одном чипе. Без неё не получить легальную работу, машину или жильё.
 
+ent-NCResidentIDCard = карта SIN жителя
+    .desc = { ent-CivilIDCard.desc }
+
 # Biotechnica
 ent-BiotechnicaIDCard = карта CIN Biotechnica
     .desc = { ent-NCIDCardStandard.desc }

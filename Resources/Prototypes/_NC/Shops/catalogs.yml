@@ -1785,6 +1785,14 @@
     category: NCShopCatInternal
     price: 3000
     stock: 1
+  - item: NCCyberwareServiceKit
+    category: NCShopCatInternal
+    price: 300
+    stock: 4
+  - item: NCCyberwarePowerCell
+    category: NCShopCatInternal
+    price: 400
+    stock: 4
   - item: NCToolHandImplant
     category: NCShopCatArmModules
     price: 2000
@@ -2650,3 +2658,388 @@
     category: NCShopCatCarsSport
     price: 60000
     stock: -1
+  # NC: parts, fluids and tools for the workshop.
+  - item: NCVehicleEngineItem
+    category: NCShopCatAutoMechanical
+    price: 5000
+    stock: 2
+  - item: NCVehicleGearboxItem
+    category: NCShopCatAutoMechanical
+    price: 2500
+    stock: 2
+  - item: NCVehicleAutomaticGearboxItem
+    category: NCShopCatAutoMechanical
+    price: 3000
+    stock: 2
+  - item: NCVehicleTransferCaseItem
+    category: NCShopCatAutoMechanical
+    price: 1500
+    stock: 2
+  - item: NCVehicleFrontDifferentialItem
+    category: NCShopCatAutoMechanical
+    price: 1200
+    stock: 2
+  - item: NCVehicleRearDifferentialItem
+    category: NCShopCatAutoMechanical
+    price: 1200
+    stock: 2
+  - item: NCVehiclePropShaftItem
+    category: NCShopCatAutoMechanical
+    price: 600
+    stock: 3
+  - item: NCVehicleFrontLeftShaftItem
+    category: NCShopCatAutoMechanical
+    price: 400
+    stock: 3
+  - item: NCVehicleFrontRightShaftItem
+    category: NCShopCatAutoMechanical
+    price: 400
+    stock: 3
+  - item: NCVehicleClutchItem
+    category: NCShopCatAutoMechanical
+    price: 500
+    stock: 4
+  - item: NCVehicleSteeringRackItem
+    category: NCShopCatAutoMechanical
+    price: 700
+    stock: 3
+  - item: NCVehicleSteeringPumpItem
+    category: NCShopCatAutoMechanical
+    price: 300
+    stock: 3
+  - item: NCVehicleOilPumpItem
+    category: NCShopCatAutoMechanical
+    price: 300
+    stock: 3
+  - item: NCVehicleOilFilterItem
+    category: NCShopCatAutoMechanical
+    price: 50
+    stock: 8
+  - item: NCVehicleFuelPumpItem
+    category: NCShopCatAutoMechanical
+    price: 300
+    stock: 3
+  - item: NCVehicleFuelFilterItem
+    category: NCShopCatAutoMechanical
+    price: 60
+    stock: 8
+  - item: NCVehicleFuelTankItem
+    category: NCShopCatAutoMechanical
+    price: 400
+    stock: 2
+  - item: NCVehicleRadiatorItem
+    category: NCShopCatAutoMechanical
+    price: 400
+    stock: 3
+  - item: NCVehicleWaterPumpItem
+    category: NCShopCatAutoMechanical
+    price: 250
+    stock: 3
+  - item: NCVehicleFanItem
+    category: NCShopCatAutoMechanical
+    price: 150
+    stock: 3
+  - item: NCVehicleThermostatItem
+    category: NCShopCatAutoMechanical
+    price: 80
+    stock: 5
+  - item: NCVehicleCoolantHoseItem
+    category: NCShopCatAutoMechanical
+    price: 60
+    stock: 6
+  - item: NCVehicleStarterItem
+    category: NCShopCatAutoElectrical
+    price: 300
+    stock: 3
+  - item: NCVehicleBatteryItem
+    category: NCShopCatAutoElectrical
+    price: 250
+    stock: 4
+  - item: NCVehicleAlternatorItem
+    category: NCShopCatAutoElectrical
+    price: 400
+    stock: 3
+  - item: NCVehicleWiringItem
+    category: NCShopCatAutoElectrical
+    price: 200
+    stock: 4
+  - item: NCVehicleEcuItem
+    category: NCShopCatAutoElectrical
+    price: 800
+    stock: 2
+  - item: NCVehicleCoilItem
+    category: NCShopCatAutoElectrical
+    price: 150
+    stock: 4
+  - item: NCVehicleHeadlampsItem
+    category: NCShopCatAutoElectrical
+    price: 200
+    stock: 4
+  - item: NCVehicleHornItem
+    category: NCShopCatAutoElectrical
+    price: 60
+    stock: 4
+  - item: NCVehicleWasherPumpItem
+    category: NCShopCatAutoElectrical
+    price: 80
+    stock: 4
+  - item: NCVehicleWiperMotorItem
+    category: NCShopCatAutoElectrical
+    price: 120
+    stock: 4
+  - item: NCVehicleAirbagItem
+    category: NCShopCatAutoElectrical
+    price: 400
+    stock: 3
+  - item: NCVehicleHoodItem
+    category: NCShopCatAutoChassis
+    price: 600
+    stock: 2
+  - item: NCVehicleFrontBumperItem
+    category: NCShopCatAutoChassis
+    price: 400
+    stock: 2
+  - item: NCVehicleRearBumperItem
+    category: NCShopCatAutoChassis
+    price: 400
+    stock: 2
+  - item: NCVehicleMasterCylinderItem
+    category: NCShopCatAutoChassis
+    price: 300
+    stock: 3
+  - item: NCVehicleBrakeLinesItem
+    category: NCShopCatAutoChassis
+    price: 150
+    stock: 4
+  - item: NCVehicleFrontLeftArmItem
+    category: NCShopCatAutoChassis
+    price: 250
+    stock: 2
+  - item: NCVehicleFrontLeftSpringItem
+    category: NCShopCatAutoChassis
+    price: 150
+    stock: 2
+  - item: NCVehicleFrontLeftDamperItem
+    category: NCShopCatAutoChassis
+    price: 250
+    stock: 2
+  - item: NCVehicleFrontLeftHubItem
+    category: NCShopCatAutoChassis
+    price: 200
+    stock: 2
+  - item: NCVehicleFrontLeftRimItem
+    category: NCShopCatAutoChassis
+    price: 200
+    stock: 2
+  - item: NCVehicleFrontLeftTyreItem
+    category: NCShopCatAutoChassis
+    price: 150
+    stock: 4
+  - item: NCVehicleFrontLeftBrakeItem
+    category: NCShopCatAutoChassis
+    price: 300
+    stock: 2
+  - item: NCVehicleFrontLeftDiscItem
+    category: NCShopCatAutoChassis
+    price: 120
+    stock: 3
+  - item: NCVehicleFrontLeftPadsItem
+    category: NCShopCatAutoChassis
+    price: 60
+    stock: 4
+  - item: NCVehicleFrontRightArmItem
+    category: NCShopCatAutoChassis
+    price: 250
+    stock: 2
+  - item: NCVehicleFrontRightSpringItem
+    category: NCShopCatAutoChassis
+    price: 150
+    stock: 2
+  - item: NCVehicleFrontRightDamperItem
+    category: NCShopCatAutoChassis
+    price: 250
+    stock: 2
+  - item: NCVehicleFrontRightHubItem
+    category: NCShopCatAutoChassis
+    price: 200
+    stock: 2
+  - item: NCVehicleFrontRightRimItem
+    category: NCShopCatAutoChassis
+    price: 200
+    stock: 2
+  - item: NCVehicleFrontRightTyreItem
+    category: NCShopCatAutoChassis
+    price: 150
+    stock: 4
+  - item: NCVehicleFrontRightBrakeItem
+    category: NCShopCatAutoChassis
+    price: 300
+    stock: 2
+  - item: NCVehicleFrontRightDiscItem
+    category: NCShopCatAutoChassis
+    price: 120
+    stock: 3
+  - item: NCVehicleFrontRightPadsItem
+    category: NCShopCatAutoChassis
+    price: 60
+    stock: 4
+  - item: NCVehicleRearLeftArmItem
+    category: NCShopCatAutoChassis
+    price: 250
+    stock: 2
+  - item: NCVehicleRearLeftSpringItem
+    category: NCShopCatAutoChassis
+    price: 150
+    stock: 2
+  - item: NCVehicleRearLeftDamperItem
+    category: NCShopCatAutoChassis
+    price: 250
+    stock: 2
+  - item: NCVehicleRearLeftHubItem
+    category: NCShopCatAutoChassis
+    price: 200
+    stock: 2
+  - item: NCVehicleRearLeftRimItem
+    category: NCShopCatAutoChassis
+    price: 200
+    stock: 2
+  - item: NCVehicleRearLeftTyreItem
+    category: NCShopCatAutoChassis
+    price: 150
+    stock: 4
+  - item: NCVehicleRearLeftBrakeItem
+    category: NCShopCatAutoChassis
+    price: 300
+    stock: 2
+  - item: NCVehicleRearLeftDiscItem
+    category: NCShopCatAutoChassis
+    price: 120
+    stock: 3
+  - item: NCVehicleRearLeftPadsItem
+    category: NCShopCatAutoChassis
+    price: 60
+    stock: 4
+  - item: NCVehicleRearRightArmItem
+    category: NCShopCatAutoChassis
+    price: 250
+    stock: 2
+  - item: NCVehicleRearRightSpringItem
+    category: NCShopCatAutoChassis
+    price: 150
+    stock: 2
+  - item: NCVehicleRearRightDamperItem
+    category: NCShopCatAutoChassis
+    price: 250
+    stock: 2
+  - item: NCVehicleRearRightHubItem
+    category: NCShopCatAutoChassis
+    price: 200
+    stock: 2
+  - item: NCVehicleRearRightRimItem
+    category: NCShopCatAutoChassis
+    price: 200
+    stock: 2
+  - item: NCVehicleRearRightTyreItem
+    category: NCShopCatAutoChassis
+    price: 150
+    stock: 4
+  - item: NCVehicleRearRightBrakeItem
+    category: NCShopCatAutoChassis
+    price: 300
+    stock: 2
+  - item: NCVehicleRearRightDiscItem
+    category: NCShopCatAutoChassis
+    price: 120
+    stock: 3
+  - item: NCVehicleRearRightPadsItem
+    category: NCShopCatAutoChassis
+    price: 60
+    stock: 4
+  - item: NCCHOOH2Canister
+    category: NCShopCatAutoFluids
+    price: 120
+    stock: 8
+  - item: NCVehicleOilBottle
+    category: NCShopCatAutoFluids
+    price: 40
+    stock: 8
+  - item: NCVehicleCoolantBottle
+    category: NCShopCatAutoFluids
+    price: 40
+    stock: 8
+  - item: NCVehicleBrakeBottle
+    category: NCShopCatAutoFluids
+    price: 40
+    stock: 8
+  - item: NCVehicleSteeringBottle
+    category: NCShopCatAutoFluids
+    price: 40
+    stock: 6
+  - item: NCVehicleTransmissionBottle
+    category: NCShopCatAutoFluids
+    price: 50
+    stock: 6
+  - item: NCVehicleWasherBottle
+    category: NCShopCatAutoFluids
+    price: 15
+    stock: 8
+  - item: NCVehicleMechanicTool
+    category: NCShopCatAutoTools
+    price: 250
+    stock: 3
+  - item: NCVehicleTorqueWrench
+    category: NCShopCatAutoTools
+    price: 300
+    stock: 3
+  - item: NCVehicleScanner
+    category: NCShopCatAutoTools
+    price: 600
+    stock: 2
+  - item: NCVehicleAlignmentGauge
+    category: NCShopCatAutoTools
+    price: 400
+    stock: 2
+  - item: NCVehicleCompressionTester
+    category: NCShopCatAutoTools
+    price: 300
+    stock: 2
+  - item: NCVehicleFluidDrainPan
+    category: NCShopCatAutoTools
+    price: 80
+    stock: 3
+  - item: NCVehicleFastenerPack
+    category: NCShopCatAutoTools
+    price: 40
+    stock: 10
+  - item: NCVehicleRepairKit
+    category: NCShopCatAutoTools
+    price: 200
+    stock: 5
+  - item: NCVehicleTyreRepairKit
+    category: NCShopCatAutoTools
+    price: 100
+    stock: 5
+  - item: NCVehicleBodyworkRepairKit
+    category: NCShopCatAutoTools
+    price: 250
+    stock: 4
+  - item: NCVehicleElectricalRepairKit
+    category: NCShopCatAutoTools
+    price: 250
+    stock: 4
+  - item: NCVehicleRubberRepairKit
+    category: NCShopCatAutoTools
+    price: 150
+    stock: 4
+  - item: NCVehicleRunningGearRepairKit
+    category: NCShopCatAutoTools
+    price: 300
+    stock: 4
+  - item: NCVehicleTowCable
+    category: NCShopCatAutoTools
+    price: 200
+    stock: 3
+  - item: NCVehicleWinchCable
+    category: NCShopCatAutoTools
+    price: 300
+    stock: 2

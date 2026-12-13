@@ -121,6 +121,7 @@ nc-guide-med-field-tourniquet = [head=2]Tourniquet[/head]
     1. Pick the bleeding arm or leg on the doll.
     2. Use the tourniquet on the patient.
     The tourniquet cuts off the blood below it. The clock runs: without blood the limb suffers ischemia, then severe ischemia. A tourniquet is a stopgap — get the patient to a surgeon or an autodoc as soon as you can.
+    To take it off: right-click the patient → "Remove tourniquet: …" (needs First aid). It is eased off slowly and blood returns to the limb — stop the bleeding below it first.
 nc-guide-med-field-splint = [head=2]Splint[/head]
     Needs First aid.
     1. Pick the fractured limb on the doll.
@@ -524,6 +525,7 @@ nc-guide-med-after-tourniquet = [head=2]After a tourniquet[/head]
     1. Remember when it went on and report it at handoff.
     2. Watch the limb for ischemia.
     3. Get the patient to a surgeon or an autodoc as soon as possible.
+    4. Before removing it, stop the bleeding below it, have a bandage and blood ready, then pick "Remove tourniquet" in the right-click menu.
 nc-guide-med-after-transfusion = [head=2]After a transfusion[/head]
     1. Scan blood and perfusion again.
     2. Check the compatibility reaction.

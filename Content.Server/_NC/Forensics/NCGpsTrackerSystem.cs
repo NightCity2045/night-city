@@ -247,7 +247,10 @@ public sealed partial class NCGpsTrackerSystem : EntitySystem
         if (!_skills.TryUse(NCLawSkills.Surveillance, sweeper, user))
             return;
 
-        _popup.PopupEntity(() => Loc.GetString("nc-bug-sweeper-start"), target, user);
+        _popup.PopupEntity(() => Loc.GetString("nc-bug-sweeper-user-start"), target, user);
+        // The person being swept feels it; sweeping yourself needs no second line.
+        if (target != user)
+            _popup.PopupEntity(() => Loc.GetString("nc-bug-sweeper-start"), target, target);
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, sweeper.Comp.SweepTime,
             new NCBugSweepDoAfterEvent(), sweeper, target, sweeper)
         {

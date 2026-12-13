@@ -52,7 +52,7 @@ nc-guide-jobs-root-radio = [head=2]Organization radio[/head]
 ## Finance terminal
 
 nc-guide-jobs-finance-h = [head=1]Department finance terminal[/head]
-nc-guide-jobs-finance-what = The [color=#58e6d9]department finance terminal[/color] stands in the organization's office and is marked with an office badge on the city map. NCPD, MedCenter, Trauma Team, Militech, Biotechnica and Zhirafa each have one. Anyone can open it, but only the department head sees and handles the department account.
+nc-guide-jobs-finance-what = The [color=#58e6d9]department finance terminal[/color] stands in the organization's office and is marked with an office badge on the city map. NCPD, MedCenter, Trauma Team, Militech, Biotechnica, Zhirafa and News54 each have one. Anyone can open it, but only the department head sees and handles the department account.
 nc-guide-jobs-finance-who = [head=2]Who is the department head[/head]
     The job counts, not the card in your hand:
     • NCPD — the NCPD chief;
@@ -214,7 +214,7 @@ nc-guide-jobs-trauma-plans = [head=2]Subscriptions[/head]
     • [bold]Platinum[/bold] — within 5 minutes; the city crew brings the patient to an autodoc at the plan's expense.
     A subscriber's biomonitor calls Trauma Team by itself when they fall critical or die. Subscribers call for free; without a plan a one-off call is paid up front. Subscriptions and calls go to the Trauma Team budget.
 nc-guide-jobs-trauma-calls = [head=2]Taking a call[/head]
-    1. A call arrives as a PDA notification and is read out on the Trauma Team band. The [bold]Dispatch[/bold] program (installed on the operative's PDA) shows where the patient is and what plan they have.
+    1. A call arrives as a PDA notification and is read out on the Trauma Team band. The [bold]Dispatch[/bold] program (installed on operative and paramedic PDAs) shows where the patient is and what plan they have.
     2. Press [bold]Take[/bold] — the patient learns you are on the way.
     3. Get to them. The call is "on scene" as soon as anyone from Trauma Team is within 3 tiles; the spot follows the patient.
     4. Stabilize, evacuate and press [bold]Close[/bold].

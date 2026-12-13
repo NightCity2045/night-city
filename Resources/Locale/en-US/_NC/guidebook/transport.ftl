@@ -127,7 +127,7 @@ nc-guide-transport-ownership-theft = [head=2]Theft[/head]
 ## Workshop: parts
 
 nc-guide-transport-workshop-h = [head=1]Workshop: parts[/head]
-nc-guide-transport-workshop-skill = Almost all work on a car needs the [color=#58e6d9]Vehicle repair[/color] skill: parts, the lift, refuelling, repair kits, tuning, righting. Without it you can only open the hood. The engine must be off and you must stand outside, next to the car.
+nc-guide-transport-workshop-skill = Almost all work on a car needs the [color=#58e6d9]Vehicle repair[/color] skill: parts, the lift, changing fluids, repair kits, tuning, righting. Without it you can only open the hood and pour in fuel. The engine must be off and you must stand outside, next to the car. Parts, fluids, CHOOH2 fuel, tools, repair kits and cables are sold at the car dealer terminal.
 nc-guide-transport-workshop-equipment = [head=2]Equipment[/head]
     All the equipment is set on the floor and bolted down with a wrench. It works within 3 m of the car.
     • The [color=#58e6d9]vehicle service lift[/color] raises the car so you can reach the underside, the wheels and the suspension.
@@ -187,7 +187,7 @@ nc-guide-transport-repair-fluids = [head=2]Fuel and fluids[/head]
     1. In the workshop window, pick the view of the system you need.
     2. Hold a container of the right fluid: a CHOOH2 fuel canister, or a bottle of engine oil, coolant, brake fluid, transmission oil, power steering fluid or windshield washer fluid.
     3. Choose "Fill selected circuit" and click the highlighted service port.
-    Old fluid is drained into a vehicle fluid drain pan with "Drain selected circuit". Filling also needs the repair skill.
+    Old fluid is drained into a vehicle fluid drain pan with "Drain selected circuit". Anyone can pour in CHOOH2 fuel; the other fluids and draining need the repair skill.
 nc-guide-transport-repair-right = [head=2]Righting an overturned car[/head]
     1. Everyone gets out of the overturned car.
     2. Bolt down an engine hoist next to it.

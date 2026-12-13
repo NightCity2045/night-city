@@ -68,6 +68,7 @@ nc-map-place-office-trauma-team = Trauma Team
 nc-map-place-office-militech = Militech
 nc-map-place-office-biotechnica = Biotechnica
 nc-map-place-office-zhirafa = Жирафа
+nc-map-place-office-news54 = News54
 nc-map-place-fixer = Фиксер
 nc-map-place-black-market = Чёрный рынок
 nc-map-place-pawn = Скупщик

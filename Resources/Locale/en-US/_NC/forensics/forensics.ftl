@@ -59,6 +59,7 @@ nc-gps-receiver-street = street
 nc-gps-receiver-no-signal = no signal
 
 # Bug sweeper
+nc-bug-sweeper-user-start = You run the bug sweeper.
 nc-bug-sweeper-start = Someone runs a bug sweeper over you.
 nc-bug-sweeper-clean = Nothing found.
 nc-bug-sweeper-found = Found and pulled out: {$count}.

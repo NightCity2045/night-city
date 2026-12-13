@@ -25,14 +25,15 @@ using Robust.Shared.Timing;
 namespace Content.Server._NC.Police.Npc;
 
 /// <summary>
-/// The city's NPC police (cvar <see cref="CCVars.NCPoliceNpcEnabled"/>). Every character has a wanted level from 0
-/// to 4 for the round, raised by what the police sees in the districts it watches: gunfire (1), hurting someone (1),
-/// downing someone (2), killing someone or an officer's warrant (3), any attack on the police (4). Out of the
-/// police's sight the level fades a step at a time, faster outside the watched districts. When no NCPD player takes
-/// it, a squad matching the level comes for the character: a patrol that orders an armed suspect to drop the weapon
-/// and cuffs an unarmed one, a patrol that shoots the armed, an assault team and MaxTac that open fire on sight. An
-/// arrest books a fine (paid on the spot from the account when it can be, else issued) and a status in the NCPD
-/// records, and puts the detainee in a holding cell for a while.
+/// The city's NPC police (cvar <see cref="CCVars.NCPoliceNpcEnabled"/>). Every character has a wanted level from 0 to 4
+/// for the round, raised by what the police sees in the districts it watches: gunfire (1), hurting someone (1), downing
+/// someone (2), killing someone or an officer's warrant (3), a hit on the police (2), downing or killing an officer
+/// (3), and a rampage of three kills within ten minutes (4). Out of the police's sight the level fades a step at a
+/// time, faster outside the watched districts. When no NCPD player takes it, a squad matching the level comes for the
+/// character: a patrol that orders an armed suspect to drop the weapon and cuffs an unarmed one, a patrol that shoots
+/// the armed, an assault team and MaxTac that open fire on sight. An arrest books a fine (paid on the spot from the
+/// account when it can be, else issued) and a status in the NCPD records, and puts the detainee in a holding cell for a
+/// while.
 /// </summary>
 public sealed partial class NCPoliceNpcSystem : EntitySystem
 {

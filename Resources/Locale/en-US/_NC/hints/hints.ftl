@@ -14,7 +14,7 @@ nc-hint-skill-points-text = You have unspent points. Without a skill a weapon or
 nc-hint-death-title = End of the road
 nc-hint-death-text = You are dead. This character will not come back; next round you start from scratch. The streets will remember.
 nc-hint-atm-title = Cash machine
-nc-hint-atm-text = Cash onto the account, account into your hand, a transfer to someone else. Deposits and transfers cost a fee. The account is kept between rounds.
+nc-hint-atm-text = Cash onto the account and account into your hand. Transfers to someone else are made in the PDA bank program. Deposits and transfers cost a fee. The account is kept between rounds.
 nc-hint-salary-title = Payday
 nc-hint-salary-text = Pay comes by role, from the department, once a shift. Want more? Work, do not wait.
 nc-hint-shop-title = Shop
@@ -30,7 +30,7 @@ nc-hint-fixer-text = Takes jobs from the city and pays for the work. One job per
 nc-hint-mission-taken-title = Job taken
 nc-hint-mission-taken-text = The place is marked on the map: {$map}. Time is limited. Bring partners in at the fixer before you leave.
 nc-hint-wanted-title = Wanted
-nc-hint-wanted-text = The police know it was you. Get out of sight and it fades by itself, faster where there are no cameras. Attack a cop and MaxTac is sent.
+nc-hint-wanted-text = The police know it was you. Get out of sight and it fades by itself, faster where there are no cameras. Hit a cop and it climbs fast; a killing spree brings MaxTac.
 nc-hint-bleeding-title = Bleeding
 nc-hint-bleeding-text = You are bleeding out. Press the wound, apply a tourniquet or a bandage and find a medic. You will not last long without help.
 

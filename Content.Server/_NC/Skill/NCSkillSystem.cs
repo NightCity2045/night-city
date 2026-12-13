@@ -32,6 +32,9 @@ using Content.Shared.RCD.Components;
 using Content.Shared.RCD.Systems;
 using Content.Shared.Repairable;
 using Content.Shared.Tools.Systems;
+using Content.Shared.Sticky;
+using Content.Shared.Tag;
+using Content.Shared.Trigger.Components.Triggers;
 using Content.Shared.Trigger.Systems;
 using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Melee;
@@ -62,9 +65,12 @@ public sealed partial class NCSkillSystem : EntitySystem
     [Dependency] private ITaskManager _tasks = default!;
     [Dependency] private NCPersistenceModeSystem _persistence = default!;
     [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private TagSystem _tags = default!;
 
     private static readonly ProtoId<NCSkillPrototype> MeleeSkill = "NCMelee";
     private static readonly ProtoId<NCSkillPrototype> ExplosivesSkill = "NCExplosives";
+    private static readonly ProtoId<TagPrototype> HandGrenadeTag = "HandGrenade";
+    private static readonly ProtoId<TagPrototype> GrenadeTag = "Grenade";
 
     private readonly Dictionary<NCCharacterId, Progress> _characters = new();
     private readonly Dictionary<EntityUid, Progress> _bodies = new();
@@ -102,7 +108,13 @@ public sealed partial class NCSkillSystem : EntitySystem
         // Skills only permit: a held blade or club needs melee, arming an explosive needs explosives.
         // Fists and throwing need nothing.
         SubscribeLocalEvent<MeleeWeaponComponent, AttemptMeleeEvent>(OnMeleeAttempt);
+        // Grenades are armed in hand, a charge by activating or sticking it; each needs the skill. Hand grenades
+        // without an explosive core (flashbangs, smoke, EMP) are found by their tag.
         SubscribeLocalEvent<ExplosiveComponent, UseInHandEvent>(OnExplosiveUse, before: [typeof(TriggerSystem)]);
+        SubscribeLocalEvent<TagComponent, UseInHandEvent>(OnTaggedGrenadeUse, before: [typeof(TriggerSystem)]);
+        SubscribeLocalEvent<ExplosiveComponent, ActivateInWorldEvent>(OnExplosiveActivate,
+            before: [typeof(TriggerSystem)]);
+        SubscribeLocalEvent<ExplosiveComponent, AttemptEntityStickEvent>(OnExplosiveStick);
     }
 
     private void OnMeleeAttempt(Entity<MeleeWeaponComponent> weapon, ref AttemptMeleeEvent args)
@@ -120,8 +132,36 @@ public sealed partial class NCSkillSystem : EntitySystem
 
     private void OnExplosiveUse(Entity<ExplosiveComponent> bomb, ref UseInHandEvent args)
     {
-        if (!args.Handled && !TryUse(ExplosivesSkill, bomb, args.User))
+        if (!args.Handled && IsArmable(bomb) && !TryUse(ExplosivesSkill, bomb, args.User))
             args.Handled = true;
+    }
+
+    private void OnTaggedGrenadeUse(Entity<TagComponent> item, ref UseInHandEvent args)
+    {
+        // An explosive core is already checked above; this catches the grenades without one.
+        if (!args.Handled && !HasComp<ExplosiveComponent>(item) && _tags.HasTag(item.Comp, HandGrenadeTag) &&
+            HasComp<TriggerOnUseComponent>(item) && !TryUse(ExplosivesSkill, item, args.User))
+        {
+            args.Handled = true;
+        }
+    }
+
+    private void OnExplosiveActivate(Entity<ExplosiveComponent> bomb, ref ActivateInWorldEvent args)
+    {
+        if (!args.Handled && HasComp<TriggerOnActivateComponent>(bomb) && !TryUse(ExplosivesSkill, bomb, args.User))
+            args.Handled = true;
+    }
+
+    private void OnExplosiveStick(Entity<ExplosiveComponent> bomb, ref AttemptEntityStickEvent args)
+    {
+        if (!args.Cancelled && HasComp<TriggerOnStuckComponent>(bomb) && !TryUse(ExplosivesSkill, bomb, args.User))
+            args.Cancelled = true;
+    }
+
+    /// <summary>A charge that a hand arms: not every battery or gas tank that happens to be explosive.</summary>
+    private bool IsArmable(EntityUid item)
+    {
+        return HasComp<TriggerOnUseComponent>(item) || _tags.HasAnyTag(item, HandGrenadeTag, GrenadeTag);
     }
 
     private void OnSpawn(PlayerSpawnCompleteEvent args)

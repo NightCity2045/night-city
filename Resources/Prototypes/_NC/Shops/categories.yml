@@ -239,3 +239,28 @@
   id: NCShopCatCarsSport
   name: nc-shop-category-cars-sport
   priority: 3
+
+- type: ncShopCategory
+  id: NCShopCatAutoMechanical
+  name: nc-shop-category-auto-mechanical
+  priority: 4
+
+- type: ncShopCategory
+  id: NCShopCatAutoElectrical
+  name: nc-shop-category-auto-electrical
+  priority: 5
+
+- type: ncShopCategory
+  id: NCShopCatAutoChassis
+  name: nc-shop-category-auto-chassis
+  priority: 6
+
+- type: ncShopCategory
+  id: NCShopCatAutoFluids
+  name: nc-shop-category-auto-fluids
+  priority: 7
+
+- type: ncShopCategory
+  id: NCShopCatAutoTools
+  name: nc-shop-category-auto-tools
+  priority: 8

@@ -19,6 +19,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
+using Content.Shared.Verbs;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -456,5 +457,46 @@ public sealed partial class NCTreatmentInteractionSystem : EntitySystem
         return TryComp(entity, out MetaDataComponent? metadata) && metadata.EntityPrototype?.ID is { } id
             ? id
             : null;
+    }
+
+    // A tourniquet comes off by hand with a controlled release; it needs first aid like putting it on.
+    /// <summary>Contributes "remove tourniquet" verbs to the diagnostic system's medical-body verb subscription.</summary>
+    public void AddPatientVerbs(Entity<NCMedicalBodyComponent> patient, ref GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract || args.User == patient.Owner ||
+            !TryComp<NCTreatmentStateComponent>(patient, out var state))
+        {
+            return;
+        }
+
+        var user = args.User;
+        foreach (var (zone, record) in state.Tourniquets)
+        {
+            if (!record.Active || !_prototypes.TryIndex(zone, out var zonePrototype))
+                continue;
+
+            var target = zone;
+            args.Verbs.Add(new AlternativeVerb
+            {
+                Text = Loc.GetString("nc-medical-tourniquet-remove-verb",
+                    ("zone", Loc.GetString(zonePrototype.DisplayName))),
+                Priority = 2,
+                Act = () => TryRemoveTourniquet(user, patient.Owner, target),
+            });
+        }
+    }
+
+    public bool TryRemoveTourniquet(EntityUid user, EntityUid patient, ProtoId<NCTargetZonePrototype> zone)
+    {
+        if (!_skills.TryUse(NCMedicalSkills.FirstAid, patient, user))
+            return false;
+
+        var removed = _treatment.RemoveTourniquet(patient, zone, controlledRelease: true).Outcome ==
+                      NCTreatmentOutcome.Applied;
+        _popup.PopupEntity(
+            () => Loc.GetString(removed ? "nc-medical-tourniquet-removed" : "nc-medical-tourniquet-remove-failed"),
+            patient,
+            user);
+        return removed;
     }
 }

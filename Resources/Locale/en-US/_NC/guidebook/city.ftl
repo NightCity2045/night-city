@@ -123,7 +123,7 @@ nc-guide-city-licenses-buy = [head=2]How to get one[/head]
     A licence belongs to the character, not to the card: it stays even if the card is lost, and it carries over from round to round. The ID scanner shows the licences of the person it identified by retina or fingerprints.
 nc-guide-city-licenses-list = [head=2]The four licences[/head]
     • [color=#58e6d9]Weapons licence[/color] — 500 €$ for 6 hours. Needed for any weapon with full-auto fire, and for sniper rifles, grenade launchers and flamethrowers.
-    • [color=#58e6d9]Demolitions licence[/color] — 1000 €$ for 6 hours. Needed for grenade launcher rounds.
+    • [color=#58e6d9]Demolitions licence[/color] — 1000 €$ for 6 hours. Needed for hand grenades, 40mm launcher grenades and charges (C4, pipe bombs).
     • [color=#58e6d9]Driving licence[/color] — 100 €$, for good. For driving cars.
     • [color=#58e6d9]Pilot's licence[/color] — 500 €$, for good. For piloting AVs.
     Terms are counted in hours of active world time. Buying a temporary licence again adds 6 hours to what is left; a permanent one cannot be bought twice. The time left is shown at the terminal.

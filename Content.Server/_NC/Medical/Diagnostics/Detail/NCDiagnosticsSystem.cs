@@ -14,6 +14,7 @@ using Content.Server._NC.Medical.Cyberware.Internal;
 using Content.Server._NC.Medical.Emergency;
 using Content.Server._NC.Medical.Pharmacology;
 using Content.Server._NC.Medical.Systemic;
+using Content.Server._NC.Medical.Treatment;
 using Content.Server._NC.Medical.Diagnostics.Scanner;
 using Content.Shared._NC.ActionResolution;
 using Content.Shared._NC.Combat.Targeting;
@@ -75,6 +76,7 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
     [Dependency] private NCSystemicSystem _systemic = default!;
     [Dependency] private NCBodyScannerConsoleSystem _bodyScanner = default!;
     [Dependency] private NCEmergencyCareInteractionSystem _emergencyInteraction = default!;
+    [Dependency] private NCTreatmentInteractionSystem _treatmentInteraction = default!;
 
     private readonly Dictionary<NCDiagnosticTier, ProtoId<NCDiagnosticCapabilityPrototype>> _unassisted = [];
 
@@ -1388,6 +1390,7 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
     {
         _medicalImplants.AddPatientVerbs(entity, ref args);
         _emergencyInteraction.AddPatientVerbs(entity, ref args);
+        _treatmentInteraction.AddPatientVerbs(entity, ref args);
         if (!args.CanAccess || !TryComp<ActorComponent>(args.User, out var actor))
             return;
 

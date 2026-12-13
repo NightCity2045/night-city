@@ -34,15 +34,16 @@ public sealed partial class NCCyberwareSystem
     {
         definition = default!;
         name = string.Empty;
-        if (!TryComp<NCCyberwareComponent>(uid, out var module) || module.InstalledSlot == null ||
-            !TryGetProfile(module.Profile, out var profile))
+        if (!TryComp<NCCyberwareComponent>(uid, out var module) ||
+            !TryGetProfile(module.Profile, out var profile) || !HasSurgicalSeat(module, profile))
             return false;
         var local = profile.SkeletalSurgery.Where(step => step.Zone == zone).ToArray();
         if (local.Length == 0) return false;
         var next = local.FirstOrDefault(step => (module.SkeletalSurgeryCompleted & step.Stage) == 0);
         var depth = next?.MinimumDepth ?? local.Max(step => step.MinimumDepth);
         // The two independent graft sets must remain separately clickable in every operative region.
-        var x = _prototypes.Index(module.InstalledSlot.Value).RegionalSurgeryPositionX;
+        // NC: an organ replacement (cybereyes) has no bay; its contact point sits on the organ itself.
+        var x = module.InstalledSlot is { } slot ? _prototypes.Index(slot).RegionalSurgeryPositionX : .5f;
         definition = new NCFreeformSurgeryStructureDefinition
         {
             Position = new Vector2(x, .5f),
@@ -86,8 +87,9 @@ public sealed partial class NCCyberwareSystem
     {
         step = default!;
         failure = NCFreeformSurgeryFailure.NoApplicableTarget;
-        if (!Resolve(entity, ref entity.Comp, false) || entity.Comp.InstalledSlot == null ||
-            !TryGetProfile(entity.Comp.Profile, out var profile) || !TryResolveOwningBody(entity, out var body))
+        if (!Resolve(entity, ref entity.Comp, false) ||
+            !TryGetProfile(entity.Comp.Profile, out var profile) || !HasSurgicalSeat(entity.Comp, profile) ||
+            !TryResolveOwningBody(entity, out var body))
             return false;
         var completed = entity.Comp.SkeletalSurgeryCompleted;
         var pending = profile.SkeletalSurgery.FirstOrDefault(value => value.Zone == zone && (completed & value.Stage) == 0);
@@ -113,6 +115,15 @@ public sealed partial class NCCyberwareSystem
         }
         failure = NCFreeformSurgeryFailure.None;
         return true;
+    }
+
+    /// <summary>
+    /// A module is worked on in the body when it sits in an implant bay, or is itself the organ it replaces
+    /// (cybereyes are transplanted as eyes, with no bay, and still need their fixation stages).
+    /// </summary>
+    private static bool HasSurgicalSeat(NCCyberwareComponent module, NCCyberwarePrototype profile)
+    {
+        return module.InstalledSlot != null || profile.Form == NCCyberwareForm.OrganReplacement;
     }
 
     public bool TryTestSkeletalLoad(Entity<NCCyberwareComponent?> entity, NCActionResolutionId resolution,
