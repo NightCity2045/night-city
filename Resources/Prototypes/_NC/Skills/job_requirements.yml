@@ -1,0 +1,220 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# The skills a character must have learned to take a job. Jobs not listed (residents, Biotechnica's chief and
+# botanist, Zhirafa, News54) need none. With nc.skills.enforced off no job needs anything.
+
+- type: ncJobSkills
+  id: NCPDCadet
+  job: NCPDCadet
+  skills:
+  - NCPistols
+
+- type: ncJobSkills
+  id: NCPDOfficer
+  job: NCPDOfficer
+  skills:
+  - NCPistols
+  - NCDriving
+
+- type: ncJobSkills
+  id: NCPDSergeant
+  job: NCPDSergeant
+  skills:
+  - NCPistols
+  - NCDriving
+
+- type: ncJobSkills
+  id: NCPDInspector
+  job: NCPDInspector
+  skills:
+  - NCPistols
+  - NCForensics
+  - NCRecords
+
+- type: ncJobSkills
+  id: NCPDLieutenant
+  job: NCPDLieutenant
+  skills:
+  - NCPistols
+  - NCRecords
+
+- type: ncJobSkills
+  id: NCPDCommander
+  job: NCPDCommander
+  skills:
+  - NCPistols
+  - NCRecords
+
+- type: ncJobSkills
+  id: NCPDChief
+  job: NCPDChief
+  skills:
+  - NCPistols
+  - NCRecords
+
+- type: ncJobSkills
+  id: NCMedicalIntern
+  job: NCMedicalIntern
+  skills:
+  - NCFirstAid
+
+- type: ncJobSkills
+  id: NCMedicalDoctor
+  job: NCMedicalDoctor
+  skills:
+  - NCFirstAid
+  - NCDiagnostics
+  - NCSurgeryI
+
+- type: ncJobSkills
+  id: NCMedicalChief
+  job: NCMedicalChief
+  skills:
+  - NCDiagnostics
+  - NCSurgeryI
+  - NCSurgeryII
+
+- type: ncJobSkills
+  id: NCMedicalCoroner
+  job: NCMedicalCoroner
+  skills:
+  - NCDiagnostics
+  - NCSurgeryI
+  - NCForensics
+
+- type: ncJobSkills
+  id: NCMedicalPsychologist
+  job: NCMedicalPsychologist
+  skills:
+  - NCDiagnostics
+
+- type: ncJobSkills
+  id: NCMedicalTechnician
+  job: NCMedicalTechnician
+  skills:
+  - NCCyberTech
+
+- type: ncJobSkills
+  id: TraumaTeamOperative
+  job: TraumaTeamOperative
+  skills:
+  - NCTacticalWeapons
+  - NCFirstAid
+  - NCAVPilot
+
+- type: ncJobSkills
+  id: TraumaTeamParamedic
+  job: TraumaTeamParamedic
+  skills:
+  - NCFirstAid
+  - NCDiagnostics
+
+- type: ncJobSkills
+  id: MilitechChief
+  job: MilitechChief
+  skills:
+  - NCPistols
+
+- type: ncJobSkills
+  id: MilitechOperativeLead
+  job: MilitechOperativeLead
+  skills:
+  - NCTacticalWeapons
+  - NCPistols
+
+- type: ncJobSkills
+  id: MilitechOperative
+  job: MilitechOperative
+  skills:
+  - NCTacticalWeapons
+  - NCPistols
+
+- type: ncJobSkills
+  id: MilitechSecuritySpecialist
+  job: MilitechSecuritySpecialist
+  skills:
+  - NCPistols
+  - NCSurveillance
+
+- type: ncJobSkills
+  id: MilitechCombatMedic
+  job: MilitechCombatMedic
+  skills:
+  - NCFirstAid
+  - NCPistols
+
+- type: ncJobSkills
+  id: MilitechTech
+  job: MilitechTech
+  skills:
+  - NCElectronics
+  - NCFabrication
+
+- type: ncJobSkills
+  id: MilitechNetrunner
+  job: MilitechNetrunner
+  skills:
+  - NCElectronics
+  - NCHacking
+
+- type: ncJobSkills
+  id: MilitechRigger
+  job: MilitechRigger
+  skills:
+  - NCDriving
+  - NCVehicleRepair
+
+- type: ncJobSkills
+  id: MilitechQuartermaster
+  job: MilitechQuartermaster
+  skills:
+  - NCPistols
+
+- type: ncJobSkills
+  id: BiotechnicaOperativeLead
+  job: BiotechnicaOperativeLead
+  skills:
+  - NCTacticalWeapons
+  - NCPistols
+
+- type: ncJobSkills
+  id: BiotechnicaOperative
+  job: BiotechnicaOperative
+  skills:
+  - NCTacticalWeapons
+  - NCPistols
+
+- type: ncJobSkills
+  id: BiotechnicaMedTech
+  job: BiotechnicaMedTech
+  skills:
+  - NCFirstAid
+  - NCPharmacology
+  - NCCyberTech
+
+- type: ncJobSkills
+  id: BiotechnicaParamedic
+  job: BiotechnicaParamedic
+  skills:
+  - NCFirstAid
+  - NCDiagnostics
+
+- type: ncJobSkills
+  id: BiotechnicaTech
+  job: BiotechnicaTech
+  skills:
+  - NCFabrication
+
+- type: ncJobSkills
+  id: BiotechnicaNetrunner
+  job: BiotechnicaNetrunner
+  skills:
+  - NCElectronics
+  - NCHacking
+
+- type: ncJobSkills
+  id: BiotechnicaRigger
+  job: BiotechnicaRigger
+  skills:
+  - NCDriving
+  - NCVehicleRepair

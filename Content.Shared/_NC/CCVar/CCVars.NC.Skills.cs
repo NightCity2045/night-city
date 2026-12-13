@@ -11,5 +11,5 @@ public sealed partial class CCVars
     /// skills and everything may be used (skills can still be learned, and the Dealer levels still work).
     /// </summary>
     public static readonly CVarDef<bool> NCSkillsEnforced =
-        CVarDef.Create("nc.skills.enforced", true, CVar.SERVERONLY);
+        CVarDef.Create("nc.skills.enforced", true, CVar.SERVER | CVar.REPLICATED);
 }

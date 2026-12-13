@@ -32,6 +32,9 @@ public sealed partial class NCSkillWindow : FancyWindow
     private LocId? _status;
 
     public event Action<string>? Purchase;
+
+    /// <summary>Lobby only: takes back every skill of a character that has never played.</summary>
+    public event Action? Reset;
     public event Action<string, NCSkillNode[]?>? EditRequested;
 
     public NCSkillWindow(bool editing)
@@ -59,6 +62,7 @@ public sealed partial class NCSkillWindow : FancyWindow
             UpdateDetails();
             Purchase?.Invoke(selected);
         };
+        ResetButton.OnPressed += _ => Reset?.Invoke();
         Search.OnTextChanged += _ => RefreshChoices();
         AddSelector.OnItemSelected += args => AddSkill(_choices[args.Id].ID);
         RemoveButton.OnPressed += _ => RemoveSkill();
@@ -150,6 +154,7 @@ public sealed partial class NCSkillWindow : FancyWindow
     {
         _progress = state;
         _learned = new HashSet<string>(state.Learned);
+        ResetButton.Visible = !_editing && state.CanReset;
         Graph.Learned = _learned;
         UpdateDetails();
     }

@@ -77,6 +77,7 @@ public sealed partial class NCSkillSystem : EntitySystem
     public override void Initialize()
     {
         Subs.CVar(_config, CCVars.NCSkillsEnforced, value => _enforced = value, true);
+        InitializeLobby();
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawn);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnAttached);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnDetached);
@@ -395,16 +396,20 @@ public sealed partial class NCSkillSystem : EntitySystem
         ? new NCSkillsState(NCSkillProgression.Experience(progress.ActiveTicks), progress.Learned.ToArray())
         : new NCSkillsState(-1, []);
 
+    /// <summary>Whether the character can learn the skill now: known, not yet learned, prerequisites met, a point free.</summary>
+    private bool CanLearn(Progress progress, string id)
+    {
+        return progress.Ready && !progress.Dead && !string.IsNullOrWhiteSpace(id) && id.Length <= 128 &&
+               _prototypes.TryIndex<NCSkillPrototype>(id, out var skill) &&
+               !progress.Learned.Contains(id) && skill.MeetsPrerequisites(progress.Learned) &&
+               NCSkillProgression.Points(NCSkillProgression.Experience(progress.ActiveTicks), progress.Learned.Count) > 0;
+    }
+
     internal Task<bool> Learn(ICommonSession session, string id)
     {
         var progress = GetProgress(session);
-        if (progress == null || string.IsNullOrWhiteSpace(id) || id.Length > 128 ||
-            !_prototypes.TryIndex<NCSkillPrototype>(id, out var skill) ||
-            progress.Learned.Contains(id) || !skill.MeetsPrerequisites(progress.Learned) ||
-            NCSkillProgression.Points(NCSkillProgression.Experience(progress.ActiveTicks), progress.Learned.Count) == 0)
-        {
+        if (progress == null || !CanLearn(progress, id))
             return Task.FromResult(false);
-        }
 
         var task = SaveProgress(progress, id);
         Track(task);

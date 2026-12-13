@@ -26,6 +26,8 @@
                     </BoxContainer>
                 </ScrollContainer>
                 <Button Name="LearnButton" Text="{Loc 'nc-skill-learn'}" />
+                <Button Name="ResetButton" Text="{Loc 'nc-skill-reset'}" ToolTip="{Loc 'nc-skill-reset-tooltip'}"
+                        Visible="False" />
                 <Button Name="RemoveButton" Text="{Loc 'nc-skill-editor-remove'}" />
             </BoxContainer>
         </BoxContainer>

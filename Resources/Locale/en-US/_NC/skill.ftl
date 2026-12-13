@@ -100,3 +100,11 @@ nc-skill-records = Records
 nc-skill-records-description = Lets you trace fingerprints, DNA, gun serials and faces through the NCPD records.
 nc-skill-surveillance = Surveillance
 nc-skill-surveillance-description = Lets you plant GPS trackers, sweep for bugs and read the NCPD monitoring console.
+
+## Skills from the lobby and the skills jobs need.
+nc-skill-reset = Take skills back
+nc-skill-reset-tooltip = The character has not played yet, so its skills can still be chosen again.
+nc-skill-editor-button = Skills
+nc-skill-editor-button-tooltip = Learn the saved character's skills. Most jobs need some of them.
+nc-skill-job-locked = Needs the skills: { $skills }. Learn them under Skills in the character editor.
+nc-skill-job-missing = The job { $job } needs the skills: { $skills }. Learn them under Skills in the character editor.

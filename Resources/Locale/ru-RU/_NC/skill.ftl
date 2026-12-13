@@ -99,3 +99,11 @@ nc-skill-records = Записи
 nc-skill-records-description = Позволяет пробивать отпечатки, ДНК, серийные номера оружия и лица по базе NCPD.
 nc-skill-surveillance = Слежка
 nc-skill-surveillance-description = Позволяет ставить GPS-трекеры, искать жучки и читать консоль городского наблюдения NCPD.
+
+## Навыки из лобби и навыки, которые нужны ролям.
+nc-skill-reset = Сбросить навыки
+nc-skill-reset-tooltip = Персонаж ещё не играл, поэтому навыки можно выбрать заново.
+nc-skill-editor-button = Навыки
+nc-skill-editor-button-tooltip = Изучить навыки сохранённого персонажа. Для большинства ролей они нужны.
+nc-skill-job-locked = Нужны навыки: { $skills }. Изучите их кнопкой «Навыки» в редакторе персонажа.
+nc-skill-job-missing = Для роли «{ $job }» нужны навыки: { $skills }. Изучите их кнопкой «Навыки» в редакторе персонажа.
