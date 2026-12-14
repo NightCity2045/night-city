@@ -133,3 +133,25 @@ nc-trauma-npc-field-blood = Медик Trauma Team вешает над {$patient
 nc-trauma-npc-field-done = Медик Trauma Team заканчивает с {$patient} и собирает укладку.
 nc-trauma-npc-field-done-self = Бригада Trauma Team закончила с вами. Вас подлатали.
 nc-trauma-npc-treated = Вызов #{$id}: пациента вылечили на месте.
+
+nc-trauma-subscribers-title = Подписчики Trauma Team
+nc-trauma-subscribers-count = Подписчиков в городе: { $count }
+nc-trauma-subscribers-empty = Сейчас в городе нет ни одного подписчика.
+nc-trauma-subscribers-column-name = Клиент
+nc-trauma-subscribers-column-plan = План
+nc-trauma-subscribers-column-left = Оплачено
+nc-trauma-subscribers-column-condition = Биомонитор
+nc-trauma-subscribers-column-location = Где
+nc-trauma-subscribers-left = { $hours } ч { $minutes } мин
+nc-trauma-subscribers-left-unknown = —
+nc-trauma-subscribers-condition-stable = Стабилен
+nc-trauma-subscribers-condition-bleeding = Кровотечение
+nc-trauma-subscribers-condition-critical = Критическое
+nc-trauma-subscribers-condition-dead = Нет признаков жизни
+nc-trauma-subscribers-location-building = { $building }, { $district }
+nc-trauma-subscribers-location-unknown = Неизвестно
+
+ent-NCComputerTraumaSubscribers = консоль подписчиков Trauma Team
+    .desc = Все подписчики в городе: план, оставшееся время и показания биомонитора.
+ent-NCTraumaSubscribersComputerCircuitboard = плата консоли подписчиков Trauma Team
+    .desc = Печатная плата компьютера для консоли подписчиков Trauma Team.

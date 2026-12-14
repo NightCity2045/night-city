@@ -133,3 +133,25 @@ nc-trauma-npc-field-blood = The Trauma medic hangs a bag of synthblood over {$pa
 nc-trauma-npc-field-done = The Trauma medic finishes with {$patient} and packs up the kit.
 nc-trauma-npc-field-done-self = The Trauma crew is done with you. You are patched up.
 nc-trauma-npc-treated = Call #{$id}: the patient is treated on the spot.
+
+nc-trauma-subscribers-title = Trauma Team subscribers
+nc-trauma-subscribers-count = Subscribers in the city: { $count }
+nc-trauma-subscribers-empty = No subscriber is in the city right now.
+nc-trauma-subscribers-column-name = Client
+nc-trauma-subscribers-column-plan = Plan
+nc-trauma-subscribers-column-left = Paid for
+nc-trauma-subscribers-column-condition = Biomonitor
+nc-trauma-subscribers-column-location = Location
+nc-trauma-subscribers-left = { $hours }h { $minutes }m
+nc-trauma-subscribers-left-unknown = —
+nc-trauma-subscribers-condition-stable = Stable
+nc-trauma-subscribers-condition-bleeding = Bleeding
+nc-trauma-subscribers-condition-critical = Critical
+nc-trauma-subscribers-condition-dead = No life signs
+nc-trauma-subscribers-location-building = { $building }, { $district }
+nc-trauma-subscribers-location-unknown = Unknown
+
+ent-NCComputerTraumaSubscribers = Trauma Team subscriber console
+    .desc = Every subscriber in the city: plan, time left and what their biomonitor reads.
+ent-NCTraumaSubscribersComputerCircuitboard = Trauma Team subscriber console board
+    .desc = A computer printed circuit board for a Trauma Team subscriber console.

@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Trauma Team's subscriber console: every subscriber in the city, their plan and what their biomonitor reads.
+- type: entity
+  parent: BaseComputerAiAccess
+  id: NCComputerTraumaSubscribers
+  components:
+  - type: NCTraumaSubscriberConsole
+  - type: UserInterface
+    interfaces:
+      enum.NCTraumaSubscriberUiKey.Key:
+        type: NCTraumaSubscriberBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ActivatableUI
+    key: enum.NCTraumaSubscriberUiKey.Key
+  - type: ActivatableUIRequiresAccess
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: crew
+    - map: ["computerLayerKeys"]
+      state: med_key
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: PointLight
+    radius: 1.5
+    energy: 4.0
+    color: "#4777C8"
+  - type: Computer
+    board: NCTraumaSubscribersComputerCircuitboard
+  - type: AccessReader
+    access: [ [ "Trauma_Operative" ], [ "Trauma_Morgue" ] ]
+  - type: GuideHelp
+    guides:
+    - NCGuideJobsTraumaTeam
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: NCTraumaSubscribersComputerCircuitboard
+  components:
+  - type: Sprite
+    state: cpu_medical
+  - type: ComputerBoard
+    prototype: NCComputerTraumaSubscribers

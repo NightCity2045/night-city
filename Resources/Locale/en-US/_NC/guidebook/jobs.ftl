@@ -231,6 +231,8 @@ nc-guide-jobs-trauma-av = [head=2]The Trauma Team AV[/head]
     Comms: [bold]:t[/bold] — the Trauma Team band, [bold]:e[/bold] — 911; operatives also carry a Trauma Team radio.
 nc-guide-jobs-trauma-supply = [head=2]Supplies[/head]
     Dressings, blood, defibrillators, ammunition, AV fuel and fans come from the [color=#58e6d9]Trauma Team supply vendomat[/color]. Only a Trauma Team card opens it, the department budget pays for everything, and the goods land straight in your hands. Stock refills every round.
+nc-guide-jobs-trauma-subscribers = [head=2]Subscriber console[/head]
+    The [color=#58e6d9]subscriber console[/color] lists every subscriber in the city right now: the plan, how long it is still paid for, what the biomonitor reads (stable, bleeding, critical, no life signs) and where they are. The worst off come first, then Platinum, Gold and Silver. A Trauma Team card opens it.
 
 ## Corporations
 
