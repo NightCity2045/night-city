@@ -30,7 +30,7 @@ public sealed partial class NCShopSystem : EntitySystem
     /// <summary>How far a car dealer looks for its delivery bay.</summary>
     private const float VehicleBayRange = 14f;
 
-    [Dependency] private readonly AccessReaderSystem _access = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;

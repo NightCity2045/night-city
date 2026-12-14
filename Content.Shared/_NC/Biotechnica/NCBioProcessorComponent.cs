@@ -31,7 +31,7 @@ public sealed partial class NCBioProcessorComponent : Component
     public ProtoId<NCSkillPrototype>? RequiredSkill;
 
     [ViewVariables]
-    public ProtoId<NCBioProcessPrototype>? Running;
+    public ProtoId<NCBioProcessPrototype>? ActiveProcess;
 
     [ViewVariables]
     public TimeSpan Progress;

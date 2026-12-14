@@ -19,12 +19,12 @@ namespace Content.Server._NC.Dispatch;
 /// </summary>
 public sealed partial class NCTraumaSubscriberConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly NCDispatchSystem _dispatch = default!;
-    [Dependency] private readonly NCCityAtlasSystem _atlas = default!;
-    [Dependency] private readonly NCBleedingSystem _bleeding = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private NCDispatchSystem _dispatch = default!;
+    [Dependency] private NCCityAtlasSystem _atlas = default!;
+    [Dependency] private NCBleedingSystem _bleeding = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     private static readonly TimeSpan Refresh = TimeSpan.FromSeconds(2);
     private TimeSpan _nextRefresh;

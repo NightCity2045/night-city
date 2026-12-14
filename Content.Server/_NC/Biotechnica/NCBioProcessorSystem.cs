@@ -22,13 +22,13 @@ namespace Content.Server._NC.Biotechnica;
 /// </summary>
 public sealed partial class NCBioProcessorSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly PowerReceiverSystem _power = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly NCSkillSystem _skills = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private PowerReceiverSystem _power = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private NCSkillSystem _skills = default!;
 
     private static readonly TimeSpan Tick = TimeSpan.FromSeconds(1);
     private TimeSpan _nextTick;
@@ -67,7 +67,7 @@ public sealed partial class NCBioProcessorSystem : EntitySystem
             return;
         }
 
-        if (ent.Comp.Running != process.ID)
+        if (ent.Comp.ActiveProcess != process.ID)
             SetRunning(ent, process.ID);
 
         ent.Comp.Progress += elapsed;
@@ -142,10 +142,10 @@ public sealed partial class NCBioProcessorSystem : EntitySystem
 
     private void SetRunning(Entity<NCBioProcessorComponent> ent, ProtoId<NCBioProcessPrototype>? process)
     {
-        if (ent.Comp.Running == process)
+        if (ent.Comp.ActiveProcess == process)
             return;
 
-        ent.Comp.Running = process;
+        ent.Comp.ActiveProcess = process;
         ent.Comp.Progress = TimeSpan.Zero;
         _appearance.SetData(ent, NCLabMachineVisuals.Working, process != null);
     }
@@ -197,7 +197,7 @@ public sealed partial class NCBioProcessorSystem : EntitySystem
 
         using (args.PushGroup(nameof(NCBioProcessorComponent)))
         {
-            if (ent.Comp.Running is { } running && _prototypes.TryIndex(running, out var process))
+            if (ent.Comp.ActiveProcess is { } running && _prototypes.TryIndex(running, out var process))
             {
                 var percent = (int) Math.Clamp(ent.Comp.Progress / process.Time * 100, 0, 100);
                 args.PushMarkup(Loc.GetString("nc-bio-examine-running",
