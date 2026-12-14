@@ -72,26 +72,6 @@
   maximumPacks: 30
   leadTime: 180
   entries:
-  - item: NCPharmaRawCorporateCardio
-    amount: 2
-    price: 120
-    category: nc-corp-supply-category-pharma-raw
-  - item: NCPharmaRawCorporateHemato
-    amount: 2
-    price: 120
-    category: nc-corp-supply-category-pharma-raw
-  - item: NCPharmaRawCorporateImmune
-    amount: 2
-    price: 120
-    category: nc-corp-supply-category-pharma-raw
-  - item: NCPharmaRawCorporateMicrobial
-    amount: 2
-    price: 120
-    category: nc-corp-supply-category-pharma-raw
-  - item: NCPharmaRawCorporateNeuro
-    amount: 2
-    price: 120
-    category: nc-corp-supply-category-pharma-raw
   - item: NCPharmaCatalystVial
     amount: 2
     price: 160
@@ -114,6 +94,9 @@
     category: nc-corp-supply-category-pharma-reagents
   - item: NCPharmaGrowthFactorVial
     price: 300
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaAdrenalStackVial
+    price: 340
     category: nc-corp-supply-category-pharma-reagents
   - item: NCPharmaNutrientJug
     price: 80

@@ -323,8 +323,9 @@
     sprite: Objects/Specific/Medical/medipen.rsi
   - type: NCPharmaContainer
 
-# A source canister is a jug: the extractor pours the extract into it and the synthesizer draws from it. The prefilled
-# ones are what a supplier sells; the stated grade is only a label, the contents decide purity and contamination.
+# A source canister is a jug: the extractor pours the refined extract of one drug into it and the synthesizer draws from
+# it. The prefilled ones are samples of trauma analgesic extract; the stated grade is only a label, the contents decide
+# purity and contamination.
 - type: entity
   parent: Jug
   id: NCPharmaSourceCanister
@@ -341,7 +342,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: NCPharmaSourceNeuro
+      - ReagentId: NCPharmaRefinedTraumaAnalgesic
         Quantity: 30
       - ReagentId: NCPharmaImpurity
         Quantity: 4
@@ -356,7 +357,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: NCPharmaSourceNeuro
+      - ReagentId: NCPharmaRefinedTraumaAnalgesic
         Quantity: 20
       - ReagentId: NCPharmaImpurity
         Quantity: 1

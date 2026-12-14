@@ -37,16 +37,33 @@ public static class NCCompoundGenerator
     private static readonly string[] Dependencies = ["NCDependenceSocial", "NCDependenceEuphoric", "NCDependenceX17"];
 
     /// <summary>
-    /// The raw material a generated compound is made from. It follows from what the compound does, so the same
-    /// seed and key always give the same answer and nothing extra has to be rolled or stored.
+    /// The raw material a generated compound is made from: it is a derivative of the known drug of its kind and is made
+    /// from that drug's refined extract. It follows from what the compound does, so the same seed and key always give the
+    /// same answer and nothing extra has to be rolled or stored.
     /// </summary>
-    public static string FeedstockFor(string category) => category switch
+    public static string FeedstockFor(string category) => "NCFeedstock" + category switch
     {
-        "Antibiotic" or "Toxicant" => "NCFeedstockMicrobial",
-        "Immunosuppressant" or "Antitoxin" or "Regenerative" => "NCFeedstockImmune",
-        "Procoagulant" or "Anticoagulant" or "SyntheticOxygenCarrier" or "CyberwareService" => "NCFeedstockHemato",
-        "Vasopressor" or "Vasodilator" or "Antiarrhythmic" or "RespiratoryStimulant" or "CombatStimulant" => "NCFeedstockCardio",
-        _ => "NCFeedstockNeuro",
+        "Analgesic" => "TraumaAnalgesic",
+        "Anesthetic" => "SurgicalAnesthetic",
+        "Stimulant" => "Stimulant",
+        "Antibiotic" => "BroadAntibiotic",
+        "Procoagulant" => "Procoagulant",
+        "Anticoagulant" => "Anticoagulant",
+        "Vasopressor" => "Vasopressor",
+        "Vasodilator" => "Vasodilator",
+        "Antiarrhythmic" => "Antiarrhythmic",
+        "RespiratoryStimulant" => "RespiratoryStimulant",
+        "Antitoxin" => "Antitoxin",
+        "Immunosuppressant" => "Immunosuppressant",
+        "SyntheticOxygenCarrier" => "SyntheticOxygenCarrier",
+        "CyberwareService" => "ImplantServiceGel",
+        "NeuralRestorative" => "NeuralRestorative",
+        "NeuralStabilizer" => "NeuralStabilizer",
+        "Recreational" => "Social",
+        "Toxicant" => "ToxinHepatic",
+        "CombatStimulant" => "CombatStimulant",
+        "Regenerative" => "TissueAccelerant",
+        _ => "Sedative",
     };
 
     /// <summary>Prototype id of the compound a material turns out to be.</summary>

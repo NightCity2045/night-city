@@ -12,10 +12,6 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: NCPharmaRawBiomassNeuro
-        - id: NCPharmaRawBiomassCardio
-        - id: NCPharmaRawBiomassHemato
-        - id: NCPharmaRawBiomassMicrobial
         - id: NCPharmaFilterCartridge
           amount: 2
         - id: NCPharmaCatalystVial
@@ -34,11 +30,6 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: NCPharmaRawCorporateNeuro
-        - id: NCPharmaRawCorporateCardio
-        - id: NCPharmaRawCorporateHemato
-        - id: NCPharmaRawCorporateMicrobial
-        - id: NCPharmaRawCorporateImmune
         - id: NCPharmaFilterCartridge
           amount: 2
         - id: NCPharmaCatalystVial

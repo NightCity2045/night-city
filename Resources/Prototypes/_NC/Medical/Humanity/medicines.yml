@@ -6,7 +6,7 @@
   id: NCDrugNeuralRestorative
   category: NeuralRestorative
   tier: 3
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockNeuralRestorative
   overdose:
     respiratory: 0.5
     cardiac: 0.6
@@ -38,7 +38,7 @@
   id: NCDrugNeuralStabilizer
   category: NeuralStabilizer
   tier: 3
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockNeuralStabilizer
   heartRateDeltaAtTherapeutic: -4
   overdose:
     respiratory: 0.8
@@ -71,7 +71,7 @@
   id: NCDrugCombinedNeuralSupport
   category: NeuralRestorative
   tier: 4
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockCombinedNeuralSupport
   heartRateDeltaAtTherapeutic: -4
   overdose:
     respiratory: 0.8

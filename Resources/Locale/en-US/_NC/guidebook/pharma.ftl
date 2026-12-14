@@ -6,58 +6,55 @@ nc-guide-pharma-overview-h = [head=1]Pharmacology: overview[/head]
 nc-guide-pharma-overview-formula = [head=2]Formula and batch[/head]
     A [color=#58e6d9]formula[/color] is a recipe: which compound, in which delivery form, at which target concentration. A [color=#58e6d9]batch[/color] is one real production run of a formula. The label on a pack says what the producer claims; what is really inside is only known to the world and is revealed by quality control.
 nc-guide-pharma-overview-chain = [head=2]The production chain[/head]
-    1. [color=#58e6d9]Raw material[/color] of the right kind — bought, found, seized, or brewed by players.
-    2. [color=#58e6d9]Extraction[/color] turns raw material into a source canister of the same kind, with its own purity.
-    3. [color=#58e6d9]Purifier[/color] (optional) removes impurities at a cost.
-    4. [color=#58e6d9]Synthesizer[/color] makes a batch of a known formula from a canister that suits it.
-    5. [color=#58e6d9]Sterile cabinet[/color] and [color=#58e6d9]formulation station[/color] (optional) improve sterility and mixing.
-    6. [color=#58e6d9]Filling station[/color] splits packs into single doses.
-    7. [color=#58e6d9]QC analyzer[/color] tests what the batch really contains.
-    8. The drug is administered to a patient.
+    1. [color=#58e6d9]Brewing along a route[/color]: ordinary chemistry is brewed into intermediates and those into the [color=#58e6d9]crude[/color] of the drug (see "Brewing along a route").
+    2. [color=#58e6d9]Extraction[/color] refines the crude into a source canister of that drug with its own purity.
+    3. The [color=#58e6d9]purifier[/color] (optional) takes impurities out at a price.
+    4. The [color=#58e6d9]synthesizer[/color] makes a batch of a known formula from a canister of its drug.
+    5. The [color=#58e6d9]sterile cabinet[/color] and the [color=#58e6d9]formulation station[/color] (optional) raise sterility and homogeneity.
+    6. The [color=#58e6d9]filling station[/color] splits packs into single doses.
+    7. The [color=#58e6d9]QC analyzer[/color] checks what is really in the batch.
+    8. The drug is given to a patient.
 nc-guide-pharma-overview-quality = [head=2]What makes a batch good or bad[/head]
     Every batch has hidden [color=#58e6d9]purity[/color], [color=#58e6d9]sterility[/color], [color=#58e6d9]homogeneity[/color], [color=#58e6d9]stability[/color] and real concentration. Low purity brings toxic adulterants. Low sterility risks sepsis. Poor mixing makes doses uneven. Low stability makes a drug spoil over time; keep unstable batches in [color=#58e6d9]cold storage[/color].
 nc-guide-pharma-overview-dose = [head=2]Dosing the patient[/head]
     A dose is scaled to the patient's body mass. The same dose acts weaker on a heavy patient and harder on a light one. Check the patient's active drugs and toxic burden before administering anything, and repeat the scan afterwards. See also the Clinical Pharmacology page for the effects of each drug class.
-nc-guide-pharma-overview-kinds = [head=2]Kinds of raw material[/head]
-    Raw material comes in five kinds, and a canister keeps its kind:
-    • [color=#58e6d9]Neuro-organic[/color] — painkillers, anesthetic, sedatives, stimulants, the respiratory stimulant and the recreational compounds.
-    • [color=#58e6d9]Cardio-enzyme[/color] — vasopressor, vasodilator and antiarrhythmic.
-    • [color=#58e6d9]Hemo-factor[/color] — procoagulant, anticoagulant, synthetic blood, plasma and red cells.
-    • [color=#58e6d9]Microbial culture[/color] — every antibiotic.
-    • [color=#58e6d9]Immuno-modulator[/color] — immunosuppressant, antitoxin and the antidotes.
-    A formula is made from its main kind at full yield. Many can also be made from another kind, but only a share of the doses comes out; the formula card lists them. The synthesizer refuses a canister that cannot make the formula you picked.
+nc-guide-pharma-overview-kinds = [head=2]Raw material[/head]
+    Raw material is the refined [color=#58e6d9]extract[/color] of one drug: the combat stimulant has its own extract, the antitoxin its own. A canister holds the extract of one drug, and the synthesizer makes only that drug's formulas from it. A formula with two cores needs two canisters, one for each core.
+    An invented compound is made from the extract of the known drug of its class: an analgesic from trauma analgesic extract, an antibiotic from broad-spectrum antibiotic extract.
 guide-entry-nc-pharma-overview = Pharmacology: overview
-nc-guide-pharma-brewing-h = [head=1]Brewing raw material[/head]
-nc-guide-pharma-brewing-intro = Raw material is made, not found. Players cook it in ordinary beakers and jugs, in two steps: first the [color=#58e6d9]substrate[/color] is made from ordinary reagents, then the substrate is brewed into a [color=#58e6d9]broth[/color]. Raw material comes in [color=#58e6d9]kinds[/color]: neuro-organic, cardio-enzyme, hemo-factor, microbial and immuno-modulator. Every kind has its own substrate. Substrates do nothing inside a body: they only become useful once brewed and extracted.
-nc-guide-pharma-brewing-recipe = [head=2]Recipes[/head]
-    {""}[color=#58e6d9]Substrate[/color] (kept warm, 310 K to 340 K, 4 parts result from each recipe):
-    {""}• neuro-organic: 2 protein + 1 lithium + 1 phosphorus;
-    {""}• cardio-enzyme: 2 blood + 1 potassium + 1 sugar;
-    {""}• hemo-factor: 2 blood + 1 iron + 1 protein;
-    {""}• microbial: 2 nutriment + 1 sugar + 1 ammonia;
-    {""}• immuno-modulator: 2 protein + 1 nutriment + 1 sodium.
-    {""}[color=#58e6d9]Broth[/color]: 2 parts of a [color=#58e6d9]substrate[/color] + 1 part of [color=#58e6d9]ethanol[/color], kept warm between 330 K and 380 K. The result is mostly the broth of the substrate's kind, with a little process residue.
-    {""}[color=#58e6d9]Brew sludge[/color]: a broth heated above 400 K spoils into sludge. Heat gently and take it off the heat in time.
-    A cold mixture does not react at all.
-nc-guide-pharma-brewing-source = [head=2]Where to get the ingredients[/head]
-    Lithium, phosphorus, potassium, iron, sodium, ammonia, sugar and ethanol come from the chemical dispenser. Protein and nutriment come in jugs of 150 units from the brewing supply crate, and [color=#58e6d9]blood[/color] comes from the blood bank, so the cardio and hemo kinds depend on donors.
-    Ready-made substrate jugs and raw material jugs also exist for those who can buy them: raw material is a jug of broth, diluted and spoiled the way its supplier made it.
-nc-guide-pharma-brewing-extract = [head=2]From the jug to a source canister[/head]
-    Put the jug or beaker with the brew into the [color=#58e6d9]extraction station[/color] and start it. The extractor reads the liquid itself:
-    • the [color=#58e6d9]kind[/color] of the extract is the broth there is most of;
-    • the share of that broth in the whole liquid is the [color=#58e6d9]purity[/color], so a mixture of kinds, leftover ingredients and process residue dilute it, and extraction loses a tenth of it;
-    • the share of sludge becomes hidden [color=#58e6d9]contamination[/color] in the extract;
-    • every unit of broth gives about 0.6 units of raw material before extraction losses.
-    The vessel stays in the machine and is emptied. The extract is poured into a new [color=#58e6d9]source canister[/color], a real jug: pour it, split it, top it up. What it holds is what the synthesizer and the reactor read, so a canister that is topped up with another kind or with filler is a worse canister.
-    A liquid without enough broth is refused.
+nc-guide-pharma-brewing-h = [head=1]Brewing along a route[/head]
+nc-guide-pharma-brewing-intro = Every drug is brewed by hand along its own [color=#58e6d9]route[/color] from ordinary chemistry: elements from the dispenser, simple reagents and ordinary medicines. Reagents are mixed in a beaker and warmed to the right temperature to make an [color=#58e6d9]intermediate[/color]. Intermediates meet in the [color=#58e6d9]crude[/color] of the drug. The stronger the drug, the longer and pickier the route: simple ones take one or two steps, the strongest seven to nine, with rare stock and special mixing.
+    Routes are [color=#58e6d9]secret[/color]: they are not in the chemistry guide. A laboratory has to learn them.
+nc-guide-pharma-brewing-recipe = [head=2]Rules of brewing[/head]
+    • [color=#58e6d9]Temperature[/color]. Every step has its window. Colder, nothing happens. Hotter, what was made decays into [color=#58e6d9]murk[/color], and some mixes flare up or give off an acrid gas. Some steps need cold.
+    • [color=#58e6d9]Proportions[/color]. A recipe is given in parts: 2 + 1 + 1 means, say, 20 + 10 + 10 units. A handy batch is about 30 units of crude. Leftovers stay in the beaker and dilute the crude.
+    • A [color=#58e6d9]catalyst[/color] is not used up, but the step does not run without it. [color=#58e6d9]Mixing[/color]: some steps must be stirred, centrifuged or electrolysed.
+    • [color=#58e6d9]By-products[/color] are taken out between steps with a ChemMaster:
+    {""}  — [color=#58e6d9]acid sludge[/color] in a mix warmer than 330 K eats organic intermediates into murk;
+    {""}  — [color=#58e6d9]toxic residue[/color] goes into the crude and into every batch as hidden contamination;
+    {""}  — [color=#58e6d9]water[/color] only dilutes.
+    • Murk does nothing but lower the purity.
+nc-guide-pharma-brewing-source = [head=2]Learning a route[/head]
+    1. [color=#58e6d9]Analyse the drug[/color]. A chemical analysis of a sample at quality control names the intermediates it is made of. A study in tissue shows the temperature window of its last step.
+    2. [color=#58e6d9]Experiment[/color]. Mix and warm. The first time a step works anywhere in the city it is written in the [color=#58e6d9]lab journal[/color], and its recipe appears on the research console.
+    3. The [color=#58e6d9]research console[/color] shows the route of the chosen core under Materials: known steps with their recipe, named ones by name only, the rest as a count of unknown steps.
+    Where to get reagents: the chemical dispenser gives the elements, sugar and ethanol; ordinary medicines are brewed by their own recipes from the guide; protein and nutriment come in jugs in the brewing supply crate; blood comes from the blood bank. [color=#58e6d9]Rare stock[/color] for strong drugs (neuropeptide, synaptic buffer, nanite suspension, adrenal stack and growth factor serum) is sold by Biotechnica supply and the black market.
+nc-guide-pharma-brewing-extract = [head=2]From crude to source canister[/head]
+    1. Pour the crude into a jug or beaker and put it in the [color=#58e6d9]extractor[/color].
+    2. Start it. It reads the liquid itself:
+    {""}  • [color=#58e6d9]which drug[/color]: the crude there is most of;
+    {""}  • [color=#58e6d9]purity[/color]: that crude's share of the whole liquid. Leftover reagents, water, murk and another drug's crude dilute it, and extraction itself loses a tenth;
+    {""}  • the share of toxic residue becomes hidden [color=#58e6d9]contamination[/color] of the extract.
+    3. The extract is poured into a new [color=#58e6d9]source canister[/color], a real jug: it can be poured, split and topped up. The synthesizer reads what is in it.
+    A liquid without enough crude is refused.
 nc-guide-pharma-brewing-tips = [head=2]Brewing tips[/head]
-    • Use exact ratios: leftover ingredients dilute the broth and lower purity.
-    • Do not mix kinds: the lesser kind only dilutes the greater one, in a brew and in a canister alike.
-    • Do not overheat: sludge goes straight into the contamination of the extract.
-    • To raise purity further, pass the canister through the [color=#58e6d9]purifier[/color].
-    • A spent canister is only empty: keep it and fill it again.
-    • Never trust your own brew without QC: contamination is hidden from the label.
-guide-entry-nc-pharma-brewing = Brewing raw material
+    • Warm slowly and watch the thermometer: overheating cannot be undone.
+    • Brew intermediates one by one and take out by-products before the next step.
+    • Keep to the proportions: leftover reagents lower the purity.
+    • Do not mix the crudes of different drugs: the lesser only dilutes the greater.
+    • For more purity, run the canister through the [color=#58e6d9]purifier[/color].
+    • Do not trust your brew without QC: contamination does not show on the label.
+guide-entry-nc-pharma-brewing = Brewing along a route
 nc-guide-pharma-stations-h = [head=1]Stations and equipment[/head]
 nc-guide-pharma-stations-all = Every station needs power, takes time, produces waste and asks how well the operator handled the procedure; skill changes the quality of the result.
     
@@ -73,13 +70,13 @@ nc-guide-pharma-stations-all = Every station needs power, takes time, produces w
     {""}[color=#58e6d9]Research console[/color] — develops new versions of formulas, approves certified ones and keeps the laboratory journal.
     {""}[color=#58e6d9]Waste incinerator[/color] and [color=#58e6d9]waste canisters[/color] — every station makes hazardous waste; full canisters must be burned.
 nc-guide-pharma-stations-kits = [head=2]Starter kits[/head]
-    {""}[color=#58e6d9]Street lab starter crate[/color] — raw material of four kinds, filters, a catalyst vial and a stabilizer vial, waste canisters and vials.
-    {""}[color=#58e6d9]Clinical lab starter crate[/color] — corporate raw stock of five kinds with filters, two catalyst and two stabilizer vials, waste canisters and vials.
-    {""}[color=#58e6d9]Brewing supply crate[/color] — protein and nutriment jugs, ethanol and four empty source canisters: what a first substrate brew needs besides dispenser chemistry and blood.
-    {""}[color=#58e6d9]Sampling kit[/color] — blood samplers, wound swab kits and empty vials.
-    {""}[color=#58e6d9]Blood bank kit[/color] — empty bags for collecting blood from donors.
-    {""}[color=#58e6d9]Implant preparation kit[/color] — seed cultures for coating, antibacterial material, tissue interface, neural gel and regenerative matrix.
-    {""}[color=#58e6d9]Unlabelled sample box[/color] — raw samples with no label; nobody knows what they hold.
+    {""}[color=#58e6d9]Street lab crate[/color]: filters, a catalyst vial and a stabiliser vial for the reactor and modifiers, waste canisters, sample vials and a research chip.
+    {""}[color=#58e6d9]Clinical lab crate[/color]: filters, two catalyst and two stabiliser vials, waste canisters, sample vials and a stock research chip.
+    {""}[color=#58e6d9]Brewing supply crate[/color]: jugs of protein and nutriment, ethanol and four empty source canisters.
+    {""}[color=#58e6d9]Sampling kit[/color]: blood samplers, wound swab kits and empty sample vials.
+    {""}[color=#58e6d9]Blood bank kit[/color]: empty bags to draw blood from donors.
+    {""}[color=#58e6d9]Implant preparation kit[/color]: cultures for coating, antibacterial material, tissue interface, neuroconductive gel and regenerative matrix.
+    {""}[color=#58e6d9]Box of unmarked samples[/color]: raw samples with no marking; nobody knows what is inside.
 nc-guide-pharma-stations-consumables = [head=2]Process consumables[/head]
     {""}[color=#58e6d9]Catalyst vial[/color] — an ordinary chemistry vial with reaction catalyst in it. Put it in the thermoreactor's catalyst slot. The run draws two units out of it for every charge, at most two charges, and the vial stays: top it up, pour it out or move it like any vial.
     {""}[color=#58e6d9]Stabilizer vial[/color] — a vial of stabilizer for the synthesizer's additive slot. A formula with the stabilizer modifier needs five units in it for every run and uses them up; the formula card says so.
@@ -228,10 +225,10 @@ nc-guide-pharma-implants-trans = [head=2]Transplants[/head]
     After a transplant the body may reject the graft. The [color=#58e6d9]immunosuppressant[/color] suppresses rejection but raises the patient's vulnerability to infection, so keep the wounds clean and watch for infection while it is active. Donated blood must be matched to the recipient and kept cold.
 guide-entry-nc-pharma-implants = Implants and transplants
 nc-guide-pharma-walkthrough-h = [head=1]Your first drug, step by step[/head]
-nc-guide-pharma-walkthrough-steps = 1. [color=#58e6d9]Get raw material[/color] of the kind your formula needs: a starter crate, a corporate or street purchase, a seized sample, or brew your own (see Brewing raw material).
-    2. [color=#58e6d9]Extract[/color]: put the raw material into the extraction station and activate it. You get a source canister of the same kind, with a purity of its own. Empty the waste tank when it fills.
+nc-guide-pharma-walkthrough-steps = 1. [color=#58e6d9]Brew the crude[/color] of your formula's drug along its route (see Brewing along a route). A seized sample is isolated at the extractor instead.
+    2. [color=#58e6d9]Extract[/color]: put the crude into the extraction station and activate it. You get a source canister of that drug, with a purity of its own. Empty the waste tank when it fills.
     3. [color=#58e6d9]Purify[/color] (optional): pass the canister through the purifier for higher purity at a cost in material, filters and time.
-    4. [color=#58e6d9]Synthesize[/color]: put the canister into the synthesizer, pick a formula, a production mode and how much material to use. The formula card shows which kinds it can be made from; a canister of another kind gives fewer doses or is refused. If the formula uses a stabilizer, put a stabilizer vial in the additive slot. The forecast shows doses, time and cost. Start production. You get a batch with its own code.
+    4. [color=#58e6d9]Synthesize[/color]: put the canister into the synthesizer, pick a formula, a production mode and how much material to use. A canister of another drug's extract is refused; a formula with two cores needs two canisters. If the formula uses a stabilizer, put a stabilizer vial in the additive slot. The forecast shows doses, time and cost. Start production. You get a batch with its own code.
     5. [color=#58e6d9]Treat[/color] (optional): put the pack into the sterile cabinet to raise sterility, or the formulation station to even out the mixing; both cost a little stability.
     6. [color=#58e6d9]Fill[/color] (optional): the filling station splits a pack into single-dose packs.
     7. [color=#58e6d9]Test[/color]: insert a spare pack into the QC analyzer and tick the tests you care about. Do not use a batch that fails.
@@ -247,7 +244,7 @@ nc-guide-pharma-build-tree = [head=2]The map[/head]
     • [color=#58e6d9]Kinetics[/color] — the concentration, and modifiers for peak, speed and duration.
     • [color=#58e6d9]Safety[/color] — modifiers that make the drug gentler.
     • [color=#58e6d9]Production[/color] — the production mode, and modifiers for stability, purity and masking.
-    The side panel lists what is chosen and what is still missing, what the pointed node does, and the [color=#58e6d9]materials[/color] of the chosen core: its raw material kind, the recipe of the substrate and the broth. At most two modifiers in all. Changing one thing at a time is the only way to tell what did what.
+    The side panel lists what is chosen and what is still missing, what the pointed node does, and the [color=#58e6d9]materials[/color] of the chosen core: its raw material and the route that brews it, as far as the laboratory knows it. At most two modifiers in all. Changing one thing at a time is the only way to tell what did what.
 nc-guide-pharma-build-cores = [head=2]One core or two, and new compounds[/head]
     A core is a compound the laboratory has identified. With two cores each is delivered at 60% of the concentration, the pair is 25% more toxic than a single one, and the raw material must suit both; the yield is the worse of the two. Two cores are a choice with a price, not an upgrade.
     New compounds are [color=#58e6d9]invented[/color] on the second tab of the console. Put a beaker with reagents into the console, take two or three [color=#58e6d9]ingredients[/color] and make the compound: 5 units of each are used up. What an ingredient leans towards (pain relief, sedation, stimulation, fighting bacteria, immune suppression, clearing toxins), how strong it is and how harmful, you read by pointing at it. The result follows from the ingredients alone: ingredients that pull the same way make a stronger compound that needs less of it; ones that pull apart, or are harmful, narrow the safe window; charcoal leans towards nothing and takes harm away. The same ingredients always make the same compound, so a good recipe can be written down and repeated.
@@ -267,12 +264,12 @@ nc-guide-pharma-build-chip = [head=2]The research chip[/head]
 guide-entry-nc-pharma-advanced = Complexity, fight compounds and invention
 nc-guide-pharma-advanced-h = [head=1]Complexity, fight compounds and invention[/head]
 nc-guide-pharma-advanced-tiers = [head=2]The stronger the effect, the harder the brew[/head]
-    Every compound has a [color=#58e6d9]complexity tier[/color] from 1 to 4. The synthesis station shows it with the formula and refuses a batch it cannot make.
-    {""}[color=#58e6d9]Tier 1[/color] — basic: any feedstock will do.
-    {""}[color=#58e6d9]Tier 2[/color] — the feedstock must be at least 85% pure.
-    {""}[color=#58e6d9]Tier 3[/color] — at least 93% pure, and 4 units of [color=#58e6d9]reaction catalyst[/color] in the additive vial.
-    {""}[color=#58e6d9]Tier 4[/color] — at least 97% pure, 5 units of catalyst and 5 units of [color=#58e6d9]stabilizer[/color] in the additive vial.
-    Neural restoratives, synthetic blood, combat stimulants, regenerative nanites and Black Lace sit at the top; field painkillers, antitoxins and Boost at the bottom.
+    Every drug has a [color=#58e6d9]complexity tier[/color] from 1 to 4. It sets the length of the route and the extract purity the synthesizer asks for. The synthesis station shows the tier next to the formula and does not start a batch it cannot make.
+    {""}[color=#58e6d9]Tier 1[/color]: one or two steps from ordinary medicines; extract of any purity will do.
+    {""}[color=#58e6d9]Tier 2[/color]: three or four steps, one intermediate; extract purity at least 85%.
+    {""}[color=#58e6d9]Tier 3[/color]: five or six steps, two intermediates and a catalyst, narrow windows; purity at least 93%.
+    {""}[color=#58e6d9]Tier 4[/color]: seven to nine steps, rare stock, a flammable step, a centrifuge or electrolysis; purity at least 97%.
+    At the top are the combat stimulant, the reflex booster, Black Lace, regenerative nanites and combined neural support; at the bottom field analgesics, antitoxins and Boost.
 nc-guide-pharma-advanced-body = [head=2]Pulse, pressure and overdose[/head]
     Compounds move the [color=#58e6d9]heart rate[/color] and [color=#58e6d9]blood pressure[/color] the diagnostics show. A heart slowed by a heavy depressant pumps less blood; a heart pushed too fast can fall into a [color=#58e6d9]shockable arrest[/color]: defibrillate, and the heart holds for half a minute after a successful shock.
     Each compound [color=#58e6d9]overdoses its own way[/color]: opioid-like painkillers and anaesthetics stop the breath, stimulants and vasopressors stop the heart, anticoagulants and vasodilators throw the body into shock, antibiotics and regeneratives wear out the liver and kidneys, highs and neural compounds bring seizures and psychosis.

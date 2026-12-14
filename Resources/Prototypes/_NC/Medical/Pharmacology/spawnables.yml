@@ -1,0 +1,707 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Ready-made drugs that mappers and admins can spawn: packs for every formula that had none, new patches, tablets,
+# combinations, street and combat compounds, and kits that hold a mix of them. Every pack is a real batch
+# (NCPharmaPrefilled), so it shows on scanners and QC like anything a lab makes.
+
+# --- New compounds ------------------------------------------------------------------------------------------
+
+# A mild wakefulness agent: alert without the crash or the habit of a real stimulant.
+- type: ncDrugProfile
+  id: NCDrugAlertness
+  category: Stimulant
+  tier: 1
+  feedstock: NCFeedstockAlertness
+  maximumConcentration: 20
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 0.75
+  therapeuticConcentration: 4
+  toxicConcentration: 11
+  clearancePerSecond: 0.02
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.6
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 0.6
+  heartRateDeltaAtTherapeutic: 8
+  bloodPressureDeltaAtTherapeutic: 4
+  arousalAtTherapeutic: 0.3
+  cardiacOutputMultiplierAtTherapeutic: 1.03
+  overdose:
+    respiratory: 0.2
+    cardiac: 1.0
+    neurological: 0.8
+    hepatic: 0.4
+    renal: 0.3
+
+# A street rage compound: the fist hits harder and pain stops mattering, but the hands shake and the aim goes.
+- type: ncDrugProfile
+  id: NCDrugBerserk
+  category: CombatStimulant
+  tier: 3
+  feedstock: NCFeedstockBerserk
+  dependence: NCDependenceStimulant
+  maximumConcentration: 25
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 1
+  therapeuticConcentration: 5
+  toxicConcentration: 11
+  clearancePerSecond: 0.035
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.5
+  kidneyClearanceFraction: 0.4
+  overdoseBurdenPerSecondAtMaximum: 1.5
+  heartRateDeltaAtTherapeutic: 32
+  bloodPressureDeltaAtTherapeutic: 16
+  analgesiaAtTherapeutic: 0.7
+  arousalAtTherapeutic: 0.5
+  meleeDamageMultiplierAtTherapeutic: 1.3
+  meleeAttackRateMultiplierAtTherapeutic: 1.1
+  staggerResistanceAtTherapeutic: 0.4
+  motorControlMultiplierAtTherapeutic: 0.8
+  gunSpreadMultiplierAtTherapeutic: 1.3
+  visualsAtTherapeutic:
+    TintRed: 0.3
+    Pulse: 0.2
+  hallucinationsPerMinuteAtTherapeutic:
+    Paranoia: 0.5
+  overdose:
+    respiratory: 0.4
+    cardiac: 2.2
+    neurological: 1.4
+    shock: 0.8
+    hepatic: 0.8
+    renal: 0.6
+    psychosis: 0.3
+
+# Sniper drops: a slow, steady heart and a still hand, at the price of slow feet.
+- type: ncDrugProfile
+  id: NCDrugSteadyHand
+  category: CombatStimulant
+  tier: 2
+  feedstock: NCFeedstockSteadyHand
+  maximumConcentration: 20
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 0.75
+  therapeuticConcentration: 4
+  toxicConcentration: 10
+  clearancePerSecond: 0.03
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.6
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 0.9
+  heartRateDeltaAtTherapeutic: -8
+  bloodPressureDeltaAtTherapeutic: -4
+  sedationAtTherapeutic: 0.05
+  gunSpreadMultiplierAtTherapeutic: 0.7
+  movementSpeedMultiplierAtTherapeutic: 0.9
+  overdose:
+    respiratory: 0.8
+    cardiac: 1.2
+    neurological: 1.0
+    hepatic: 0.5
+    renal: 0.4
+
+# Knockout gas: a breath of it puts a body down fast.
+- type: ncDrugProfile
+  id: NCDrugKnockout
+  category: Sedative
+  tier: 3
+  feedstock: NCFeedstockKnockout
+  maximumConcentration: 25
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 1
+  therapeuticConcentration: 5
+  toxicConcentration: 11
+  clearancePerSecond: 0.04
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.6
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 1.2
+  heartRateDeltaAtTherapeutic: -12
+  bloodPressureDeltaAtTherapeutic: -10
+  analgesiaAtTherapeutic: 0.3
+  sedationAtTherapeutic: 0.95
+  anesthesiaAtTherapeutic: 0.6
+  motorControlMultiplierAtTherapeutic: 0.2
+  respiratoryTransferMultiplierAtTherapeutic: 0.8
+  overdose:
+    respiratory: 2.0
+    cardiac: 0.8
+    neurological: 1.4
+    shock: 0.8
+    hepatic: 0.6
+    renal: 0.5
+
+# --- New formulas -------------------------------------------------------------------------------------------
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaAnalgesicPatch
+  name: nc-pharma-formula-analgesic-patch
+  description: nc-pharma-formula-analgesic-patch-desc
+  version: 1
+  compound: NCDrugMaintenanceAnalgesic
+  deliveryForm: NCPharmaDeliveryPatch
+  targetConcentration: 10
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.9
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Prescription
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaAlertnessPatch
+  name: nc-pharma-formula-alertness-patch
+  description: nc-pharma-formula-alertness-patch-desc
+  version: 1
+  compound: NCDrugAlertness
+  deliveryForm: NCPharmaDeliveryPatch
+  targetConcentration: 7
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.9
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: FreeSale
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaAntibioticPatch
+  name: nc-pharma-formula-antibiotic-patch
+  description: nc-pharma-formula-antibiotic-patch-desc
+  version: 1
+  compound: NCDrugBroadAntibiotic
+  deliveryForm: NCPharmaDeliveryPatch
+  targetConcentration: 9
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.9
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Prescription
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaOralAntibiotic
+  name: nc-pharma-formula-oral-antibiotic
+  description: nc-pharma-formula-oral-antibiotic-desc
+  version: 1
+  compound: NCDrugBroadAntibiotic
+  deliveryForm: NCPharmaDeliveryOral
+  targetConcentration: 8
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.9
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Prescription
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaOralAntitoxin
+  name: nc-pharma-formula-oral-antitoxin
+  description: nc-pharma-formula-oral-antitoxin-desc
+  version: 1
+  compound: NCDrugAntitoxin
+  deliveryForm: NCPharmaDeliveryOral
+  targetConcentration: 8
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.9
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: FreeSale
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaOralSedative
+  name: nc-pharma-formula-oral-sedative
+  description: nc-pharma-formula-oral-sedative-desc
+  version: 1
+  compound: NCDrugSedative
+  deliveryForm: NCPharmaDeliveryOral
+  targetConcentration: 9
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.9
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Prescription
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaFieldHealer
+  name: nc-pharma-formula-field-healer
+  description: nc-pharma-formula-field-healer-desc
+  version: 1
+  compound: NCDrugTissueAccelerant
+  secondCompound: NCDrugMaintenanceAnalgesic
+  deliveryForm: NCPharmaDeliveryAutoinjector
+  targetConcentration: 8
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.8
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Prescription
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaSoberUp
+  name: nc-pharma-formula-sober-up
+  description: nc-pharma-formula-sober-up-desc
+  version: 1
+  compound: NCDrugAntitoxin
+  secondCompound: NCDrugStimulantReversal
+  deliveryForm: NCPharmaDeliveryAutoinjector
+  targetConcentration: 7
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.85
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Prescription
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaBerserk
+  name: nc-pharma-formula-berserk
+  description: nc-pharma-formula-berserk-desc
+  version: 1
+  compound: NCDrugBerserk
+  deliveryForm: NCPharmaDeliveryAutoinjector
+  targetConcentration: 5
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.75
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Controlled
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaSteadyHand
+  name: nc-pharma-formula-steady-hand
+  description: nc-pharma-formula-steady-hand-desc
+  version: 1
+  compound: NCDrugSteadyHand
+  deliveryForm: NCPharmaDeliverySublingual
+  targetConcentration: 5
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.85
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Controlled
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaKnockout
+  name: nc-pharma-formula-knockout
+  description: nc-pharma-formula-knockout-desc
+  version: 1
+  compound: NCDrugKnockout
+  deliveryForm: NCPharmaDeliveryInhaled
+  targetConcentration: 6
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.8
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Controlled
+
+# --- Packs for formulas that had none ----------------------------------------------------------------------
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCSyringeCombatStimulant
+  suffix: combat stimulant
+  components:
+  - type: Sprite
+    state: microstimpen
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCombatStimulant
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCSyringeReflexBooster
+  suffix: reflex booster
+  components:
+  - type: Sprite
+    state: dexpen
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaReflexBooster
+
+- type: entity
+  parent: NCPharmaIvBag
+  id: NCPharmaPackDermalHardener
+  suffix: dermal hardener
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaDermalHardener
+
+- type: entity
+  parent: NCPharmaGelTube
+  id: NCPharmaPackTissueAccelerant
+  suffix: tissue accelerant gel
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaTissueAccelerant
+    doses: 3
+
+- type: entity
+  parent: NCPharmaIvBag
+  id: NCPharmaPackOrganRestorative
+  suffix: organ restorative
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaOrganRestorative
+
+- type: entity
+  parent: NCPharmaIvBag
+  id: NCPharmaPackRegenerativeNanites
+  suffix: regenerative nanites
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaRegenerativeNanites
+
+- type: entity
+  parent: NCPharmaIvBag
+  id: NCPharmaPackImplantServiceGel
+  suffix: implant service gel
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaImplantServiceGel
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCSyringeCyberwareCoolant
+  suffix: cyberware coolant
+  components:
+  - type: Sprite
+    state: bicpen
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCyberwareCoolant
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCSyringeEuphoric
+  suffix: clinical euphoric
+  components:
+  - type: Sprite
+    state: penacid
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaEuphoric
+
+- type: entity
+  parent: NCPharmaPillBottle
+  id: NCPharmaPackSocial
+  suffix: social stimulant
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSocial
+    doses: 4
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCSyringeX17
+  suffix: NC-X17
+  components:
+  - type: Sprite
+    state: punctpen
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaX17
+
+- type: entity
+  parent: NCPharmaPillBottle
+  id: NCPharmaPackToxinHepatic
+  suffix: hepatotoxin
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinHepatic
+    doses: 2
+
+- type: entity
+  parent: NCPharmaPillBottle
+  id: NCPharmaPackToxinCardiac
+  suffix: cardiotoxin
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinCardiac
+    doses: 2
+
+- type: entity
+  parent: NCPharmaInhaler
+  id: NCPharmaPackToxinNeural
+  suffix: neurotoxin
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinNeural
+    doses: 2
+
+- type: entity
+  parent: NCPharmaInhaler
+  id: NCPharmaPackToxinOcular
+  suffix: oculotoxin
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinOcular
+    doses: 2
+
+- type: entity
+  parent: NCPharmaIvBag
+  id: NCPharmaPackCombinedNeuralSupport
+  suffix: combined neural support
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCombinedNeuralSupport
+
+# --- Packs of the new formulas ------------------------------------------------------------------------------
+
+- type: entity
+  parent: NCPharmaPatchBox
+  id: NCPharmaPackAnalgesicPatch
+  suffix: analgesic patches
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAnalgesicPatch
+    doses: 4
+
+- type: entity
+  parent: NCPharmaPatchBox
+  id: NCPharmaPackAlertnessPatch
+  suffix: alertness patches
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAlertnessPatch
+    doses: 4
+
+- type: entity
+  parent: NCPharmaPatchBox
+  id: NCPharmaPackAntibioticPatch
+  suffix: antibiotic patches
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAntibioticPatch
+    doses: 4
+
+- type: entity
+  parent: NCPharmaPillBottle
+  id: NCPharmaPackOralAntibiotic
+  suffix: antibiotic tablets
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaOralAntibiotic
+    doses: 6
+
+- type: entity
+  parent: NCPharmaPillBottle
+  id: NCPharmaPackOralAntitoxin
+  suffix: antitoxin tablets
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaOralAntitoxin
+    doses: 6
+
+- type: entity
+  parent: NCPharmaPillBottle
+  id: NCPharmaPackOralSedative
+  suffix: sedative tablets
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaOralSedative
+    doses: 6
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCSyringeFieldHealer
+  suffix: field healer
+  components:
+  - type: Sprite
+    state: dermpen
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaFieldHealer
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCSyringeSoberUp
+  suffix: sober-up
+  components:
+  - type: Sprite
+    state: salpen
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSoberUp
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCStreetBerserk
+  suffix: street drug
+  components:
+  - type: Sprite
+    state: pyrapen
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBerserk
+    profile: NCPharmaProductionStreet
+    sterility: 0.7
+    mixing: 0.75
+
+- type: entity
+  parent: NCPharmaStrip
+  id: NCPharmaPackSteadyHand
+  suffix: steady hand drops
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSteadyHand
+    doses: 3
+
+- type: entity
+  parent: NCPharmaInhaler
+  id: NCPharmaPackKnockout
+  suffix: knockout gas
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaKnockout
+    doses: 2
+
+# --- Kits ---------------------------------------------------------------------------------------------------
+
+# A field medic's satchel: stop the bleeding, kill the pain, keep them breathing until the clinic.
+- type: entity
+  parent: ClothingBackpackSatchelMedical
+  id: NCPharmaKitTraumaField
+  suffix: field drug kit
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: NCSyringeTraumaAnalgesic
+          amount: 3
+        - id: NCSyringeProcoagulant
+          amount: 3
+        - id: NCSyringeFieldHealer
+          amount: 2
+        - id: NCSyringeRespiratoryStimulant
+        - id: NCSyringeVasopressor
+        - id: NCSyringeSoberUp
+        - id: NCPharmaPackAnalgesicPatch
+        - id: NCPharmaPackOralAntibiotic
+        - id: NCSyringeSyntheticOxygenCarrier
+        - id: Gauze
+          amount: 2
+        - id: Tourniquet
+
+# A Militech field case: what a squad takes into a fight.
+- type: entity
+  parent: MedkitCombat
+  id: NCPharmaKitMilitech
+  suffix: Militech combat drugs
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: NCSyringeCombatStimulant
+          amount: 2
+        - id: NCSyringeReflexBooster
+          amount: 2
+        - id: NCSyringeTraumaAnalgesic
+          amount: 2
+        - id: NCSyringeProcoagulant
+          amount: 2
+
+# A Biotechnica clinical case: regeneration, implant care and one sample that is not on any formulary.
+- type: entity
+  parent: BriefcaseBrown
+  id: NCPharmaKitBiotechnica
+  suffix: Biotechnica clinical drugs
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: NCPharmaPackRegenerativeNanites
+        - id: NCPharmaPackOrganRestorative
+        - id: NCPharmaPackTissueAccelerant
+          amount: 2
+        - id: NCPharmaPackImplantServiceGel
+        - id: NCPharmaPackCombinedNeuralSupport
+        - id: NCSyringeImmunosuppressant
+        - id: NCSyringeCyberwareCoolant
+          amount: 2
+        - id: NCSyringeX17
+
+# A street dealer's case.
+- type: entity
+  parent: BriefcaseBrown
+  id: NCPharmaKitStreetDealer
+  suffix: street dealer stash
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: NCStreetBlackLace
+          amount: 2
+        - id: NCStreetSynthcoke
+          amount: 2
+        - id: NCStreetGlitter
+          amount: 2
+        - id: NCStreetBlueGlass
+          amount: 2
+        - id: NCStreetBoost
+          amount: 2
+        - id: NCStreetSmash
+          amount: 2
+        - id: NCStreetBerserk
+        - id: NCPharmaPackSocial
+
+# A poisoner's case.
+- type: entity
+  parent: BriefcaseBrown
+  id: NCPharmaKitPoisoner
+  suffix: poisoner's case
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: NCPharmaPackToxinHepatic
+        - id: NCPharmaPackToxinCardiac
+        - id: NCPharmaPackToxinNeural
+        - id: NCPharmaPackToxinOcular
+        - id: NCPharmaPackKnockout
+          amount: 2
+        - id: NCPharmaPackSteadyHand
+
+# --- Admin full restore -------------------------------------------------------------------------------------
+# "Elderly Rabbi": a spawn-only autoinjector for admins. Every effect sits at the limit
+# NCPharmacologySystem.ValidateDrug allows, with no overdose, and once a dose has acted for 20 seconds the body gets a
+# clinic autodoc's full treatment. The compound is AdminOnly (never a lab core) and the formula Banned (no
+# synthesizer makes it).
+
+- type: ncDrugProfile
+  id: NCDrugAdminFullRestore
+  category: Regenerative
+  tier: 4
+  adminOnly: true
+  fullRestoreAfter: 20
+  maximumConcentration: 100
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 0.5
+  therapeuticConcentration: 5
+  toxicConcentration: 90
+  clearancePerSecond: 0.002
+  baselineClearanceFraction: 0.4
+  liverClearanceFraction: 0.3
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 0
+  woundHealingMultiplierAtTherapeutic: 8
+  organRepairPerSecondAtTherapeutic: 0.02
+  cyberwareRepairPerSecondAtTherapeutic: 0.02
+  bleedingMultiplierAtTherapeutic: 0
+  toxinRecoveryPerSecondAtTherapeutic: 2
+  oxygenCarrierContributionAtTherapeutic: 1
+  analgesiaAtTherapeutic: 1
+  antibioticPowerAtTherapeutic: 1
+  rhythmStabilityAtTherapeutic: 1
+  humanityRecoveryPerSecondAtTherapeutic: 0.033333334
+  crisisSuppressionPerSecondAtTherapeutic: 1
+  incomingTraumaMultiplierAtTherapeutic: 0.3
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaAdminFullRestore
+  name: nc-pharma-formula-admin-full-restore
+  description: nc-pharma-formula-admin-full-restore-desc
+  version: 1
+  compound: NCDrugAdminFullRestore
+  deliveryForm: NCPharmaDeliveryAutoinjector
+  targetConcentration: 6
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 1
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Banned
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCAdminInjectorFullRestore
+  suffix: Admin, full restore
+  components:
+  - type: Sprite
+    state: atropen
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAdminFullRestore
+    inputPurity: 1
+    sterility: 1
+    mixing: 1

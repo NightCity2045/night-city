@@ -4,6 +4,7 @@
 
 #nullable enable annotations
 
+using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared._NC.Medical.Pharmacology;
@@ -51,9 +52,9 @@ public sealed class NCPharmaFeedstockTest : GameTest
         var vasopressor = _prototypes.Index(Vasopressor);
         Assert.Multiple(() =>
         {
-            Assert.That(NCPharmaBatchMath.FeedstockYield(vasopressor, "NCFeedstockCardio"), Is.EqualTo(1f));
-            Assert.That(NCPharmaBatchMath.FeedstockYield(vasopressor, "NCFeedstockNeuro"), Is.EqualTo(0.6f));
-            Assert.That(NCPharmaBatchMath.FeedstockYield(vasopressor, "NCFeedstockMicrobial"), Is.EqualTo(0f));
+            Assert.That(NCPharmaBatchMath.FeedstockYield(vasopressor, "NCFeedstockVasopressor"), Is.EqualTo(1f));
+            Assert.That(NCPharmaBatchMath.FeedstockYield(vasopressor, "NCFeedstockVasodilator"), Is.EqualTo(0f),
+                "each drug is made only from its own extract");
             Assert.That(NCPharmaBatchMath.FeedstockYield(vasopressor, null), Is.EqualTo(0f));
         });
     }
@@ -62,7 +63,12 @@ public sealed class NCPharmaFeedstockTest : GameTest
     [RunOnSide(Side.Server)]
     public void EveryFeedstockCanBeBrewed()
     {
+        var reactions = _prototypes.EnumeratePrototypes<Content.Shared.Chemistry.Reaction.ReactionPrototype>().ToList();
         foreach (var feedstock in _prototypes.EnumeratePrototypes<NCPharmaFeedstockPrototype>())
-            Assert.That(_prototypes.HasIndex(feedstock.Broth), $"{feedstock.ID}: no broth reagent");
+        {
+            Assert.That(_prototypes.HasIndex(feedstock.Broth), $"{feedstock.ID}: no crude reagent");
+            Assert.That(reactions.Any(reaction => reaction.Products.ContainsKey(feedstock.Broth)),
+                $"{feedstock.ID}: no route ends in its crude");
+        }
     }
 }

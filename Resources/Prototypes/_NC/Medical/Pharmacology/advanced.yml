@@ -8,8 +8,8 @@
 - type: ncDrugProfile
   id: NCDrugReflexBooster
   category: CombatStimulant
-  tier: 3
-  feedstock: NCFeedstockNeuro
+  tier: 4
+  feedstock: NCFeedstockReflexBooster
   dependence: NCDependenceStimulant
   maximumConcentration: 25
   removalConcentration: 0.05
@@ -40,8 +40,8 @@
 - type: ncDrugProfile
   id: NCDrugCombatStimulant
   category: CombatStimulant
-  tier: 3
-  feedstock: NCFeedstockCardio
+  tier: 4
+  feedstock: NCFeedstockCombatStimulant
   dependence: NCDependenceStimulant
   maximumConcentration: 25
   removalConcentration: 0.05
@@ -74,7 +74,7 @@
   id: NCDrugDermalHardener
   category: CombatStimulant
   tier: 3
-  feedstock: NCFeedstockImmune
+  feedstock: NCFeedstockDermalHardener
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -101,7 +101,7 @@
   id: NCDrugTissueAccelerant
   category: Regenerative
   tier: 2
-  feedstock: NCFeedstockImmune
+  feedstock: NCFeedstockTissueAccelerant
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -125,7 +125,7 @@
   id: NCDrugOrganRestorative
   category: Regenerative
   tier: 3
-  feedstock: NCFeedstockHemato
+  feedstock: NCFeedstockOrganRestorative
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -150,7 +150,7 @@
   id: NCDrugRegenerativeNanites
   category: Regenerative
   tier: 4
-  feedstock: NCFeedstockImmune
+  feedstock: NCFeedstockRegenerativeNanites
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -178,7 +178,7 @@
   id: NCDrugImplantServiceGel
   category: CyberwareService
   tier: 3
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockImplantServiceGel
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -202,7 +202,7 @@
   id: NCDrugToxinHepatic
   category: Toxicant
   tier: 2
-  feedstock: NCFeedstockMicrobial
+  feedstock: NCFeedstockToxinHepatic
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -227,7 +227,7 @@
   id: NCDrugToxinOcular
   category: Toxicant
   tier: 2
-  feedstock: NCFeedstockMicrobial
+  feedstock: NCFeedstockToxinOcular
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -252,7 +252,7 @@
   id: NCDrugToxinCardiac
   category: Toxicant
   tier: 3
-  feedstock: NCFeedstockCardio
+  feedstock: NCFeedstockToxinCardiac
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -279,7 +279,7 @@
   id: NCDrugToxinNeural
   category: Toxicant
   tier: 3
-  feedstock: NCFeedstockNeuro
+  feedstock: NCFeedstockToxinNeural
   maximumConcentration: 25
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -453,8 +453,8 @@
 - type: ncDrugProfile
   id: NCDrugCyberwareCoolant
   category: CyberwareService
-  tier: 2
-  feedstock: NCFeedstockHemato
+  tier: 1
+  feedstock: NCFeedstockCyberwareCoolant
   overdose:
     respiratory: 0.6
     cardiac: 1.2

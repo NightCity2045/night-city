@@ -210,6 +210,8 @@ namespace Content.Shared.Chemistry.Reaction
                 $"Chemical reaction {reaction.ID:reaction} occurred with strength {unitReactions:strength} on entity {ToPrettyString(soln):metabolizer} at Pos:{(posFound ? $"{gridPos:coordinates}" : "[Grid or Map not Found]")}");
 
             _entityEffects.ApplyEffects(soln, reaction.Effects, unitReactions);
+            var ncOccurred = new Content.Shared._NC.Medical.Pharmacology.Batch.NCReactionOccurredEvent(soln, reaction); // NC
+            RaiseLocalEvent(ref ncOccurred); // NC
 
             // Someday, some brave soul will thread through an optional actor
             // argument in from every call of OnReaction up, all just to pass

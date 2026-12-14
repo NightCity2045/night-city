@@ -1,0 +1,3765 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Drugs are made by hand from ordinary chemistry: elements from the dispenser, simple reagents and ordinary medicines
+# react into shared intermediates, the intermediates meet in the crude of one drug, and the extractor refines that crude
+# into the source canister the synthesizer draws from. Every step has its own temperature window; above it what was made
+# decays into murk, and some steps flare up or give off gas. By-products have to be taken out between steps: acid sludge
+# eats organic matter once warm, toxic residue (NCPharmaSludge) follows the crude into the batch as contamination, water
+# only dilutes. None of these reagents or reactions show in the guidebook: the group NCPharma is not listed there and the
+# reagent guide skips reactions that touch it. Check new recipes against the game's other reactions with
+# Tools/_NC/Pharma/check_routes.py.
+
+# --- By-products ----------------------------------------------------------------------------------------------
+
+- type: reagent
+  id: NCPharmaAcidSludge
+  name: reagent-name-nc-pharma-acid-sludge
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-acid-sludge
+  physicalDesc: reagent-physical-desc-murky
+  flavor: bitter
+  color: "#B8B040"
+
+- type: reagent
+  id: NCPharmaMurk
+  name: reagent-name-nc-pharma-murk
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-murk
+  physicalDesc: reagent-physical-desc-murky
+  flavor: bitter
+  color: "#4A4038"
+
+# --- Intermediates ------------------------------------------------------------------------------------------
+
+- type: reagent
+  id: NCPharmaAmineBase
+  name: reagent-name-nc-pharma-amine-base
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-amine-base
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#C9B98A"
+
+- type: reagent
+  id: NCPharmaAromaticRing
+  name: reagent-name-nc-pharma-aromatic-ring
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-aromatic-ring
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#D8C25A"
+
+- type: reagent
+  id: NCPharmaAlkaloidScaffold
+  name: reagent-name-nc-pharma-alkaloid-scaffold
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-alkaloid-scaffold
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#B48A4A"
+
+- type: reagent
+  id: NCPharmaPeptideChain
+  name: reagent-name-nc-pharma-peptide-chain
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-peptide-chain
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E2B7A0"
+
+- type: reagent
+  id: NCPharmaEnzymeConcentrate
+  name: reagent-name-nc-pharma-enzyme-concentrate
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-enzyme-concentrate
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#D9A066"
+
+- type: reagent
+  id: NCPharmaSteroidScaffold
+  name: reagent-name-nc-pharma-steroid-scaffold
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-steroid-scaffold
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#8E7A55"
+
+- type: reagent
+  id: NCPharmaHemeComplex
+  name: reagent-name-nc-pharma-heme-complex
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-heme-complex
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#7A1F26"
+
+- type: reagent
+  id: NCPharmaCardioactiveCore
+  name: reagent-name-nc-pharma-cardioactive-core
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-cardioactive-core
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#C2455A"
+
+- type: reagent
+  id: NCPharmaVascularModulator
+  name: reagent-name-nc-pharma-vascular-modulator
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-vascular-modulator
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#B85C7A"
+
+- type: reagent
+  id: NCPharmaNeuroactiveBase
+  name: reagent-name-nc-pharma-neuroactive-base
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-neuroactive-base
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#8E6BB5"
+
+- type: reagent
+  id: NCPharmaSedativeBase
+  name: reagent-name-nc-pharma-sedative-base
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-sedative-base
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#6A7FB5"
+
+- type: reagent
+  id: NCPharmaOpioidBase
+  name: reagent-name-nc-pharma-opioid-base
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-opioid-base
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#A08870"
+
+- type: reagent
+  id: NCPharmaNutrientCulture
+  name: reagent-name-nc-pharma-nutrient-culture
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-nutrient-culture
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#A7B86A"
+
+- type: reagent
+  id: NCPharmaAntimicrobialConcentrate
+  name: reagent-name-nc-pharma-antimicrobial-concentrate
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-antimicrobial-concentrate
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#5FA14C"
+
+- type: reagent
+  id: NCPharmaChelateComplex
+  name: reagent-name-nc-pharma-chelate-complex
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-chelate-complex
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#5E9E8E"
+
+- type: reagent
+  id: NCPharmaImmuneModulator
+  name: reagent-name-nc-pharma-immune-modulator
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-immune-modulator
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#4A90B8"
+
+- type: reagent
+  id: NCPharmaSiliconCarrier
+  name: reagent-name-nc-pharma-silicon-carrier
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-silicon-carrier
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#9AA6B0"
+
+- type: reagent
+  id: NCPharmaStabilizedNanites
+  name: reagent-name-nc-pharma-stabilized-nanites
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-stabilized-nanites
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#B8C4CC"
+
+- type: reagent
+  id: NCPharmaStimulantBase
+  name: reagent-name-nc-pharma-stimulant-base
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-stimulant-base
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E07A4A"
+
+- type: reagent
+  id: NCPharmaAdrenalAccelerator
+  name: reagent-name-nc-pharma-adrenal-accelerator
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-adrenal-accelerator
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E0443A"
+
+- type: reagent
+  id: NCPharmaRegenerativeMatrix
+  name: reagent-name-nc-pharma-regenerative-matrix
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-regenerative-matrix
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#7FC79A"
+
+- type: reagent
+  id: NCPharmaNeuropeptideComplex
+  name: reagent-name-nc-pharma-neuropeptide-complex
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-neuropeptide-complex
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#A58BD6"
+
+- type: reagent
+  id: NCPharmaToxinBase
+  name: reagent-name-nc-pharma-toxin-base
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-toxin-base
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#6B8F3A"
+
+- type: reagent
+  id: NCPharmaPsychoactiveBase
+  name: reagent-name-nc-pharma-psychoactive-base
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-psychoactive-base
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#C16BD6"
+
+# --- Crude and refined drugs ------------------------------------------------------------------------------
+
+- type: reagent
+  id: NCPharmaCrudeTraumaAnalgesic
+  name: reagent-name-nc-pharma-crude-trauma-analgesic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-trauma-analgesic
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#C9A0DC"
+
+- type: reagent
+  id: NCPharmaRefinedTraumaAnalgesic
+  name: reagent-name-nc-pharma-refined-trauma-analgesic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-trauma-analgesic
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#C9A0DC"
+
+- type: reagent
+  id: NCPharmaCrudeMaintenanceAnalgesic
+  name: reagent-name-nc-pharma-crude-maintenance-analgesic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-maintenance-analgesic
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#B99BD0"
+
+- type: reagent
+  id: NCPharmaRefinedMaintenanceAnalgesic
+  name: reagent-name-nc-pharma-refined-maintenance-analgesic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-maintenance-analgesic
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#B99BD0"
+
+- type: reagent
+  id: NCPharmaCrudeSurgicalAnesthetic
+  name: reagent-name-nc-pharma-crude-surgical-anesthetic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-surgical-anesthetic
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#7F6FB0"
+
+- type: reagent
+  id: NCPharmaRefinedSurgicalAnesthetic
+  name: reagent-name-nc-pharma-refined-surgical-anesthetic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-surgical-anesthetic
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#7F6FB0"
+
+- type: reagent
+  id: NCPharmaCrudeSedative
+  name: reagent-name-nc-pharma-crude-sedative
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-sedative
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#6A7FB5"
+
+- type: reagent
+  id: NCPharmaRefinedSedative
+  name: reagent-name-nc-pharma-refined-sedative
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-sedative
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#6A7FB5"
+
+- type: reagent
+  id: NCPharmaCrudeKnockout
+  name: reagent-name-nc-pharma-crude-knockout
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-knockout
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#5B6A99"
+
+- type: reagent
+  id: NCPharmaRefinedKnockout
+  name: reagent-name-nc-pharma-refined-knockout
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-knockout
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#5B6A99"
+
+- type: reagent
+  id: NCPharmaCrudeStimulant
+  name: reagent-name-nc-pharma-crude-stimulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-stimulant
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#E0904A"
+
+- type: reagent
+  id: NCPharmaRefinedStimulant
+  name: reagent-name-nc-pharma-refined-stimulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-stimulant
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E0904A"
+
+- type: reagent
+  id: NCPharmaCrudeAlertness
+  name: reagent-name-nc-pharma-crude-alertness
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-alertness
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#E8B860"
+
+- type: reagent
+  id: NCPharmaRefinedAlertness
+  name: reagent-name-nc-pharma-refined-alertness
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-alertness
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E8B860"
+
+- type: reagent
+  id: NCPharmaCrudeX17
+  name: reagent-name-nc-pharma-crude-x17
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-x17
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#E8E8F0"
+
+- type: reagent
+  id: NCPharmaRefinedX17
+  name: reagent-name-nc-pharma-refined-x17
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-x17
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E8E8F0"
+
+- type: reagent
+  id: NCPharmaCrudeRespiratoryStimulant
+  name: reagent-name-nc-pharma-crude-respiratory-stimulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-respiratory-stimulant
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#7FB8E0"
+
+- type: reagent
+  id: NCPharmaRefinedRespiratoryStimulant
+  name: reagent-name-nc-pharma-refined-respiratory-stimulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-respiratory-stimulant
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#7FB8E0"
+
+- type: reagent
+  id: NCPharmaCrudeCombatStimulant
+  name: reagent-name-nc-pharma-crude-combat-stimulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-combat-stimulant
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#C8302A"
+
+- type: reagent
+  id: NCPharmaRefinedCombatStimulant
+  name: reagent-name-nc-pharma-refined-combat-stimulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-combat-stimulant
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#C8302A"
+
+- type: reagent
+  id: NCPharmaCrudeReflexBooster
+  name: reagent-name-nc-pharma-crude-reflex-booster
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-reflex-booster
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#E8D040"
+
+- type: reagent
+  id: NCPharmaRefinedReflexBooster
+  name: reagent-name-nc-pharma-refined-reflex-booster
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-reflex-booster
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E8D040"
+
+- type: reagent
+  id: NCPharmaCrudeBerserk
+  name: reagent-name-nc-pharma-crude-berserk
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-berserk
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#A0201A"
+
+- type: reagent
+  id: NCPharmaRefinedBerserk
+  name: reagent-name-nc-pharma-refined-berserk
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-berserk
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#A0201A"
+
+- type: reagent
+  id: NCPharmaCrudeDermalHardener
+  name: reagent-name-nc-pharma-crude-dermal-hardener
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-dermal-hardener
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#9A8A70"
+
+- type: reagent
+  id: NCPharmaRefinedDermalHardener
+  name: reagent-name-nc-pharma-refined-dermal-hardener
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-dermal-hardener
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#9A8A70"
+
+- type: reagent
+  id: NCPharmaCrudeSteadyHand
+  name: reagent-name-nc-pharma-crude-steady-hand
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-steady-hand
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#8AA0C0"
+
+- type: reagent
+  id: NCPharmaRefinedSteadyHand
+  name: reagent-name-nc-pharma-refined-steady-hand
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-steady-hand
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#8AA0C0"
+
+- type: reagent
+  id: NCPharmaCrudeBlackLace
+  name: reagent-name-nc-pharma-crude-black-lace
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-black-lace
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#2A2028"
+
+- type: reagent
+  id: NCPharmaRefinedBlackLace
+  name: reagent-name-nc-pharma-refined-black-lace
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-black-lace
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#2A2028"
+
+- type: reagent
+  id: NCPharmaCrudeVasopressor
+  name: reagent-name-nc-pharma-crude-vasopressor
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-vasopressor
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#C2455A"
+
+- type: reagent
+  id: NCPharmaRefinedVasopressor
+  name: reagent-name-nc-pharma-refined-vasopressor
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-vasopressor
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#C2455A"
+
+- type: reagent
+  id: NCPharmaCrudeVasodilator
+  name: reagent-name-nc-pharma-crude-vasodilator
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-vasodilator
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#D07A90"
+
+- type: reagent
+  id: NCPharmaRefinedVasodilator
+  name: reagent-name-nc-pharma-refined-vasodilator
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-vasodilator
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#D07A90"
+
+- type: reagent
+  id: NCPharmaCrudeAntiarrhythmic
+  name: reagent-name-nc-pharma-crude-antiarrhythmic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-antiarrhythmic
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#B04060"
+
+- type: reagent
+  id: NCPharmaRefinedAntiarrhythmic
+  name: reagent-name-nc-pharma-refined-antiarrhythmic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-antiarrhythmic
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#B04060"
+
+- type: reagent
+  id: NCPharmaCrudeProcoagulant
+  name: reagent-name-nc-pharma-crude-procoagulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-procoagulant
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#9B2D30"
+
+- type: reagent
+  id: NCPharmaRefinedProcoagulant
+  name: reagent-name-nc-pharma-refined-procoagulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-procoagulant
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#9B2D30"
+
+- type: reagent
+  id: NCPharmaCrudeAnticoagulant
+  name: reagent-name-nc-pharma-crude-anticoagulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-anticoagulant
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#C06070"
+
+- type: reagent
+  id: NCPharmaRefinedAnticoagulant
+  name: reagent-name-nc-pharma-refined-anticoagulant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-anticoagulant
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#C06070"
+
+- type: reagent
+  id: NCPharmaCrudeSyntheticOxygenCarrier
+  name: reagent-name-nc-pharma-crude-synthetic-oxygen-carrier
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-synthetic-oxygen-carrier
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#B02030"
+
+- type: reagent
+  id: NCPharmaRefinedSyntheticOxygenCarrier
+  name: reagent-name-nc-pharma-refined-synthetic-oxygen-carrier
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-synthetic-oxygen-carrier
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#B02030"
+
+- type: reagent
+  id: NCPharmaCrudeBroadAntibiotic
+  name: reagent-name-nc-pharma-crude-broad-antibiotic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-broad-antibiotic
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#5FA14C"
+
+- type: reagent
+  id: NCPharmaRefinedBroadAntibiotic
+  name: reagent-name-nc-pharma-refined-broad-antibiotic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-broad-antibiotic
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#5FA14C"
+
+- type: reagent
+  id: NCPharmaCrudeGramPositiveAntibiotic
+  name: reagent-name-nc-pharma-crude-gram-positive-antibiotic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-gram-positive-antibiotic
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#4F914C"
+
+- type: reagent
+  id: NCPharmaRefinedGramPositiveAntibiotic
+  name: reagent-name-nc-pharma-refined-gram-positive-antibiotic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-gram-positive-antibiotic
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#4F914C"
+
+- type: reagent
+  id: NCPharmaCrudeGramNegativeAntibiotic
+  name: reagent-name-nc-pharma-crude-gram-negative-antibiotic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-gram-negative-antibiotic
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#6FB16C"
+
+- type: reagent
+  id: NCPharmaRefinedGramNegativeAntibiotic
+  name: reagent-name-nc-pharma-refined-gram-negative-antibiotic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-gram-negative-antibiotic
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#6FB16C"
+
+- type: reagent
+  id: NCPharmaCrudeAntitoxin
+  name: reagent-name-nc-pharma-crude-antitoxin
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-antitoxin
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#4AB07A"
+
+- type: reagent
+  id: NCPharmaRefinedAntitoxin
+  name: reagent-name-nc-pharma-refined-antitoxin
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-antitoxin
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#4AB07A"
+
+- type: reagent
+  id: NCPharmaCrudeSedationReversal
+  name: reagent-name-nc-pharma-crude-sedation-reversal
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-sedation-reversal
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#E0C070"
+
+- type: reagent
+  id: NCPharmaRefinedSedationReversal
+  name: reagent-name-nc-pharma-refined-sedation-reversal
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-sedation-reversal
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E0C070"
+
+- type: reagent
+  id: NCPharmaCrudeStimulantReversal
+  name: reagent-name-nc-pharma-crude-stimulant-reversal
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-stimulant-reversal
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#7090C0"
+
+- type: reagent
+  id: NCPharmaRefinedStimulantReversal
+  name: reagent-name-nc-pharma-refined-stimulant-reversal
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-stimulant-reversal
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#7090C0"
+
+- type: reagent
+  id: NCPharmaCrudeImmunosuppressant
+  name: reagent-name-nc-pharma-crude-immunosuppressant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-immunosuppressant
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#4A90B8"
+
+- type: reagent
+  id: NCPharmaRefinedImmunosuppressant
+  name: reagent-name-nc-pharma-refined-immunosuppressant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-immunosuppressant
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#4A90B8"
+
+- type: reagent
+  id: NCPharmaCrudeTissueAccelerant
+  name: reagent-name-nc-pharma-crude-tissue-accelerant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-tissue-accelerant
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#7FC79A"
+
+- type: reagent
+  id: NCPharmaRefinedTissueAccelerant
+  name: reagent-name-nc-pharma-refined-tissue-accelerant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-tissue-accelerant
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#7FC79A"
+
+- type: reagent
+  id: NCPharmaCrudeOrganRestorative
+  name: reagent-name-nc-pharma-crude-organ-restorative
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-organ-restorative
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#C07A6A"
+
+- type: reagent
+  id: NCPharmaRefinedOrganRestorative
+  name: reagent-name-nc-pharma-refined-organ-restorative
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-organ-restorative
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#C07A6A"
+
+- type: reagent
+  id: NCPharmaCrudeRegenerativeNanites
+  name: reagent-name-nc-pharma-crude-regenerative-nanites
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-regenerative-nanites
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#B8C4CC"
+
+- type: reagent
+  id: NCPharmaRefinedRegenerativeNanites
+  name: reagent-name-nc-pharma-refined-regenerative-nanites
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-regenerative-nanites
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#B8C4CC"
+
+- type: reagent
+  id: NCPharmaCrudeCyberwareCoolant
+  name: reagent-name-nc-pharma-crude-cyberware-coolant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-cyberware-coolant
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#80D0F0"
+
+- type: reagent
+  id: NCPharmaRefinedCyberwareCoolant
+  name: reagent-name-nc-pharma-refined-cyberware-coolant
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-cyberware-coolant
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#80D0F0"
+
+- type: reagent
+  id: NCPharmaCrudeImplantServiceGel
+  name: reagent-name-nc-pharma-crude-implant-service-gel
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-implant-service-gel
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#A0B0C0"
+
+- type: reagent
+  id: NCPharmaRefinedImplantServiceGel
+  name: reagent-name-nc-pharma-refined-implant-service-gel
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-implant-service-gel
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#A0B0C0"
+
+- type: reagent
+  id: NCPharmaCrudeNeuralStabilizer
+  name: reagent-name-nc-pharma-crude-neural-stabilizer
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-neural-stabilizer
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#8E6BB5"
+
+- type: reagent
+  id: NCPharmaRefinedNeuralStabilizer
+  name: reagent-name-nc-pharma-refined-neural-stabilizer
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-neural-stabilizer
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#8E6BB5"
+
+- type: reagent
+  id: NCPharmaCrudeNeuralRestorative
+  name: reagent-name-nc-pharma-crude-neural-restorative
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-neural-restorative
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#A58BD6"
+
+- type: reagent
+  id: NCPharmaRefinedNeuralRestorative
+  name: reagent-name-nc-pharma-refined-neural-restorative
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-neural-restorative
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#A58BD6"
+
+- type: reagent
+  id: NCPharmaCrudeCombinedNeuralSupport
+  name: reagent-name-nc-pharma-crude-combined-neural-support
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-combined-neural-support
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#B49BE6"
+
+- type: reagent
+  id: NCPharmaRefinedCombinedNeuralSupport
+  name: reagent-name-nc-pharma-refined-combined-neural-support
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-combined-neural-support
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#B49BE6"
+
+- type: reagent
+  id: NCPharmaCrudeSynthcoke
+  name: reagent-name-nc-pharma-crude-synthcoke
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-synthcoke
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#F0F0F0"
+
+- type: reagent
+  id: NCPharmaRefinedSynthcoke
+  name: reagent-name-nc-pharma-refined-synthcoke
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-synthcoke
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#F0F0F0"
+
+- type: reagent
+  id: NCPharmaCrudeGlitter
+  name: reagent-name-nc-pharma-crude-glitter
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-glitter
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#F0B0F0"
+
+- type: reagent
+  id: NCPharmaRefinedGlitter
+  name: reagent-name-nc-pharma-refined-glitter
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-glitter
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#F0B0F0"
+
+- type: reagent
+  id: NCPharmaCrudeBlueGlass
+  name: reagent-name-nc-pharma-crude-blue-glass
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-blue-glass
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#4A6AE0"
+
+- type: reagent
+  id: NCPharmaRefinedBlueGlass
+  name: reagent-name-nc-pharma-refined-blue-glass
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-blue-glass
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#4A6AE0"
+
+- type: reagent
+  id: NCPharmaCrudeBoost
+  name: reagent-name-nc-pharma-crude-boost
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-boost
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#E0A040"
+
+- type: reagent
+  id: NCPharmaRefinedBoost
+  name: reagent-name-nc-pharma-refined-boost
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-boost
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#E0A040"
+
+- type: reagent
+  id: NCPharmaCrudeSmash
+  name: reagent-name-nc-pharma-crude-smash
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-smash
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#A08060"
+
+- type: reagent
+  id: NCPharmaRefinedSmash
+  name: reagent-name-nc-pharma-refined-smash
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-smash
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#A08060"
+
+- type: reagent
+  id: NCPharmaCrudeEuphoric
+  name: reagent-name-nc-pharma-crude-euphoric
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-euphoric
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#F090B0"
+
+- type: reagent
+  id: NCPharmaRefinedEuphoric
+  name: reagent-name-nc-pharma-refined-euphoric
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-euphoric
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#F090B0"
+
+- type: reagent
+  id: NCPharmaCrudeSocial
+  name: reagent-name-nc-pharma-crude-social
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-social
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#F0C080"
+
+- type: reagent
+  id: NCPharmaRefinedSocial
+  name: reagent-name-nc-pharma-refined-social
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-social
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#F0C080"
+
+- type: reagent
+  id: NCPharmaCrudeToxinHepatic
+  name: reagent-name-nc-pharma-crude-toxin-hepatic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-toxin-hepatic
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#6B8F3A"
+
+- type: reagent
+  id: NCPharmaRefinedToxinHepatic
+  name: reagent-name-nc-pharma-refined-toxin-hepatic
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-toxin-hepatic
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#6B8F3A"
+
+- type: reagent
+  id: NCPharmaCrudeToxinOcular
+  name: reagent-name-nc-pharma-crude-toxin-ocular
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-toxin-ocular
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#5B7F4A"
+
+- type: reagent
+  id: NCPharmaRefinedToxinOcular
+  name: reagent-name-nc-pharma-refined-toxin-ocular
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-toxin-ocular
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#5B7F4A"
+
+- type: reagent
+  id: NCPharmaCrudeToxinCardiac
+  name: reagent-name-nc-pharma-crude-toxin-cardiac
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-toxin-cardiac
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#7B6F3A"
+
+- type: reagent
+  id: NCPharmaRefinedToxinCardiac
+  name: reagent-name-nc-pharma-refined-toxin-cardiac
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-toxin-cardiac
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#7B6F3A"
+
+- type: reagent
+  id: NCPharmaCrudeToxinNeural
+  name: reagent-name-nc-pharma-crude-toxin-neural
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-crude-toxin-neural
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#4B6F3A"
+
+- type: reagent
+  id: NCPharmaRefinedToxinNeural
+  name: reagent-name-nc-pharma-refined-toxin-neural
+  group: NCPharma
+  desc: reagent-desc-nc-pharma-refined-toxin-neural
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#4B6F3A"
+
+# --- Intermediate reactions -------------------------------------------------------------------------------
+
+- type: reaction
+  id: NCPharmaMakeAmineBase
+  minTemp: 320
+  maxTemp: 345
+  reactants:
+    Ammonia:
+      amount: 2
+    Carbon:
+      amount: 1
+    Phosphorus:
+      amount: 1
+  products:
+    NCPharmaAmineBase: 3
+
+- type: reaction
+  id: NCPharmaMakeAromaticRing
+  minTemp: 340
+  maxTemp: 360
+  reactants:
+    Phenol:
+      amount: 2
+    Chlorine:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+  products:
+    NCPharmaAromaticRing: 2
+    NCPharmaAcidSludge: 1
+
+- type: reaction
+  id: NCPharmaMakeAlkaloidScaffold
+  minTemp: 350
+  maxTemp: 370
+  reactants:
+    NCPharmaAmineBase:
+      amount: 2
+    NCPharmaAromaticRing:
+      amount: 1
+    Phosphorus:
+      amount: 1
+    Iron:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaAlkaloidScaffold: 2
+    NCPharmaSludge: 1
+
+- type: reaction
+  id: NCPharmaMakePeptideChain
+  requiredMixerCategories:
+  - Stir
+  minTemp: 310
+  maxTemp: 330
+  reactants:
+    Protein:
+      amount: 2
+    Ammonia:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    NCPharmaPeptideChain: 3
+
+- type: reaction
+  id: NCPharmaMakeEnzymeConcentrate
+  minTemp: 305
+  maxTemp: 320
+  reactants:
+    Sugar:
+      amount: 2
+    Phosphorus:
+      amount: 1
+    Sodium:
+      amount: 1
+    NCPharmaPeptideChain:
+      amount: 1
+  products:
+    NCPharmaEnzymeConcentrate: 3
+
+- type: reaction
+  id: NCPharmaMakeSteroidScaffold
+  minTemp: 360
+  maxTemp: 380
+  reactants:
+    Oil:
+      amount: 2
+    Carbon:
+      amount: 1
+    Lithium:
+      amount: 1
+    Copper:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaSteroidScaffold: 2
+    Water: 1
+
+- type: reaction
+  id: NCPharmaMakeHemeComplex
+  minTemp: 300
+  maxTemp: 315
+  reactants:
+    Blood:
+      amount: 2
+    Iron:
+      amount: 1
+    Copper:
+      amount: 1
+  products:
+    NCPharmaHemeComplex: 3
+
+- type: reaction
+  id: NCPharmaMakeCardioactiveCore
+  minTemp: 330
+  maxTemp: 350
+  reactants:
+    Epinephrine:
+      amount: 1
+    Potassium:
+      amount: 1
+    NCPharmaAmineBase:
+      amount: 1
+  products:
+    NCPharmaCardioactiveCore: 2
+
+- type: reaction
+  id: NCPharmaMakeVascularModulator
+  minTemp: 320
+  maxTemp: 340
+  reactants:
+    Hydroxide:
+      amount: 1
+    Nitrogen:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    NCPharmaVascularModulator: 2
+
+- type: reaction
+  id: NCPharmaMakeNeuroactiveBase
+  minTemp: 330
+  maxTemp: 350
+  reactants:
+    Synaptizine:
+      amount: 1
+    Lithium:
+      amount: 1
+    NCPharmaAromaticRing:
+      amount: 1
+  products:
+    NCPharmaNeuroactiveBase: 2
+    NCPharmaSludge: 1
+
+- type: reaction
+  id: NCPharmaMakeSedativeBase
+  minTemp: 300
+  maxTemp: 320
+  reactants:
+    ChloralHydrate:
+      amount: 1
+    Diphenhydramine:
+      amount: 1
+    Ethanol:
+      amount: 1
+  products:
+    NCPharmaSedativeBase: 2
+
+- type: reaction
+  id: NCPharmaMakeOpioidBase
+  minTemp: 340
+  maxTemp: 355
+  reactants:
+    NCPharmaAlkaloidScaffold:
+      amount: 1
+    Bicaridine:
+      amount: 1
+    Inaprovaline:
+      amount: 1
+  products:
+    NCPharmaOpioidBase: 2
+    NCPharmaSludge: 1
+
+- type: reaction
+  id: NCPharmaMakeNutrientCulture
+  requiredMixerCategories:
+  - Stir
+  minTemp: 305
+  maxTemp: 315
+  reactants:
+    Sugar:
+      amount: 2
+    Protein:
+      amount: 1
+    Water:
+      amount: 2
+    Nitrogen:
+      amount: 1
+  products:
+    NCPharmaNutrientCulture: 4
+
+- type: reaction
+  id: NCPharmaMakeAntimicrobialConcentrate
+  minTemp: 320
+  maxTemp: 335
+  reactants:
+    NCPharmaNutrientCulture:
+      amount: 2
+    SulfuricAcid:
+      amount: 1
+    Silicon:
+      amount: 1
+  products:
+    NCPharmaAntimicrobialConcentrate: 2
+    NCPharmaAcidSludge: 1
+
+- type: reaction
+  id: NCPharmaMakeChelateComplex
+  minTemp: 320
+  maxTemp: 340
+  reactants:
+    Dylovene:
+      amount: 1
+    Sodium:
+      amount: 1
+    Sulfur:
+      amount: 1
+  products:
+    NCPharmaChelateComplex: 2
+
+- type: reaction
+  id: NCPharmaMakeImmuneModulator
+  minTemp: 315
+  maxTemp: 330
+  reactants:
+    NCPharmaPeptideChain:
+      amount: 1
+    NCPharmaChelateComplex:
+      amount: 1
+    Fluorine:
+      amount: 1
+  products:
+    NCPharmaImmuneModulator: 2
+
+- type: reaction
+  id: NCPharmaMakeSiliconCarrier
+  minTemp: 340
+  maxTemp: 360
+  reactants:
+    Silicon:
+      amount: 2
+    Fluorosurfactant:
+      amount: 1
+    Aluminium:
+      amount: 1
+  products:
+    NCPharmaSiliconCarrier: 2
+
+- type: reaction
+  id: NCPharmaMakeStabilizedNanites
+  requiredMixerCategories:
+  - Electrolysis
+  minTemp: 330
+  maxTemp: 345
+  reactants:
+    NCPharmaNaniteSuspension:
+      amount: 2
+    NCPharmaSiliconCarrier:
+      amount: 1
+    Copper:
+      amount: 1
+  products:
+    NCPharmaStabilizedNanites: 2
+
+- type: reaction
+  id: NCPharmaMakeStimulantBase
+  minTemp: 335
+  maxTemp: 355
+  reactants:
+    Ephedrine:
+      amount: 1
+    NCPharmaAmineBase:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    NCPharmaStimulantBase: 2
+    Water: 1
+
+- type: reaction
+  id: NCPharmaMakeAdrenalAccelerator
+  minTemp: 360
+  maxTemp: 380
+  reactants:
+    NCPharmaAdrenalStack:
+      amount: 1
+    NCPharmaCardioactiveCore:
+      amount: 1
+    Desoxyephedrine:
+      amount: 1
+  products:
+    NCPharmaAdrenalAccelerator: 2
+
+- type: reaction
+  id: NCPharmaMakeRegenerativeMatrix
+  minTemp: 310
+  maxTemp: 325
+  reactants:
+    NCPharmaGrowthFactor:
+      amount: 1
+    NCPharmaEnzymeConcentrate:
+      amount: 1
+    NCPharmaPeptideChain:
+      amount: 1
+  products:
+    NCPharmaRegenerativeMatrix: 2
+
+- type: reaction
+  id: NCPharmaMakeNeuropeptideComplex
+  requiredMixerCategories:
+  - Centrifuge
+  minTemp: 315
+  maxTemp: 330
+  reactants:
+    NCPharmaNeuropeptide:
+      amount: 1
+    NCPharmaSynapticBuffer:
+      amount: 1
+    NCPharmaNeuroactiveBase:
+      amount: 1
+  products:
+    NCPharmaNeuropeptideComplex: 2
+
+- type: reaction
+  id: NCPharmaMakeToxinBase
+  minTemp: 340
+  maxTemp: 360
+  reactants:
+    Mercury:
+      amount: 1
+    Chlorine:
+      amount: 1
+    NCPharmaAmineBase:
+      amount: 1
+  products:
+    NCPharmaToxinBase: 2
+
+- type: reaction
+  id: NCPharmaMakePsychoactiveBase
+  minTemp: 315
+  maxTemp: 330
+  reactants:
+    SpaceDrugs:
+      amount: 1
+    NCPharmaNutrientCulture:
+      amount: 1
+    Lithium:
+      amount: 1
+  products:
+    NCPharmaPsychoactiveBase: 2
+
+# --- Crude reactions --------------------------------------------------------------------------------------
+
+- type: reaction
+  id: NCPharmaMakeCrudeTraumaAnalgesic
+  minTemp: 310
+  maxTemp: 340
+  reactants:
+    Inaprovaline:
+      amount: 2
+    Bicaridine:
+      amount: 1
+    Ethanol:
+      amount: 1
+  products:
+    NCPharmaCrudeTraumaAnalgesic: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeMaintenanceAnalgesic
+  minTemp: 300
+  maxTemp: 330
+  reactants:
+    Inaprovaline:
+      amount: 2
+    Sugar:
+      amount: 1
+    Water:
+      amount: 1
+  products:
+    NCPharmaCrudeMaintenanceAnalgesic: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeSurgicalAnesthetic
+  minTemp: 330
+  maxTemp: 345
+  reactants:
+    NCPharmaSedativeBase:
+      amount: 2
+    NCPharmaOpioidBase:
+      amount: 1
+    Fluorine:
+      amount: 1
+    Copper:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaCrudeSurgicalAnesthetic: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeSedative
+  minTemp: 305
+  maxTemp: 325
+  reactants:
+    NCPharmaSedativeBase:
+      amount: 2
+    Lithium:
+      amount: 1
+  products:
+    NCPharmaCrudeSedative: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeKnockout
+  minTemp: 320
+  maxTemp: 335
+  reactants:
+    NCPharmaSedativeBase:
+      amount: 2
+    ChloralHydrate:
+      amount: 1
+    Fluorosurfactant:
+      amount: 1
+  products:
+    NCPharmaCrudeKnockout: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeStimulant
+  minTemp: 335
+  maxTemp: 350
+  reactants:
+    NCPharmaStimulantBase:
+      amount: 2
+    Epinephrine:
+      amount: 1
+  products:
+    NCPharmaCrudeStimulant: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeAlertness
+  minTemp: 300
+  maxTemp: 330
+  reactants:
+    Synaptizine:
+      amount: 1
+    Sugar:
+      amount: 2
+    Water:
+      amount: 1
+  products:
+    NCPharmaCrudeAlertness: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeX17
+  minTemp: 350
+  maxTemp: 365
+  reactants:
+    NCPharmaStimulantBase:
+      amount: 1
+    NCPharmaNeuroactiveBase:
+      amount: 1
+    Mercury:
+      amount: 1
+    Lithium:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaCrudeX17: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeRespiratoryStimulant
+  minTemp: 320
+  maxTemp: 340
+  reactants:
+    Dexalin:
+      amount: 1
+    NCPharmaAmineBase:
+      amount: 1
+    Oxygen:
+      amount: 2
+  products:
+    NCPharmaCrudeRespiratoryStimulant: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeCombatStimulant
+  requiredMixerCategories:
+  - Stir
+  minTemp: 365
+  maxTemp: 380
+  reactants:
+    NCPharmaAdrenalAccelerator:
+      amount: 1
+    NCPharmaStimulantBase:
+      amount: 1
+    NCPharmaCardioactiveCore:
+      amount: 1
+    Iron:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaCrudeCombatStimulant: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeReflexBooster
+  requiredMixerCategories:
+  - Centrifuge
+  minTemp: 355
+  maxTemp: 370
+  reactants:
+    NCPharmaAdrenalAccelerator:
+      amount: 1
+    NCPharmaNeuroactiveBase:
+      amount: 1
+    Synaptizine:
+      amount: 1
+    Lithium:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaCrudeReflexBooster: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeBerserk
+  minTemp: 360
+  maxTemp: 375
+  reactants:
+    NCPharmaStimulantBase:
+      amount: 1
+    Desoxyephedrine:
+      amount: 1
+    NCPharmaSludge:
+      amount: 1
+  products:
+    NCPharmaCrudeBerserk: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeDermalHardener
+  minTemp: 340
+  maxTemp: 355
+  reactants:
+    NCPharmaSteroidScaffold:
+      amount: 1
+    NCPharmaPeptideChain:
+      amount: 1
+    Silicon:
+      amount: 1
+    Aluminium:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaCrudeDermalHardener: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeSteadyHand
+  minTemp: 310
+  maxTemp: 325
+  reactants:
+    NCPharmaCardioactiveCore:
+      amount: 1
+    NCPharmaSedativeBase:
+      amount: 1
+  products:
+    NCPharmaCrudeSteadyHand: 2
+
+- type: reaction
+  id: NCPharmaMakeCrudeBlackLace
+  requiredMixerCategories:
+  - Electrolysis
+  minTemp: 370
+  maxTemp: 385
+  reactants:
+    NCPharmaAdrenalAccelerator:
+      amount: 1
+    NCPharmaAlkaloidScaffold:
+      amount: 1
+    SpaceDrugs:
+      amount: 1
+    Mercury:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaCrudeBlackLace: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeVasopressor
+  minTemp: 325
+  maxTemp: 345
+  reactants:
+    NCPharmaCardioactiveCore:
+      amount: 1
+    NCPharmaVascularModulator:
+      amount: 1
+  products:
+    NCPharmaCrudeVasopressor: 2
+
+- type: reaction
+  id: NCPharmaMakeCrudeVasodilator
+  minTemp: 315
+  maxTemp: 335
+  reactants:
+    NCPharmaVascularModulator:
+      amount: 2
+    Ethanol:
+      amount: 1
+  products:
+    NCPharmaCrudeVasodilator: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeAntiarrhythmic
+  minTemp: 320
+  maxTemp: 335
+  reactants:
+    NCPharmaCardioactiveCore:
+      amount: 1
+    Leporazine:
+      amount: 1
+    Potassium:
+      amount: 1
+  products:
+    NCPharmaCrudeAntiarrhythmic: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeProcoagulant
+  minTemp: 300
+  maxTemp: 330
+  reactants:
+    TranexamicAcid:
+      amount: 2
+    Iron:
+      amount: 1
+  products:
+    NCPharmaCrudeProcoagulant: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeAnticoagulant
+  minTemp: 300
+  maxTemp: 330
+  reactants:
+    Heparin:
+      amount: 2
+    Sodium:
+      amount: 1
+  products:
+    NCPharmaCrudeAnticoagulant: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeSyntheticOxygenCarrier
+  minTemp: 305
+  maxTemp: 320
+  reactants:
+    NCPharmaHemeComplex:
+      amount: 2
+    DexalinPlus:
+      amount: 1
+    Saline:
+      amount: 2
+  products:
+    NCPharmaCrudeSyntheticOxygenCarrier: 5
+
+- type: reaction
+  id: NCPharmaMakeCrudeBroadAntibiotic
+  minTemp: 305
+  maxTemp: 318
+  reactants:
+    NCPharmaNutrientCulture:
+      amount: 2
+    SulfuricAcid:
+      amount: 1
+  products:
+    NCPharmaCrudeBroadAntibiotic: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeGramPositiveAntibiotic
+  minTemp: 320
+  maxTemp: 335
+  reactants:
+    NCPharmaAntimicrobialConcentrate:
+      amount: 1
+    Iodine:
+      amount: 1
+  products:
+    NCPharmaCrudeGramPositiveAntibiotic: 2
+
+- type: reaction
+  id: NCPharmaMakeCrudeGramNegativeAntibiotic
+  minTemp: 325
+  maxTemp: 340
+  reactants:
+    NCPharmaAntimicrobialConcentrate:
+      amount: 1
+    Chlorine:
+      amount: 1
+    Silicon:
+      amount: 1
+  products:
+    NCPharmaCrudeGramNegativeAntibiotic: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeAntitoxin
+  minTemp: 300
+  maxTemp: 330
+  reactants:
+    Dylovene:
+      amount: 2
+    Carbon:
+      amount: 1
+  products:
+    NCPharmaCrudeAntitoxin: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeSedationReversal
+  minTemp: 310
+  maxTemp: 330
+  reactants:
+    Epinephrine:
+      amount: 1
+    Dylovene:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    NCPharmaCrudeSedationReversal: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeStimulantReversal
+  minTemp: 305
+  maxTemp: 325
+  reactants:
+    ChloralHydrate:
+      amount: 1
+    Dylovene:
+      amount: 1
+    Potassium:
+      amount: 1
+  products:
+    NCPharmaCrudeStimulantReversal: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeImmunosuppressant
+  minTemp: 315
+  maxTemp: 330
+  reactants:
+    NCPharmaImmuneModulator:
+      amount: 2
+    Hyronalin:
+      amount: 1
+  products:
+    NCPharmaCrudeImmunosuppressant: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeTissueAccelerant
+  minTemp: 305
+  maxTemp: 320
+  reactants:
+    NCPharmaEnzymeConcentrate:
+      amount: 1
+    Bicaridine:
+      amount: 1
+    Dermaline:
+      amount: 1
+  products:
+    NCPharmaCrudeTissueAccelerant: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeOrganRestorative
+  minTemp: 300
+  maxTemp: 315
+  reactants:
+    NCPharmaEnzymeConcentrate:
+      amount: 1
+    NCPharmaHemeComplex:
+      amount: 1
+    Cryoxadone:
+      amount: 1
+    Copper:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaCrudeOrganRestorative: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeRegenerativeNanites
+  requiredMixerCategories:
+  - Electrolysis
+  minTemp: 330
+  maxTemp: 345
+  reactants:
+    NCPharmaStabilizedNanites:
+      amount: 1
+    NCPharmaRegenerativeMatrix:
+      amount: 1
+    NCPharmaSiliconCarrier:
+      amount: 1
+  products:
+    NCPharmaCrudeRegenerativeNanites: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeCyberwareCoolant
+  minTemp: 280
+  maxTemp: 300
+  reactants:
+    Cryoxadone:
+      amount: 1
+    Silicon:
+      amount: 1
+    Water:
+      amount: 1
+  products:
+    NCPharmaCrudeCyberwareCoolant: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeImplantServiceGel
+  minTemp: 335
+  maxTemp: 350
+  reactants:
+    NCPharmaSiliconCarrier:
+      amount: 2
+    NCPharmaPeptideChain:
+      amount: 1
+    Copper:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaCrudeImplantServiceGel: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeNeuralStabilizer
+  minTemp: 320
+  maxTemp: 335
+  reactants:
+    NCPharmaNeuroactiveBase:
+      amount: 1
+    NCPharmaSedativeBase:
+      amount: 1
+    Haloperidol:
+      amount: 1
+  products:
+    NCPharmaCrudeNeuralStabilizer: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeNeuralRestorative
+  minTemp: 325
+  maxTemp: 340
+  reactants:
+    NCPharmaNeuroactiveBase:
+      amount: 1
+    NCPharmaPeptideChain:
+      amount: 1
+    Synaptizine:
+      amount: 1
+    Lithium:
+      amount: 1
+      catalyst: true
+  products:
+    NCPharmaCrudeNeuralRestorative: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeCombinedNeuralSupport
+  requiredMixerCategories:
+  - Centrifuge
+  minTemp: 320
+  maxTemp: 335
+  reactants:
+    NCPharmaNeuropeptideComplex:
+      amount: 1
+    NCPharmaNeuroactiveBase:
+      amount: 1
+    NCPharmaSedativeBase:
+      amount: 1
+  products:
+    NCPharmaCrudeCombinedNeuralSupport: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeSynthcoke
+  minTemp: 340
+  maxTemp: 355
+  reactants:
+    NCPharmaStimulantBase:
+      amount: 1
+    NCPharmaAromaticRing:
+      amount: 1
+  products:
+    NCPharmaCrudeSynthcoke: 2
+
+- type: reaction
+  id: NCPharmaMakeCrudeGlitter
+  minTemp: 310
+  maxTemp: 330
+  reactants:
+    SpaceDrugs:
+      amount: 2
+    Sugar:
+      amount: 1
+    Fluorine:
+      amount: 1
+  products:
+    NCPharmaCrudeGlitter: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeBlueGlass
+  minTemp: 320
+  maxTemp: 335
+  reactants:
+    NCPharmaPsychoactiveBase:
+      amount: 1
+    Mercury:
+      amount: 1
+  products:
+    NCPharmaCrudeBlueGlass: 2
+
+- type: reaction
+  id: NCPharmaMakeCrudeBoost
+  minTemp: 310
+  maxTemp: 340
+  reactants:
+    Ephedrine:
+      amount: 1
+    Sugar:
+      amount: 1
+    Ethanol:
+      amount: 1
+  products:
+    NCPharmaCrudeBoost: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeSmash
+  minTemp: 300
+  maxTemp: 330
+  reactants:
+    Ethanol:
+      amount: 2
+    ChloralHydrate:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    NCPharmaCrudeSmash: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeEuphoric
+  minTemp: 345
+  maxTemp: 360
+  reactants:
+    Bicaridine:
+      amount: 1
+    Inaprovaline:
+      amount: 1
+    NCPharmaAromaticRing:
+      amount: 1
+    Ethanol:
+      amount: 1
+  products:
+    NCPharmaCrudeEuphoric: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeSocial
+  minTemp: 305
+  maxTemp: 330
+  reactants:
+    Synaptizine:
+      amount: 1
+    Ephedrine:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    NCPharmaCrudeSocial: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeToxinHepatic
+  minTemp: 320
+  maxTemp: 340
+  reactants:
+    NCPharmaToxinBase:
+      amount: 1
+    Ethanol:
+      amount: 2
+  products:
+    NCPharmaCrudeToxinHepatic: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeToxinOcular
+  minTemp: 325
+  maxTemp: 340
+  reactants:
+    NCPharmaToxinBase:
+      amount: 1
+    Fluorine:
+      amount: 1
+    Sulfur:
+      amount: 1
+  products:
+    NCPharmaCrudeToxinOcular: 3
+
+- type: reaction
+  id: NCPharmaMakeCrudeToxinCardiac
+  minTemp: 335
+  maxTemp: 350
+  reactants:
+    NCPharmaToxinBase:
+      amount: 1
+    NCPharmaCardioactiveCore:
+      amount: 1
+    Potassium:
+      amount: 2
+  products:
+    NCPharmaCrudeToxinCardiac: 4
+
+- type: reaction
+  id: NCPharmaMakeCrudeToxinNeural
+  minTemp: 340
+  maxTemp: 355
+  reactants:
+    NCPharmaToxinBase:
+      amount: 1
+    NCPharmaNeuroactiveBase:
+      amount: 1
+    Mercury:
+      amount: 1
+  products:
+    NCPharmaCrudeToxinNeural: 3
+
+# --- Overheating: what was made decays into murk ------------------------------------------------------------
+
+- type: reaction
+  id: NCPharmaDecayAmineBase
+  priority: -10
+  minTemp: 380
+  reactants:
+    NCPharmaAmineBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayAromaticRing
+  priority: -10
+  minTemp: 380
+  reactants:
+    NCPharmaAromaticRing:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayAlkaloidScaffold
+  priority: -10
+  minTemp: 395
+  reactants:
+    NCPharmaAlkaloidScaffold:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayPeptideChain
+  priority: -10
+  minTemp: 365
+  reactants:
+    NCPharmaPeptideChain:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayEnzymeConcentrate
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaEnzymeConcentrate:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecaySteroidScaffold
+  priority: -10
+  minTemp: 385
+  reactants:
+    NCPharmaSteroidScaffold:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayHemeComplex
+  priority: -10
+  minTemp: 330
+  reactants:
+    NCPharmaHemeComplex:
+      amount: 1
+  effects:
+  - !type:PopupMessage
+    visualType: Medium
+    messages: [ "nc-pharma-route-clot" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCardioactiveCore
+  priority: -10
+  minTemp: 390
+  reactants:
+    NCPharmaCardioactiveCore:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayVascularModulator
+  priority: -10
+  minTemp: 355
+  reactants:
+    NCPharmaVascularModulator:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayNeuroactiveBase
+  priority: -10
+  minTemp: 380
+  reactants:
+    NCPharmaNeuroactiveBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecaySedativeBase
+  priority: -10
+  minTemp: 355
+  reactants:
+    NCPharmaSedativeBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayOpioidBase
+  priority: -10
+  minTemp: 360
+  reactants:
+    NCPharmaOpioidBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayNutrientCulture
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaNutrientCulture:
+      amount: 1
+  effects:
+  - !type:PopupMessage
+    visualType: Medium
+    messages: [ "nc-pharma-route-culture-dies" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayAntimicrobialConcentrate
+  priority: -10
+  minTemp: 350
+  reactants:
+    NCPharmaAntimicrobialConcentrate:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayChelateComplex
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaChelateComplex:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayImmuneModulator
+  priority: -10
+  minTemp: 340
+  reactants:
+    NCPharmaImmuneModulator:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecaySiliconCarrier
+  priority: -10
+  minTemp: 365
+  reactants:
+    NCPharmaSiliconCarrier:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayStabilizedNanites
+  priority: -10
+  minTemp: 355
+  reactants:
+    NCPharmaStabilizedNanites:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayStimulantBase
+  priority: -10
+  minTemp: 390
+  reactants:
+    NCPharmaStimulantBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayAdrenalAccelerator
+  priority: -10
+  minTemp: 395
+  reactants:
+    NCPharmaAdrenalAccelerator:
+      amount: 1
+  effects:
+  - !type:AreaReactionEffect
+    duration: 4
+    prototypeId: Smoke
+    sound:
+      path: /Audio/Effects/smoke.ogg
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-flare" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayRegenerativeMatrix
+  priority: -10
+  minTemp: 355
+  reactants:
+    NCPharmaRegenerativeMatrix:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayNeuropeptideComplex
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaNeuropeptideComplex:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayToxinBase
+  priority: -10
+  minTemp: 370
+  reactants:
+    NCPharmaToxinBase:
+      amount: 1
+  effects:
+  - !type:CreateGas
+    gas: Ammonia
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-gas" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayPsychoactiveBase
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaPsychoactiveBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeTraumaAnalgesic
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaCrudeTraumaAnalgesic:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeMaintenanceAnalgesic
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeMaintenanceAnalgesic:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeSurgicalAnesthetic
+  priority: -10
+  minTemp: 350
+  reactants:
+    NCPharmaCrudeSurgicalAnesthetic:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeSedative
+  priority: -10
+  minTemp: 330
+  reactants:
+    NCPharmaCrudeSedative:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeKnockout
+  priority: -10
+  minTemp: 350
+  reactants:
+    NCPharmaCrudeKnockout:
+      amount: 1
+  effects:
+  - !type:CreateGas
+    gas: Ammonia
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-gas" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeStimulant
+  priority: -10
+  minTemp: 355
+  reactants:
+    NCPharmaCrudeStimulant:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeAlertness
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeAlertness:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeX17
+  priority: -10
+  minTemp: 375
+  reactants:
+    NCPharmaCrudeX17:
+      amount: 1
+  effects:
+  - !type:AreaReactionEffect
+    duration: 4
+    prototypeId: Smoke
+    sound:
+      path: /Audio/Effects/smoke.ogg
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-flare" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeRespiratoryStimulant
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaCrudeRespiratoryStimulant:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeCombatStimulant
+  priority: -10
+  minTemp: 395
+  reactants:
+    NCPharmaCrudeCombatStimulant:
+      amount: 1
+  effects:
+  - !type:AreaReactionEffect
+    duration: 4
+    prototypeId: Smoke
+    sound:
+      path: /Audio/Effects/smoke.ogg
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-flare" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeReflexBooster
+  priority: -10
+  minTemp: 375
+  reactants:
+    NCPharmaCrudeReflexBooster:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeBerserk
+  priority: -10
+  minTemp: 385
+  reactants:
+    NCPharmaCrudeBerserk:
+      amount: 1
+  effects:
+  - !type:AreaReactionEffect
+    duration: 4
+    prototypeId: Smoke
+    sound:
+      path: /Audio/Effects/smoke.ogg
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-flare" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeDermalHardener
+  priority: -10
+  minTemp: 360
+  reactants:
+    NCPharmaCrudeDermalHardener:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeSteadyHand
+  priority: -10
+  minTemp: 330
+  reactants:
+    NCPharmaCrudeSteadyHand:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeBlackLace
+  priority: -10
+  minTemp: 395
+  reactants:
+    NCPharmaCrudeBlackLace:
+      amount: 1
+  effects:
+  - !type:AreaReactionEffect
+    duration: 4
+    prototypeId: Smoke
+    sound:
+      path: /Audio/Effects/smoke.ogg
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-flare" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeVasopressor
+  priority: -10
+  minTemp: 350
+  reactants:
+    NCPharmaCrudeVasopressor:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeVasodilator
+  priority: -10
+  minTemp: 340
+  reactants:
+    NCPharmaCrudeVasodilator:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeAntiarrhythmic
+  priority: -10
+  minTemp: 340
+  reactants:
+    NCPharmaCrudeAntiarrhythmic:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeProcoagulant
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeProcoagulant:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeAnticoagulant
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeAnticoagulant:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeSyntheticOxygenCarrier
+  priority: -10
+  minTemp: 325
+  reactants:
+    NCPharmaCrudeSyntheticOxygenCarrier:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeBroadAntibiotic
+  priority: -10
+  minTemp: 323
+  reactants:
+    NCPharmaCrudeBroadAntibiotic:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeGramPositiveAntibiotic
+  priority: -10
+  minTemp: 340
+  reactants:
+    NCPharmaCrudeGramPositiveAntibiotic:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeGramNegativeAntibiotic
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaCrudeGramNegativeAntibiotic:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeAntitoxin
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeAntitoxin:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeSedationReversal
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeSedationReversal:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeStimulantReversal
+  priority: -10
+  minTemp: 330
+  reactants:
+    NCPharmaCrudeStimulantReversal:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeImmunosuppressant
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeImmunosuppressant:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeTissueAccelerant
+  priority: -10
+  minTemp: 325
+  reactants:
+    NCPharmaCrudeTissueAccelerant:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeOrganRestorative
+  priority: -10
+  minTemp: 320
+  reactants:
+    NCPharmaCrudeOrganRestorative:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeRegenerativeNanites
+  priority: -10
+  minTemp: 360
+  reactants:
+    NCPharmaCrudeRegenerativeNanites:
+      amount: 1
+  effects:
+  - !type:AreaReactionEffect
+    duration: 4
+    prototypeId: Smoke
+    sound:
+      path: /Audio/Effects/smoke.ogg
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-flare" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeCyberwareCoolant
+  priority: -10
+  minTemp: 305
+  reactants:
+    NCPharmaCrudeCyberwareCoolant:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeImplantServiceGel
+  priority: -10
+  minTemp: 355
+  reactants:
+    NCPharmaCrudeImplantServiceGel:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeNeuralStabilizer
+  priority: -10
+  minTemp: 340
+  reactants:
+    NCPharmaCrudeNeuralStabilizer:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeNeuralRestorative
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaCrudeNeuralRestorative:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeCombinedNeuralSupport
+  priority: -10
+  minTemp: 340
+  reactants:
+    NCPharmaCrudeCombinedNeuralSupport:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeSynthcoke
+  priority: -10
+  minTemp: 360
+  reactants:
+    NCPharmaCrudeSynthcoke:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeGlitter
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeGlitter:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeBlueGlass
+  priority: -10
+  minTemp: 340
+  reactants:
+    NCPharmaCrudeBlueGlass:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeBoost
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaCrudeBoost:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeSmash
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeSmash:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeEuphoric
+  priority: -10
+  minTemp: 365
+  reactants:
+    NCPharmaCrudeEuphoric:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeSocial
+  priority: -10
+  minTemp: 335
+  reactants:
+    NCPharmaCrudeSocial:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeToxinHepatic
+  priority: -10
+  minTemp: 345
+  reactants:
+    NCPharmaCrudeToxinHepatic:
+      amount: 1
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeToxinOcular
+  priority: -10
+  minTemp: 350
+  reactants:
+    NCPharmaCrudeToxinOcular:
+      amount: 1
+  effects:
+  - !type:CreateGas
+    gas: Ammonia
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-gas" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeToxinCardiac
+  priority: -10
+  minTemp: 360
+  reactants:
+    NCPharmaCrudeToxinCardiac:
+      amount: 1
+  effects:
+  - !type:CreateGas
+    gas: Ammonia
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-gas" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+- type: reaction
+  id: NCPharmaDecayCrudeToxinNeural
+  priority: -10
+  minTemp: 365
+  reactants:
+    NCPharmaCrudeToxinNeural:
+      amount: 1
+  effects:
+  - !type:CreateGas
+    gas: Ammonia
+  - !type:PopupMessage
+    visualType: LargeCaution
+    messages: [ "nc-pharma-route-gas" ]
+    type: Pvs
+  products:
+    NCPharmaMurk: 1
+
+# --- Acid sludge left in a warm mix eats the organic matter -----------------------------------------------
+
+- type: reaction
+  id: NCPharmaAcidEatsAmineBase
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaAmineBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsAlkaloidScaffold
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaAlkaloidScaffold:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsPeptideChain
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaPeptideChain:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsEnzymeConcentrate
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaEnzymeConcentrate:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsSteroidScaffold
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaSteroidScaffold:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsHemeComplex
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaHemeComplex:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCardioactiveCore
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCardioactiveCore:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsVascularModulator
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaVascularModulator:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsNeuroactiveBase
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaNeuroactiveBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsSedativeBase
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaSedativeBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsOpioidBase
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaOpioidBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsChelateComplex
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaChelateComplex:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsImmuneModulator
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaImmuneModulator:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsSiliconCarrier
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaSiliconCarrier:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsStabilizedNanites
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaStabilizedNanites:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsStimulantBase
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaStimulantBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsAdrenalAccelerator
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaAdrenalAccelerator:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsRegenerativeMatrix
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaRegenerativeMatrix:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsNeuropeptideComplex
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaNeuropeptideComplex:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsToxinBase
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaToxinBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsPsychoactiveBase
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaPsychoactiveBase:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeTraumaAnalgesic
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeTraumaAnalgesic:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeMaintenanceAnalgesic
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeMaintenanceAnalgesic:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeSurgicalAnesthetic
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeSurgicalAnesthetic:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeSedative
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeSedative:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeKnockout
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeKnockout:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeStimulant
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeStimulant:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeAlertness
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeAlertness:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeX17
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeX17:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeRespiratoryStimulant
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeRespiratoryStimulant:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeCombatStimulant
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeCombatStimulant:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeReflexBooster
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeReflexBooster:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeBerserk
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeBerserk:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeDermalHardener
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeDermalHardener:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeSteadyHand
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeSteadyHand:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeBlackLace
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeBlackLace:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeVasopressor
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeVasopressor:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeVasodilator
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeVasodilator:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeAntiarrhythmic
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeAntiarrhythmic:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeProcoagulant
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeProcoagulant:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeAnticoagulant
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeAnticoagulant:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeSyntheticOxygenCarrier
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeSyntheticOxygenCarrier:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeBroadAntibiotic
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeBroadAntibiotic:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeGramPositiveAntibiotic
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeGramPositiveAntibiotic:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeGramNegativeAntibiotic
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeGramNegativeAntibiotic:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeAntitoxin
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeAntitoxin:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeSedationReversal
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeSedationReversal:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeStimulantReversal
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeStimulantReversal:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeImmunosuppressant
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeImmunosuppressant:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeTissueAccelerant
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeTissueAccelerant:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeOrganRestorative
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeOrganRestorative:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeRegenerativeNanites
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeRegenerativeNanites:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeCyberwareCoolant
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeCyberwareCoolant:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeImplantServiceGel
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeImplantServiceGel:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeNeuralStabilizer
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeNeuralStabilizer:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeNeuralRestorative
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeNeuralRestorative:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeCombinedNeuralSupport
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeCombinedNeuralSupport:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeSynthcoke
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeSynthcoke:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeGlitter
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeGlitter:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeBlueGlass
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeBlueGlass:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeBoost
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeBoost:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeSmash
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeSmash:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeEuphoric
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeEuphoric:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeSocial
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeSocial:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeToxinHepatic
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeToxinHepatic:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeToxinOcular
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeToxinOcular:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeToxinCardiac
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeToxinCardiac:
+      amount: 1
+  products:
+    NCPharmaMurk: 2
+
+- type: reaction
+  id: NCPharmaAcidEatsCrudeToxinNeural
+  priority: -5
+  minTemp: 330
+  reactants:
+    NCPharmaAcidSludge:
+      amount: 1
+    NCPharmaCrudeToxinNeural:
+      amount: 1
+  products:
+    NCPharmaMurk: 2

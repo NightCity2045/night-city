@@ -17,17 +17,17 @@ using Robust.Shared.Prototypes;
 namespace Content.IntegrationTests.Tests._NC.Medical;
 
 /// <summary>
-/// The raw material players brew in a beaker: the data reactions must really turn precursors into broth when
-/// warm and spoil it into sludge when overheated. Integration tests run only on the owner's request.
+/// The hand-made routes players brew in a beaker (routes.yml): a step must make its intermediate in its window, not
+/// when cold, decay into murk when overheated, lose its matter to acid sludge left in a warm mix, and a tier-one drug's
+/// crude must come straight from ordinary medicines. Integration tests run only on the owner's request.
 /// </summary>
 [TestFixture]
 public sealed class NCPharmaBrewingTest : GameTest
 {
-    private static readonly ProtoId<ReagentPrototype> Substrate = "NCPharmaSubstrateNeuro";
-    private static readonly ProtoId<ReagentPrototype> Solvent = "Ethanol";
-    private static readonly ProtoId<ReagentPrototype> Broth = "NCPharmaBrothNeuro";
-    private static readonly ProtoId<ReagentPrototype> OtherBroth = "NCPharmaBrothCardio";
-    private static readonly ProtoId<ReagentPrototype> Sludge = "NCPharmaSludge";
+    private static readonly ProtoId<ReagentPrototype> AmineBase = "NCPharmaAmineBase";
+    private static readonly ProtoId<ReagentPrototype> AcidSludge = "NCPharmaAcidSludge";
+    private static readonly ProtoId<ReagentPrototype> Murk = "NCPharmaMurk";
+    private static readonly ProtoId<ReagentPrototype> CrudeAnalgesic = "NCPharmaCrudeTraumaAnalgesic";
 
     [SidedDependency(Side.Server)] private SharedSolutionContainerSystem _solutions = default!;
     [SidedDependency(Side.Server)] private SharedMapSystem _maps = default!;
@@ -42,72 +42,82 @@ public sealed class NCPharmaBrewingTest : GameTest
         return soln!.Value;
     }
 
-    [Test]
-    [RunOnSide(Side.Server)]
-    public void WarmMixtureBrewsIntoBroth()
+    private void AddAmineMix(Entity<SolutionComponent> soln)
     {
-        var soln = Beaker();
-        _solutions.SetTemperature(soln, 345f);
-        Assert.That(_solutions.TryAddReagent(soln, Substrate, 20), Is.True);
-        Assert.That(_solutions.TryAddReagent(soln, Solvent, 10), Is.True);
-
-        var solution = soln.Comp.Solution;
-        Assert.Multiple(() =>
-        {
-            Assert.That((float) solution.GetTotalPrototypeQuantity(Broth), Is.EqualTo(27f).Within(1f),
-                "two parts substrate and one part solvent must brew into broth");
-            Assert.That((float) solution.GetTotalPrototypeQuantity(Sludge), Is.EqualTo(0f));
-        });
+        Assert.That(_solutions.TryAddReagent(soln, "Ammonia", 20), Is.True);
+        Assert.That(_solutions.TryAddReagent(soln, "Carbon", 10), Is.True);
+        Assert.That(_solutions.TryAddReagent(soln, "Phosphorus", 10), Is.True);
     }
 
     [Test]
     [RunOnSide(Side.Server)]
-    public void ColdMixtureDoesNotBrew()
+    public void AStepMakesItsIntermediateInItsWindow()
+    {
+        var soln = Beaker();
+        _solutions.SetTemperature(soln, 330f);
+        AddAmineMix(soln);
+
+        Assert.That((float) soln.Comp.Solution.GetTotalPrototypeQuantity(AmineBase), Is.EqualTo(30f).Within(1f),
+            "two parts ammonia, one carbon and one phosphorus make three parts amine base");
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void AColdStepDoesNothing()
     {
         var soln = Beaker();
         _solutions.SetTemperature(soln, 293f);
-        Assert.That(_solutions.TryAddReagent(soln, Substrate, 20), Is.True);
-        Assert.That(_solutions.TryAddReagent(soln, Solvent, 10), Is.True);
+        AddAmineMix(soln);
 
-        Assert.That((float) soln.Comp.Solution.GetTotalPrototypeQuantity(Broth), Is.EqualTo(0f));
+        Assert.That((float) soln.Comp.Solution.GetTotalPrototypeQuantity(AmineBase), Is.EqualTo(0f));
     }
 
     [Test]
     [RunOnSide(Side.Server)]
-    public void OverheatedBrothSpoilsIntoSludge()
+    public void AnOverheatedIntermediateDecaysIntoMurk()
     {
         var soln = Beaker();
-        _solutions.SetTemperature(soln, 345f);
-        Assert.That(_solutions.TryAddReagent(soln, Substrate, 20), Is.True);
-        Assert.That(_solutions.TryAddReagent(soln, Solvent, 10), Is.True);
+        _solutions.SetTemperature(soln, 330f);
+        AddAmineMix(soln);
 
-        _solutions.SetTemperature(soln, 430f);
+        _solutions.SetTemperature(soln, 420f);
         _solutions.UpdateChemicals(soln);
 
         var solution = soln.Comp.Solution;
         Assert.Multiple(() =>
         {
-            Assert.That((float) solution.GetTotalPrototypeQuantity(Sludge), Is.GreaterThan(0f),
-                "an overheated brew must leave sludge behind");
-            Assert.That((float) solution.GetTotalPrototypeQuantity(Broth), Is.LessThan(27f));
+            Assert.That((float) solution.GetTotalPrototypeQuantity(Murk), Is.GreaterThan(0f));
+            Assert.That((float) solution.GetTotalPrototypeQuantity(AmineBase), Is.LessThan(30f));
         });
     }
 
     [Test]
     [RunOnSide(Side.Server)]
-    public void EachKindOfSubstrateBrewsItsOwnBroth()
+    public void AcidSludgeEatsOrganicMatterInAWarmMix()
     {
         var soln = Beaker();
-        _solutions.SetTemperature(soln, 345f);
-        Assert.That(_solutions.TryAddReagent(soln, "NCPharmaSubstrateCardio", 20), Is.True);
-        Assert.That(_solutions.TryAddReagent(soln, Solvent, 10), Is.True);
+        _solutions.SetTemperature(soln, 340f);
+        Assert.That(_solutions.TryAddReagent(soln, AmineBase, 10), Is.True);
+        Assert.That(_solutions.TryAddReagent(soln, AcidSludge, 5), Is.True);
 
         var solution = soln.Comp.Solution;
         Assert.Multiple(() =>
         {
-            Assert.That((float) solution.GetTotalPrototypeQuantity(OtherBroth), Is.EqualTo(27f).Within(1f));
-            Assert.That((float) solution.GetTotalPrototypeQuantity(Broth), Is.EqualTo(0f));
+            Assert.That((float) solution.GetTotalPrototypeQuantity(AmineBase), Is.EqualTo(5f).Within(0.5f));
+            Assert.That((float) solution.GetTotalPrototypeQuantity(Murk), Is.EqualTo(10f).Within(0.5f));
         });
     }
-}
 
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void ATierOneCrudeComesFromOrdinaryMedicines()
+    {
+        var soln = Beaker();
+        _solutions.SetTemperature(soln, 320f);
+        Assert.That(_solutions.TryAddReagent(soln, "Inaprovaline", 20), Is.True);
+        Assert.That(_solutions.TryAddReagent(soln, "Bicaridine", 10), Is.True);
+        Assert.That(_solutions.TryAddReagent(soln, "Ethanol", 10), Is.True);
+
+        Assert.That((float) soln.Comp.Solution.GetTotalPrototypeQuantity(CrudeAnalgesic), Is.EqualTo(40f).Within(1f));
+    }
+}

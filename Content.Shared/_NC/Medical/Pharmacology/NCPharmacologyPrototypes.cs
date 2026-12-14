@@ -120,6 +120,18 @@ public sealed partial class NCDrugProfilePrototype : IPrototype
 {
     [DataField] public float HumanityRecoveryPerSecondAtTherapeutic { get; private set; }
     [DataField] public float CrisisSuppressionPerSecondAtTherapeutic { get; private set; }
+
+    /// <summary>
+    /// NC: an admin-only compound. Labs never offer it as a core to build on, so it exists only in packs that are
+    /// spawned; its formulas should also be <c>Banned</c> so no synthesizer makes them.
+    /// </summary>
+    [DataField] public bool AdminOnly { get; private set; }
+
+    /// <summary>
+    /// NC: admin-only. Once a dose has acted this long (and is still at an effective level), the body gets the full
+    /// treatment of a clinic autodoc, once per dose. Null on every ordinary compound.
+    /// </summary>
+    [DataField] public TimeSpan? FullRestoreAfter { get; private set; }
     [IdDataField]
     public string ID { get; private set; } = default!;
 

@@ -158,7 +158,10 @@ public static class NCPharmaComplexity
         return score;
     }
 
-    /// <summary>Purity the raw material must have before a compound of this tier will synthesise.</summary>
+    /// <summary>
+    /// Purity the raw material must have before a compound of this tier will synthesise. Catalysts and stabilisers belong
+    /// to the hand-made route now (routes.yml), so the synthesizer asks for nothing else.
+    /// </summary>
     public static float MinimumInputPurity(int tier) => Math.Clamp(tier, MinimumTier, MaximumTier) switch
     {
         1 => 0f,
@@ -166,20 +169,6 @@ public static class NCPharmaComplexity
         3 => 0.93f,
         _ => 0.97f,
     };
-
-    /// <summary>Catalyst units a synthesis of this tier draws from the additive vial.</summary>
-    public static float CatalystUnits(int tier) => Math.Clamp(tier, MinimumTier, MaximumTier) switch
-    {
-        3 => 4f,
-        4 => 5f,
-        _ => 0f,
-    };
-
-    /// <summary>Stabiliser units a synthesis of this tier draws from the additive vial.</summary>
-    public static float StabilizerUnits(int tier) => tier >= MaximumTier ? 5f : 0f;
-
-    public const string CatalystReagent = "NCPharmaCatalyst";
-    public const string StabilizerReagent = "NCPharmaStabilizer";
 
     /// <summary>Street value of one dose of a compound of the given tier at full strength and quality.</summary>
     public static float BaseDosePrice(int tier) => Math.Clamp(tier, MinimumTier, MaximumTier) switch

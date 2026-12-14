@@ -148,14 +148,10 @@ public sealed partial class NCPharmaSynthesisSystem : EntitySystem
                 required[reagent] = required.GetValueOrDefault(reagent) + found.RequiredAmount;
         }
 
-        // NC: the harder the compound, the purer the raw material and the more reagents its synthesis needs.
+        // NC: the harder the compound, the purer the raw material its synthesis needs.
         var tier = cores.Max(NCPharmaComplexity.ResolveTier);
         if (draw.Purity + 0.0001f < NCPharmaComplexity.MinimumInputPurity(tier))
             return NCPharmaStationNotice.LowPurity;
-        if (NCPharmaComplexity.CatalystUnits(tier) is > 0f and var catalyst)
-            required[NCPharmaComplexity.CatalystReagent] = required.GetValueOrDefault(NCPharmaComplexity.CatalystReagent) + catalyst;
-        if (NCPharmaComplexity.StabilizerUnits(tier) is > 0f and var stabilizer)
-            required[NCPharmaComplexity.StabilizerReagent] = required.GetValueOrDefault(NCPharmaComplexity.StabilizerReagent) + stabilizer;
 
         Entity<SolutionComponent>? additiveSolution = null;
         if (required.Count > 0)

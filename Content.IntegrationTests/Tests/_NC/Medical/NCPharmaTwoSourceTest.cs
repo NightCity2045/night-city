@@ -90,7 +90,7 @@ public sealed class NCPharmaTwoSourceTest : GameTest
 
     [Test]
     [RunOnSide(Side.Server)]
-    public void AHarderCompoundNeedsPurerMaterialAndItsReagents()
+    public void AHarderCompoundNeedsPurerMaterial()
     {
         var at = Spot();
         var user = SEntMan.SpawnEntity("MobHuman", at);
@@ -100,16 +100,16 @@ public sealed class NCPharmaTwoSourceTest : GameTest
         Assert.That(NCPharmaComplexity.ResolveTier(_prototypes.Index<NCDrugProfilePrototype>(new ProtoId<NCDrugProfilePrototype>("NCDrugSyntheticOxygenCarrier"))),
             Is.EqualTo(3));
 
-        var murky = Fill(at, "NCFeedstockHemato", 30f, 0.9f, 0.02f);
+        var murky = Fill(at, "NCFeedstockSyntheticOxygenCarrier", 30f, 0.9f, 0.02f);
         Assert.That(_slots.TryInsert(station, "source", murky, user), Is.True);
         Assert.That(_synthesis.TryStartRun(entity, user, syntheticBlood, Standard, 5),
             Is.EqualTo(NCPharmaStationNotice.LowPurity), "tier 3 needs material purer than 90%");
 
         Assert.That(_slots.TryEject(station, "source", user, out _), Is.True);
-        var pure = Fill(at, "NCFeedstockHemato", 30f, 0.96f, 0.01f);
+        var pure = Fill(at, "NCFeedstockSyntheticOxygenCarrier", 30f, 0.96f, 0.01f);
         Assert.That(_slots.TryInsert(station, "source", pure, user), Is.True);
         Assert.That(_synthesis.TryStartRun(entity, user, syntheticBlood, Standard, 5),
-            Is.EqualTo(NCPharmaStationNotice.MissingAdditive), "and a catalyst in the additive slot");
+            Is.EqualTo(NCPharmaStationNotice.Started), "the route's catalysts were spent in the beaker, not here");
     }
 
     [Test]

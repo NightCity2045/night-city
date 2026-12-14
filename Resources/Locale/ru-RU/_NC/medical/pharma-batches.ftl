@@ -372,12 +372,8 @@ nc-pharma-rd-materials-hint = Выберите ядро, и консоль по�
 nc-pharma-rd-materials-core = [bold]{$name}[/bold]
 nc-pharma-rd-materials-none = Пока не делается ни из какого сырья.
 nc-pharma-rd-materials-kind = • сырьё: [color=#58e6d9]{$kind}[/color], {$yield}% доз
-nc-pharma-rd-materials-substrate = Субстрат [bold]{$name}[/bold]: {$recipe}
-nc-pharma-rd-materials-broth = Бульон [bold]{$name}[/bold]: {$recipe}
 nc-pharma-rd-materials-supplied = только у поставщика
-nc-pharma-rd-materials-extract = Затем станция экстракции превращает бульон в исходную канистру.
-nc-pharma-rd-materials-above = , в тепле выше {$min} K
-nc-pharma-rd-materials-between = , в тепле, от {$min} до {$max} K
+nc-pharma-rd-materials-between = , при {$min}–{$max} K
 nc-pharma-rd-unidentified = {$name} (не изучено)
 nc-pharma-rd-lines-hint = Выберите линию, чтобы увидеть её карточку и продолжить её: узлы окажутся на карте, а новая версия станет следующей в линии.
 nc-pharma-rd-continue = Продолжить линию на карте

@@ -1,0 +1,1888 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Every drug in three grades for mappers and admins: street (dirty inputs, an open-air line, a little contamination),
+# clinical (a hospital line) and corporate (a clean room). Each is a real factory batch (NCPharmaPrefilled) of the drug's
+# main formula in its usual pack; the grade only sets the inputs and the line, the quality is still rolled by the batch.
+# The name shows only the drug: the grade, like any quality, is for QC to find out.
+
+- type: entity
+  parent: NCPharmaPackAlertnessPatch
+  id: NCPharmaGradedAlertnessStreet
+  suffix: Alertness, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAlertnessPatch
+    profile: NCPharmaProductionStreet
+    doses: 4
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackAlertnessPatch
+  id: NCPharmaGradedAlertnessClinical
+  suffix: Alertness, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAlertnessPatch
+    profile: NCPharmaProductionStandard
+    doses: 4
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackAlertnessPatch
+  id: NCPharmaGradedAlertnessCorporate
+  suffix: Alertness, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAlertnessPatch
+    profile: NCPharmaProductionClean
+    doses: 4
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackAntiarrhythmic
+  id: NCPharmaGradedAntiarrhythmicStreet
+  suffix: Antiarrhythmic, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAntiarrhythmic
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackAntiarrhythmic
+  id: NCPharmaGradedAntiarrhythmicClinical
+  suffix: Antiarrhythmic, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAntiarrhythmic
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackAntiarrhythmic
+  id: NCPharmaGradedAntiarrhythmicCorporate
+  suffix: Antiarrhythmic, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAntiarrhythmic
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackAnticoagulant
+  id: NCPharmaGradedAnticoagulantStreet
+  suffix: Anticoagulant, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAnticoagulant
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackAnticoagulant
+  id: NCPharmaGradedAnticoagulantClinical
+  suffix: Anticoagulant, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAnticoagulant
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackAnticoagulant
+  id: NCPharmaGradedAnticoagulantCorporate
+  suffix: Anticoagulant, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAnticoagulant
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackAntitoxin
+  id: NCPharmaGradedAntitoxinStreet
+  suffix: Antitoxin, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAntitoxin
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackAntitoxin
+  id: NCPharmaGradedAntitoxinClinical
+  suffix: Antitoxin, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAntitoxin
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackAntitoxin
+  id: NCPharmaGradedAntitoxinCorporate
+  suffix: Antitoxin, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaAntitoxin
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCStreetBerserk
+  id: NCPharmaGradedBerserkStreet
+  suffix: Berserk, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBerserk
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCStreetBerserk
+  id: NCPharmaGradedBerserkClinical
+  suffix: Berserk, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBerserk
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCStreetBerserk
+  id: NCPharmaGradedBerserkCorporate
+  suffix: Berserk, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBerserk
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCStreetBlackLace
+  id: NCPharmaGradedBlackLaceStreet
+  suffix: BlackLace, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBlackLace
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCStreetBlackLace
+  id: NCPharmaGradedBlackLaceClinical
+  suffix: BlackLace, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBlackLace
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCStreetBlackLace
+  id: NCPharmaGradedBlackLaceCorporate
+  suffix: BlackLace, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBlackLace
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCStreetBlueGlass
+  id: NCPharmaGradedBlueGlassStreet
+  suffix: BlueGlass, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBlueGlass
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCStreetBlueGlass
+  id: NCPharmaGradedBlueGlassClinical
+  suffix: BlueGlass, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBlueGlass
+    profile: NCPharmaProductionStandard
+    doses: 3
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCStreetBlueGlass
+  id: NCPharmaGradedBlueGlassCorporate
+  suffix: BlueGlass, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBlueGlass
+    profile: NCPharmaProductionClean
+    doses: 3
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCStreetBoost
+  id: NCPharmaGradedBoostStreet
+  suffix: Boost, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBoost
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCStreetBoost
+  id: NCPharmaGradedBoostClinical
+  suffix: Boost, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBoost
+    profile: NCPharmaProductionStandard
+    doses: 3
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCStreetBoost
+  id: NCPharmaGradedBoostCorporate
+  suffix: Boost, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBoost
+    profile: NCPharmaProductionClean
+    doses: 3
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackBroadAntibiotic
+  id: NCPharmaGradedBroadAntibioticStreet
+  suffix: BroadAntibiotic, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBroadAntibiotic
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackBroadAntibiotic
+  id: NCPharmaGradedBroadAntibioticClinical
+  suffix: BroadAntibiotic, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBroadAntibiotic
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackBroadAntibiotic
+  id: NCPharmaGradedBroadAntibioticCorporate
+  suffix: BroadAntibiotic, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBroadAntibiotic
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCSyringeCombatStimulant
+  id: NCPharmaGradedCombatStimulantStreet
+  suffix: CombatStimulant, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCombatStimulant
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCSyringeCombatStimulant
+  id: NCPharmaGradedCombatStimulantClinical
+  suffix: CombatStimulant, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCombatStimulant
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCSyringeCombatStimulant
+  id: NCPharmaGradedCombatStimulantCorporate
+  suffix: CombatStimulant, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCombatStimulant
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackCombinedNeuralSupport
+  id: NCPharmaGradedCombinedNeuralSupportStreet
+  suffix: CombinedNeuralSupport, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCombinedNeuralSupport
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackCombinedNeuralSupport
+  id: NCPharmaGradedCombinedNeuralSupportClinical
+  suffix: CombinedNeuralSupport, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCombinedNeuralSupport
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackCombinedNeuralSupport
+  id: NCPharmaGradedCombinedNeuralSupportCorporate
+  suffix: CombinedNeuralSupport, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCombinedNeuralSupport
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCSyringeCyberwareCoolant
+  id: NCPharmaGradedCyberwareCoolantStreet
+  suffix: CyberwareCoolant, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCyberwareCoolant
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCSyringeCyberwareCoolant
+  id: NCPharmaGradedCyberwareCoolantClinical
+  suffix: CyberwareCoolant, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCyberwareCoolant
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCSyringeCyberwareCoolant
+  id: NCPharmaGradedCyberwareCoolantCorporate
+  suffix: CyberwareCoolant, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaCyberwareCoolant
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackDermalHardener
+  id: NCPharmaGradedDermalHardenerStreet
+  suffix: DermalHardener, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaDermalHardener
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackDermalHardener
+  id: NCPharmaGradedDermalHardenerClinical
+  suffix: DermalHardener, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaDermalHardener
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackDermalHardener
+  id: NCPharmaGradedDermalHardenerCorporate
+  suffix: DermalHardener, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaDermalHardener
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCSyringeEuphoric
+  id: NCPharmaGradedEuphoricStreet
+  suffix: Euphoric, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaEuphoric
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCSyringeEuphoric
+  id: NCPharmaGradedEuphoricClinical
+  suffix: Euphoric, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaEuphoric
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCSyringeEuphoric
+  id: NCPharmaGradedEuphoricCorporate
+  suffix: Euphoric, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaEuphoric
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCStreetGlitter
+  id: NCPharmaGradedGlitterStreet
+  suffix: Glitter, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGlitter
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCStreetGlitter
+  id: NCPharmaGradedGlitterClinical
+  suffix: Glitter, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGlitter
+    profile: NCPharmaProductionStandard
+    doses: 3
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCStreetGlitter
+  id: NCPharmaGradedGlitterCorporate
+  suffix: Glitter, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGlitter
+    profile: NCPharmaProductionClean
+    doses: 3
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackGramNegativeAntibiotic
+  id: NCPharmaGradedGramNegativeAntibioticStreet
+  suffix: GramNegativeAntibiotic, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGramNegativeAntibiotic
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackGramNegativeAntibiotic
+  id: NCPharmaGradedGramNegativeAntibioticClinical
+  suffix: GramNegativeAntibiotic, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGramNegativeAntibiotic
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackGramNegativeAntibiotic
+  id: NCPharmaGradedGramNegativeAntibioticCorporate
+  suffix: GramNegativeAntibiotic, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGramNegativeAntibiotic
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackGramPositiveAntibiotic
+  id: NCPharmaGradedGramPositiveAntibioticStreet
+  suffix: GramPositiveAntibiotic, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGramPositiveAntibiotic
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackGramPositiveAntibiotic
+  id: NCPharmaGradedGramPositiveAntibioticClinical
+  suffix: GramPositiveAntibiotic, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGramPositiveAntibiotic
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackGramPositiveAntibiotic
+  id: NCPharmaGradedGramPositiveAntibioticCorporate
+  suffix: GramPositiveAntibiotic, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGramPositiveAntibiotic
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackImmunosuppressant
+  id: NCPharmaGradedImmunosuppressantStreet
+  suffix: Immunosuppressant, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaImmunosuppressant
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackImmunosuppressant
+  id: NCPharmaGradedImmunosuppressantClinical
+  suffix: Immunosuppressant, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaImmunosuppressant
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackImmunosuppressant
+  id: NCPharmaGradedImmunosuppressantCorporate
+  suffix: Immunosuppressant, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaImmunosuppressant
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackImplantServiceGel
+  id: NCPharmaGradedImplantServiceGelStreet
+  suffix: ImplantServiceGel, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaImplantServiceGel
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackImplantServiceGel
+  id: NCPharmaGradedImplantServiceGelClinical
+  suffix: ImplantServiceGel, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaImplantServiceGel
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackImplantServiceGel
+  id: NCPharmaGradedImplantServiceGelCorporate
+  suffix: ImplantServiceGel, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaImplantServiceGel
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackKnockout
+  id: NCPharmaGradedKnockoutStreet
+  suffix: Knockout, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaKnockout
+    profile: NCPharmaProductionStreet
+    doses: 2
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackKnockout
+  id: NCPharmaGradedKnockoutClinical
+  suffix: Knockout, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaKnockout
+    profile: NCPharmaProductionStandard
+    doses: 2
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackKnockout
+  id: NCPharmaGradedKnockoutCorporate
+  suffix: Knockout, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaKnockout
+    profile: NCPharmaProductionClean
+    doses: 2
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackMaintenanceAnalgesic
+  id: NCPharmaGradedMaintenanceAnalgesicStreet
+  suffix: MaintenanceAnalgesic, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaMaintenanceAnalgesic
+    profile: NCPharmaProductionStreet
+    doses: 10
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackMaintenanceAnalgesic
+  id: NCPharmaGradedMaintenanceAnalgesicClinical
+  suffix: MaintenanceAnalgesic, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaMaintenanceAnalgesic
+    profile: NCPharmaProductionStandard
+    doses: 10
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackMaintenanceAnalgesic
+  id: NCPharmaGradedMaintenanceAnalgesicCorporate
+  suffix: MaintenanceAnalgesic, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaMaintenanceAnalgesic
+    profile: NCPharmaProductionClean
+    doses: 10
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaIvBag
+  id: NCPharmaGradedNeuralRestorativeStreet
+  suffix: NeuralRestorative, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaNeuralRestorative
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaIvBag
+  id: NCPharmaGradedNeuralRestorativeClinical
+  suffix: NeuralRestorative, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaNeuralRestorative
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaIvBag
+  id: NCPharmaGradedNeuralRestorativeCorporate
+  suffix: NeuralRestorative, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaNeuralRestorative
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCPharmaGradedNeuralStabilizerStreet
+  suffix: NeuralStabilizer, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaNeuralStabilizer
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCPharmaGradedNeuralStabilizerClinical
+  suffix: NeuralStabilizer, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaNeuralStabilizer
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCPharmaGradedNeuralStabilizerCorporate
+  suffix: NeuralStabilizer, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaNeuralStabilizer
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackOrganRestorative
+  id: NCPharmaGradedOrganRestorativeStreet
+  suffix: OrganRestorative, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaOrganRestorative
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackOrganRestorative
+  id: NCPharmaGradedOrganRestorativeClinical
+  suffix: OrganRestorative, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaOrganRestorative
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackOrganRestorative
+  id: NCPharmaGradedOrganRestorativeCorporate
+  suffix: OrganRestorative, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaOrganRestorative
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackProcoagulant
+  id: NCPharmaGradedProcoagulantStreet
+  suffix: Procoagulant, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaProcoagulant
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackProcoagulant
+  id: NCPharmaGradedProcoagulantClinical
+  suffix: Procoagulant, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaProcoagulant
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackProcoagulant
+  id: NCPharmaGradedProcoagulantCorporate
+  suffix: Procoagulant, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaProcoagulant
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCSyringeReflexBooster
+  id: NCPharmaGradedReflexBoosterStreet
+  suffix: ReflexBooster, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaReflexBooster
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCSyringeReflexBooster
+  id: NCPharmaGradedReflexBoosterClinical
+  suffix: ReflexBooster, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaReflexBooster
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCSyringeReflexBooster
+  id: NCPharmaGradedReflexBoosterCorporate
+  suffix: ReflexBooster, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaReflexBooster
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackRegenerativeNanites
+  id: NCPharmaGradedRegenerativeNanitesStreet
+  suffix: RegenerativeNanites, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaRegenerativeNanites
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackRegenerativeNanites
+  id: NCPharmaGradedRegenerativeNanitesClinical
+  suffix: RegenerativeNanites, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaRegenerativeNanites
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackRegenerativeNanites
+  id: NCPharmaGradedRegenerativeNanitesCorporate
+  suffix: RegenerativeNanites, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaRegenerativeNanites
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackRespiratoryStimulant
+  id: NCPharmaGradedRespiratoryStimulantStreet
+  suffix: RespiratoryStimulant, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaRespiratoryStimulant
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackRespiratoryStimulant
+  id: NCPharmaGradedRespiratoryStimulantClinical
+  suffix: RespiratoryStimulant, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaRespiratoryStimulant
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackRespiratoryStimulant
+  id: NCPharmaGradedRespiratoryStimulantCorporate
+  suffix: RespiratoryStimulant, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaRespiratoryStimulant
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackSedationReversal
+  id: NCPharmaGradedSedationReversalStreet
+  suffix: SedationReversal, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSedationReversal
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackSedationReversal
+  id: NCPharmaGradedSedationReversalClinical
+  suffix: SedationReversal, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSedationReversal
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackSedationReversal
+  id: NCPharmaGradedSedationReversalCorporate
+  suffix: SedationReversal, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSedationReversal
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackSedative
+  id: NCPharmaGradedSedativeStreet
+  suffix: Sedative, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSedative
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackSedative
+  id: NCPharmaGradedSedativeClinical
+  suffix: Sedative, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSedative
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackSedative
+  id: NCPharmaGradedSedativeCorporate
+  suffix: Sedative, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSedative
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCStreetSmash
+  id: NCPharmaGradedSmashStreet
+  suffix: Smash, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSmash
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCStreetSmash
+  id: NCPharmaGradedSmashClinical
+  suffix: Smash, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSmash
+    profile: NCPharmaProductionStandard
+    doses: 3
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCStreetSmash
+  id: NCPharmaGradedSmashCorporate
+  suffix: Smash, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSmash
+    profile: NCPharmaProductionClean
+    doses: 3
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackSocial
+  id: NCPharmaGradedSocialStreet
+  suffix: Social, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSocial
+    profile: NCPharmaProductionStreet
+    doses: 4
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackSocial
+  id: NCPharmaGradedSocialClinical
+  suffix: Social, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSocial
+    profile: NCPharmaProductionStandard
+    doses: 4
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackSocial
+  id: NCPharmaGradedSocialCorporate
+  suffix: Social, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSocial
+    profile: NCPharmaProductionClean
+    doses: 4
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackSteadyHand
+  id: NCPharmaGradedSteadyHandStreet
+  suffix: SteadyHand, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSteadyHand
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackSteadyHand
+  id: NCPharmaGradedSteadyHandClinical
+  suffix: SteadyHand, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSteadyHand
+    profile: NCPharmaProductionStandard
+    doses: 3
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackSteadyHand
+  id: NCPharmaGradedSteadyHandCorporate
+  suffix: SteadyHand, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSteadyHand
+    profile: NCPharmaProductionClean
+    doses: 3
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackFieldStimulant
+  id: NCPharmaGradedStimulantStreet
+  suffix: Stimulant, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaFieldStimulant
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackFieldStimulant
+  id: NCPharmaGradedStimulantClinical
+  suffix: Stimulant, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaFieldStimulant
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackFieldStimulant
+  id: NCPharmaGradedStimulantCorporate
+  suffix: Stimulant, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaFieldStimulant
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackStimulantReversal
+  id: NCPharmaGradedStimulantReversalStreet
+  suffix: StimulantReversal, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaStimulantReversal
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackStimulantReversal
+  id: NCPharmaGradedStimulantReversalClinical
+  suffix: StimulantReversal, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaStimulantReversal
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackStimulantReversal
+  id: NCPharmaGradedStimulantReversalCorporate
+  suffix: StimulantReversal, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaStimulantReversal
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackSurgicalAnesthetic
+  id: NCPharmaGradedSurgicalAnestheticStreet
+  suffix: SurgicalAnesthetic, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSurgicalAnesthetic
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackSurgicalAnesthetic
+  id: NCPharmaGradedSurgicalAnestheticClinical
+  suffix: SurgicalAnesthetic, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSurgicalAnesthetic
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackSurgicalAnesthetic
+  id: NCPharmaGradedSurgicalAnestheticCorporate
+  suffix: SurgicalAnesthetic, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSurgicalAnesthetic
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCStreetSynthcoke
+  id: NCPharmaGradedSynthcokeStreet
+  suffix: Synthcoke, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSynthcoke
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCStreetSynthcoke
+  id: NCPharmaGradedSynthcokeClinical
+  suffix: Synthcoke, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSynthcoke
+    profile: NCPharmaProductionStandard
+    doses: 3
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCStreetSynthcoke
+  id: NCPharmaGradedSynthcokeCorporate
+  suffix: Synthcoke, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSynthcoke
+    profile: NCPharmaProductionClean
+    doses: 3
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackSyntheticBlood
+  id: NCPharmaGradedSyntheticOxygenCarrierStreet
+  suffix: SyntheticOxygenCarrier, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSyntheticBlood
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackSyntheticBlood
+  id: NCPharmaGradedSyntheticOxygenCarrierClinical
+  suffix: SyntheticOxygenCarrier, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSyntheticBlood
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackSyntheticBlood
+  id: NCPharmaGradedSyntheticOxygenCarrierCorporate
+  suffix: SyntheticOxygenCarrier, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSyntheticBlood
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackTissueAccelerant
+  id: NCPharmaGradedTissueAccelerantStreet
+  suffix: TissueAccelerant, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaTissueAccelerant
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackTissueAccelerant
+  id: NCPharmaGradedTissueAccelerantClinical
+  suffix: TissueAccelerant, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaTissueAccelerant
+    profile: NCPharmaProductionStandard
+    doses: 3
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackTissueAccelerant
+  id: NCPharmaGradedTissueAccelerantCorporate
+  suffix: TissueAccelerant, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaTissueAccelerant
+    profile: NCPharmaProductionClean
+    doses: 3
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackToxinCardiac
+  id: NCPharmaGradedToxinCardiacStreet
+  suffix: ToxinCardiac, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinCardiac
+    profile: NCPharmaProductionStreet
+    doses: 2
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackToxinCardiac
+  id: NCPharmaGradedToxinCardiacClinical
+  suffix: ToxinCardiac, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinCardiac
+    profile: NCPharmaProductionStandard
+    doses: 2
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackToxinCardiac
+  id: NCPharmaGradedToxinCardiacCorporate
+  suffix: ToxinCardiac, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinCardiac
+    profile: NCPharmaProductionClean
+    doses: 2
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackToxinHepatic
+  id: NCPharmaGradedToxinHepaticStreet
+  suffix: ToxinHepatic, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinHepatic
+    profile: NCPharmaProductionStreet
+    doses: 2
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackToxinHepatic
+  id: NCPharmaGradedToxinHepaticClinical
+  suffix: ToxinHepatic, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinHepatic
+    profile: NCPharmaProductionStandard
+    doses: 2
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackToxinHepatic
+  id: NCPharmaGradedToxinHepaticCorporate
+  suffix: ToxinHepatic, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinHepatic
+    profile: NCPharmaProductionClean
+    doses: 2
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackToxinNeural
+  id: NCPharmaGradedToxinNeuralStreet
+  suffix: ToxinNeural, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinNeural
+    profile: NCPharmaProductionStreet
+    doses: 2
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackToxinNeural
+  id: NCPharmaGradedToxinNeuralClinical
+  suffix: ToxinNeural, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinNeural
+    profile: NCPharmaProductionStandard
+    doses: 2
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackToxinNeural
+  id: NCPharmaGradedToxinNeuralCorporate
+  suffix: ToxinNeural, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinNeural
+    profile: NCPharmaProductionClean
+    doses: 2
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackToxinOcular
+  id: NCPharmaGradedToxinOcularStreet
+  suffix: ToxinOcular, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinOcular
+    profile: NCPharmaProductionStreet
+    doses: 2
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackToxinOcular
+  id: NCPharmaGradedToxinOcularClinical
+  suffix: ToxinOcular, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinOcular
+    profile: NCPharmaProductionStandard
+    doses: 2
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackToxinOcular
+  id: NCPharmaGradedToxinOcularCorporate
+  suffix: ToxinOcular, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaToxinOcular
+    profile: NCPharmaProductionClean
+    doses: 2
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackTraumaAnalgesic
+  id: NCPharmaGradedTraumaAnalgesicStreet
+  suffix: TraumaAnalgesic, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaTraumaAnalgesic
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackTraumaAnalgesic
+  id: NCPharmaGradedTraumaAnalgesicClinical
+  suffix: TraumaAnalgesic, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaTraumaAnalgesic
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackTraumaAnalgesic
+  id: NCPharmaGradedTraumaAnalgesicCorporate
+  suffix: TraumaAnalgesic, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaTraumaAnalgesic
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackVasodilator
+  id: NCPharmaGradedVasodilatorStreet
+  suffix: Vasodilator, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaVasodilator
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackVasodilator
+  id: NCPharmaGradedVasodilatorClinical
+  suffix: Vasodilator, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaVasodilator
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackVasodilator
+  id: NCPharmaGradedVasodilatorCorporate
+  suffix: Vasodilator, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaVasodilator
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCPharmaPackVasopressor
+  id: NCPharmaGradedVasopressorStreet
+  suffix: Vasopressor, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaVasopressor
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCPharmaPackVasopressor
+  id: NCPharmaGradedVasopressorClinical
+  suffix: Vasopressor, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaVasopressor
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCPharmaPackVasopressor
+  id: NCPharmaGradedVasopressorCorporate
+  suffix: Vasopressor, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaVasopressor
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
+
+- type: entity
+  parent: NCSyringeX17
+  id: NCPharmaGradedX17Street
+  suffix: X17, street
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaX17
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.8
+    sterility: 0.8
+    mixing: 0.75
+    contaminants: 0.08
+
+- type: entity
+  parent: NCSyringeX17
+  id: NCPharmaGradedX17Clinical
+  suffix: X17, clinical
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaX17
+    profile: NCPharmaProductionStandard
+    doses: 1
+    inputPurity: 0.95
+    sterility: 0.995
+    mixing: 0.97
+
+- type: entity
+  parent: NCSyringeX17
+  id: NCPharmaGradedX17Corporate
+  suffix: X17, corporate
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaX17
+    profile: NCPharmaProductionClean
+    doses: 1
+    inputPurity: 0.99
+    sterility: 0.999
+    mixing: 0.995
