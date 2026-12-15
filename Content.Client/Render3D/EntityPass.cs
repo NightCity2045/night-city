@@ -162,6 +162,7 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
         _fxItemLean = _cfg.GetCVar(CCVars.Render3DFxItemLean);
         _fxItemThick = _cfg.GetCVar(CCVars.Render3DFxItemThick);
         _ncVoxels = _cfg.GetCVar(CCVars.Render3DNCVoxels); // NC
+        _ncBoxes = _cfg.GetCVar(CCVars.Render3DNCBoxes); // NC
         _fxItemSurface = _cfg.GetCVar(CCVars.Render3DFxItemSurface);
         _fxItemSpread = _cfg.GetCVar(CCVars.Render3DFxItemSpread);
         _itemMaxRise = _cfg.GetCVar(CCVars.Render3DItemMaxRise);
@@ -334,6 +335,9 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
                     {
                         facing = FixedFacingFor(sprite, xform, rot);
                     }
+
+                    if (NCSetupBox(ref e, sprite, xform, rot, facing)) // NC
+                        break; // NC
 
                     if (facing != Vector2.Zero)
                     {
@@ -564,6 +568,12 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
         {
             case Render3DMode.Billboard:
             {
+                if (e.NCBox != null) // NC
+                {
+                    NCAddBox(ref e, pos, b, uvTl, uvTr, uvBr, uvBl);
+                    break;
+                }
+
                 if (e.FixedFacing != Vector2.Zero)
                 {
                     // a card fixed in the world, facing the way the object points (its normal), spanning across that direction

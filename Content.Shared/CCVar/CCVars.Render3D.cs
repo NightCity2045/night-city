@@ -62,6 +62,10 @@ public sealed partial class CCVars
     /// <summary>Items are extruded from their sprite into voxels (one column per opaque pixel) instead of stacked layers.</summary>
     public static readonly CVarDef<bool> Render3DNCVoxels =
         CVarDef.Create("render3d.nc_voxels", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>Crates, lockers and vending machines are drawn as solid boxes (ncRender3DBox prototypes) instead of cards.</summary>
+    public static readonly CVarDef<bool> Render3DNCBoxes =
+        CVarDef.Create("render3d.nc_boxes", true, CVar.CLIENTONLY | CVar.ARCHIVE);
     // NC-Edit-End
 
     public static readonly CVarDef<int> Render3DGroundRadius =

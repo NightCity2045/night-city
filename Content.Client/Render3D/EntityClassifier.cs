@@ -57,6 +57,9 @@ public struct EntityDraw3D
 
     /// <summary>NC: the Z-level of the entity relative to the viewer's (0 for the viewer's own level).</summary>
     public int NCLevel;
+
+    /// <summary>NC: the box shape of a crate, locker or vending machine drawn as a solid box, if it is one.</summary>
+    public Content.Shared._NC.Render3D.NCRender3DBoxPrototype? NCBox;
     public Angle NCVoxelRotation;
     // NC-Edit-End
 

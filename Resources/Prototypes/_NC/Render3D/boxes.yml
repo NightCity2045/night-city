@@ -1,0 +1,35 @@
+# Standing things the 3D view draws as solid boxes (see NCRender3DBoxPrototype): top is the share of the sprite that is the
+# lid, width the share of the tile the box takes, depth its depth in tiles.
+- type: ncRender3DBox
+  id: Crates
+  parents:
+  - BaseCrate
+  top: 0.34
+  width: 0.9
+  depth: 0.75
+
+- type: ncRender3DBox
+  id: Closets
+  parents:
+  - ClosetBase
+  top: 0.12
+  width: 0.8
+  depth: 0.6
+
+- type: ncRender3DBox
+  id: VendingMachines
+  parents:
+  - VendingMachine
+  - NCShopVendomatBase
+  - SmartFridge
+  top: 0.1
+  width: 0.86
+  depth: 0.62
+
+- type: ncRender3DBox
+  id: FilingCabinets
+  parents:
+  - BaseFilingCabinet
+  top: 0.2
+  width: 0.7
+  depth: 0.55
