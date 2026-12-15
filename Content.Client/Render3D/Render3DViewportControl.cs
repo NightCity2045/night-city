@@ -373,7 +373,7 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
         var hide = Camera.Mode == CameraMode.FirstPerson || _cameraToHead < 0.75f ? _player.LocalEntity : null;
         UpdateHighlight(entityPass);
         _sw.Restart();
-        entityPass.Prepare(Camera, eye.Position.MapId, radius, hide);
+        entityPass.Prepare(Camera, eye.Position.MapId, radius, hide, _ncLevelsActive ? _ncLevels : null); // NC: levels
         Lap(ref _msPrepare);
         entityPass.DrawAtlas(screen);
         entityPass.RunAuditIfRequested(screen, _sawmill ??= Logger.GetSawmill("render3d"));

@@ -54,6 +54,9 @@ public struct EntityDraw3D
 
     // NC-Edit-Start: a voxel item is drawn into the atlas unrotated (on the pixel grid) and its card turned instead
     public bool NCVoxel;
+
+    /// <summary>NC: the Z-level of the entity relative to the viewer's (0 for the viewer's own level).</summary>
+    public int NCLevel;
     public Angle NCVoxelRotation;
     // NC-Edit-End
 

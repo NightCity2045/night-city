@@ -55,6 +55,11 @@ public sealed class QuadBuilder
 
     public int QuadCount => _count;
 
+    // NC-Edit-Start
+    /// <summary>Height added to every quad added from now on (things on another Z-level are lifted to its floor).</summary>
+    public float Lift;
+    // NC-Edit-End
+
     public void Clear() => _count = 0;
 
     /// <summary>
@@ -67,6 +72,14 @@ public sealed class QuadBuilder
     {
         if (_count == _quads.Length)
             Array.Resize(ref _quads, _quads.Length * 2);
+
+        // NC-Edit-Start
+        if (Lift != 0f)
+        {
+            var lift = new Vector3(0f, 0f, Lift);
+            p0 += lift; p1 += lift; p2 += lift; p3 += lift;
+        }
+        // NC-Edit-End
 
         ref var q = ref _quads[_count++];
         q.P0 = p0; q.P1 = p1; q.P2 = p2; q.P3 = p3;

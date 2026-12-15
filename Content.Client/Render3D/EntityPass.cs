@@ -147,7 +147,8 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
     ///     Gathers and classifies entities around the camera and builds their quads. Must be followed by
     ///     <see cref="DrawAtlas"/> and <see cref="DrawQuads"/> in the same frame.
     /// </summary>
-    public void Prepare(Camera3D cam, MapId mapId, float radius, EntityUid? hide)
+    public void Prepare(Camera3D cam, MapId mapId, float radius, EntityUid? hide,
+        IReadOnlyList<(MapId Map, int Level)>? ncLevels = null) // NC: ncLevels
     {
         _atlas.EnsureSize(_cfg.GetCVar(CCVars.Render3DAtlasSize));
         _atlas.BeginFrame();
@@ -191,6 +192,7 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
         var aabb = Box2.CenteredAround(camXy, new Vector2(radius * 2f, radius * 2f));
         _query.Clear();
         _spriteTree.QueryAabb(_query, mapId, aabb);
+        NCQueryLevels(aabb, ncLevels); // NC
 
         var wallHeight = _cfg.GetCVar(CCVars.Render3DWallHeight);
         var tableHeight = _cfg.GetCVar(CCVars.Render3DTableHeight);
@@ -198,9 +200,11 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
         var r2 = radius * radius;
 
         // pass 1: which tiles have a surface (table) on them, and which have a closed door (blocks the camera arm)
+        var ncIndex = -1; // NC
         foreach (var (uid, sprite, xform) in _query)
         {
-            if (_classifier.IsClosedDoor(uid) && xform.GridUid is { } doorGrid && xform.ParentUid == doorGrid)
+            var ncLevel = NCLevelAt(++ncIndex); // NC
+            if (ncLevel == 0 && _classifier.IsClosedDoor(uid) && xform.GridUid is { } doorGrid && xform.ParentUid == doorGrid) // NC: ncLevel
             {
                 var dp = xform.LocalPosition;
                 _tileWorld.ClosedDoors.Add((doorGrid, new Vector2i((int) MathF.Floor(dp.X), (int) MathF.Floor(dp.Y))));
@@ -231,8 +235,10 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
         }
 
         // pass 2: classify and collect
+        ncIndex = -1; // NC
         foreach (var (uid, sprite, xform) in _query)
         {
+            var ncLevel = NCLevelAt(++ncIndex); // NC
             if (hide == uid || !sprite.Visible || sprite.Color.A <= 0.01f)
                 continue;
 
@@ -240,7 +246,7 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
             if (mode == Render3DMode.Skip || mode == Render3DMode.Auto)
                 continue;
 
-            if (mode == Render3DMode.GlassBox && xform.GridUid is { } glassGrid && xform.ParentUid == glassGrid)
+            if (ncLevel == 0 && mode == Render3DMode.GlassBox && xform.GridUid is { } glassGrid && xform.ParentUid == glassGrid) // NC: ncLevel
             {
                 var gp = xform.LocalPosition;
                 _tileWorld.GlassTiles.Add((glassGrid, new Vector2i((int) MathF.Floor(gp.X), (int) MathF.Floor(gp.Y))));
@@ -267,6 +273,7 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
             e.Pos = pos;
             e.WorldRot = rot;
             e.Distance2 = dist2;
+            NCSetLevel(ref e, ncLevel, wallHeight); // NC
             // the art of a sprite with an offset (wall lamps) or its own rotation (lying characters) lies outside the plain
             // local bounds, so the slot has to cover it
             e.Bounds = ReservedBounds(local, sprite, Angle.Zero);
@@ -411,6 +418,8 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
 
             BuildQuads(ref e, cam, atlasSize, wallHeight);
         }
+
+        _quads.Lift = 0f; // NC
     }
 
     /// <summary>The area to reserve in the atlas for a sprite drawn with the entity rotation <paramref name="entityRotation"/>.</summary>
@@ -540,6 +549,7 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
         _curPos = pos;
         _camXy = new Vector2(cam.Position.X, cam.Position.Y);
         _curClickable = _clickable.HasComp(e.Uid);
+        NCBeginQuads(ref e, wallHeight); // NC
         // translucent sprites (construction and placement ghosts, fading effects) are alpha blended, not alpha tested
         _curTranslucent = e.Sprite.Color.A < 0.99f;
         // Things that share a plane (a window and the grille in the same tile, a table and what stands on it) are
