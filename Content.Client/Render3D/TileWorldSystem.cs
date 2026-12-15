@@ -260,6 +260,7 @@ public sealed partial class TileWorldSystem : EntitySystem
         var extra = levels == null ? 0 : Math.Min(levels.Count, MaxGrids - 3);
         _gridScratch.Clear();
         _map.FindGridsIntersecting(mapId, aabb, ref _gridScratch);
+        _gridScratch.RemoveAll(g => NCHiddenGrid(g.Owner)); // NC: an AV seen from outside is only its hull
         _gridScratch.Sort((a, b) => DistanceToGrid(a, camera).CompareTo(DistanceToGrid(b, camera)));
         for (var i = 0; i < _gridScratch.Count && i < MaxGrids - extra; i++)
             _levelScratch.Add((_gridScratch[i], 0));

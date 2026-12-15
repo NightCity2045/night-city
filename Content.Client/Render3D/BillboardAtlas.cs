@@ -15,7 +15,7 @@ public sealed class BillboardAtlas : IDisposable
 {
     public const int PixelsPerTile = GroundLayer.PixelsPerTile;
     private const int Padding = 2;
-    private const int MaxSlotPixels = 256;
+    private const int MaxSlotPixels = 352; // NC: was 256; an AV hull picture is 320 pixels long
 
     private readonly IClyde _clyde;
     private IRenderTexture? _target;

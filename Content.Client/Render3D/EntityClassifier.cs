@@ -60,6 +60,9 @@ public struct EntityDraw3D
 
     /// <summary>NC: the box shape of a crate, locker or vending machine drawn as a solid box, if it is one.</summary>
     public Content.Shared._NC.Render3D.NCRender3DBoxPrototype? NCBox;
+
+    /// <summary>NC: the slab a vehicle seen from above is extruded into, if it is one.</summary>
+    public Content.Shared._NC.Render3D.NCRender3DSlabPrototype? NCSlab;
     public Angle NCVoxelRotation;
     // NC-Edit-End
 

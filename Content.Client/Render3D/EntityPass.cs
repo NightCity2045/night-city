@@ -336,7 +336,7 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
                         facing = FixedFacingFor(sprite, xform, rot);
                     }
 
-                    if (NCSetupBox(ref e, sprite, xform, rot, facing)) // NC
+                    if (NCSetupSlab(ref e, local, sprite, rot) || NCSetupBox(ref e, sprite, xform, rot, facing)) // NC
                         break; // NC
 
                     if (facing != Vector2.Zero)
@@ -568,6 +568,9 @@ public sealed partial class EntityPass : IDisposable // NC: partial (voxel items
         {
             case Render3DMode.Billboard:
             {
+                if (e.NCSlab != null && NCAddSlab(ref e, pos, b, uvTl, uvTr, uvBr, uvBl)) // NC
+                    break; // NC
+
                 if (e.NCBox != null) // NC
                 {
                     NCAddBox(ref e, pos, b, uvTl, uvTr, uvBr, uvBl);

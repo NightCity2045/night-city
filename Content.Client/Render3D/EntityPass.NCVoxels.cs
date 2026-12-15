@@ -27,9 +27,11 @@ public sealed partial class EntityPass
     private bool _ncVoxels;
 
     private bool NCTryAddVoxelCard(ref EntityDraw3D e, Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3,
-        Vector2 uv0, Vector2 uv1, Vector2 uv2, Vector2 uv3, Vector2 foot, Vector3 normal)
+        Vector2 uv0, Vector2 uv1, Vector2 uv2, Vector2 uv3, Vector2 foot, Vector3 normal,
+        float slabThickness = -1f, int maxPixels = NCVoxelMaxPixels)
     {
-        if (!_ncVoxels || e.Category != EntityCategory.Item || _curTranslucent)
+        // a vehicle slab (slabThickness >= 0) is always extruded; items only with the voxel effect on
+        if (slabThickness < 0f && (!_ncVoxels || e.Category != EntityCategory.Item || _curTranslucent))
             return false;
 
         var atlasSize = (float) _atlas.Size;
@@ -39,7 +41,7 @@ public sealed partial class EntityPass
         var spanV = (uv3 - uv0) * atlasSize;
         var w = (int) MathF.Round(spanU.Length()) + 1;
         var h = (int) MathF.Round(spanV.Length()) + 1;
-        if (w < 2 || h < 2 || w > NCVoxelMaxPixels || h > NCVoxelMaxPixels)
+        if (w < 2 || h < 2 || w > maxPixels || h > maxPixels)
             return false;
 
         var halfU = (uv1 - uv0) / (2f * (w - 1));
@@ -55,7 +57,7 @@ public sealed partial class EntityPass
         if (_extraQuads + strips + 1 > MaxExtraQuads)
             return false;
 
-        var thickness = MathF.Max(e.Thickness, NCVoxelMinThickness);
+        var thickness = slabThickness >= 0f ? slabThickness : MathF.Max(e.Thickness, NCVoxelMinThickness);
         var off = -normal * thickness;
 
         // front face: the sprite itself, clickable and outlined like any card

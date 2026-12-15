@@ -132,3 +132,16 @@
   width: 0.95
   depth: 0.8
   height: 0.55
+
+# vehicles drawn from above: extruded into slabs (see NCRender3DSlabPrototype), height of the roof in tiles
+- type: ncRender3DSlab
+  id: Cars
+  parents:
+  - NCToyotaSupra1996
+  height: 0.45
+
+- type: ncRender3DSlab
+  id: AVHulls
+  parents:
+  - NCAVHullBase
+  height: 1
