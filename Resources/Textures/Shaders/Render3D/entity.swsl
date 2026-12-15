@@ -111,6 +111,27 @@ void fragment()
             suv = (base + w) / atlasSize;
         }
 
+        // NC-Edit-Start: voxel strips (kinds 5 and 6, EntityPass.NCVoxels.cs). The strip lies on the boundary between two
+        // pixels along atlas x (5) or y (6); it shows only where one of them is opaque and the other is not, in the
+        // colour of the opaque one: the side face of that pixel's column.
+        if (kind > 4.5)
+        {
+            // 5/7 along atlas x, 6/8 along atlas y; 5/6 seen from the higher side, 7/8 from the lower side
+            highp vec2 vAxis = (kind < 5.5 || (kind > 6.5 && kind < 7.5)) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+            bool fromHigh = kind < 6.5;
+            // half a pixel either side of the strip: always two neighbouring pixels, even when the strip is not exactly
+            // on a pixel boundary of the atlas
+            highp vec2 vLo = floor(texPx - vAxis * 0.5) + 0.5;
+            highp vec2 vHi = floor(texPx + vAxis * 0.5) + 0.5;
+            bool loSolid = zTextureSpec(TEXTURE, vLo / atlasSize).a > 0.5;
+            bool hiSolid = zTextureSpec(TEXTURE, vHi / atlasSize).a > 0.5;
+            // only the face of a solid column that looks onto an empty one on the camera's side
+            if (fromHigh ? (!loSolid || hiSolid) : (!hiSolid || loSolid))
+                discard;
+            suv = (loSolid ? vLo : vHi) / atlasSize;
+        }
+        // NC-Edit-End
+
         highp vec4 tex = zTextureSpec(TEXTURE, suv);
         highp float a = tex.a;
         if (kind < 0.5 || kind > 3.5)

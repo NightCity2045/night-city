@@ -58,6 +58,10 @@ public sealed partial class CCVars
     /// <summary>Draw the Night City Z-levels around the camera's (the floor below, fronts above, open sky).</summary>
     public static readonly CVarDef<bool> Render3DNCLevels =
         CVarDef.Create("render3d.nc_levels", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>Items are extruded from their sprite into voxels (one column per opaque pixel) instead of stacked layers.</summary>
+    public static readonly CVarDef<bool> Render3DNCVoxels =
+        CVarDef.Create("render3d.nc_voxels", true, CVar.CLIENTONLY | CVar.ARCHIVE);
     // NC-Edit-End
 
     public static readonly CVarDef<int> Render3DGroundRadius =

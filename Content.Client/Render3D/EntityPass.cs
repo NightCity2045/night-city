@@ -18,7 +18,7 @@ namespace Content.Client.Render3D;
 ///     Draws entities into the 3D view: gathers visible sprites, classifies them, packs their composited sprites into
 ///     the <see cref="BillboardAtlas"/> and turns them into depth-tested 3D quads (plan Phase 2).
 /// </summary>
-public sealed class EntityPass : IDisposable
+public sealed partial class EntityPass : IDisposable // NC: partial (voxel items)
 {
     private readonly IEntityManager _entMan;
     private readonly IClyde _clyde;
@@ -160,6 +160,7 @@ public sealed class EntityPass : IDisposable
         _fxItemLift = _cfg.GetCVar(CCVars.Render3DFxItemLift);
         _fxItemLean = _cfg.GetCVar(CCVars.Render3DFxItemLean);
         _fxItemThick = _cfg.GetCVar(CCVars.Render3DFxItemThick);
+        _ncVoxels = _cfg.GetCVar(CCVars.Render3DNCVoxels); // NC
         _fxItemSurface = _cfg.GetCVar(CCVars.Render3DFxItemSurface);
         _fxItemSpread = _cfg.GetCVar(CCVars.Render3DFxItemSpread);
         _itemMaxRise = _cfg.GetCVar(CCVars.Render3DItemMaxRise);
@@ -361,6 +362,7 @@ public sealed class EntityPass : IDisposable
                         + (_fxItemLift && e.Category == EntityCategory.Item ? ItemLiftHeight : 0f);
                     e.DrawRotated = true;
                     e.Bounds = ReservedBounds(local, sprite, AtlasBounds.DrawnRotation(rot, sprite.NoRotation, sprite.SnapCardinals));
+                    NCSetupVoxel(ref e, local, sprite, rot); // NC
                     break;
                 case Render3DMode.FlatAir:
                     e.Z = effectHeight;
@@ -440,14 +442,15 @@ public sealed class EntityPass : IDisposable
 
     private void AddQuad(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3,
         Vector2 uv0, Vector2 uv1, Vector2 uv2, Vector2 uv3,
-        Vector2 foot, float shade = 1f, float alpha = 1f, bool blend = false, bool pick = true, bool layer = false)
+        Vector2 foot, float shade = 1f, float alpha = 1f, bool blend = false, bool pick = true, bool layer = false,
+        float kind = -1f, float sortBias = 0f) // NC: kind, sortBias
     {
         if (HighlightUid == _curUid)
             shade *= 1.6f;
         var translucent = blend || _curTranslucent;
         // a layer of a slab (kind 4) is alpha tested like a plain quad but sampled without smoothing, which left bright dots along its edge
         _quads.Add(p0, p1, p2, p3, uv0, uv1, uv2, uv3, foot, shade, alpha, translucent,
-            flags: translucent ? 1f : layer ? 4f : _curOutline ? 0.5f : 0f, sortBias: _curSortBias);
+            flags: kind >= 0f && !translucent ? kind : translucent ? 1f : layer ? 4f : _curOutline ? 0.5f : 0f, sortBias: _curSortBias + sortBias); // NC: kind, sortBias
         if (pick && _curClickable)
             _pick.Add(new PickQuad { Uid = _curUid, P0 = p0, P1 = p1, P3 = p3, Pos = _curPos });
     }
@@ -617,10 +620,10 @@ public sealed class EntityPass : IDisposable
                 if (lean > 0.01f)
                 {
                     // corners relative to the centre, tilted about the edge nearest the camera
-                    var o0 = new Vector2(b.Left, b.Top);
-                    var o1 = new Vector2(b.Right, b.Top);
-                    var o2 = new Vector2(b.Right, b.Bottom);
-                    var o3 = new Vector2(b.Left, b.Bottom);
+                    var o0 = NCVoxelTurn(ref e, new Vector2(b.Left, b.Top)); // NC: NCVoxelTurn
+                    var o1 = NCVoxelTurn(ref e, new Vector2(b.Right, b.Top)); // NC
+                    var o2 = NCVoxelTurn(ref e, new Vector2(b.Right, b.Bottom)); // NC
+                    var o3 = NCVoxelTurn(ref e, new Vector2(b.Left, b.Bottom)); // NC
                     var s0 = Vector2.Dot(o0, fwd);
                     var s1 = Vector2.Dot(o1, fwd);
                     var s2 = Vector2.Dot(o2, fwd);
@@ -637,12 +640,14 @@ public sealed class EntityPass : IDisposable
                 }
                 else
                 {
-                    var l = pos.X + b.Left;
-                    var r = pos.X + b.Right;
-                    var bt = pos.Y + b.Bottom;
-                    var tp = pos.Y + b.Top;
-                    AddCard(ref e, new Vector3(l, tp, z), new Vector3(r, tp, z), new Vector3(r, bt, z), new Vector3(l, bt, z),
+                    // NC-Edit-Start: corners turned for a voxel item
+                    var c0 = pos + NCVoxelTurn(ref e, new Vector2(b.Left, b.Top));
+                    var c1 = pos + NCVoxelTurn(ref e, new Vector2(b.Right, b.Top));
+                    var c2 = pos + NCVoxelTurn(ref e, new Vector2(b.Right, b.Bottom));
+                    var c3 = pos + NCVoxelTurn(ref e, new Vector2(b.Left, b.Bottom));
+                    AddCard(ref e, new Vector3(c0, z), new Vector3(c1, z), new Vector3(c2, z), new Vector3(c3, z),
                         uvTl, uvTr, uvBr, uvBl, pos, Vector3.UnitZ, layers);
+                    // NC-Edit-End
                 }
 
                 break;
@@ -917,6 +922,11 @@ public sealed class EntityPass : IDisposable
     private void AddCard(ref EntityDraw3D e, Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3,
         Vector2 uv0, Vector2 uv1, Vector2 uv2, Vector2 uv3, Vector2 foot, Vector3 normal, int layers = 0)
     {
+        // NC-Edit-Start: items get real voxel sides instead of stacked copies
+        if (layers > 0 && NCTryAddVoxelCard(ref e, p0, p1, p2, p3, uv0, uv1, uv2, uv3, foot, normal))
+            return;
+        // NC-Edit-End
+
         AddQuad(p0, p1, p2, p3, uv0, uv1, uv2, uv3, foot);
         if (layers <= 0)
             return;

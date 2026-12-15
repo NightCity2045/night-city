@@ -52,6 +52,11 @@ public struct EntityDraw3D
     /// <summary>Draw with the entity's real world rotation (flat modes) instead of rotation zero.</summary>
     public bool DrawRotated;
 
+    // NC-Edit-Start: a voxel item is drawn into the atlas unrotated (on the pixel grid) and its card turned instead
+    public bool NCVoxel;
+    public Angle NCVoxelRotation;
+    // NC-Edit-End
+
     public bool Placed;
 
     /// <summary>The sprite has visible unshaded layers, drawn a second time into the glow atlas.</summary>
