@@ -138,7 +138,9 @@
   id: Cars
   parents:
   - NCToyotaSupra1996
-  height: 0.45
+  height: 0.42
+  clearance: 0.1
+  wheels: true
 
 - type: ncRender3DSlab
   id: AVHulls
