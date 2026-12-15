@@ -181,6 +181,7 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
         DisposeTargets();
         _ground?.Dispose();
         _ground = null;
+        NCDisposeLevels(); // NC
         _tileWorld = null;
         _entityPass?.Dispose();
         _entityPass = null;
@@ -314,6 +315,8 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
         var radius = Math.Clamp(_cfg.GetCVar(CCVars.Render3DGroundRadius), 8, 26);
         ground.SetRadius(radius);
         ground.Render(eye.Position, eye);
+        NCUpdateLevels(eye.Position.MapId); // NC
+        NCRenderBelow(eye.Position, radius); // NC
         Lap(ref _msGround);
 
         if (DebugView is 1 or 2 or 3)
@@ -325,7 +328,7 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
         var sceneSize = ComputeSceneSize(pixelSize);
         UpdateCamera(eye.Position, sceneSize);
         tileWorld.WallAtlas.Flush(screen);
-        tileWorld.UpdateWindows(eye.Position.MapId, new Vector2(Camera.Head.X, Camera.Head.Y), radius);
+        tileWorld.UpdateWindows(eye.Position.MapId, new Vector2(Camera.Head.X, Camera.Head.Y), radius, _ncLevels); // NC: levels
 
         if (_cfg.GetCVar(CCVars.Render3DDevChannel) && _timing.RealTime >= _nextStatLog)
         {
@@ -805,13 +808,16 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
             _cfg.GetCVar(CCVars.Render3DFxHaze) ? 1f : 0f,
             (float) (_timing.RealTime.TotalSeconds % 3600.0)));
         sh.SetParameter("ambientFill", new Vector4(_cfg.GetCVar(CCVars.Render3DFxAmbient) ? 1f : 0f, 0f, 0f, 0f));
-        sh.SetParameter("tileMapInv", new Vector2(1f / (TileWorldSystem.WindowSize * 2), 1f / (TileWorldSystem.WindowSize * 2)));
+        sh.SetParameter("tileMapInv", new Vector2(1f / TileWorldSystem.AtlasWidth, 1f / TileWorldSystem.AtlasHeight)); // NC: 6 windows
 
         var grids = tileWorld.ActiveGrids;
         SetGrid(sh, 0, grids);
         SetGrid(sh, 1, grids);
         SetGrid(sh, 2, grids);
         SetGrid(sh, 3, grids);
+        SetGrid(sh, 4, grids); // NC
+        SetGrid(sh, 5, grids); // NC
+        NCSetLevelParams(sh, ground); // NC
     }
 
     private static void SetGrid(ShaderInstance sh, int i, List<TileWorldSystem.GridShaderData> grids)

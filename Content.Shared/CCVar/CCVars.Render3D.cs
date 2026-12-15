@@ -54,6 +54,12 @@ public sealed partial class CCVars
         CVarDef.Create("render3d.supersample", 2.0f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>How many tiles around the camera are rendered (also the size of the ground capture).</summary>
+    // NC-Edit-Start
+    /// <summary>Draw the Night City Z-levels around the camera's (the floor below, fronts above, open sky).</summary>
+    public static readonly CVarDef<bool> Render3DNCLevels =
+        CVarDef.Create("render3d.nc_levels", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+    // NC-Edit-End
+
     public static readonly CVarDef<int> Render3DGroundRadius =
         CVarDef.Create("render3d.ground_radius", 24, CVar.CLIENTONLY | CVar.ARCHIVE);
 

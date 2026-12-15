@@ -25,6 +25,16 @@ uniform highp vec4 aaParams;     // x = angular size of one pixel (tan units)
 uniform highp vec4 ambientFill;  // x = 1: give surfaces the 2D line of sight leaves unlit a faint ambient light
 uniform highp vec2 tileMapInv;   // 1 / tileMap size in texels
 
+// NC-Edit-Start: Z-levels. Each grid window carries its level (C.w, relative to the camera's: -1 below, 1 above).
+// A level k fills the heights k*H .. (k+1)*H, its floor at k*H. The floor of the level below comes from its own
+// ground capture; a ceiling is drawn only where the level above has a tile, elsewhere the sky shows.
+uniform sampler2D groundTexB;  // ground capture of the level below
+uniform sampler2D lightTexB;   // its light buffer
+uniform highp vec4 groundParamsB;
+uniform highp vec4 levelParams; // x = 1: levels are in use, y = 1: the level below was captured
+uniform highp vec4 skyColor;    // night sky over open streets
+// NC-Edit-End
+
 // Per grid (up to 4): A = (m11, m12, m21, m22) of the world->local matrix, B = (m31, m32, window origin x, y),
 // C = (atlas offset x, y in texels, window size in cells, unused). C.z == 0 means the slot is unused.
 uniform highp vec4 gridA0;
@@ -39,6 +49,12 @@ uniform highp vec4 gridC2;
 uniform highp vec4 gridA3;
 uniform highp vec4 gridB3;
 uniform highp vec4 gridC3;
+uniform highp vec4 gridA4; // NC
+uniform highp vec4 gridB4; // NC
+uniform highp vec4 gridC4; // NC
+uniform highp vec4 gridA5; // NC
+uniform highp vec4 gridB5; // NC
+uniform highp vec4 gridC5; // NC
 
 void vertex()
 {
@@ -68,6 +84,29 @@ highp vec3 sampleGroundAA(highp vec2 w, highp float fpTiles)
     return c * 0.25;
 }
 
+// NC-Edit-Start: the same for the ground capture of the level below
+highp vec2 groundUvB(highp vec2 w)
+{
+    return vec2((w.x - groundParamsB.x) * groundParamsB.w + 0.5, (w.y - groundParamsB.y) * groundParamsB.w + 0.5);
+}
+
+highp vec3 sampleGroundB(highp vec2 w, highp float fpTiles)
+{
+    highp vec2 uv = groundUvB(w);
+    highp float texel = groundParamsB.w / 32.0;
+    highp float fp = fpTiles * groundParamsB.w;
+    if (fp <= texel * 0.75)
+        return zTextureSpec(groundTexB, uv).rgb;
+    highp float r = min(fp, texel * 5.0) * 0.35;
+    highp vec3 c = zTextureSpec(groundTexB, uv + vec2(r, r)).rgb;
+    c += zTextureSpec(groundTexB, uv + vec2(-r, r)).rgb;
+    c += zTextureSpec(groundTexB, uv + vec2(r, -r)).rgb;
+    c += zTextureSpec(groundTexB, uv + vec2(-r, -r)).rgb;
+    return c * 0.25;
+}
+
+// NC-Edit-End
+
 // Atlas texel (image coordinates, row 0 at the top) -> uv (v = 1 at the top).
 highp vec2 tileUv(highp vec2 texel)
 {
@@ -84,14 +123,30 @@ highp vec4 cellAt(highp vec4 A, highp vec4 B, highp vec4 C, highp vec2 w)
     return texture2D(tileMap, tileUv(C.xy + rel));
 }
 
-highp float tileExists(highp vec2 w)
+// NC-Edit-Start: tiles of one level only
+highp float cellOnLevel(highp vec4 A, highp vec4 B, highp vec4 C, highp vec2 w, highp float level)
 {
-    highp float e = cellAt(gridA0, gridB0, gridC0, w).g;
-    e = max(e, cellAt(gridA1, gridB1, gridC1, w).g);
-    e = max(e, cellAt(gridA2, gridB2, gridC2, w).g);
-    e = max(e, cellAt(gridA3, gridB3, gridC3, w).g);
+    if (abs(C.w - level) > 0.5)
+        return 0.0;
+    return cellAt(A, B, C, w).g;
+}
+
+highp float tileExistsOn(highp vec2 w, highp float level)
+{
+    highp float e = cellOnLevel(gridA0, gridB0, gridC0, w, level);
+    e = max(e, cellOnLevel(gridA1, gridB1, gridC1, w, level));
+    e = max(e, cellOnLevel(gridA2, gridB2, gridC2, w, level));
+    e = max(e, cellOnLevel(gridA3, gridB3, gridC3, w, level));
+    e = max(e, cellOnLevel(gridA4, gridB4, gridC4, w, level));
+    e = max(e, cellOnLevel(gridA5, gridB5, gridC5, w, level));
     return e;
 }
+
+highp float tileExists(highp vec2 w)
+{
+    return tileExistsOn(w, 0.0);
+}
+// NC-Edit-End
 
 // Grid-local coordinates of the tile under a world point, and whether such a tile exists: (local x, local y, exists).
 // The ceiling seams use them so they line up with the walls of a rotated grid instead of running along the world axes.
@@ -106,12 +161,13 @@ highp vec3 gridLocalAt(highp vec4 A, highp vec4 B, highp vec4 C, highp vec2 w)
 
 highp vec3 tileLocal(highp vec2 w)
 {
-    highp vec3 r = gridLocalAt(gridA0, gridB0, gridC0, w);
-    highp vec3 r1 = gridLocalAt(gridA1, gridB1, gridC1, w);
+    // NC: only grids of the current level
+    highp vec3 r = gridC0.w == 0.0 ? gridLocalAt(gridA0, gridB0, gridC0, w) : vec3(0.0);
+    highp vec3 r1 = gridC1.w == 0.0 ? gridLocalAt(gridA1, gridB1, gridC1, w) : vec3(0.0);
     if (r1.z > r.z) r = r1;
-    highp vec3 r2 = gridLocalAt(gridA2, gridB2, gridC2, w);
+    highp vec3 r2 = gridC2.w == 0.0 ? gridLocalAt(gridA2, gridB2, gridC2, w) : vec3(0.0);
     if (r2.z > r.z) r = r2;
-    highp vec3 r3 = gridLocalAt(gridA3, gridB3, gridC3, w);
+    highp vec3 r3 = gridC3.w == 0.0 ? gridLocalAt(gridA3, gridB3, gridC3, w) : vec3(0.0);
     if (r3.z > r.z) r = r3;
     return r;
 }
@@ -169,7 +225,7 @@ void marchGrid(highp vec4 A, highp vec4 B, highp vec4 C, highp vec3 ro, highp ve
         highp float slot = floor(texel.r * 255.0 + 0.5);
         if (slot > 0.5)
         {
-            highp float z = ro.z + rd.z * t;
+            highp float z = ro.z + rd.z * t - C.w * H; // NC: height within the grid's own level
             if (z >= 0.0 && z <= H)
             {
                 highp vec2 p = o + d * t;
@@ -188,7 +244,7 @@ void marchGrid(highp vec4 A, highp vec4 B, highp vec4 C, highp vec3 ro, highp ve
                 // local normal -> world normal (transpose of the rotation)
                 highp vec2 nw = vec2(nl.x * A.x + nl.y * A.y, nl.x * A.z + nl.y * A.w);
                 tHit = t;
-                info = vec4(nw, u, slot);
+                info = vec4(nw, u, slot + C.w * 256.0); // NC: the level rides along in the slot (slot < 256)
                 return;
             }
         }
@@ -258,6 +314,16 @@ highp vec3 spaceSky(highp vec3 dir)
     return col;
 }
 
+// NC-Edit-Start: night sky over the open city: the sky colour, darker towards the zenith, with the stars of spaceSky on top
+highp vec3 citySky(highp vec3 dir)
+{
+    highp vec3 nd = normalize(dir);
+    highp float up = clamp(nd.z, 0.0, 1.0);
+    highp vec3 col = mix(skyColor.rgb, skyColor.rgb * 0.35, sqrt(up));
+    return col + max(spaceSky(dir) - spaceColor.rgb, vec3(0.0)) * 0.6;
+}
+// NC-Edit-End
+
 void fragment()
 {
     // NOTE: the body of fragment() is inlined into main() by the engine; never use `return` in it.
@@ -270,6 +336,52 @@ void fragment()
 
     highp float tPlane = maxD;
     highp float planeKind = 0.0; // 0 = none within range, 1 = floor, 2 = ceiling
+    highp float planeLevel = 0.0; // NC: level of the floor or ceiling that was hit
+    bool levels = levelParams.x > 0.5; // NC
+    // NC-Edit-Start: with levels, a floor counts only where its level has a tile, else the ray goes on down one more
+    // level; a ceiling is the underside of a tile on the level above (or the one above that), else open sky.
+    if (levels)
+    {
+        if (rd.z < -0.00001)
+        {
+            highp float tf0 = -ro.z / rd.z;
+            highp float tf1 = (-H - ro.z) / rd.z;
+            if (tf0 < tPlane && tileExistsOn((ro + rd * tf0).xy, 0.0) > 0.5)
+            {
+                tPlane = tf0;
+                planeKind = 1.0;
+            }
+            else if (tf1 < tPlane && tileExistsOn((ro + rd * tf1).xy, -1.0) > 0.5)
+            {
+                tPlane = tf1;
+                planeKind = 1.0;
+                planeLevel = -1.0;
+            }
+        }
+        else if (rd.z > 0.00001)
+        {
+            highp float tc0 = (H - ro.z) / rd.z;
+            highp float tc1 = (2.0 * H - ro.z) / rd.z;
+            if (tc0 < tPlane && tileExistsOn((ro + rd * tc0).xy, 1.0) > 0.5)
+            {
+                tPlane = tc0;
+                planeKind = 2.0;
+                planeLevel = 1.0;
+            }
+            else if (tc1 < tPlane && tileExistsOn((ro + rd * tc1).xy, 2.0) > 0.5)
+            {
+                tPlane = tc1;
+                planeKind = 2.0;
+                planeLevel = 2.0;
+            }
+            else
+            {
+                planeKind = 3.0; // open sky, unless a wall is in the way
+            }
+        }
+    }
+    else
+    // NC-Edit-End
     if (rd.z < -0.00001)
     {
         highp float tf = -ro.z / rd.z;
@@ -304,6 +416,10 @@ void fragment()
     if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; }
     marchGrid(gridA3, gridB3, gridC3, ro, rd, bestT, H, th, inf);
     if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; }
+    marchGrid(gridA4, gridB4, gridC4, ro, rd, bestT, H, th, inf); // NC
+    if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; } // NC
+    marchGrid(gridA5, gridB5, gridC5, ro, rd, bestT, H, th, inf); // NC
+    if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; } // NC
 
     highp vec3 hit = ro + rd * bestT;
     highp vec3 col;
@@ -311,14 +427,18 @@ void fragment()
 
     if (wallHit)
     {
-        highp float slot = bestInfo.w;
+        // NC-Edit-Start: the level rides in the slot; heights below are measured from that level's floor
+        highp float wallLevel = floor(bestInfo.w / 256.0);
+        highp float slot = bestInfo.w - wallLevel * 256.0;
+        highp float hz = hit.z - wallLevel * H;
+        // NC-Edit-End
         // The wall picture covers 1.6 tiles of height. A taller wall repeats it a whole number of times instead of
         // stretching it, so the pixels stay close to square: the count whose repeats are nearest to 1.6 tall (rounding
         // between two counts at their geometric mean).
         highp float rr0 = max(H / 1.6, 1.0);
         highp float nLo = floor(rr0);
         highp float reps = rr0 * rr0 > nLo * (nLo + 1.0) ? nLo + 1.0 : nLo;
-        highp float v = clamp(1.0 - hit.z / H, 0.0, 1.0) * reps;
+        highp float v = clamp(1.0 - hz / H, 0.0, 1.0) * reps; // NC: hz
         v = v - floor(min(v, reps - 0.001));
         highp float uu = clamp(bestInfo.z, 0.0, 1.0);
         // sub-rectangle of the icon
@@ -343,18 +463,52 @@ void fragment()
         albedo *= 0.25;
         highp vec2 lp = hit.xy + bestInfo.xy * 0.1;
         highp vec3 light = texture2D(lightTex, groundUv(lp)).rgb;
+        if (wallLevel < -0.5 && levelParams.y > 0.5) // NC: walls below are lit by their own level
+            light = texture2D(lightTexB, groundUvB(lp)).rgb;
         light = max(light, vec3(0.075) * ambientFill.x);
         col = albedo * light;
 
         if (fxFlags.x > 0.5)
         {
             // walls: darker at the foot and under the ceiling, and slightly at the vertical corners
-            highp float baseDark = mix(0.72, 1.0, smoothstep(0.0, 0.32, hit.z));
-            highp float topDark = mix(0.80, 1.0, smoothstep(0.0, 0.22, H - hit.z));
+            highp float baseDark = mix(0.72, 1.0, smoothstep(0.0, 0.32, hz)); // NC: hz
+            highp float topDark = mix(0.80, 1.0, smoothstep(0.0, 0.22, H - hz)); // NC: hz
             highp float edgeDark = mix(0.86, 1.0, smoothstep(0.0, 0.10, min(uu, 1.0 - uu)));
             col *= baseDark * topDark * edgeDark;
         }
     }
+    // NC-Edit-Start: the floor of the level below, from its own capture
+    else if (planeKind == 1.0 && planeLevel < -0.5)
+    {
+        highp float rlenB = length(rd);
+        highp float sinElB = max(abs(rd.z) / rlenB, 0.15);
+        col = levelParams.y > 0.5 ? sampleGroundB(hit.xy, bestT * aaParams.x * rlenB / sinElB) : vec3(0.02);
+        col = max(col, vec3(0.0125, 0.0115, 0.0105) * ambientFill.x);
+    }
+    // NC: the underside of a level above
+    else if (planeKind == 2.0 && levels)
+    {
+        highp vec3 tlL = tileLocal(hit.xy);
+        highp vec3 lightL = max(texture2D(lightTex, groundUv(hit.xy)).rgb, vec3(0.075) * ambientFill.x);
+        highp float panelL = 1.0;
+        if (tlL.z > 0.5)
+        {
+            highp float crlenL = length(rd);
+            highp float cfpL = bestT * aaParams.x * crlenL / max(abs(rd.z) / crlenL, 0.15);
+            highp vec2 cfL = fract(tlL.xy);
+            highp float cdL = min(min(cfL.x, 1.0 - cfL.x), min(cfL.y, 1.0 - cfL.y));
+            highp float seamL = 1.0 - smoothstep(0.015, 0.045 + cfpL, cdL);
+            highp float checkerL = mod(floor(tlL.x) + floor(tlL.y), 2.0);
+            panelL = (1.0 - 0.28 * seamL * (1.0 - clamp(cfpL * 5.0, 0.0, 1.0))) * (0.965 + 0.035 * checkerL);
+        }
+        col = ceilColor.rgb * lightL * mix(1.0, panelL, fxFlags.x);
+    }
+    else if (planeKind == 3.0)
+    {
+        col = citySky(rd);
+        depth = maxD;
+    }
+    // NC-Edit-End
     else if (planeKind == 1.0)
     {
         highp vec2 fl = hit.xy;

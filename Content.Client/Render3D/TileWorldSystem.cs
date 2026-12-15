@@ -26,12 +26,17 @@ public sealed partial class TileWorldSystem : EntitySystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    public const int MaxGrids = 4;
+    public const int MaxGrids = 6; // NC: 4 -> 6, with room for the levels above and below
 
     /// <summary>Cells per window side. Must be at least 2 * ground radius + margin.</summary>
     public const int WindowSize = 64;
 
     private const int AtlasSide = 2 * WindowSize;
+
+    // NC-Edit-Start: six windows, two per row, three rows
+    public const int AtlasWidth = 2 * WindowSize;
+    public const int AtlasHeight = 3 * WindowSize;
+    // NC-Edit-End
 
     /// <summary>The camera may drift this many cells from the window centre before the window is rebuilt.</summary>
     private const int RebuildDistance = 6;
@@ -53,7 +58,7 @@ public sealed partial class TileWorldSystem : EntitySystem
             if (_tileMapTexture == null)
             {
                 _tileMapTexture = _clyde.CreateBlankTexture<Rgba32>(
-                    new Vector2i(AtlasSide, AtlasSide),
+                    new Vector2i(AtlasWidth, AtlasHeight), // NC
                     "render3d-tilemap",
                     new TextureLoadParameters
                     {
@@ -62,8 +67,8 @@ public sealed partial class TileWorldSystem : EntitySystem
                         SampleParameters = new TextureSampleParameters { Filter = false },
                     });
                 // Unused window slots must read as "empty": upload zeros once.
-                var zeros = new Rgba32[AtlasSide * AtlasSide];
-                _tileMapTexture.SetSubImage(Vector2i.Zero, new Vector2i(AtlasSide, AtlasSide), (ReadOnlySpan<Rgba32>) zeros);
+                var zeros = new Rgba32[AtlasWidth * AtlasHeight]; // NC
+                _tileMapTexture.SetSubImage(Vector2i.Zero, new Vector2i(AtlasWidth, AtlasHeight), (ReadOnlySpan<Rgba32>) zeros); // NC
             }
 
             return _tileMapTexture;
@@ -232,26 +237,56 @@ public sealed partial class TileWorldSystem : EntitySystem
     /// </summary>
     public void UpdateWindows(MapId mapId, Vector2 camera, float radius)
     {
+        UpdateWindows(mapId, camera, radius, null);
+    }
+
+    // NC-Edit-Start: the grids of the levels above and below take part too, one window each, tagged with their level
+    private readonly List<(Entity<MapGridComponent> Grid, int Level)> _levelScratch = new();
+
+    /// <summary>
+    ///     Like <see cref="UpdateWindows(MapId, Vector2, float)"/>, plus the nearest grid of each map in
+    ///     <paramref name="levels"/> (map, level relative to the camera's, nonzero). Their windows carry the level in
+    ///     <see cref="GridShaderData.C"/>.W so the raymarch draws them that many wall heights up or down.
+    /// </summary>
+    public void UpdateWindows(MapId mapId, Vector2 camera, float radius, IReadOnlyList<(MapId Map, int Level)>? levels)
+    {
         ActiveGrids.Clear();
         if (mapId == MapId.Nullspace)
             return;
 
         var aabb = Box2.CenteredAround(camera, new Vector2(radius * 2f, radius * 2f));
+        _levelScratch.Clear();
+
+        var extra = levels == null ? 0 : Math.Min(levels.Count, MaxGrids - 3);
         _gridScratch.Clear();
         _map.FindGridsIntersecting(mapId, aabb, ref _gridScratch);
-        if (_gridScratch.Count == 0)
+        _gridScratch.Sort((a, b) => DistanceToGrid(a, camera).CompareTo(DistanceToGrid(b, camera)));
+        for (var i = 0; i < _gridScratch.Count && i < MaxGrids - extra; i++)
+            _levelScratch.Add((_gridScratch[i], 0));
+
+        for (var l = 0; l < extra; l++)
+        {
+            var (map, level) = levels![l];
+            if (map == MapId.Nullspace || level == 0)
+                continue;
+            _gridScratch.Clear();
+            _map.FindGridsIntersecting(map, aabb, ref _gridScratch);
+            if (_gridScratch.Count == 0)
+                continue;
+            _gridScratch.Sort((a, b) => DistanceToGrid(a, camera).CompareTo(DistanceToGrid(b, camera)));
+            _levelScratch.Add((_gridScratch[0], level));
+        }
+
+        if (_levelScratch.Count == 0)
             return;
 
-        // The grid under the camera first, then nearest first.
-        _gridScratch.Sort((a, b) => DistanceToGrid(a, camera).CompareTo(DistanceToGrid(b, camera)));
-
-        var count = Math.Min(_gridScratch.Count, MaxGrids);
+        var count = _levelScratch.Count;
         var used = new bool[MaxGrids];
 
         // Keep grids on their previous atlas slot when possible so windows don't have to be re-uploaded.
         for (var i = 0; i < count; i++)
         {
-            var data = GetGridData(_gridScratch[i].Owner);
+            var data = GetGridData(_levelScratch[i].Grid.Owner);
             if (data.AtlasSlot >= 0 && !used[data.AtlasSlot])
                 used[data.AtlasSlot] = true;
             else
@@ -260,7 +295,7 @@ public sealed partial class TileWorldSystem : EntitySystem
 
         for (var i = 0; i < count; i++)
         {
-            var gridEnt = _gridScratch[i];
+            var (gridEnt, gridLevel) = _levelScratch[i];
             var data = GetGridData(gridEnt.Owner);
 
             if (data.AtlasSlot < 0)
@@ -314,10 +349,11 @@ public sealed partial class TileWorldSystem : EntitySystem
                 // Matrix3x2 row-vector convention: x' = x*M11 + y*M21 + M31, y' = x*M12 + y*M22 + M32
                 A = new Vector4(inv.M11, inv.M12, inv.M21, inv.M22),
                 B = new Vector4(inv.M31, inv.M32, data.WindowOrigin.X, data.WindowOrigin.Y),
-                C = new Vector4(slotX, slotY, WindowSize, 0f),
+                C = new Vector4(slotX, slotY, WindowSize, gridLevel), // NC: W = level
             });
         }
     }
+    // NC-Edit-End
 
     private float DistanceToGrid(Entity<MapGridComponent> grid, Vector2 camera)
     {

@@ -89,7 +89,7 @@ public sealed class GroundLayer : IDisposable
     ///     Points the ground eye at <paramref name="position"/> and renders. <paramref name="source"/> supplies the
     ///     fov/light flags of the player's real eye.
     /// </summary>
-    public void Render(MapCoordinates position, IEye? source)
+    public void Render(MapCoordinates position, IEye? source, bool drawFov = true) // NC: drawFov
     {
         if (_viewport == null || _overlay == null)
             return;
@@ -103,7 +103,7 @@ public sealed class GroundLayer : IDisposable
         _eye.Rotation = Angle.Zero;
         _eye.Zoom = Vector2.One;
         _eye.Offset = Vector2.Zero;
-        _eye.DrawFov = source?.DrawFov ?? true;
+        _eye.DrawFov = drawFov && (source?.DrawFov ?? true); // NC
         _eye.DrawLight = source?.DrawLight ?? true;
         FovEnabled = _eye.DrawFov && _eye.DrawLight;
         Center = snapped;
