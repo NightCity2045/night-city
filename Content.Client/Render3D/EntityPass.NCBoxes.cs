@@ -1,7 +1,8 @@
 // NC: solid boxes. Crates, lockers and vending machines are three-quarter pictures in the 2D game: a strip at the top is
 // the lid seen from above, the rest is the front. Drawn as a flat card they look like cardboard cut-outs, so the ones an
 // ncRender3DBox prototype names are built as a box instead: the front face from the front part of the sprite, the lid from
-// the top strip, the back from the front art and the sides from the columns at its edges, all darker. Only the faces
+// the top strip, the back and the sides from the whole front art squeezed to their width, darker (stretching the edge columns
+// across a side left it striped). Only the faces
 // turned towards the camera are added, so the painter's sort never has to order the inside of a box.
 using System.Numerics;
 using Content.Shared._NC.Render3D;
@@ -16,9 +17,6 @@ public sealed partial class EntityPass
     private const float NCBoxShadeLid = 0.92f;
     private const float NCBoxShadeSide = 0.7f;
     private const float NCBoxShadeBack = 0.55f;
-
-    /// <summary>Share of the sprite's width the side faces take their art from, next to the edge.</summary>
-    private const float NCBoxSideArt = 0.14f;
 
     private bool _ncBoxes;
     private readonly Dictionary<string, NCRender3DBoxPrototype?> _ncBoxCache = new();
@@ -120,13 +118,13 @@ public sealed partial class EntityPass
         if (Faces(fl, -along))
         {
             AddQuad(new Vector3(bl, zt), new Vector3(fl, zt), new Vector3(fl, zb), new Vector3(bl, zb),
-                Uv(u0 + NCBoxSideArt, top), Uv(u0, top), Uv(u0, 1f), Uv(u0 + NCBoxSideArt, 1f), pos, NCBoxShadeSide);
+                Uv(u0, top), Uv(u1, top), Uv(u1, 1f), Uv(u0, 1f), pos, NCBoxShadeSide);
         }
 
         if (Faces(fr, along))
         {
             AddQuad(new Vector3(fr, zt), new Vector3(br, zt), new Vector3(br, zb), new Vector3(fr, zb),
-                Uv(u1, top), Uv(u1 - NCBoxSideArt, top), Uv(u1 - NCBoxSideArt, 1f), Uv(u1, 1f), pos, NCBoxShadeSide);
+                Uv(u0, top), Uv(u1, top), Uv(u1, 1f), Uv(u0, 1f), pos, NCBoxShadeSide);
         }
 
         if (top > 0.01f && _camPos3.Z > zt)
