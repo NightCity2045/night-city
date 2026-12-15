@@ -33,3 +33,102 @@
   top: 0.2
   width: 0.7
   depth: 0.55
+
+# furniture: height (tiles) squeezes the big three-quarter pictures under a one tile ceiling
+- type: ncRender3DBox
+  id: Consoles
+  parents:
+  - BaseComputer
+  top: 0.35
+  width: 0.9
+  depth: 0.7
+
+- type: ncRender3DBox
+  id: Cabinets
+  parents:
+  - Bookshelf
+  - Dresser
+  - NCDecorRack
+  - NCDecorShelfShelfWood
+  - NCDecorShelfShelf
+  - NCDecorDresser
+  - NCDecorBookcase
+  - NCDecorBookcaseFull
+  - NCDecorBookcaseSome
+  - NCDecorLocker
+  - NCDecorFridge
+  - NCDecorDyeDispenser
+  - NCDecorTelevisionCabinetTv
+  - NCDecorTelevisionCabinetTv1
+  - NCDecorJunkDresser
+  - NCDecorJunkCabinet
+  - NCDecorJunkLocker
+  - NCDecorJunkMachine
+  - NCDecorJunkJukebox
+  - NCDecorJunkArcade
+  - NCDecorGrandfatherClock
+  top: 0.15
+  width: 0.85
+  depth: 0.55
+
+- type: ncRender3DBox
+  id: TallShelves
+  parents:
+  - NCDecorClothingRack
+  - NCDecorMedShelves
+  - NCDecorTallShelfMetalShelf
+  - NCDecorTallShelfShelfShop
+  - NCDecorTallShelfWoodShelf
+  - NCDecorTallShelfWoodShelfBig
+  - NCDecorTallShelfWoodShelfAlt
+  top: 0.1
+  width: 0.92
+  depth: 0.6
+  height: 0.95
+
+- type: ncRender3DBox
+  id: BigShelves
+  parents:
+  - NCDecorBigShelfBigshelf1OpenR
+  - NCDecorBigShelfBigshelf1OpenL
+  - NCDecorBigShelfBigshelf2Open
+  top: 0.15
+  width: 0.92
+  depth: 0.6
+  height: 0.9
+
+- type: ncRender3DBox
+  id: Desks
+  parents:
+  - NCDecorShowcase
+  - NCDecorDeskDeskWood
+  - NCDecorDeskDeskWoodSmall
+  - NCDecorDeskDeskMetal
+  - NCDecorDeskDeskMetalSmall
+  - NCDecorWideTableTableWoodWideSquare
+  - NCDecorWideTableTableMetalWide
+  - NCDecorPoolTable
+  - NCDecorCardTableTableCards
+  - NCDecorCardTableTableCards1
+  - NCDecorCardTableTableCards2
+  - NCDecorRouletteTable
+  - NCDecorRouletteTableSpinning
+  top: 0.5
+  width: 0.95
+  depth: 0.9
+  height: 0.45
+
+- type: ncRender3DBox
+  id: Benches
+  parents:
+  - NCDecorWorkbench
+  - NCDecorTinkerBench
+  - NCDecorChemistrySet
+  - NCDecorWeaponBench
+  - NCDecorAmmoBench
+  - NCDecorStove
+  - NCDecorDeliStand
+  top: 0.4
+  width: 0.95
+  depth: 0.8
+  height: 0.55

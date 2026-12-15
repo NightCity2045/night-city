@@ -73,7 +73,7 @@ public sealed partial class EntityPass
         return found;
     }
 
-    private void NCAddBox(ref EntityDraw3D e, Vector2 pos, Box2 b, Vector2 uvTl, Vector2 uvTr, Vector2 uvBr, Vector2 uvBl)
+    private void NCAddBox(ref EntityDraw3D e, Vector2 origin, Box2 b, Vector2 uvTl, Vector2 uvTr, Vector2 uvBr, Vector2 uvBl)
     {
         var box = e.NCBox!;
         var f = e.FixedFacing;
@@ -83,7 +83,12 @@ public sealed partial class EntityPass
         var halfW = b.Width * width * 0.5f;
         var halfD = MathF.Max(box.Depth, 0.05f) * 0.5f;
         var zb = e.Z;
-        var zt = e.Z + b.Height * (1f - top);
+        var zt = e.Z + (box.Height > 0f ? box.Height : b.Height * (1f - top));
+
+        // The picture may sit off the entity's origin (furniture two tiles wide is drawn with an offset): the box stands
+        // under the middle of the picture, its front part below and its lid above, in the frame of the way it faces.
+        var offset = _atlasOffset ? Vector2.Zero : e.Sprite.Offset;
+        var pos = origin + along * (b.Center.X + offset.X) - f * (b.Center.Y + offset.Y);
 
         // a point of the sprite picture: u across (0 left, 1 right), v down (0 top, 1 bottom)
         Vector2 Uv(float u, float v) => uvTl + (uvTr - uvTl) * u + (uvBl - uvTl) * v;

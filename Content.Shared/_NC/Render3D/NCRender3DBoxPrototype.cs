@@ -32,4 +32,11 @@ public sealed partial class NCRender3DBoxPrototype : IPrototype
     /// <summary>Depth of the box, front to back, in tiles.</summary>
     [DataField]
     public float Depth = 0.7f;
+
+    /// <summary>
+    ///     Height of the box in tiles. 0 takes it from the picture (the front part of the sprite at one pixel per pixel);
+    ///     big three-quarter pictures (a shelf drawn three tiles tall) are squeezed to fit under a one tile ceiling.
+    /// </summary>
+    [DataField]
+    public float Height;
 }
