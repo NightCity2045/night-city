@@ -20,11 +20,11 @@ public sealed partial class CCVars
 
     /// <summary>Height of the ceiling (and of wall blocks) in tile units.</summary>
     public static readonly CVarDef<float> Render3DWallHeight =
-        CVarDef.Create("render3d.wall_height", 2.3f, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("render3d.wall_height", 1f, CVar.CLIENTONLY | CVar.ARCHIVE); // NC: a Night City floor is one tile high
 
     /// <summary>First-person eye height in tile units.</summary>
     public static readonly CVarDef<float> Render3DEyeHeight =
-        CVarDef.Create("render3d.eye_height", 0.9f, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("render3d.eye_height", 0.8f, CVar.CLIENTONLY | CVar.ARCHIVE); // NC: under a one tile ceiling
 
     /// <summary>Height of table tops (and of the surface that items on tables stand on).</summary>
     public static readonly CVarDef<float> Render3DTableHeight =
