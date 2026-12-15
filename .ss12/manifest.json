@@ -1,0 +1,478 @@
+{
+  "InstallerVersion": "1.4.0",
+  "InstalledUtc": "2026-12-15T07:47:02.9580576Z",
+  "EngineVersion": "286.0.0",
+  "Enforce": false,
+  "Overlay": [
+    {
+      "Path": "Content.Client/Render3D/AtlasAudit.cs",
+      "Sha256": "4147391AEB13AEB59A7C7A09A8E12AFC285841C56B89E4040E32CD2273B7DDDD"
+    },
+    {
+      "Path": "Content.Client/Render3D/AtlasBounds.cs",
+      "Sha256": "64DCD902CCDB31CC52646D45480200C447609C02B4D4D8E351C176195FEA2E43"
+    },
+    {
+      "Path": "Content.Client/Render3D/AutoQualityPolicy.cs",
+      "Sha256": "A586F4420E2AF365BC0D9B57E18DF9533BE7D79E4EFB244BFCEE876451E5E153"
+    },
+    {
+      "Path": "Content.Client/Render3D/BillboardAtlas.cs",
+      "Sha256": "BA43A91388C93BE8439A555561EB4DFEE77A801F8512A89B38BB942B42CCE2F1"
+    },
+    {
+      "Path": "Content.Client/Render3D/Camera3D.cs",
+      "Sha256": "DE10D33BD79A0E6873043B8D38E517D040AC3F539D341630447BAC10E3F4C137"
+    },
+    {
+      "Path": "Content.Client/Render3D/CameraYawSystem.cs",
+      "Sha256": "2C92563413224D55CA0B9BA1A093465F84E8839B66A1C3C1C5CB3F7890FAB8F2"
+    },
+    {
+      "Path": "Content.Client/Render3D/EntityClassifier.cs",
+      "Sha256": "AF6BDC04349E50326F08C8837CCE2B9F065CCDBC719440DF8356076DA80F38F8"
+    },
+    {
+      "Path": "Content.Client/Render3D/EntityPass.cs",
+      "Sha256": "CB8954ABD459E105DB856DF8C2ED12D0B34603F69274A07540E56EB2BEC657A1"
+    },
+    {
+      "Path": "Content.Client/Render3D/EntityShape.cs",
+      "Sha256": "D24D5C20FEEDFA72E4DB072DB3BF146C3EB49483C7A2D13C71931A57960314F6"
+    },
+    {
+      "Path": "Content.Client/Render3D/GlassLook.cs",
+      "Sha256": "E2C02EEEA5D71F103C5E6088B97BA3F477D0BD1D59B49EFB27B05AF401AF7366"
+    },
+    {
+      "Path": "Content.Client/Render3D/GroundLayer.cs",
+      "Sha256": "3D5EB7203F19B3760CB7C50E7FB02A442614D2607391F78A84E6A81B64D9C9B1"
+    },
+    {
+      "Path": "Content.Client/Render3D/ItemSpread.cs",
+      "Sha256": "A7F6924DD302B4B99F8FE2ED3881249AB8205A10951FB76E973D00A78E46FDC4"
+    },
+    {
+      "Path": "Content.Client/Render3D/MinimapView.cs",
+      "Sha256": "4EA8C968FA7DA2BF1CD0E4E0A07592AB4CF741805F67B0625CF04E811B5F15E4"
+    },
+    {
+      "Path": "Content.Client/Render3D/MouseCapturePolicy.cs",
+      "Sha256": "873861E717B8C0971E605159C8B282F5CCE1865E699D5FBB48B1B8BF520F35CB"
+    },
+    {
+      "Path": "Content.Client/Render3D/Picking3D.cs",
+      "Sha256": "EF6BCC3136B6B47475AFF39AE25958D075619651457C29D50194F7D04027A9FB"
+    },
+    {
+      "Path": "Content.Client/Render3D/PointListState.cs",
+      "Sha256": "20704482B19F36155F90F9FCFF836716817373B9CE764199F1F2BDC18040AC3D"
+    },
+    {
+      "Path": "Content.Client/Render3D/PostFx.cs",
+      "Sha256": "777ED21ADD629B1EB6B7C8E5C79A85D72E09B0E2B414696B20F649334A89F819"
+    },
+    {
+      "Path": "Content.Client/Render3D/QuadBuilder.cs",
+      "Sha256": "5FD53832897CABA2BA514C6533A08A5D578B0A38C0E27D3C98B1CD72A9FA4353"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DCompat.cs",
+      "Sha256": "6EE9F790CDA4C5569E8830E969D562D3F653CC4C086C3A014D2A01ACA08CCFF1"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DController.Minimap.cs",
+      "Sha256": "80184E62E048F2C410E52DF6FD80BFC6F5617FA32B09EF9E801EEEF75F411495"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DController.PointList.cs",
+      "Sha256": "8E2DA3FD0DA5F6AD3AB02053121A4C051C3E09F002899DF8D3D0594883FA4D0F"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DController.Quality.cs",
+      "Sha256": "E7C64B7458AC4262B9969F0BB73A40C71EE5D82457D58748F778F697BA76F503"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DController.Windows.cs",
+      "Sha256": "BE1738C1B49F4004544021B1211967E18053D93DB72EDB248958BC3A26CBBEE4"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DController.cs",
+      "Sha256": "67D9C8F4B90283F175A68F57AA081978974B5AC1704CAC4A966F122BBCCACD71"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DDevChannel.cs",
+      "Sha256": "72C2995F7AE0BFAC3DE072646D49DD6CED0187E7E86100484FE5EE359ADBB1F1"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DKeys.cs",
+      "Sha256": "BEEFE2BCF0BB96A99A03C0150F62A1AB162F83468339A78BA0813AED1D7A061B"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DMinimap.cs",
+      "Sha256": "12E60E99ADF989EDEBC69C4D8D37CB41C0EB6D3EDA6C72E5FBF3083EAE269EB4"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DPointList.cs",
+      "Sha256": "02D429477A115111C9AA7AB53BEAC60F6FDD30E998E6071619CDB0D5E0942280"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DPointer.cs",
+      "Sha256": "94588620309EDEDC34DD75365B3FDF46A6C6E3B014336386D8819FDAB6B94A9D"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DQuality.cs",
+      "Sha256": "B650B6A8D5E8D5C487CF6F600C525294B7BCEDD08D532B47AB394CC4ABE10619"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DSettingsWindow.cs",
+      "Sha256": "ACE0AFD86121A7820B3E5F85732FDEEB9F9EE94A42B0B48FA2E036B196E64EEE"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DTuneWindow.cs",
+      "Sha256": "6B956230F3ECFA72EF44CDE600970C9571465018FC79DBA4D4876B4DE474AA3F"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DViewportControl.StatusIcons.cs",
+      "Sha256": "3A7C375703DB5AF11EF282D31793800A95F430E19958BFEE7F39C9D0D4924561"
+    },
+    {
+      "Path": "Content.Client/Render3D/Render3DViewportControl.cs",
+      "Sha256": "A3F30B09A9853016AA653B41EEC05C777C23B3D1F126D13BA27A460B6D0FC293"
+    },
+    {
+      "Path": "Content.Client/Render3D/TileWorldSystem.cs",
+      "Sha256": "A4A4EC2C432177083F1B200C4F4A2C4D1CB52B438F90B84057F0B2356F10CEA4"
+    },
+    {
+      "Path": "Content.Client/Render3D/WallAtlas.cs",
+      "Sha256": "D95478A6F081E74355960B045CC072A44AFB8E6658C58C15A737A47BBEA3F09F"
+    },
+    {
+      "Path": "Content.Client/Render3D/WallDecalSide.cs",
+      "Sha256": "DDF06C194271741FA8530A553AF9D6CDEDD15B41DC1C5AD360EFDDED9F224C41"
+    },
+    {
+      "Path": "Content.IntegrationTests/Tests/Render3D/CameraYawLockedCameraTest.cs",
+      "Sha256": "517085966CACA703C85058EDC7D250C9F89002E632AF48991E2EF8B92D146684"
+    },
+    {
+      "Path": "Content.IntegrationTests/Tests/Render3D/CameraYawTest.cs",
+      "Sha256": "C1E6BB483285055092388B042F69E2EC9F0234F13F2DA798DD444D6093A970CF"
+    },
+    {
+      "Path": "Content.IntegrationTests/Tests/Render3D/Render3DFixtureTest.cs",
+      "Sha256": "4DA7843FAE98A56A59DEBB915B3841068D0DCE0B81D34931A436A55B97D97DD3"
+    },
+    {
+      "Path": "Content.IntegrationTests/Tests/Render3D/Render3DGlassLookTest.cs",
+      "Sha256": "2A1B53D669904947748961E884628B067152D58E3DC4EF4B3A80FB220C487D83"
+    },
+    {
+      "Path": "Content.IntegrationTests/Tests/Render3D/Render3DGlassRulesTest.cs",
+      "Sha256": "3753D399F030F0D8A2CB29EB79355846AA78A07AAFB7350B527FD978FF5FC598"
+    },
+    {
+      "Path": "Content.IntegrationTests/Tests/Render3D/Render3DRulesTest.cs",
+      "Sha256": "779A0AE7E6C400EC0BE73CD4D97FCE631C622B189ADA14711DF95CC2EF245C48"
+    },
+    {
+      "Path": "Content.IntegrationTests/Tests/Render3D/Render3DShapeRulesTest.cs",
+      "Sha256": "836EEA845E25A8902ABDE42C70051B95EE268D7A815C572300D52C469885BD6A"
+    },
+    {
+      "Path": "Content.IntegrationTests/Tests/Render3D/Render3DSurfaceRulesTest.cs",
+      "Sha256": "98CD78C7C7CE732214E2BD8EDC62D239D3E465E6472E4DEB19D03E91481B04A1"
+    },
+    {
+      "Path": "Content.Server/Render3D/CameraYawSystem.cs",
+      "Sha256": "C20E3D288BD82F3835DA7576A9900B64E08965E8E21E3B43E7C7846121AB4F1E"
+    },
+    {
+      "Path": "Content.Server/Render3D/Render3DFacingSystem.cs",
+      "Sha256": "433A78A66CEF909BC3D41FF92EAA66006B2A85A40F0C0FD645CACF9590854A6D"
+    },
+    {
+      "Path": "Content.Shared/CCVar/CCVars.Render3D.cs",
+      "Sha256": "643FF25056826406053A0D0D77D1DA20B9545E609807923C128DE8B3220E21F0"
+    },
+    {
+      "Path": "Content.Shared/Render3D/CameraYawMath.cs",
+      "Sha256": "8B724A1EA54251DEDEB677A5C79CBF07D9AD66FB99310995E78B8027D7A0060D"
+    },
+    {
+      "Path": "Content.Shared/Render3D/Render3DComponent.cs",
+      "Sha256": "747614F07590E0514FF56F8B3D6FFE297CB5D08AE0127FAC60807C5B5722EE5A"
+    },
+    {
+      "Path": "Content.Shared/Render3D/Render3DKeyFunctions.cs",
+      "Sha256": "FCA7297E075DBC35558816C0326CC386313A613DC228207B17968D35AF9ED59C"
+    },
+    {
+      "Path": "Content.Shared/Render3D/Render3DRulesPrototype.cs",
+      "Sha256": "AC1FFF15CB594DAA39091855DDD4798654CECFF1F0719EAA822659837109E9AF"
+    },
+    {
+      "Path": "Content.Shared/Render3D/SharedCameraYawSystem.cs",
+      "Sha256": "8F07D3F6CD389573945D66AB4BA9109A2CCC8A3840601975E793041329D9B5FF"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/AdaptiveLayersTest.cs",
+      "Sha256": "E07B610F5F9B086D4F5061B2D56C56A725C126971C189C772152DD4FE834B002"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/AtlasAuditTest.cs",
+      "Sha256": "3DF473A2F07B1FBAFFB75858AF0A8279F34CFE13A4B92F083BFB772630E43B6D"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/AtlasBoundsTest.cs",
+      "Sha256": "5DAE50C471EAE884667F64D7157299F2A9A3F04FE602B9A46506F1DC2FCD120A"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/AtlasDrawnBoundsTest.cs",
+      "Sha256": "562E3A8405D4C2062D4A876CF95EC8E01F3F22F8337829B3AB17F4EF0560F49C"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/AtlasTileCropTest.cs",
+      "Sha256": "4023BF6B12ED83173CCBE96E6DBE460BFF36AFDB5A042DDFB1549BF77D6174BA"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/AutoQualityPolicyTest.cs",
+      "Sha256": "8DCCE737218463A413311067A061916A10B2FA035249787F7DCDE88EA0640EFA"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/CameraYawThrottleTest.cs",
+      "Sha256": "7A63974277D79755596E3E21C9665359B74F81BA678BE89EC856D9DEA7017DEE"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/EntityCapTest.cs",
+      "Sha256": "700F58A8F980E4629E6AAABDC8390D51B8A941D49D345A77E05E98C2155A8227"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/EntityShapeLeanCapTest.cs",
+      "Sha256": "B0CFF9212F07D279DE1C3B39DB9A2C9FD40A61BBA5B77D6AAFC224C9784AF4B9"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/EntityShapeNearCameraTest.cs",
+      "Sha256": "0519360E3B3E4C5C4AED85A42331C6D575156BF7C216DBF76538DBD02FE21918"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/EntityShapeTest.cs",
+      "Sha256": "056005300035D5D8EBC4248CF0DAEA0660C831E7B3F0D93A0203E37A3D22C675"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/GlassLookTest.cs",
+      "Sha256": "849500A5E867D8A4772B355C7298603198780F382F538538B89D466D4AFC6B59"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/ItemSpreadTest.cs",
+      "Sha256": "7FE63768F98A83E6B53230975F5D1A2999F8A74AF7807DA236AD5B9B840EC002"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/MinimapViewTest.cs",
+      "Sha256": "A7113C06CF4DE2BBDAE2DF967428736E17CDF61D285E0C21F98CB95191CA7AB8"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/MouseCapturePolicyTest.cs",
+      "Sha256": "31F25400899F5644ED64979A0381FBB5D0C6A585CBAD239C3B8577B0A5649FE2"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/PointListStateTest.cs",
+      "Sha256": "67AEFD6E2FF89B03D8D21059A7206E548760BF773DCDDC417B9319061DABC49E"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/QuadBuilderOrderTest.cs",
+      "Sha256": "E36CEB160E8E8704D7521BAB56C8122E037585BAF26DF9BB855AA3EDDB0CC548"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/Render3DMathTest.cs",
+      "Sha256": "5604E8CAA3E8C4D245E41CD42031FF91B64FB9FCEE2C47AA7ADAE0B6FF91C063"
+    },
+    {
+      "Path": "Content.Tests/Client/Render3D/WallDecalSideTest.cs",
+      "Sha256": "738C4777312ED645C3C84FE0224C1C8A801C1DCA8A82AE51B4FFFFFEB4542B8B"
+    },
+    {
+      "Path": "Content.Tests/Shared/Render3D/CameraYawMathTest.cs",
+      "Sha256": "C3F17097E5B604DFE6BAC67E7915E8CA8E481430639384DBD24572C2CF111056"
+    },
+    {
+      "Path": "Resources/Locale/en-US/render3d.ftl",
+      "Sha256": "3166A43101522E426F0A95BA11EB6AE47B1D48F71795324BD64E7EED1F16477D"
+    },
+    {
+      "Path": "Resources/Prototypes/Render3D/rules.yml",
+      "Sha256": "039E793996E32562AE06914F0871DB5055C88961A080074183FB0270E151FBE4"
+    },
+    {
+      "Path": "Resources/Prototypes/Shaders/render3d.yml",
+      "Sha256": "6CC1760A22E9079FD363BCC44630FD8ECCEE62E606E22695CA5DAA899BA5FB39"
+    },
+    {
+      "Path": "Resources/Textures/Shaders/Render3D/bloom_extract.swsl",
+      "Sha256": "FBDEF67FE90D490679A209FF2EA78CA17F28619F3F8C48FD8D0F9BB93140B769"
+    },
+    {
+      "Path": "Resources/Textures/Shaders/Render3D/blur.swsl",
+      "Sha256": "6F32292E2D93C5F30E3E603241A6A76DCC1B8F07126F88CB2394B24970E2C52F"
+    },
+    {
+      "Path": "Resources/Textures/Shaders/Render3D/entity.swsl",
+      "Sha256": "B47749C06069C66ED64936E2D40D8B0388498728849C1AFA21CBF9F0DFD44D12"
+    },
+    {
+      "Path": "Resources/Textures/Shaders/Render3D/glasspane.swsl",
+      "Sha256": "8CC315F312C02008181EB8D5524750EFCFF7942D760C5606157FA09502A43216"
+    },
+    {
+      "Path": "Resources/Textures/Shaders/Render3D/glowmask.swsl",
+      "Sha256": "589410B7885EEF78BA6D03C0D4B1F20978FFD284C36373AEDF8392876930AB6E"
+    },
+    {
+      "Path": "Resources/Textures/Shaders/Render3D/post.swsl",
+      "Sha256": "4F8E91C4B7E8A0F563EBFB5FAC0B5D6940CB58DFDA91935549E4F2835410BD39"
+    },
+    {
+      "Path": "Resources/Textures/Shaders/Render3D/present.swsl",
+      "Sha256": "7DDE7E3501068015EBF2073F73DAC6547BD704CB1C69B5B85D2EBAE17A029FF9"
+    },
+    {
+      "Path": "Resources/Textures/Shaders/Render3D/raymarch.swsl",
+      "Sha256": "A9829B04F7F54CB0052062E42A0490D625FBBDB17475DF218DE6ADCCB98A0E18"
+    },
+    {
+      "Path": "Resources/Textures/Shaders/Render3D/resolve.swsl",
+      "Sha256": "985AB4E4EE83E2527FA340B4B37437D37979BEF7BD32CCEBF12A7801273EDCB7"
+    },
+    {
+      "Path": "Tools/render3d-dev/README.md",
+      "Sha256": "1E9DE074CD1189D0A272C05CFCA7D0F13AAEDAA2F99457CC8B4308938DB0988C"
+    },
+    {
+      "Path": "Tools/render3d-dev/aimproto.sh",
+      "Sha256": "1FE570A77F0388E05BF0B2EE409B0DA8B0AF5005D1A27E97C16D2C728403B3AC"
+    },
+    {
+      "Path": "Tools/render3d-dev/aimrel.sh",
+      "Sha256": "65284EFD239409E6B62DC8A3828DDE57BC30C385F728F5F2AC27ED85CFED2CD3"
+    },
+    {
+      "Path": "Tools/render3d-dev/cmd.sh",
+      "Sha256": "1CAF701154BEC998EB20F6D5A32CE77447884F4C4BC97541AA6B2ED91264B6BD"
+    },
+    {
+      "Path": "Tools/render3d-dev/shot.sh",
+      "Sha256": "58F3ED64AF27DEAAB48BC4C611AE38FA1B5D13781B2948900E68D833AA526774"
+    },
+    {
+      "Path": "Tools/render3d-dev/soak.sh",
+      "Sha256": "495357625AE5E31DE0CC0C12B6B3527E839711EF7A55500E87C3679A80242EB4"
+    },
+    {
+      "Path": "docs/ss12/COMPAT.md",
+      "Sha256": "D3E3CBE4D8D598A8EC0D6646347EDF9867E3C7FD3B7F1E8AE7D959E15F9A5BC1"
+    },
+    {
+      "Path": "docs/ss12/COMPAT.ru.md",
+      "Sha256": "69FDE50E253E469B97F85A66F1A609B885068B8EE24D3F2B706681C0B08EAD53"
+    },
+    {
+      "Path": "docs/ss12/ONBOARDING.md",
+      "Sha256": "8C28EEE329A09E4F36A60A8E26F6727928C61123867D9E88BFC30102DF6AEBA1"
+    },
+    {
+      "Path": "docs/ss12/ONBOARDING.ru.md",
+      "Sha256": "5D0FA0382F949463432D01A3603AA45C8040C6CBCC201ABE1ED1FA76DD212534"
+    },
+    {
+      "Path": "docs/ss12/README.md",
+      "Sha256": "BCFA2AC01DD4ED6A88A942973057834B142362CBBCBB348D937598593EC303F6"
+    },
+    {
+      "Path": "docs/ss12/README.ru.md",
+      "Sha256": "70A325E37E526DB06FF1513DD988C2DF0032DBDC681C993FF5ECD41DF6C2AC3F"
+    }
+  ],
+  "Modified": [
+    {
+      "Path": "Content.Client/Gameplay/GameplayStateBase.cs",
+      "OriginalSha256": "5786835B711D30F2A6B2A2913904B555548C19F4A0943ACF5D77044187B6C798",
+      "NewSha256": "66608294CC256367E50D4A51AA94D26EFF5637CAF128C11AC4428FB32DB0DA72",
+      "Transforms": [
+        "pick-merge"
+      ]
+    },
+    {
+      "Path": "Content.Client/Interaction/DragDropSystem.cs",
+      "OriginalSha256": "994E1D18B78FC6EC9F36B51CC53D667FAD22AED330DF6C8B88F803301B032D40",
+      "NewSha256": "DD8F600F45E526014CA44059CAD5E49A9789555CC0C588F2F97F458B5C25CA4C",
+      "Transforms": [
+        "pointer-aim",
+        "drag-drop"
+      ]
+    },
+    {
+      "Path": "Content.Client/MapText/MapTextOverlay.cs",
+      "OriginalSha256": "598555FA8339316E2C860B6E80830CD23113210A2B07BC874637B577EE08A4FF",
+      "NewSha256": "D9AA9A035B1F51E5814EE6BBC8ED840FAD9D318959B2ECA8A5B84B26FB5A7D96",
+      "Transforms": [
+        "map-text"
+      ]
+    },
+    {
+      "Path": "Content.Client/Outline/TargetOutlineSystem.cs",
+      "OriginalSha256": "2D0F0B12A1F802A646E6F37715BE98A8D0A923FD32371210E91E0F1ED6DB2A97",
+      "NewSha256": "5633059D122B42ED8F0BD6BED3F3E047F6F2863550F6664D5059258A29C370BC",
+      "Transforms": [
+        "pointer-aim"
+      ]
+    },
+    {
+      "Path": "Content.Client/Overlays/EntityHealthBarOverlay.cs",
+      "OriginalSha256": "9068C474109C8531DDA3F0FEBAD17DB816B07C8DAE25117DE3304AFE92D71684",
+      "NewSha256": "F4D5815741EB40652E345CFE34A7A83455650C4DE4EBCDAF0D572F5138C1232B",
+      "Transforms": [
+        "health-bars"
+      ]
+    },
+    {
+      "Path": "Content.Client/Popups/PopupOverlay.cs",
+      "OriginalSha256": "58BF9526927ED79B4EE69CA2172C8D044B4746C993B725AEC26A085C915631B2",
+      "NewSha256": "D193F4165D0D63CB1CCE08E2B843F9516EE62DA8DD2B5418D129CEC1180D8F16",
+      "Transforms": [
+        "popups"
+      ]
+    },
+    {
+      "Path": "Content.Client/Sprite/SpriteFadeSystem.cs",
+      "OriginalSha256": "C4D321C845F6B19A2D581611EE5F3A4B36FDE08764844FC108615ADA7F27CC5C",
+      "NewSha256": "13A601F6A68B7DDD36F00DAEFDF7897AB1E527EFBE429F00B88412305E3F8972",
+      "Transforms": [
+        "sprite-fade"
+      ]
+    },
+    {
+      "Path": "Content.Client/Weapons/Melee/MeleeWeaponSystem.cs",
+      "OriginalSha256": "ACCB2B136D5D53EF9FB00BD2623C046A66FC7089F3F08F02636896FC1B32F9A9",
+      "NewSha256": "C36C37205BAD542CA07230FC3252C2A5C6CDC65DAE239A09A48EC00AE7D95A11",
+      "Transforms": [
+        "pointer-aim"
+      ]
+    },
+    {
+      "Path": "Content.Client/Weapons/Ranged/Systems/GunSystem.cs",
+      "OriginalSha256": "06513105B106CF689FC497A874684FBD10C4000C174C520568CBA6EE1611464D",
+      "NewSha256": "416D2C413058BD4BF876C6CE6132A3C557A8AE7147092EF5AC91EAFF4E50B032",
+      "Transforms": [
+        "pointer-aim"
+      ]
+    }
+  ],
+  "Generated": [
+    {
+      "Path": "Resources/ConfigPresets/Build/render3d.toml",
+      "Sha256": "31B8A2D4275267A4E4EFD69823A846C7FF735C8ABCB5C0BA5EA490D3ABFB0132"
+    }
+  ],
+  "BaseCommit": "04ff8a575d9fdb0e40e594ec91ebbd217f84ab80"
+}
